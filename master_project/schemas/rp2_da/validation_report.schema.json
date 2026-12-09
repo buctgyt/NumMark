@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rp2_da/validation_report.schema.json",
+  "title": "RP2 validation_report metadata schema",
+  "$comment": "Phase 1 declarative metadata only; no data, arrays, solver or model execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "rp2_da.validation_report"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "lock_id": {
+      "const": "RP2_PreImplementation_Lock_v1.81"
+    },
+    "semantic_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "const": "phase1"
+    },
+    "precision": {
+      "const": "float64"
+    },
+    "public_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "private_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lock_id": {
+          "const": "RP2_PreImplementation_Lock_v1.81"
+        },
+        "lock_sha256": {
+          "const": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "const": "phase1"
+        }
+      },
+      "required": [
+        "lock_id",
+        "lock_sha256",
+        "authority",
+        "phase"
+      ]
+    },
+    "method_id": {
+      "const": "RP2-DA-OISST-CANONICAL-v1.81"
+    },
+    "workflow_id": {
+      "const": "OISST_LSTM_SDEIM_LOCKED"
+    },
+    "profile": {
+      "enum": [
+        "V1_HISTORICAL_REFERENCE",
+        "V2_ONLY",
+        "TASK_OFF",
+        "SENSOR_NULL",
+        "FULL_RP2_DA"
+      ]
+    },
+    "gate_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "gate_id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PENDING_CONTRACT",
+              "PHASE1_EXECUTION_DISABLED",
+              "PASS",
+              "FAIL"
+            ]
+          },
+          "evidence_reference": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "gate_id",
+          "status",
+          "evidence_reference"
+        ]
+      }
+    },
+    "metric_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "denominator_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "failure_record_references": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "test_access": {
+      "const": "forbidden"
+    },
+    "composite_score_allowed": {
+      "const": false
+    },
+    "scientific_effectiveness_claim": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lock_id",
+    "semantic_owner",
+    "phase",
+    "precision",
+    "public_permission",
+    "private_permission",
+    "lock",
+    "method_id",
+    "workflow_id",
+    "profile",
+    "gate_records",
+    "metric_ids",
+    "denominator_ids",
+    "failure_record_references",
+    "test_access",
+    "composite_score_allowed",
+    "scientific_effectiveness_claim"
+  ],
+  "not": {
+    "required": [
+      "composite_score"
+    ]
+  }
+}

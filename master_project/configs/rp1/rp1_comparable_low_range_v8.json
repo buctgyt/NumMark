@@ -1,0 +1,71 @@
+{
+  "points": [
+    {
+      "id": "ak_gamma101",
+      "method": "AK",
+      "gamma": 101,
+      "xi": 1
+    },
+    {
+      "id": "ak_gamma1001",
+      "method": "AK",
+      "gamma": 1001,
+      "xi": 1
+    },
+    {
+      "id": "ak_gamma10001",
+      "method": "AK",
+      "gamma": 10001,
+      "xi": 1
+    },
+    {
+      "id": "qim_0.0001",
+      "method": "QIM",
+      "strength": 0.0001
+    },
+    {
+      "id": "qim_0.0003",
+      "method": "QIM",
+      "strength": 0.0003
+    },
+    {
+      "id": "tabular_0.0001",
+      "method": "TabularMark",
+      "p": 0.0001,
+      "nw": 300,
+      "k": 500
+    },
+    {
+      "id": "tabular_0.001",
+      "method": "TabularMark",
+      "p": 0.001,
+      "nw": 300,
+      "k": 500
+    },
+    {
+      "id": "tabular_0.01",
+      "method": "TabularMark",
+      "p": 0.01,
+      "nw": 300,
+      "k": 500
+    }
+  ],
+  "reason": "Daily original grid omitted low strengths/densities already evaluated in weekly; transfer ranges before calling any method best.",
+  "source_weekly_registry": "configs/rp1/rp1_event_state_coverage_v2.json",
+  "source_weekly_sha256": "1a92b95da319badef91ca6a454d3701c27881a0a21c94c2b86691881368d150a",
+  "no_new_method": true,
+  "key_schedule": "identical to rp1_daily_mhw_dhw_v1",
+  "payload_hex": "4f49535354563231",
+  "negatives": "20 new calibration families then60 disjoint validation families across9annual Original/marked files; threshold never tuned on science or validation",
+  "selection": "same retrospective minimax label-rate rule; later-year results are temporal checks, not a fully independent preregistered confirmation",
+  "dates": [
+    "2013-01-01",
+    "2021-12-31"
+  ],
+  "scientific_selection_dates": [
+    "2014-01-01",
+    "2020-12-31"
+  ],
+  "normal_float64_save": true,
+  "RP2": false
+}

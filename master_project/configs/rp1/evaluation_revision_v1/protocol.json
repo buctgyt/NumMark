@@ -1,0 +1,51 @@
+{
+  "version": "evaluation-revision-v1",
+  "date": "2026-10-25",
+  "scope": "Register current conditions; recompute scientific quantities from saved artifacts; design only parameter experiments; precheck only new ML tasks",
+  "source_index": "reports/rp1_comparison_conditions_v1/use_impact_main_table.csv",
+  "expected_direct_pairs": 590,
+  "expected_validation_artifacts": 1770,
+  "scientific_datasets": ["D07", "D19"],
+  "scientific_methods": "all current evaluated direct methods on each dataset, including failures",
+  "new_embeddings": 0,
+  "new_model_training": 0,
+  "new_attacks": 0,
+  "comparisons": ["representation", "watermark", "total"],
+  "scopes": ["full_validation", "embedding_support"],
+  "PDEBench": {
+    "grid": "64x64, source index coordinate spacing8; no SI-length assumption",
+    "derivatives": "central differences at interior62x62 positions; no periodic wrapping or invented boundary extrapolation",
+    "divergence": "du/dx+dv/dy",
+    "vorticity": "dv/dx-du/dy",
+    "velocity_energy_proxy": "0.5*(u*u+v*v), not density-weighted energy or a conservation residual",
+    "rotation_sign": "sign(vorticity), exact zero a third category; changes descriptive, not a severity threshold",
+    "aggregation": "per-field pairwise errors and per-trajectory/frame quantities; snapshots not independent repeats",
+    "not_claimed": ["full PDE residual", "physical conservation", "operational simulation validity"]
+  },
+  "CAMELS": {
+    "flow_field": "streamflow_mm_day",
+    "quantiles": [0.05, 0.5, 0.95],
+    "quantile_interpolation": "linear",
+    "high_flow": "q > 9 * basin median of clean training input days",
+    "low_flow": "q < 0.2 * basin mean of clean training input days",
+    "reference_period": "existing training windows only; fixed for all methods and clean/represented/marked views",
+    "reference_adaptation": "CAMELS paper Table3 formulas; present reference period and window sampling differ from original1989-2009 signatures",
+    "zero_flow": "q == 0",
+    "window_metrics": ["mean flow", "Q5", "Q50", "Q95", "32-day runoff depth", "peak flow", "high/low/zero day fractions"],
+    "scope": "32 contiguous input days per window, no stitching across excluded33rd target day or missing windows",
+    "not_claimed": ["full-year hydrological signatures", "flood event duration", "application usability tolerance"]
+  },
+  "Hydraulic_precheck": {
+    "proposed_task": "normal-only cooler anomaly detection;100 normal,3/20 anomaly",
+    "split": "retain existing configuration groups and guard exclusions",
+    "metrics_planned": ["AUROC", "AP", "recall at development-frozen threshold", "empirical false positive rate", "score and decision changes"],
+    "no_training_this_batch": true
+  },
+  "interpretation": "posthoc descriptive extension using frozen existing artifacts; no universal usable/unusable labels, no significance claims from3keys",
+  "sources": [
+    "https://hess.copernicus.org/articles/21/5293/2017/hess-21-5293-2017.pdf#page=8",
+    "https://github.com/pdebench/PDEBench",
+    "https://raw.githubusercontent.com/pdebench/PDEBench/main/pdebench/data_gen/src/sim_ns_incomp_2d.py",
+    "https://archive.ics.uci.edu/dataset/447/condition+monitoring+of+hydraulic+systems"
+  ]
+}

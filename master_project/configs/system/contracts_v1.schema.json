@@ -1,0 +1,558 @@
+{
+  "$defs": {
+    "ArtifactRef": {
+      "additionalProperties": false,
+      "properties": {
+        "array_hashes": {
+          "type": "object"
+        },
+        "branch": {
+          "type": "string"
+        },
+        "dependencies": {
+          "type": "array"
+        },
+        "file_hashes": {
+          "type": "object"
+        },
+        "gaps": {
+          "type": "array"
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "const": "ArtifactRef"
+        },
+        "locations": {
+          "type": "array"
+        },
+        "parents": {
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0"
+        },
+        "sources": {
+          "type": "array"
+        },
+        "verification_scope": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "sources",
+        "gaps",
+        "branch",
+        "locations",
+        "array_hashes",
+        "file_hashes",
+        "parents",
+        "dependencies",
+        "verification_scope"
+      ],
+      "type": "object"
+    },
+    "DatasetSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "array_hashes": {
+          "type": "object"
+        },
+        "branch": {
+          "type": "string"
+        },
+        "coordinates": {
+          "type": "object"
+        },
+        "encoding": {
+          "type": "object"
+        },
+        "file_hashes": {
+          "type": "object"
+        },
+        "gaps": {
+          "type": "array"
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "const": "DatasetSpec"
+        },
+        "mask": {
+          "type": "object"
+        },
+        "native_mapping": {
+          "type": "object"
+        },
+        "product_version": {
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0"
+        },
+        "sources": {
+          "type": "array"
+        },
+        "support_status": {
+          "type": "string"
+        },
+        "time": {
+          "type": "object"
+        },
+        "units": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "sources",
+        "gaps",
+        "branch",
+        "product_version",
+        "units",
+        "encoding",
+        "coordinates",
+        "time",
+        "mask",
+        "native_mapping",
+        "file_hashes",
+        "array_hashes",
+        "support_status"
+      ],
+      "type": "object"
+    },
+    "EvaluationRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "branch": {
+          "type": "string"
+        },
+        "denominator": {
+          "type": "object"
+        },
+        "experiment_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gaps": {
+          "type": "array"
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "independent_unit": {
+          "type": "string"
+        },
+        "interval": {
+          "type": "object"
+        },
+        "kind": {
+          "const": "EvaluationRecord"
+        },
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numerator": {
+          "type": "object"
+        },
+        "raw": {
+          "type": "object"
+        },
+        "requirement_status": {
+          "type": "string"
+        },
+        "run_status": {
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0"
+        },
+        "source_file": {
+          "type": "string"
+        },
+        "source_key": {
+          "type": "string"
+        },
+        "source_protocols": {
+          "type": "array"
+        },
+        "source_row": {
+          "type": "integer"
+        },
+        "source_sha256": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array"
+        },
+        "support_set_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "table": {
+          "type": "string"
+        },
+        "units": {
+          "type": "object"
+        },
+        "value": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "sources",
+        "gaps",
+        "source_key",
+        "source_file",
+        "source_sha256",
+        "source_row",
+        "source_protocols",
+        "table",
+        "method",
+        "branch",
+        "artifact_id",
+        "experiment_id",
+        "support_set_id",
+        "value",
+        "units",
+        "numerator",
+        "denominator",
+        "independent_unit",
+        "interval",
+        "run_status",
+        "requirement_status",
+        "raw"
+      ],
+      "type": "object"
+    },
+    "MethodSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "adaptation_boundary": {
+          "type": "string"
+        },
+        "branch": {
+          "type": "string"
+        },
+        "configuration_capabilities": {
+          "type": "array"
+        },
+        "gaps": {
+          "type": "array"
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "implementation_hashes": {
+          "type": "object"
+        },
+        "implementation_status": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "MethodSpec"
+        },
+        "literature": {
+          "type": "object"
+        },
+        "literature_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0"
+        },
+        "sources": {
+          "type": "array"
+        },
+        "system_support": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "sources",
+        "gaps",
+        "literature_id",
+        "name",
+        "branch",
+        "literature",
+        "implementation_status",
+        "implementation_hashes",
+        "system_support",
+        "configuration_capabilities",
+        "adaptation_boundary"
+      ],
+      "type": "object"
+    },
+    "RunSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "comparison_group": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "config_sha256": {
+          "type": "string"
+        },
+        "gaps": {
+          "type": "array"
+        },
+        "history": {
+          "type": "array"
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "input_versions": {
+          "type": "object"
+        },
+        "key_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "RunSpec"
+        },
+        "message_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operation": {
+          "type": "string"
+        },
+        "randomness": {
+          "type": "object"
+        },
+        "run_status": {
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0"
+        },
+        "sources": {
+          "type": "array"
+        },
+        "stage": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "sources",
+        "gaps",
+        "operation",
+        "input_versions",
+        "config_sha256",
+        "key_id",
+        "message_digest",
+        "randomness",
+        "comparison_group",
+        "stage",
+        "history",
+        "run_status"
+      ],
+      "type": "object"
+    },
+    "TaskSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "branch": {
+          "type": "string"
+        },
+        "context": {
+          "type": "object"
+        },
+        "definition_sources": {
+          "type": "array"
+        },
+        "execution_status": {
+          "type": "string"
+        },
+        "gaps": {
+          "type": "array"
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "input_structure": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "TaskSpec"
+        },
+        "reference_or_model": {
+          "type": "object"
+        },
+        "resources": {
+          "type": "object"
+        },
+        "schema_version": {
+          "const": "1.0"
+        },
+        "scoring_support": {
+          "type": "object"
+        },
+        "sources": {
+          "type": "array"
+        },
+        "units": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "sources",
+        "gaps",
+        "branch",
+        "definition_sources",
+        "input_structure",
+        "context",
+        "reference_or_model",
+        "scoring_support",
+        "units",
+        "resources",
+        "execution_status"
+      ],
+      "type": "object"
+    },
+    "UseProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "basis_types": {
+          "type": "array"
+        },
+        "business_status": {
+          "type": "string"
+        },
+        "confirmation_status": {
+          "type": "string"
+        },
+        "confirmed_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gaps": {
+          "type": "array"
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "const": "UseProfile"
+        },
+        "origin_type": {
+          "type": "string"
+        },
+        "proposer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requirements": {
+          "type": "array"
+        },
+        "scenario": {
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0"
+        },
+        "sources": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "sources",
+        "gaps",
+        "scenario",
+        "requirements",
+        "basis_types",
+        "origin_type",
+        "confirmation_status",
+        "proposer",
+        "confirmed_date",
+        "business_status"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:oisst:watermark-system:contracts:1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/DatasetSpec"
+    },
+    {
+      "$ref": "#/$defs/ArtifactRef"
+    },
+    {
+      "$ref": "#/$defs/MethodSpec"
+    },
+    {
+      "$ref": "#/$defs/TaskSpec"
+    },
+    {
+      "$ref": "#/$defs/UseProfile"
+    },
+    {
+      "$ref": "#/$defs/RunSpec"
+    },
+    {
+      "$ref": "#/$defs/EvaluationRecord"
+    }
+  ]
+}

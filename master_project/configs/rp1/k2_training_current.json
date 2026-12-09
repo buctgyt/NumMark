@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "configuration": "configs/rp1/k2_training_execution_v1.json",
+  "entrypoint": "scripts/rp1/run_k2_training_v1.py",
+  "report": "reports/rp1_k2_training_20261116_v1/Electricity_训练用途结果.html",
+  "preflight": "reports/rp1_k2_s2_preflight_20261116_v1/verification.json",
+  "real_experiments_started": true,
+  "service": "rp1-k2-training-triple-gpu0-20261116-v1.service",
+  "handoff_service": "rp1-k2-training-triple-gpu0-20261116-v1.service",
+  "gpu_transition": "GPU0 three condition workers, existing GPU0/GPU1 fits preserved",
+  "completed_utc": "2026-11-16T04:18:49+00:00",
+  "verification": "reports/rp1_k2_training_20261116_v1/verification.json",
+  "preparation_report": "reports/rp1_k2_training_20261116_v1/Electricity_训练用途执行准备.html",
+  "summary": "reports/rp1_k2_training_20261116_v1/run_summary.json"
+}

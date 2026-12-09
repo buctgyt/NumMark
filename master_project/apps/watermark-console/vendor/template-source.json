@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+  "commit": "aabb90126964a164e02aff39e7c385bb0598236d",
+  "files": {
+    "LICENSE": "vendor/fastapi-template-LICENSE",
+    "frontend/src/components/ui/button.tsx": "src/components/ui/button.tsx",
+    "frontend/src/components/ui/card.tsx": "src/components/ui/card.tsx",
+    "frontend/src/components/ui/input.tsx": "src/components/ui/input.tsx",
+    "frontend/src/components/ui/badge.tsx": "src/components/ui/badge.tsx"
+  }
+}

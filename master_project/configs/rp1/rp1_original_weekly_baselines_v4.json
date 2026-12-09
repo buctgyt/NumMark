@@ -1,0 +1,137 @@
+{
+  "created_at_utc": "2026-10-12T03:23:21.333268+00:00",
+  "status": "FIXED_BEFORE_MODEL_FITTING_AND_TEST_SCORING",
+  "source": "data/processed/oisst_train_original.nc",
+  "source_sha256": "e7fb6850e2e8ca4d71b6be289636eef2f3aed4af1dc6797b055ca133837e3ea5",
+  "ocean_indices_sha256": "8d2547ff555a456644162ea3cf335c10e7745b4607cb3c0fb06ad0711530de8b",
+  "source_script_sha256": "1f63f442939eb940b7f28377e6ff4748d872dc34c86eb34f0e824d8385d03051",
+  "train_indices": [
+    1,
+    1044
+  ],
+  "validation_indices": [
+    1044,
+    1253
+  ],
+  "test_indices": [
+    1253,
+    1617
+  ],
+  "dates": {
+    "train": [
+      "1990-01-07",
+      "2009-12-27"
+    ],
+    "validation": [
+      "2010-01-03",
+      "2013-12-29"
+    ],
+    "test": [
+      "2014-01-05",
+      "2020-12-20"
+    ]
+  },
+  "scope": "Original weekly OI.v2 only; 44219 frozen ocean cells, current 364-week extension interval, not an unseen independent confirmation",
+  "climatology": "Per-cell mean by ISO week fitted to train only; ISO week 53 uses train week 53 if available, otherwise week 52",
+  "pod": "Train-only cosine-latitude weighted anomaly snapshot POD; no centering or normalization fitted to validation/test",
+  "forecast": {
+    "leads_weeks": [
+      1,
+      4,
+      8
+    ],
+    "history_weeks": 8,
+    "ranks": [
+      16,
+      32,
+      64
+    ],
+    "ridge_relative_penalties": [
+      0.001,
+      0.1,
+      10.0
+    ],
+    "methods": [
+      "persistence",
+      "train_seasonal_climatology",
+      "POD_direct_ridge"
+    ],
+    "selection": "lowest validation global area-weighted field MSE separately for each lead; tie lower rank then stronger penalty",
+    "targets": "All 364 test target weeks for every lead; origins precede targets. History can use previous observed validation/test weeks, never future values",
+    "train_rule": "Every history and target index is within training period; direct separate model per lead; train feature mean/std and target score std only"
+  },
+  "reconstruction": {
+    "ranks": [
+      16,
+      32,
+      64
+    ],
+    "relative_penalties": [
+      0.0001,
+      0.01,
+      1.0
+    ],
+    "random_hidden_fractions": [
+      0.2,
+      0.5
+    ],
+    "mask_seeds": [
+      11,
+      23,
+      37
+    ],
+    "contiguous_blocks": [
+      {
+        "id": "block_nino34",
+        "lat": [
+          -5,
+          5
+        ],
+        "lon": [
+          190,
+          240
+        ]
+      },
+      {
+        "id": "block_wtio",
+        "lat": [
+          -10,
+          10
+        ],
+        "lon": [
+          50,
+          70
+        ]
+      },
+      {
+        "id": "block_tna",
+        "lat": [
+          5,
+          25
+        ],
+        "lon": [
+          305,
+          345
+        ]
+      }
+    ],
+    "methods": [
+      "train_seasonal_climatology",
+      "regularized_gappy_POD"
+    ],
+    "selection": "lowest arithmetic mean of per-mask validation hidden-cell area-weighted MSE, same rank/penalty for all nine masks",
+    "observation": "Masks fixed before scoring, differ across seeds, held fixed through time; fit coefficients using current observed cells only; simulate gaps in already interpolated OISST",
+    "not_claimed": "Not original DINEOF iterative refitting or moving-mask DSOVT; no daily data"
+  },
+  "metrics": [
+    "area_weighted_RMSE_C",
+    "area_weighted_MAE_C",
+    "bias_C",
+    "anomaly_correlation_against_train_climatology",
+    "per_week_error",
+    "seven_region_error"
+  ],
+  "judgement": "No final science pass/fail tolerance; this run establishes Original model and target references",
+  "RP2": false,
+  "watermark_evaluation": false
+}

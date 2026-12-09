@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rp2_da/workflow.schema.json",
+  "title": "RP2 workflow metadata schema",
+  "$comment": "Phase 1 declarative metadata only; no data, arrays, solver or model execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "rp2_da.workflow"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "lock_id": {
+      "const": "RP2_PreImplementation_Lock_v1.81"
+    },
+    "semantic_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "const": "phase1"
+    },
+    "precision": {
+      "const": "float64"
+    },
+    "public_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "private_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lock_id": {
+          "const": "RP2_PreImplementation_Lock_v1.81"
+        },
+        "lock_sha256": {
+          "const": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "const": "phase1"
+        }
+      },
+      "required": [
+        "lock_id",
+        "lock_sha256",
+        "authority",
+        "phase"
+      ]
+    },
+    "workflow_id": {
+      "const": "OISST_LSTM_SDEIM_LOCKED"
+    },
+    "method_id": {
+      "const": "RP2-DA-OISST-CANONICAL-v1.81"
+    },
+    "scientific_scope": {
+      "const": "OISST weekly SST"
+    },
+    "primary_endpoint": {
+      "const": "paired S-DEIM mean reconstruction-error equivalence"
+    },
+    "source_roles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "normalization_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_access": {
+      "const": "forbidden"
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lock_id",
+    "semantic_owner",
+    "phase",
+    "precision",
+    "public_permission",
+    "private_permission",
+    "lock",
+    "workflow_id",
+    "method_id",
+    "scientific_scope",
+    "primary_endpoint",
+    "source_roles",
+    "normalization_id",
+    "test_access"
+  ]
+}

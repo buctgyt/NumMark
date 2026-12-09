@@ -1,0 +1,9 @@
+{
+  "protocol": "configs/rp1/htru2_contiguous_retention_20261117_v1.json",
+  "results": "reports/rp1_htru2_contiguous_retention_20261117_v1/results.json",
+  "summary": "reports/rp1_htru2_contiguous_retention_20261117_v1/minimum_retention.json",
+  "report": "reports/rp1_htru2_contiguous_retention_20261117_v1/HTRU2_最小可恢复数据保留比例.html",
+  "status": "completed",
+  "new_extractions": 171,
+  "reused_baselines": 19
+}

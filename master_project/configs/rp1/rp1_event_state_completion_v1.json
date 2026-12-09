@@ -1,0 +1,36 @@
+{
+  "points": [
+    "rcv01",
+    "rcv02",
+    "rcv03",
+    "wgtd01",
+    "wgtd02",
+    "wgtd03",
+    "wgtd04",
+    "shehab03",
+    "shehab04"
+  ],
+  "source": "existing weekly OISST, native 1 degree ocean grid; same 63 archived files, no new watermark",
+  "eval_indices": [
+    1253,
+    1617
+  ],
+  "new_continuous_metrics": false,
+  "RP2": false,
+  "relative_state": {
+    "source": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/",
+    "definition": "Monthly Nino3.4 anomaly minus 20S-20N tropical anomaly, centered three-month mean, scaled by std(three-month Nino)/std(three-month relative) in 1991-2020 Original. >=+.5 / <=-.5; >=5 successive overlapping seasons. No rounding before comparison.",
+    "adaptation": "OISST weekly samples averaged by calendar month, fixed 1991-2020 climate/scale; not ERSSTv6 official RONI or coupled atmosphere diagnosis.",
+    "context": "Outside marked 2014-2020 coverage uses Original. Primary label comparisons only Jul2014-Jun2020, whose +/-4 centers and 3-month dependencies lie fully within marked complete months Feb2014-Nov2020. Event endpoint differences only for complete interior episodes.",
+    "confirmation": "Retrospective labels use future persistence. Causal confirmed state begins on fifth season; center-month season only available after following month ends."
+  },
+  "grid_state": {
+    "definition": "Per-cell Original 1991-2020 ISO-week climatology; trailing 4-week anomaly > Original same-ISO-week q90 of trailing values. All ocean cells, all weeks. Study-defined weekly diagnostic, not Hobday MHW.",
+    "context": "First 3 trailing windows retain unmarked Original history; report pure-marked weeks separately.",
+    "components": "4-neighbor connectivity, periodic longitude; area from exact 1-degree spherical latitude bounds.",
+    "decision": "Strict label equality; false-event rate denominator Original non-event cells, miss rate denominator Original event cells; area/patch size ancillary, no new continuous tolerance."
+  },
+  "candidate_catalog_sha256": "839b9cf69513867af9b1b5b0f4f46d8fbe01afb6aba1738d5d2440e63fd12b2b",
+  "source_sha256": "e7fb6850e2e8ca4d71b6be289636eef2f3aed4af1dc6797b055ca133837e3ea5",
+  "script_sha256": "eeaae36c5f9a1645ffbf5276b07a8e8f91a3351d978427cf1a2b6d19e6517fb9"
+}

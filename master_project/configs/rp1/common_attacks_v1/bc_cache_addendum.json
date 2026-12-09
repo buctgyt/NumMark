@@ -1,0 +1,9 @@
+{
+  "base_protocol_sha256": "8f10111d0fee8af8ed8eacb42c60d7ca654a0e7e18b6462181601aca356e081a",
+  "implementation": "scripts/rp1/common_attacks_bc_cached_v1.py",
+  "implementation_sha256": "bb0c38015db74b8d15a7e9d61b50d61a1372bd7a4ce800bb4de327cb2064d0df",
+  "change": "Cache native SHA256 key/public-ID bucket hashes and shrinking-modulus field permutations; continue deriving signs from each attacked input using unchanged quantum. At most two key caches per worker.",
+  "verification": "All seven existing BC dataset registrations, clean plus five attacks at50%, correct/wrong keys: entire feature dictionary and key insertion order equal native implementation.",
+  "invariant": "No change to certificate, threshold, numerical representation, verification decision, attack conditions or30 seeds; preserve complete jobs.",
+  "status": "validated_not_used_for_main_run"
+}

@@ -1,0 +1,27 @@
+{
+  "scope": "all638; only529 compatible successful configurations eligible",
+  "max_new_parameter_candidates_per_pair": 4,
+  "coarse_factors": [
+    0.5,
+    0.25,
+    0.125
+  ],
+  "refinement": "one midpoint between lowest passing tested value and nearest lower failed value, if available",
+  "credentials": "reuse exact three registered validation keys/messages, no new selection",
+  "frozen": [
+    "input IDs and order",
+    "fields and subsets",
+    "payload length/content per repeat",
+    "keys/random seeds",
+    "precision/dtype/export",
+    "encoding/ECC",
+    "grouping/windows/intervals",
+    "iteration limits",
+    "trained weights/fits",
+    "detector rules and side-information type"
+  ],
+  "recompute": "native per-embedding side information such as learned Shehab threshold follows unchanged rule",
+  "failure_policy": "stop remaining credentials for that candidate, continue other predetermined lower candidates; timeout is incomplete, not BER failure",
+  "controls": "one baseline embedding replay per proposed search pair; compare exact saved values, no changes to original artifacts",
+  "no_task_attack_training": true
+}

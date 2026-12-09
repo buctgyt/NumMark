@@ -1,0 +1,402 @@
+{
+  "version": 2,
+  "seed": 2026102301,
+  "message_hex": "52503150494c4f54",
+  "dataset": {
+    "id": "D01",
+    "kind": "csv",
+    "path": "data/processed/benchmark/D01_credit_default.csv",
+    "domain": "general",
+    "axes": [
+      "record",
+      "attribute"
+    ],
+    "source_role": "real_UCI_350_all_30000_rows_group_split",
+    "columns": [
+      "LIMIT_BAL",
+      "BILL_AMT1",
+      "BILL_AMT2",
+      "BILL_AMT3",
+      "BILL_AMT4",
+      "BILL_AMT5",
+      "BILL_AMT6",
+      "PAY_AMT1",
+      "PAY_AMT2",
+      "PAY_AMT3",
+      "PAY_AMT4",
+      "PAY_AMT5",
+      "PAY_AMT6"
+    ],
+    "id_column": "ID",
+    "label_column": "default.payment.next.month",
+    "split_column": "benchmark_split",
+    "protected_columns": [
+      "SEX",
+      "EDUCATION",
+      "MARRIAGE",
+      "PAY_0",
+      "PAY_2",
+      "PAY_3",
+      "PAY_4",
+      "PAY_5",
+      "PAY_6",
+      "AGE",
+      "benchmark_group"
+    ],
+    "task_context": {
+      "numeric": [
+        "AGE"
+      ],
+      "categorical": [
+        "SEX",
+        "EDUCATION",
+        "MARRIAGE",
+        "PAY_0",
+        "PAY_2",
+        "PAY_3",
+        "PAY_4",
+        "PAY_5",
+        "PAY_6"
+      ]
+    },
+    "value_constraints": {
+      "LIMIT_BAL": {
+        "min": 0,
+        "strict_min": true,
+        "integer": true
+      },
+      "PAY_AMT1": {
+        "min": 0,
+        "integer": true
+      },
+      "PAY_AMT2": {
+        "min": 0,
+        "integer": true
+      },
+      "PAY_AMT3": {
+        "min": 0,
+        "integer": true
+      },
+      "PAY_AMT4": {
+        "min": 0,
+        "integer": true
+      },
+      "PAY_AMT5": {
+        "min": 0,
+        "integer": true
+      },
+      "PAY_AMT6": {
+        "min": 0,
+        "integer": true
+      },
+      "BILL_AMT1": {
+        "integer": true
+      },
+      "BILL_AMT2": {
+        "integer": true
+      },
+      "BILL_AMT3": {
+        "integer": true
+      },
+      "BILL_AMT4": {
+        "integer": true
+      },
+      "BILL_AMT5": {
+        "integer": true
+      },
+      "BILL_AMT6": {
+        "integer": true
+      }
+    },
+    "encoding": {
+      "dtype": "int64",
+      "scale": 1
+    },
+    "task": {
+      "kind": "binary_classification",
+      "scenario": "T",
+      "l2": 1.0,
+      "optimizer_maxiter": 3000
+    },
+    "provenance_paths": [
+      "data/raw/uci_credit_default_350/data.csv",
+      "data/raw/uci_credit_default_350/metadata.json",
+      "reports/rp1_uci_oisst_pilot_v1/source.json",
+      "reports/rp1_uci_oisst_pilot_v1/data_precheck.json",
+      "reports/rp1_uci_oisst_pilot_v1/split_manifest.csv",
+      "scripts/rp1/prepare_uci_oisst_pilot.py"
+    ],
+    "methods": [
+      {
+        "id": "ak_r0",
+        "name": "AK",
+        "parameters": {
+          "gamma": 1,
+          "xi": 1,
+          "quantum": 1.0
+        },
+        "repeat": 0,
+        "budget": {
+          "max_abs": 1.0
+        }
+      },
+      {
+        "id": "qim_r0",
+        "name": "QIM",
+        "parameters": {
+          "strength": 1.0
+        },
+        "repeat": 0,
+        "budget": {
+          "max_abs": 1.0
+        }
+      },
+      {
+        "id": "tabularmark_r0",
+        "name": "TabularMark",
+        "parameters": {
+          "p": 1.0,
+          "nw": 1024,
+          "k": 20
+        },
+        "repeat": 0,
+        "budget": {
+          "max_abs": 1.0
+        }
+      },
+      {
+        "id": "tabdrw_r0",
+        "name": "TAB-DRW",
+        "parameters": {
+          "fraction": 0.1,
+          "attenuation": 0.1
+        },
+        "repeat": 0,
+        "budget": {
+          "max_abs": 1.0
+        }
+      },
+      {
+        "id": "hgw_r0",
+        "name": "HGW",
+        "parameters": {
+          "quantum": 1.0,
+          "profile": "B"
+        },
+        "repeat": 0,
+        "budget": {
+          "max_abs": 1.0
+        }
+      },
+      {
+        "id": "ak_r1",
+        "name": "AK",
+        "parameters": {
+          "gamma": 1,
+          "xi": 1,
+          "quantum": 1.0
+        },
+        "repeat": 1,
+        "budget": {
+          "max_abs": 1.0
+        }
+      },
+      {
+        "id": "qim_r1",
+        "name": "QIM",
+        "parameters": {
+          "strength": 1.0
+        },
+        "repeat": 1,
+        "budget": {
+          "max_abs": 1.0
+        }
+      },
+      {
+        "id": "tabularmark_r1",
+        "name": "TabularMark",
+        "parameters": {
+          "p": 1.0,
+          "nw": 1024,
+          "k": 20
+        },
+        "repeat": 1,
+        "budget": {
+          "max_abs": 1.0
+        }
+      },
+      {
+        "id": "tabdrw_r1",
+        "name": "TAB-DRW",
+        "parameters": {
+          "fraction": 0.1,
+          "attenuation": 0.1
+        },
+        "repeat": 1,
+        "budget": {
+          "max_abs": 1.0
+        }
+      },
+      {
+        "id": "hgw_r1",
+        "name": "HGW",
+        "parameters": {
+          "quantum": 1.0,
+          "profile": "B"
+        },
+        "repeat": 1,
+        "budget": {
+          "max_abs": 1.0
+        }
+      },
+      {
+        "id": "ak_r2",
+        "name": "AK",
+        "parameters": {
+          "gamma": 1,
+          "xi": 1,
+          "quantum": 1.0
+        },
+        "repeat": 2,
+        "budget": {
+          "max_abs": 1.0
+        }
+      },
+      {
+        "id": "qim_r2",
+        "name": "QIM",
+        "parameters": {
+          "strength": 1.0
+        },
+        "repeat": 2,
+        "budget": {
+          "max_abs": 1.0
+        }
+      },
+      {
+        "id": "tabularmark_r2",
+        "name": "TabularMark",
+        "parameters": {
+          "p": 1.0,
+          "nw": 1024,
+          "k": 20
+        },
+        "repeat": 2,
+        "budget": {
+          "max_abs": 1.0
+        }
+      },
+      {
+        "id": "tabdrw_r2",
+        "name": "TAB-DRW",
+        "parameters": {
+          "fraction": 0.1,
+          "attenuation": 0.1
+        },
+        "repeat": 2,
+        "budget": {
+          "max_abs": 1.0
+        }
+      },
+      {
+        "id": "hgw_r2",
+        "name": "HGW",
+        "parameters": {
+          "quantum": 1.0,
+          "profile": "B"
+        },
+        "repeat": 2,
+        "budget": {
+          "max_abs": 1.0
+        }
+      }
+    ]
+  },
+  "methods": [
+    {
+      "id": "ak_r0",
+      "name": "AK",
+      "parameters": {
+        "gamma": 1,
+        "xi": 1,
+        "quantum": 1.0
+      },
+      "repeat": 0,
+      "budget": {
+        "max_abs": 1.0
+      }
+    },
+    {
+      "id": "qim_r0",
+      "name": "QIM",
+      "parameters": {
+        "strength": 1.0
+      },
+      "repeat": 0,
+      "budget": {
+        "max_abs": 1.0
+      }
+    },
+    {
+      "id": "tabularmark_r0",
+      "name": "TabularMark",
+      "parameters": {
+        "p": 1.0,
+        "nw": 1024,
+        "k": 20
+      },
+      "repeat": 0,
+      "budget": {
+        "max_abs": 1.0
+      }
+    },
+    {
+      "id": "tabdrw_r0",
+      "name": "TAB-DRW",
+      "parameters": {
+        "fraction": 0.1,
+        "attenuation": 0.1
+      },
+      "repeat": 0,
+      "budget": {
+        "max_abs": 1.0
+      }
+    }
+  ],
+  "variants": [
+    "original",
+    "projected"
+  ],
+  "max_abs": 1.0,
+  "calibration_families_per_repeat": 99,
+  "validation_families_per_repeat": 199,
+  "confidence": 0.95,
+  "conditional_false_rate_target": 0.05,
+  "phases": {
+    "development": {
+      "split": "development",
+      "repeats": 1
+    },
+    "calibration": {
+      "split": "calibration",
+      "repeats": 3
+    },
+    "heldout_detection": {
+      "split": "test",
+      "repeats": 3
+    },
+    "training_utility": {
+      "split": "train",
+      "repeats": 3
+    }
+  },
+  "adaptation": "Round proposal to integer, then project to intersection of field constraints and original +/- 1. No extra Original at detection. May erase the watermark.",
+  "threshold_rule": "Per method/variant max over all calibration null scores and correct-key unmarked controls; nextafter upward. Freeze before heldout/training evaluation.",
+  "selection": "No hyperparameter selection. All v1 parameters reused; all paired results retained.",
+  "prior_exposure": "Same fixed grouped UCI split as v1; test task scores historically examined. New embedding and wrong keys; not untouched new population data.",
+  "not_included": {
+    "HGW": "Existing implementation restricted to SST; retained as incompatible, not an omitted detection failure."
+  },
+  "formal_population_fpr_claim": false,
+  "interval_reference": "https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm"
+}

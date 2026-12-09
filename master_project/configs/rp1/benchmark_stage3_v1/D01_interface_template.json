@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "protocol_mode": "engineering",
+  "seed": 20261021,
+  "message_hex": "5250315354414733",
+  "null_calibration_families": 3,
+  "null_test_families": 3,
+  "matched_noise_control": true,
+  "output_dir": "results/rp1_benchmark_D01_precheck",
+  "datasets": [
+    {
+      "id": "D01",
+      "kind": "csv",
+      "path": "data/processed/benchmark/D01_credit_default.csv",
+      "domain": "general",
+      "axes": [
+        "record",
+        "attribute"
+      ],
+      "source_role": "stage2_candidate_not_prechecked",
+      "columns": [
+        "LIMIT_BAL",
+        "BILL_AMT1",
+        "BILL_AMT2",
+        "PAY_AMT1",
+        "PAY_AMT2"
+      ],
+      "id_column": "ID",
+      "label_column": "default.payment.next.month",
+      "split_column": "benchmark_split",
+      "protected_columns": [
+        "SEX",
+        "EDUCATION",
+        "MARRIAGE"
+      ],
+      "task": {
+        "kind": "binary_classification",
+        "scenario": "T",
+        "l2": 1.0
+      },
+      "methods": [
+        {
+          "id": "qim_candidate",
+          "name": "QIM",
+          "parameters": {
+            "strength": 1.0
+          }
+        }
+      ]
+    }
+  ],
+  "note": "Interface template only. Prepared CSV and persisted splits are not available. QIM strength is a placeholder in original units; choose during development, not final testing."
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "owb://schemas/ak_native_side_information/v1.37",
+  "title": "AK native side information",
+  "type": "object",
+  "required": ["gamma", "xi", "payload", "artifact_format"],
+  "properties": {
+    "gamma": {"type": "integer"},
+    "xi": {"type": "integer"},
+    "payload": {"type": "string"},
+    "artifact_format": {"type": "string"}
+  },
+  "additionalProperties": false
+}

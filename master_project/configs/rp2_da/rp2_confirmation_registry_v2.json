@@ -1,0 +1,270 @@
+{
+  "schema_id": "rp2_da.confirmation_registry",
+  "schema_version": "2.0.0",
+  "status": "DESIGN_REGISTERED_OPTION_A_BEFORE_INDEPENDENT_CONFIRMATION",
+  "scientific_scope": "OISST weekly SST under the locked OISST_LSTM_SDEIM workflow",
+  "rp1_dependency": {
+    "freeze_record": "results/rp1_confirmation_v2/RP1_FREEZE_RECORD_v1.json",
+    "frozen_conclusion": "The RP1 claim that no method satisfies all locked requirements is not supported within the registered scope.",
+    "positive_baselines": [
+      {
+        "method_id": "AK",
+        "role": "RP1_positive_baseline",
+        "status": "satisfies_all_registered_RP1_tasks",
+        "source_table": "results/rp1_confirmation_v2/RP1_CONFIRMATION_FINAL_TABLE.json",
+        "native_artifacts": "results/rp1_confirmation_v2/artifacts/block_* (method rows in per_artifact_and_block.json)"
+      },
+      {
+        "method_id": "HGW-OISST-adapted",
+        "role": "RP1_positive_baseline",
+        "status": "satisfies_all_registered_RP1_tasks",
+        "source_table": "results/rp1_confirmation_v2/RP1_CONFIRMATION_FINAL_TABLE.json",
+        "native_artifacts": "results/rp1_confirmation_v2/artifacts/block_* (method rows in per_artifact_and_block.json)"
+      }
+    ],
+    "use_rule": "AK and HGW are positive reference baselines only; their RP1 artifacts are not relabeled as RP2 candidates and are not re-optimized."
+  },
+  "rp2_candidate": {
+    "method_id": "RP2-DA-OISST-FITSEASON-ROBUST-v1.82",
+    "profile": "FULL_RP2_A",
+    "design_source": "configs/rp2_da/method_fitseason_robust_v1.82.json",
+    "lock": "docs/RP2_PreImplementation_Lock_v1.82.md",
+    "novel_component": "fit-only seasonal pair-subspace transfer plus teacher-robust epigraph downstream objective under blind detection, representation and physical hard constraints",
+    "workflow": "OISST_LSTM_SDEIM_LOCKED",
+    "primary_endpoint": "paired S-DEIM mean reconstruction-error equivalence",
+    "comparators": [
+      "V1_HISTORICAL_REFERENCE",
+      "V2_ONLY_A",
+      "TASK_OFF_A",
+      "SENSOR_NULL_A",
+      "FULL_RP2_A"
+    ],
+    "dimensions": {
+      "N": 44219,
+      "M_fit_data": 1253,
+      "M_fit_pair": 1248,
+      "M_eval": 364,
+      "P_fit": 624,
+      "P_eval": 182,
+      "k": 300,
+      "r": 100,
+      "dictionary": 480
+    },
+    "physical_budget": {
+      "rms_celsius": 0.00105,
+      "max_abs_celsius": 0.01
+    },
+    "equivalence_margin": 0.005,
+    "test_access": false,
+    "independent_scope": {
+      "fit_data_indices": [
+        0,
+        1253
+      ],
+      "fit_pair_indices": [
+        0,
+        1248
+      ],
+      "fit_remainder_indices": [
+        1248,
+        1253
+      ],
+      "eval_indices": [
+        1253,
+        1617
+      ],
+      "eval_weeks": 364,
+      "test_access": false,
+      "candidate_must_be_fit_only": true,
+      "pair_schedule": "fit blocks 0..23; eval blocks 24..30; no cross-boundary pairs",
+      "seasonal_rank_rule": "smallest q whose cumulative squared singular-value energy of J_52.T @ V_template reaches 0.95; q<=26; float64 SVD",
+      "fit_complete_blocks": 24,
+      "eval_complete_blocks": 7,
+      "complete_blocks_total": 31,
+      "seasonal_basis_source": "fit-only POD temporal rows V_F; coupled max-absolute-entry sign convention"
+    },
+    "seed_roles": {
+      "candidate_construction_slots": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ],
+      "teacher_seeds": [
+        90,
+        91,
+        92,
+        93,
+        94
+      ],
+      "paired_evaluation_model_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "paired_rows_per_profile": 200,
+      "key_payload_slots": [
+        "embed_001",
+        "embed_002",
+        "embed_003",
+        "embed_004",
+        "embed_005",
+        "embed_006",
+        "embed_007",
+        "embed_008",
+        "embed_009",
+        "embed_010",
+        "embed_011",
+        "embed_012",
+        "embed_013",
+        "embed_014",
+        "embed_015",
+        "embed_016",
+        "embed_017",
+        "embed_018",
+        "embed_019",
+        "embed_020"
+      ]
+    },
+    "key_payload_panel": {
+      "embedding_key_ids": "embed_001..embed_020",
+      "wrong_key_ids": "wrong_001..wrong_020",
+      "source_manifest": "manifests/key_null_manifest.json",
+      "metadata_only": true,
+      "raw_key_material_written": false
+    }
+  },
+  "existing_pilot": {
+    "campaign": "RP2_PHASE7_COMMON_FAMILY_20261008",
+    "status": "PILOT_COMPLETE_WITH_EVIDENCE_LIMITS",
+    "full_and_taskoff_feasibility": "verified",
+    "independent_confirmation": false,
+    "task_incremental_benefit": "unproven",
+    "source_report": "results/rp2_da/phase7_common_family_v1/RP2_PHASE7_COMMON_FAMILY_20261008/phase7_report.md"
+  },
+  "confirmation_plan": {
+    "phase": "independent_confirmation",
+    "required_profiles": [
+      "FULL_RP2_A",
+      "TASK_OFF_A",
+      "V2_ONLY_A",
+      "SENSOR_NULL_A"
+    ],
+    "shared_fields": [
+      "support",
+      "key",
+      "payload",
+      "seed",
+      "host_block",
+      "budget",
+      "evaluation_protocol",
+      "seasonal_basis_hash"
+    ],
+    "success_requirements": [
+      "all pre-test detection, representation, physical and serialization gates pass",
+      "fit-only seasonal pair basis is frozen before evaluation scoring",
+      "20 candidate construction slots and 10 paired model seeds are recorded separately (200 paired rows per eligible profile)",
+      "paired mean reconstruction-error 90% CI lies within [-0.005,+0.005]",
+      "Full minus Task-off contrast is reported separately as the task-aware incremental estimand",
+      "Full minus V2-only contrast is reported separately as the RP2 construction increment",
+      "no composite score and no universal ranking"
+    ],
+    "failure_policy": "retain failed and missing rows with explicit reasons; do not retune, rescale, change key, change budget or merge historical seeds",
+    "key_panel_contract": {
+      "embedding_slots": [
+        "embed_001",
+        "embed_002",
+        "embed_003",
+        "embed_004",
+        "embed_005",
+        "embed_006",
+        "embed_007",
+        "embed_008",
+        "embed_009",
+        "embed_010",
+        "embed_011",
+        "embed_012",
+        "embed_013",
+        "embed_014",
+        "embed_015",
+        "embed_016",
+        "embed_017",
+        "embed_018",
+        "embed_019",
+        "embed_020"
+      ],
+      "wrong_key_slots": [
+        "wrong_001",
+        "wrong_002",
+        "wrong_003",
+        "wrong_004",
+        "wrong_005",
+        "wrong_006",
+        "wrong_007",
+        "wrong_008",
+        "wrong_009",
+        "wrong_010",
+        "wrong_011",
+        "wrong_012",
+        "wrong_013",
+        "wrong_014",
+        "wrong_015",
+        "wrong_016",
+        "wrong_017",
+        "wrong_018",
+        "wrong_019",
+        "wrong_020"
+      ],
+      "required_per_profile": 20,
+      "raw_key_material_written": false
+    }
+  },
+  "claim_boundary": "No RP2-A effectiveness, superiority or innovation claim is allowed until fit-only candidate generation, independent profiles and paired endpoint are complete. The claim is limited to the locked OISST and LSTM-SDEIM workflow.",
+  "option_a_contract": {
+    "status": "SELECTED",
+    "design_doc": "docs/RP2_Option_A_Design_and_Innovation_v1.0.md",
+    "fit_seasonal_field": "mean of 24 complete fit blocks of fit-only POD temporal rows V_F",
+    "pair_basis": "SVD(J_52.T @ V_template), left singular vectors; q95 fit-only energy",
+    "eval_extension": "repeat frozen fit seasonal pair basis over seven eval blocks",
+    "teacher_objective": "min L_Y + L_Q + t + 1e-2 E_fit, with t >= L_J,s for teacher seeds 90..94",
+    "sensor_null_role": "control_only; constrain S.T D_fit z = 0 and S.T D_eval z = 0",
+    "support_artifact": {
+      "status": "FIT_ONLY_TEMPORAL_SUPPORT_READY",
+      "manifest": "results/rp2_independent_confirmation_v2/option_a_temporal_support/option_a_temporal_support_manifest.json",
+      "manifest_sha256": "cda7dd05f9fe81c6ab07a8a80e3e54ec26abf9b95fab748c5f8c05785fa44f59",
+      "fit_v_manifest": "results/rp2_independent_confirmation_v2/fit_only_pod/fit_only_pod_manifest.json",
+      "fit_v_manifest_sha256": "e7c72b0d3a1dfe1105273d85987eaa32fe53fa4d8d3eb9370942f3ecd26a95cd",
+      "q95_selected": 23,
+      "q95_captured_energy": 0.9586292401060776,
+      "candidate_generated": false,
+      "solver_executed": false,
+      "fit_basis_manifest": "results/rp2_independent_confirmation_v2/fit_only_basis/fit_only_basis_manifest.json",
+      "fit_basis_manifest_sha256": "cffd5994ba7edb5a8ce7abbcf3fbd39b23fb5657fca8af53f0daad552a4d29c6",
+      "cpqr_rule": "U300[:, :100].T CPQR; first 100 pivots",
+      "pod_sign_gauge": "native exact-GESDD gauge inherited from RP1 Phi_300"
+    }
+  }
+}

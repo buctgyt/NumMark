@@ -1,0 +1,43 @@
+{
+  "schema_id": "rp2_da.solver_spec",
+  "schema_version": "1.0.0",
+  "lock_id": "RP2_PreImplementation_Lock_v1.81",
+  "lock_sha256": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999",
+  "semantic_owner": "RP2-reproducibility",
+  "phase": "phase1",
+  "precision": "float64",
+  "public_permission": "metadata_only",
+  "private_permission": "forbidden",
+  "test_access": "forbidden",
+  "backend_name": "Clarabel",
+  "backend_version": "0.11.1",
+  "build_identity": "declared_release_wheel:c8c41aaa6f3f8c0f3bd9d86c3e568dcaee079562c075bd2ec9fb3a80287380ef",
+  "release_wheel_identity": "clarabel-0.11.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "release_wheel_sha256": "c8c41aaa6f3f8c0f3bd9d86c3e568dcaee079562c075bd2ec9fb3a80287380ef",
+  "deterministic_settings": {
+    "max_iter": 1000,
+    "tol_gap_abs": "1e-8",
+    "tol_gap_rel": "1e-8",
+    "tol_feas": "1e-8",
+    "tol_infeas_abs": "1e-8",
+    "tol_infeas_rel": "1e-8",
+    "tol_ktratio": "1e-6",
+    "max_threads": 1,
+    "verbose": false,
+    "direct_kkt_solver": true,
+    "direct_solve_method": "qdldl",
+    "iterative_refinement_enable": false,
+    "random_seed": "none",
+    "sparse_input_order": "fixed"
+  },
+  "limits": {
+    "rss_gib": 64,
+    "wall_time_hours": 6,
+    "solver_processes": 1
+  },
+  "residual_tolerance_reference": "RP2_solver_residuals_1e-8",
+  "certificate_type": "fixed_dictionary_scope",
+  "execution_enabled": false,
+  "fallback_allowed": false,
+  "phase1_import_forbidden": true
+}

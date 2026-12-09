@@ -1,0 +1,233 @@
+{
+  "registry_id": "RP1_INDEPENDENT_CONFIRMATION_V2_20261009",
+  "status": "THRESHOLDS_FIXED_BEFORE_SCORING_WITH_DOCUMENTED_IMPLEMENTATION_CORRECTIONS",
+  "purpose": "Independent RP1 confirmation of four pre-existing watermark methods on the local 1-degree weekly OI.v2 SST archive. RP2 candidates and RP2 gain claims are excluded.",
+  "methods": [
+    "AK",
+    "SRP-WM",
+    "ST-Mark",
+    "HGW-OISST-adapted"
+  ],
+  "reference": "Original",
+  "data": {
+    "source_file": "data/processed/oisst_train_original.nc",
+    "mask_file": "data/lsmask.nc",
+    "fit_indices": [
+      0,
+      1253
+    ],
+    "eval_indices": [
+      1253,
+      1617
+    ],
+    "fit_dates": [
+      "1989-12-31",
+      "2013-12-29"
+    ],
+    "eval_dates": [
+      "2014-01-05",
+      "2020-12-20"
+    ],
+    "generated_artifact_blocks": [
+      [
+        1253,
+        1305
+      ],
+      [
+        1305,
+        1357
+      ],
+      [
+        1357,
+        1409
+      ],
+      [
+        1409,
+        1461
+      ],
+      [
+        1461,
+        1513
+      ],
+      [
+        1513,
+        1565
+      ],
+      [
+        1565,
+        1617
+      ]
+    ],
+    "eval_weeks_scored": 364,
+    "excluded_eval_tail": "The final archive week 2020-12-27 is excluded from the scored confirmation because the frozen artifact contract uses contiguous 52-week blocks; seasonal completeness is computed only on complete seasons.",
+    "test_access": false,
+    "ocean_cell_count": 44219,
+    "sst_decoder": "nominal packed scale 0.01 degree_C, same as RP1 registry; published float artifacts are literal degree_C values",
+    "downstream_fit_only_on_fit_period": true,
+    "warm_event_label_source": "Original only, 1991-2020 weekly climatology and 4-week rolling anomaly seasonal 90th percentile; same labels for every method",
+    "warm_event_eval_support": {
+      "positive_weeks": 53,
+      "non_event_weeks": 311,
+      "threshold_near_weeks": 13,
+      "independent_contiguous_original_events": 1
+    },
+    "regional_baseline_note": "Retrospective Original-only ISO-week climatology (1991-2020); this differs from NOAA monthly climatology interpolated to weeks. It defines labels, not downstream training. It includes evaluation years; no prospective-event claim.",
+    "rolling_context": "Watermark begins at evaluation start. First 3 windows use unchanged preceding Original weeks; report exclusion-of-first-3 sensitivity."
+  },
+  "tasks": {
+    "T1_spatial_field": {
+      "primary": "area-weighted weekly spatial RMSE over ocean cells",
+      "secondary": [
+        "area-weighted bias",
+        "P95 absolute error",
+        "nonzero-error fraction"
+      ],
+      "pass": {
+        "rmse_max_degree_C": 0.00105,
+        "max_abs_error_max_degree_C": 0.01
+      },
+      "context": "0.05 degree_C is reported as a scientific-context scale, not a replacement gate; the 0.00105/0.01 gate is the pre-registered OceanWaterBench Level-1 budget.",
+      "interpretation": "This pass cell measures the frozen benchmark distortion budget. Failing it is unmatched to this budget, not evidence of scientific-task damage. Scientific context scale 0.05 C is separate and nonbinding.",
+      "threshold_origin": "Prior RQ protocol gives RMSE about 0.001 C and max change 0.01 C; this confirmation operationalizes about as upper bound 0.00105 (5% slack). This is not a NOAA scientific tolerance."
+    },
+    "T2_regional_weekly_anomaly": {
+      "region": {
+        "lat": [
+          -5.0,
+          5.0
+        ],
+        "lon_east": [
+          190.0,
+          240.0
+        ]
+      },
+      "definition": "Nino3.4-like local weekly proxy; not official CPC ONI",
+      "pass": {
+        "mae_max_degree_C": 0.05,
+        "abs_bias_max_degree_C": 0.05,
+        "correlation_min": 0.99,
+        "state_disagreement_max": 0.0
+      },
+      "threshold_origin": "Research tolerance 0.05 C is stricter than external NOAA OOPC Nino3.4 index uncertainty 0.05835 C. Same region and units, different climatology implementation; not an official NOAA watermark limit. Correlation0.99 supplements the absolute-error criterion."
+    },
+    "T3_warm_episode": {
+      "definition": "4-week rolling regional anomaly above Original-only seasonal q90",
+      "pass": {
+        "state_disagreement_max": 0.0,
+        "jaccard_min": 0.95,
+        "f1_min": 0.95,
+        "duration_difference_max_weeks": 1,
+        "intensity_mae_max_degree_C": 0.05
+      },
+      "no_positive_support": "evidence_insufficient",
+      "uncertainty": "Two-sided95% binomial interval shown only as iid reference. Weeks and keys share a single Original53-week event; no claim of53 independent events or population zero error.",
+      "pass_explanation": "Exact event labels primary; Jaccard/F1 and duration are redundant under zero label changes but reveal imbalance or missing positive support. Intensity MAE uses common Original-positive weeks."
+    },
+    "T4_seasonal_monitor": {
+      "definition": "DJF/MAM/JJA/SON means, retaining only complete continuous seasons in 2014-2020 eval",
+      "complete_seasons_expected": 27,
+      "pass": {
+        "mae_max_degree_C": 0.05,
+        "abs_bias_max_degree_C": 0.05
+      },
+      "threshold_origin": "Use the same 0.05 C allowable regional-mean error as the weekly proxy; no relaxed tolerance after temporal aggregation. All expected weekly timestamps must be present; 27 complete seasons equally weighted."
+    },
+    "T5_fixed_lstm_sdeim": {
+      "fit": "POD, sensors, normalization, and ten Original seed models fit only on fit_indices; eval is later period",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "burn_in_weeks": 50,
+      "primary": "paired common-truth relative-error difference, candidate minus Original",
+      "pass": {
+        "equivalence_margin": 0.005,
+        "paired_95_percent_CI_inside_margin": true
+      },
+      "evidence_insufficient_if": [
+        "Original seed spread is too wide to define a stable baseline",
+        "CI is not wholly inside margin",
+        "model or POD used evaluation data"
+      ],
+      "seed_stability_operationalization": {
+        "original_RE_sd_max": 0.005,
+        "timing": "Numeric implementation detail formalized after initial canonical-key run; label as such, not a new preregistration. All-key primary margin remains0.005."
+      },
+      "threshold_origin": "Absolute RE margin0.005 is a study-specific margin with precedent in downstream/sdeim_python/configs/equivalence.yaml, not a literature universal. The frozen Original seed SD is also reported.",
+      "sensitivity": {
+        "epsilon": "min(0.005, Original-only seed SD)",
+        "status": "post-primary-plan sensitivity, no retuning, does not replace primary; also report per52-week block delta intervals"
+      }
+    }
+  },
+  "detection_policy": {
+    "blind": {
+      "positive_rate_min": 0.95,
+      "wrong_key_fpr_max": 0.05,
+      "required_controls": [
+        "positive",
+        "Original_null",
+        "wrong_key"
+      ],
+      "original_null_fpr_max": 0.05
+    },
+    "semi_blind": {
+      "positive_rate_min": 0.95,
+      "reference_null_fpr_max": 0.05,
+      "wrong_reference_fpr_max": 0.05,
+      "required_controls": [
+        "positive",
+        "reference_null",
+        "wrong_reference"
+      ]
+    },
+    "note": "Four methods use the same seven generated blocks. Blind/semi-blind interpretation stays separate; ST aliases are collapsed.",
+    "judgment": "Empirical point rates; report CI separately. Point-rate satisfaction does not imply95% confidence of population FPR<=0.05."
+  },
+  "decision_policy": {
+    "task_status_values": [
+      "满足",
+      "不满足",
+      "证据不足"
+    ],
+    "method_status": "满足 only when all required tasks pass; any failed required task gives 不满足; unresolved required evidence gives 证据不足 unless another required task already fails, in which case method remains 不满足 and unresolved cells are listed.",
+    "overall_rp1": "Supported only if every method has an observed failure of at least one required task. Any all-task meet contradicts the statement on this evaluated scope. If no meet exists but an unresolved method has no demonstrated failure, statement remains inconclusive."
+  },
+  "threshold_basis": {
+    "pre_registered_protocol": [
+      "docs/OceanWaterBench_RQ_Protocol_v1.21.md",
+      "docs/OceanWaterBench_Experiment_Matrix_v1.22.md"
+    ],
+    "external_scientific_context": [
+      "https://stateoftheocean.osmc.noaa.gov/sur/pac/nino34.php",
+      "https://ftp.emc.ncep.noaa.gov/cmb/sst/papers/oiv2pap/oiv2.pdf"
+    ],
+    "interpretation": "These are study-level smallest-effect thresholds and a frozen benchmark budget, not an official universal NOAA watermark limit; they were locked before candidate results."
+  },
+  "rp2": "Deferred until RP1 confirmation is complete.",
+  "numerical_comparison_tolerance": 1e-12,
+  "amendment_history": [
+    {
+      "date": "2026-10-10",
+      "reason": "Correct implementation and reporting errors revealed by validation; preserve primary numeric acceptance thresholds.",
+      "changes": [
+        "eval stop1618 typo corrected to1617, matching seven52-week blocks and actual eval arrays",
+        "complete season count30 arithmetic typo corrected to27 (6DJF+7MAM+7JJA+7SON)",
+        "negative support312 corrected to311 when final unmatched week is excluded",
+        "fix season grouping and equal weighting; reject incomplete weekly seasons",
+        "distinguish maximum error from P95 field; compare with1e-12 roundoff tolerance",
+        "expand originally registered20-key panel to downstream, replacing provisional single-key scoring",
+        "unknown/missing evidence is not failure or proof of no method meets",
+        "disclose retrospective climatology, shared-event dependence and seed-stability implementation timing"
+      ]
+    }
+  ]
+}

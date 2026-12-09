@@ -1,0 +1,24 @@
+{
+  "id": "task-model-validation-v1",
+  "purpose": "Supplement task-model validity on Shuttle and Gas Sensor Drift; re-score existing watermarked artifacts without re-embedding or detector recalibration.",
+  "datasets": ["D12", "D22"],
+  "seed": 20261023,
+  "candidates_in_tie_order": [
+    {"id": "extra_trees_balanced", "family": "ExtraTreesClassifier", "parameters": {"n_estimators": 256, "max_features": "sqrt", "min_samples_leaf": 1, "class_weight": "balanced", "n_jobs": 4}},
+    {"id": "rbf_svc_c1", "family": "StandardScaler+SVC", "parameters": {"C": 1.0, "kernel": "rbf", "gamma": "scale", "class_weight": "balanced", "cache_size": 512, "probability": false}},
+    {"id": "rbf_svc_c10", "family": "StandardScaler+SVC", "parameters": {"C": 10.0, "kernel": "rbf", "gamma": "scale", "class_weight": "balanced", "cache_size": 512, "probability": false}}
+  ],
+  "selection": "Maximize development macro F1 over all training classes (absent classes F1=0); exact ties use listed order. Fit on split=0 only; preprocessing and class weights use training only. Do not refit after selection. Failed fits are recorded, not replaced by an expanded grid.",
+  "validation": "Freeze model selection for both datasets before reading validation outcomes for new models. Calibration split=2 remains unused. Original validation split=3 is retained. This is supplementary analysis on an already examined split, not independent confirmation.",
+  "features": {"D12": "Original eight mutable fields followed by protected_encoded feature_1. Protected fields remain unchanged.", "D22": "Original 128 sensor features. Preserve existing batches 1-5/train, 6/development, 7/calibration, 8-10/validation; no random reshuffling."},
+  "artifact_source": "results/rp1_use_impact_v1/details.json",
+  "main_table_source": "reports/rp1_task_quality_audit_v1/use_impact_main_table_audited.csv",
+  "expected_artifacts": {"D12": 57, "D22": 54},
+  "comparison": "Original, represented-unmarked and watermarked inputs under the same frozen selected task model; compare with saved historical task-model results. Preserve detection, payload, side information, budget and support conditions. Task-informed watermarks remain fitted against their historical task model.",
+  "scopes": ["full", "affected"],
+  "metrics": ["accuracy", "macro_f1", "per_class_recall", "confusion_matrix", "label_flip_count", "harmed_correct_predictions", "repaired_wrong_predictions"],
+  "sensitivity_allowed_macro_f1_drop_pp": [0, 1, 5],
+  "conditions": "Report exact labels and non-degradation as descriptive scenarios only; no universal usable/unusable assignment. Three keys on one data split are not three independent datasets. Do not compare SVC decision scores with old probabilities.",
+  "dependencies": {"scikit-learn": "1.7.2", "joblib": "1.5.2", "threadpoolctl": "3.6.0"},
+  "references": ["https://scikit-learn.org/1.7/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html", "https://scikit-learn.org/1.7/modules/generated/sklearn.svm.SVC.html"]
+}

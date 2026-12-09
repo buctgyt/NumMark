@@ -1,0 +1,284 @@
+{
+  "task_id": "K1",
+  "dataset_id": "htru2",
+  "title": "脉冲星候选识别任务配置",
+  "version": "1.0",
+  "date": "2026-11-14",
+  "experiments_authorized": true,
+  "authorization_scope": "仅原始分类基线；水印两用途接口准备但不执行",
+  "status": "baseline_execution_authorized",
+  "common_rules": "configs/rp1/classification_evaluation_coverage_v1.json",
+  "review": "configs/rp1/classification_implementation_review_v1.json",
+  "data": {
+    "name": "脉冲星候选识别",
+    "features": [
+      "Profile_mean",
+      "Profile_stdev",
+      "Profile_skewness",
+      "Profile_kurtosis",
+      "DM_mean",
+      "DM_stdev",
+      "DM_skewness",
+      "DM_kurtosis"
+    ],
+    "classes": [
+      "0",
+      "1"
+    ],
+    "class_codes": [
+      0,
+      1
+    ],
+    "expected_rows": 17898,
+    "archive": "reports/rp1_task_protocol_audit_20261114_v2/审查证据/新增数据集/htru2.zip",
+    "archive_sha256": "ba442c076dd22a8952700f26e38499fc1806037dcf7bea0e125e6bfba393f379",
+    "row_id": "CSV物理行号（从1起）",
+    "integer_features": [],
+    "missing_policy": "缺失、非有限值、非法标签或错误列序直接记录并停止，不填补或删行"
+  },
+  "split": {
+    "seed": 20261114,
+    "count": 1,
+    "manifest": "reports/rp1_task_protocol_audit_20261114_v2/审查证据/新增数据集/htru2_split.csv",
+    "sha256": "b27b3e8c6325b2d2e0cf1bf7da409a07f871a38ff26ecfc611462a184c9f0e4c",
+    "rule": "已登记一次60/20/20分层分组",
+    "partition_counts": {
+      "train": {
+        "0": 9755,
+        "1": 983
+      },
+      "dev": {
+        "0": 3252,
+        "1": 328
+      },
+      "test": {
+        "0": 3252,
+        "1": 328
+      }
+    },
+    "cv": false,
+    "resampling": false
+  },
+  "models": [
+    {
+      "id": "LR",
+      "name": "逻辑回归",
+      "role": "共同算法：线性分类",
+      "class": "sklearn.linear_model.LogisticRegression",
+      "preprocessing": "StandardScaler，仅拟合训练输入",
+      "params": {
+        "penalty": "l2",
+        "dual": false,
+        "solver": "lbfgs",
+        "fit_intercept": true,
+        "max_iter": 5000,
+        "tol": 1e-06,
+        "class_weight": null,
+        "random_state": 20261114,
+        "warm_start": false,
+        "n_jobs": 1
+      },
+      "grid": {
+        "C": [
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ]
+      },
+      "candidate_count": 4,
+      "rationale": "统一线性分类参照；四档C，固定迭代上限。"
+    },
+    {
+      "id": "HGB",
+      "name": "直方图梯度提升树",
+      "role": "共同算法：树模型非线性分类",
+      "class": "sklearn.ensemble.HistGradientBoostingClassifier",
+      "preprocessing": "直接输入8个原始尺度数值特征",
+      "params": {
+        "loss": "log_loss",
+        "learning_rate": 0.1,
+        "max_iter": 200,
+        "max_depth": null,
+        "min_samples_leaf": 20,
+        "max_features": 1.0,
+        "max_bins": 255,
+        "categorical_features": null,
+        "monotonic_cst": null,
+        "interaction_cst": null,
+        "warm_start": false,
+        "early_stopping": false,
+        "random_state": 20261114,
+        "class_weight": null
+      },
+      "grid": {
+        "max_leaf_nodes": [
+          15,
+          31
+        ],
+        "l2_regularization": [
+          0.0,
+          1.0
+        ]
+      },
+      "candidate_count": 4,
+      "rationale": "考察特征阈值与交互关系；选择两档叶节点上限和两档L2约束，固定200轮。关闭自动早停，避免内部另划验证集。"
+    },
+    {
+      "id": "SVM",
+      "name": "RBF支持向量机",
+      "role": "同一划分下的文献算法族参照",
+      "class": "sklearn.svm.SVC",
+      "preprocessing": "StandardScaler，仅拟合训练输入",
+      "params": {
+        "kernel": "rbf",
+        "shrinking": true,
+        "probability": false,
+        "tol": 0.001,
+        "cache_size": 512,
+        "class_weight": null,
+        "max_iter": -1,
+        "decision_function_shape": "ovr",
+        "break_ties": false,
+        "random_state": 20261114
+      },
+      "grid": {
+        "C": [
+          1.0,
+          10.0,
+          100.0
+        ],
+        "gamma": [
+          0.0125,
+          0.125,
+          1.25
+        ]
+      },
+      "candidate_count": 9,
+      "rationale": "标准化后以1/8为中心，比较0.1/d、1/d、10/d；其余候选范围沿用共同规则。"
+    }
+  ],
+  "selection": {
+    "scope": "三类模型分别选参数并保留各自结果，不只保留最优算法",
+    "score": "原始dev宏F1，固定全部类别，zero_division=0",
+    "enumeration": "按models内grid键的书写顺序、各数组顺序作笛卡尔积；编号分别为LR-01…04、HGB-01…04、SVM-01…09",
+    "tie": "与该模型族最高dev宏F1之差≤1e-12视为并列，选候选编号最小者",
+    "fit_count": "17个不同参数配置各拟合一次；固定同一划分与种子",
+    "refit": false,
+    "selected_artifact": "复用选参过程中已经拟合的模型与预处理器；不把dev合并进train重训",
+    "failure": "候选发生异常、产生非有限输出或ConvergenceWarning时，保存日志并记为无效候选；本轮不自动增加迭代或重试。该模型族全部无效则记为未完成，保留其他模型结果。",
+    "test_use": "选参结束后才读取test标签评分；不按test分数扩网格、改模型或换划分",
+    "watermark_tuning": false
+  },
+  "input": {
+    "mutable_columns": [
+      "Profile_mean",
+      "Profile_stdev",
+      "Profile_skewness",
+      "Profile_kurtosis",
+      "DM_mean",
+      "DM_stdev",
+      "DM_skewness",
+      "DM_kurtosis"
+    ],
+    "immutable": [
+      "row_id",
+      "row_order",
+      "feature_names",
+      "labels",
+      "split_membership",
+      "batch_id"
+    ],
+    "storage": "UTF-8 CSV，浮点以.17g保存；身份与标签单独保管；往返读写逐元素一致",
+    "model_dtype": "float64二维C连续数组",
+    "hard_constraints": [
+      "行列及身份与固定清单一致",
+      "全部数值有限",
+      "Profile_stdev、DM_stdev不得为负；其余统计特征保留符号"
+    ],
+    "diagnostics": "统计每列范围与尺度，不以本数据的样本极值作为水印合法边界",
+    "feature_processing": "不插补、不裁剪、不做PCA或特征筛选、不重算派生量、不重采样、不类别加权",
+    "scaler": {
+      "class": "sklearn.preprocessing.StandardScaler",
+      "params": {
+        "copy": true,
+        "with_mean": true,
+        "with_std": true
+      },
+      "ddof": 0,
+      "constant_feature_scale": 1,
+      "fit": "仅当前训练分支的train特征；dev/test仅transform"
+    },
+    "watermark_scale": "原始尺度嵌入，保存重读后检查，再进入模型预处理"
+  },
+  "stages": [
+    {
+      "id": "S1",
+      "purpose": "使用数据时的分类用途保持",
+      "watermark_input": "test的8列特征，标签与身份固定",
+      "train_input": "原始train与原始标签",
+      "preprocessing": "复用原始train拟合的StandardScaler；HGB直接读取水印特征",
+      "model": "复用原始开发集选出的三个模型，参数及模型权重均固定",
+      "reference": "同一份原始test特征及标签",
+      "metrics": [
+        "U05",
+        "U08"
+      ],
+      "additional_report_fields": [
+        "accuracy_original",
+        "accuracy_watermarked",
+        "accuracy_drop_pp"
+      ]
+    },
+    {
+      "id": "S2",
+      "purpose": "用水印数据训练时的分类用途保持",
+      "watermark_input": "train的8列特征，标签与身份固定",
+      "train_input": "水印train与原始标签",
+      "preprocessing": "LR/SVM在水印train上各自拟合StandardScaler；HGB直接读取水印train",
+      "model": "沿用原始开发集选定的参数及种子，每个水印条件各训练一次；不再次搜索参数",
+      "reference": "同一份原始test特征及标签",
+      "metrics": [
+        "U11a"
+      ],
+      "additional_report_fields": [
+        "accuracy_original",
+        "accuracy_watermarked",
+        "accuracy_drop_pp"
+      ]
+    }
+  ],
+  "runtime": {
+    "status": "项目独立环境.venv-rp1-k1；固定依赖版本",
+    "python": "3.10.20",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.13.1",
+      "scikit-learn": "1.6.1",
+      "pandas": "2.2.3",
+      "openpyxl": "3.1.5",
+      "joblib": "1.4.2",
+      "threadpoolctl": "3.5.0"
+    },
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "record": "保存Python完整版本、依赖清单、操作系统、CPU与BLAS信息；参数未列项使用scikit-learn 1.6.1默认值，并导出get_params(deep=True)",
+    "revision_reason": "原方案Python3.11尚未建立；使用现有Python3.10.20创建独立环境，保持全部科学计算依赖版本。训练前登记此调整。"
+  },
+  "scoring": {
+    "labels": [
+      0,
+      1
+    ],
+    "primary": "macro_f1",
+    "zero_division": 0,
+    "accuracy": true,
+    "quality": "整体评价宏F1高于训练多数类参照且每类Recall>0；全部预定模型保留",
+    "gas_batch_quality": "逐批按相同规则检查；整体通过、某批未通过时明确限制到已通过批次",
+    "test_aggregation": "固定评价记录逐条等权，先合并混淆矩阵计算分数；气体另存每批分数，不平均批次F1代替主分数",
+    "no_retuning": "最终评价不用于换划分、扩网格或重选参数"
+  }
+}

@@ -1,0 +1,879 @@
+{
+  "schema_version": "rp1_baseline_parameter_registry_v3.0",
+  "created_at_utc": "2026-10-11T17:32:16.530303+00:00",
+  "status": "BASELINE_AND_PARAMETER_PLAN_COMPLETE_EXPERIMENTS_NOT_STARTED",
+  "purpose": "Preserve the old low-distortion study and define broader baseline coverage and justified parameter axes, without selecting a desired scientific outcome.",
+  "scope": {
+    "dataset": "existing 1-degree weekly OISST; SST only; time/coordinates/mask immutable",
+    "rp2_methods_included": false,
+    "old_distortion_gate_for_new_admission": false,
+    "old_distortion_condition": {
+      "area_weighted_weekly_RMSE_mean_max_degree_C": 0.00105,
+      "max_abs_change_degree_C": 0.01
+    },
+    "new_universal_safe_distortion_threshold": null,
+    "robustness_experiments": false,
+    "rounding_attack_experiments": false
+  },
+  "execution": {
+    "new_experiments_executed": false,
+    "future_output_root": "results/rp1_strength_study_v3",
+    "historical_results_root": "results/rp1_confirmation_v2",
+    "new_runner_required": true,
+    "dataset_split_and_new_confirmation_protocol": "NOT_SET_IN_THIS_ORGANIZATION_TASK",
+    "OISST_Test_access": false,
+    "post_embedding_rescaling_or_clipping": false,
+    "screen_methods_by_scientific_pass_or_failure": false
+  },
+  "common_rules": [
+    "All scanned points including detection failures and invalid embeddings remain reportable; do not admit only scientific failures or only detection successes.",
+    "Use native parameters; no output amplification, artificial noise filling, coordinate modification, silent clipping, or fabricated payload.",
+    "The seven-point 0.0001..0.1 Celsius scale is an investigator-defined logarithmic exploratory range. Equal numeric parameters across methods do NOT mean equal RMSE, max error or capacity.",
+    "Keep data precision native to each method and report it. User has not requested additional two-decimal rounding or attack experiments.",
+    "Report actual area-weighted and unweighted RMSE, max/P95, change fraction, bit/record density, host support, detector access, message and side-information sizes.",
+    "Native-parameter and matched-realized-distortion comparisons are distinct. Only compare matched points on the same data support and stated payload/detection requirements; unmatched points are retained.",
+    "Choose calibration and new confirmation splits before future execution. Existing 2014-2020 RP1 results are already observed and cannot be called wholly unseen data in a redesigned study.",
+    "The full float64 readback/detection/FPR and downstream validation remain future work; a parameter grid is not a demonstrated capability."
+  ],
+  "sources": {
+    "ak_paper": {
+      "url": "https://www.vldb.org/conf/2002/S05P03.pdf",
+      "title": "Agrawal & Kiernan, Watermarking Relational Databases (2002)",
+      "access": "primary_full_text_checked",
+      "locator": "Section 3, insertion/detection; Section 5 parameter experiments"
+    },
+    "qim_paper": {
+      "url": "https://dsp-group.mit.edu/wp-content/uploads/2024/11/QuantizationIndexMod.pdf",
+      "title": "Chen & Wornell, Quantization Index Modulation (2001)",
+      "access": "primary_full_text_checked",
+      "locator": "QIM cosets; our scalar/Haar profiles are benchmark implementations"
+    },
+    "st_paper": {
+      "url": "https://doi.org/10.3390/app16168009",
+      "title": "ST-Mark (2026)",
+      "access": "local_paper_code_comparison_used; publisher_not_readable_this_turn",
+      "locator": "SciWaterBench/docs/STMark_Paper_Code_Mapping.md"
+    },
+    "st_code": {
+      "url": "https://github.com/Lili-Feng/ST-Mark/tree/18c628fe8771a3ade7e4381a25a607b3136679d8",
+      "title": "ST-Mark pinned published-code variant",
+      "access": "local_pinned_implementation_inspected",
+      "locator": "qim_embed / qim_extract; paper-code differences retained"
+    },
+    "hgw_paper": {
+      "url": "https://doi.org/10.3934/mbe.2019200",
+      "title": "Li et al., A reversible database watermarking method with low distortion (2019)",
+      "access": "existing_local_source_analysis_plus_current_adapter_code",
+      "locator": "SciWaterBench/docs/HGW_Reaudit_v0.9.md; src/watermark/hgw_adapter/core.py"
+    },
+    "tabular_paper": {
+      "url": "https://haochengxia.com/publication/ccs24-TabularMark.pdf",
+      "title": "TabularMark, CCS 2024",
+      "access": "primary_full_text_checked",
+      "locator": "Algorithms 1-2; Section 4.5.1-4.5.2, published pages 10-11"
+    },
+    "tabular_code": {
+      "url": "https://github.com/yihzheng258/TabularMark",
+      "title": "TabularMark author repository",
+      "access": "paper_link_verified; code_issue_from_local_prior_inspection_not_retested",
+      "locator": "SciWaterBench/docs/OceanWaterBench_Numeric_Expansion_Audit_v1.4.md"
+    },
+    "scpw_paper": {
+      "url": "https://doi.org/10.1109/TKDE.2023.3324932",
+      "title": "Ren et al., A Robust Database Watermarking Scheme That Preserves Statistical Characteristics",
+      "access": "full_equations_not_recovered; publisher_page_not_readable_this_turn",
+      "locator": "docs/SCPW_Source_Closure_v1.14.md"
+    },
+    "rcv_paper": {
+      "url": "https://justc.ustc.edu.cn/article/doi/10.52396/JUSTC-2023-0091",
+      "title": "Yu et al., A statistical characteristics preserving watermarking scheme for time series databases",
+      "access": "publisher_abstract_checked; complete_parameter_table_not_verified",
+      "locator": "publisher abstract: regression, compensation, verification"
+    },
+    "wgtd_paper": {
+      "url": "https://arxiv.org/abs/2405.14018",
+      "title": "WGTD/table-watermark source",
+      "access": "existing_local_review_used",
+      "locator": "SciWaterBench/docs/WGTD_OISST_Smoke_v1.9.md"
+    },
+    "shehab_paper": {
+      "url": "https://doi.org/10.1109/TKDE.2007.190668",
+      "title": "Shehab relational watermarking",
+      "access": "existing_local_review_used",
+      "locator": "docs/Shehab_Calibration_v1.29.md"
+    },
+    "farfoura_paper": {
+      "url": "https://doi.org/10.1016/j.eswa.2011.09.005",
+      "title": "Farfoura reversible numerical watermarking",
+      "access": "existing_local_review_used",
+      "locator": "SciWaterBench/docs/Farfoura_Reaudit_v0.9.md"
+    },
+    "gahsw_paper": {
+      "url": "https://doi.org/10.1109/TKDE.2018.2851517",
+      "title": "Hu et al., A New Robust Approach for Reversible Database Watermarking With Distortion Control",
+      "access": "existing_local_review_used",
+      "locator": "SciWaterBench/docs/GAHSW_Adaptation_Reaudit_v0.4.3.md"
+    },
+    "pkf_paper": {
+      "url": "https://lingyangchu.github.io/Papers/ICPR24_Primary.pdf",
+      "title": "Primary Key Free Watermarking for Numerical Databases",
+      "access": "existing_local_review_used",
+      "locator": "docs/RP1_Baseline_Coverage_Review_v1.69.md"
+    },
+    "local_srp": {
+      "url": null,
+      "title": "Project SRP-WM representation-aware method",
+      "access": "local_implementation_checked",
+      "locator": "SciWaterBench/owb/methods.py: Legacy; not an external published baseline"
+    },
+    "local_reference": {
+      "url": null,
+      "title": "Benchmark SS/QIM/TemporalDWT-QIM profiles",
+      "access": "local_implementation_checked",
+      "locator": "SciWaterBench/owb/methods.py; SciWaterBench/baselines_v07/methods.py"
+    }
+  },
+  "methods": [
+    {
+      "method_id": "AK",
+      "identity": "external_algorithm_reimplementation_with_OISST_mapping",
+      "family": "keyed_low_bit",
+      "status": "PARAMETER_GRID_DEFINED_PILOT_PENDING",
+      "priority": 1,
+      "detection_access": "blind",
+      "payload": {
+        "kind": "presence",
+        "message_bits": null
+      },
+      "implementation_paths": [
+        "SciWaterBench/baselines_v07/methods.py"
+      ],
+      "local_evidence": [
+        "SciWaterBench/docs/AK_OISST_Reproduction_v0.7.md"
+      ],
+      "source_ids": [
+        "ak_paper"
+      ],
+      "scans": [
+        {
+          "scan_id": "density_and_bit_depth",
+          "axes": {
+            "gamma": [
+              1,
+              11,
+              51,
+              101,
+              1001,
+              10001
+            ],
+            "xi": [
+              1,
+              2,
+              4
+            ]
+          },
+          "fixed": {
+            "alpha": 0.01
+          },
+          "origin": "INVESTIGATOR_DEFINED_EXPLORATORY_GRID"
+        },
+        {
+          "scan_id": "old_anchor",
+          "axes": {},
+          "fixed": {
+            "gamma": 50,
+            "xi": 1,
+            "alpha": 0.01
+          },
+          "origin": "EXISTING_RP1_OPERATING_POINT"
+        }
+      ],
+      "parameter_explanation": {
+        "gamma": "About 1/gamma records selected; actual changed fraction must be measured.",
+        "xi": "Choose ONE bit j=F(PK) mod xi among the lowest xi bits; not flipping xi bits at once.",
+        "max_single_change_degree_C": "0.01 * 2**(xi-1), nominal packing unit; use actual file scale for measured metrics."
+      },
+      "notes": [
+        "The same F(PK) controls F mod gamma and F mod xi. Coprime grids avoid the selected-bit degeneracy caused by even gamma with xi=2/4. This changes parameter values, not the native algorithm.",
+        "Published paper tests gamma at decade scales and xi=1/4/8; our exact odd gamma grid and xi=2 are study-defined, not paper defaults.",
+        "xi=4 permits up to 0.08 C; this is a magnitude bound, not a scientific safety threshold.",
+        "Native illegal-range/fill errors remain failures; do not clip or silently skip carriers.",
+        "Native binomial alpha is not by itself an empirical OISST false-positive guarantee."
+      ],
+      "requirements_before_new_OISST_runs": [
+        "Separate runner must consume this registry; old runner has hard-coded operating points.",
+        "Verify normal save/read, detector semantics, legal values and mask on development data first."
+      ],
+      "new_results_available": false
+    },
+    {
+      "method_id": "ST-Mark",
+      "identity": "external_published_code_variant_with_known_paper_differences",
+      "family": "spatiotemporal_reference_QIM",
+      "status": "PARAMETER_GRID_DEFINED_PILOT_PENDING",
+      "priority": 1,
+      "detection_access": "semi-blind_reference_points",
+      "payload": {
+        "kind": "binary_mark",
+        "message_bits": 216,
+        "coded_bits": 216,
+        "secret_key": false
+      },
+      "implementation_paths": [
+        "src/watermark/stmark_adapter/embed.py",
+        "src/watermark/stmark_adapter/detect.py",
+        "SciWaterBench/reproduction_phase1/stmark_phase1.py"
+      ],
+      "local_evidence": [
+        "SciWaterBench/docs/STMark_Paper_Code_Mapping.md",
+        "SciWaterBench/docs/STMark_OISST_Reproduction_v0.4.1.md",
+        "SciWaterBench/docs/STMark_Core_Confirmatory_v0.4.4.md"
+      ],
+      "source_ids": [
+        "st_paper",
+        "st_code"
+      ],
+      "scans": [
+        {
+          "scan_id": "delta",
+          "axes": {
+            "delta": [
+              0.0001,
+              0.0003,
+              0.001,
+              0.003,
+              0.0040839627,
+              0.01,
+              0.03,
+              0.1
+            ]
+          },
+          "fixed": {
+            "payload_bits": 216,
+            "grid_resolution_degree": 1.0
+          },
+          "origin": "INVESTIGATOR_DEFINED_EXPLORATORY_GRID"
+        }
+      ],
+      "parameter_explanation": {
+        "delta": "Embedding lattice interval in decoded Celsius; not field RMSE. Native bit-1 update can approach delta, not necessarily delta/2."
+      },
+      "notes": [
+        "Retain old delta=0.01 and older whole-period delta=0.0040839627 as historical reference points; they have different evaluation/threshold histories.",
+        "Keep stable-point extraction, Pa/Pb rule, geometric grouping, float32 arithmetic and native payload. Pa/Pb from old full-period data must NOT be silently copied into a newly claimed independent split.",
+        "Report native NC>=0.75, BER/exact recovery and null/reference acceptance separately. Do not transfer the older fitted NC threshold to new delta/data.",
+        "Wrong-reference is not wrong-secret-key; duplicate key aliases are not independent embeddings."
+      ],
+      "requirements_before_new_OISST_runs": [
+        "Separate runner must consume this registry; old runner has hard-coded operating points.",
+        "Verify normal save/read, detector semantics, legal values and mask on development data first."
+      ],
+      "new_results_available": false
+    },
+    {
+      "method_id": "HGW-OISST-adapted",
+      "identity": "external_mechanism_structural_adaptation_profile_B",
+      "family": "reversible_histogram_shift",
+      "status": "PARAMETER_GRID_DEFINED_PILOT_PENDING",
+      "priority": 1,
+      "detection_access": "semi-blind_side_information",
+      "payload": {
+        "kind": "raw_binary_message",
+        "message_bits": "scan",
+        "crc": false
+      },
+      "implementation_paths": [
+        "src/watermark/hgw_adapter/core.py"
+      ],
+      "local_evidence": [
+        "docs/RP1_Baseline_Coverage_Review_v1.69.md",
+        "SciWaterBench/docs/HGW_Reaudit_v0.9.md"
+      ],
+      "source_ids": [
+        "hgw_paper"
+      ],
+      "scans": [
+        {
+          "scan_id": "payload_length",
+          "axes": {
+            "payload_bits": [
+              8,
+              16,
+              32,
+              64,
+              128,
+              256
+            ]
+          },
+          "fixed": {
+            "profile": "B"
+          },
+          "origin": "INVESTIGATOR_DEFINED_EXPLORATORY_GRID"
+        }
+      ],
+      "parameter_explanation": {
+        "payload_bits": "Must be byte-aligned; ng equals message bit count. This is a capacity/grouping scan, not monotone strength control.",
+        "shift": "Fixed one packed integer unit, nominal 0.01 C; no configurable amplitude in current implementation."
+      },
+      "notes": [
+        "64 bits is the frozen RP1 point. Other bit lengths are investigator-defined probes of the existing payload interface.",
+        "Keep collision sign map and range metadata; report side-information bytes, rejected groups, message recovery and exact restoration separately.",
+        "Scientific utility must be evaluated on the marked field before restoration.",
+        "Cannot force a high-RMSE point by multiplying output changes or replacing the storage scale."
+      ],
+      "requirements_before_new_OISST_runs": [
+        "Separate runner must consume this registry; old runner has hard-coded operating points.",
+        "Verify normal save/read, detector semantics, legal values and mask on development data first."
+      ],
+      "new_results_available": false
+    },
+    {
+      "method_id": "SRP-WM",
+      "identity": "project_internal_preexisting_method_not_external_baseline",
+      "family": "representation_projection",
+      "status": "PARAMETER_GRID_DEFINED_PILOT_PENDING",
+      "priority": 1,
+      "detection_access": "blind_candidate_detector",
+      "payload": {
+        "kind": "identifier",
+        "message_bits": 64,
+        "coded_bits": 240
+      },
+      "implementation_paths": [
+        "SciWaterBench/owb/methods.py",
+        "src/watermark/srpwm_adapter/detect.py"
+      ],
+      "local_evidence": [
+        "docs/RP1_Baseline_Coverage_Review_v1.69.md",
+        "scripts/regenerate_rq1_artifacts_v1_38.py"
+      ],
+      "source_ids": [
+        "local_srp"
+      ],
+      "scans": [
+        {
+          "scan_id": "strength",
+          "axes": {
+            "strength": [
+              0.0001,
+              0.0003,
+              0.001,
+              0.001941739,
+              0.003,
+              0.01,
+              0.03,
+              0.1
+            ]
+          },
+          "fixed": {
+            "basis_rank": 300,
+            "coded_bits": 240
+          },
+          "origin": "INVESTIGATOR_DEFINED_EXPLORATORY_GRID"
+        }
+      ],
+      "parameter_explanation": {
+        "strength": "Unweighted RMS of the normalized complete carrier field before output conversion; regional/area-weighted realized RMSE can differ."
+      },
+      "notes": [
+        "0.001941739 is the old four-method operating point.",
+        "Fit basis and normalization on declared development/fit data only in the new study.",
+        "Keep blind native detector; do not substitute RP2 TA-QIM or a detector receiving Original projections.",
+        "Retain failed detections at all scanned strengths."
+      ],
+      "requirements_before_new_OISST_runs": [
+        "Separate runner must consume this registry; old runner has hard-coded operating points.",
+        "Verify normal save/read, detector semantics, legal values and mask on development data first."
+      ],
+      "new_results_available": false
+    },
+    {
+      "method_id": "SS",
+      "identity": "benchmark_reference_not_external_paper_reproduction",
+      "family": "spread_spectrum",
+      "status": "PARAMETER_GRID_DEFINED_PILOT_PENDING",
+      "priority": 1,
+      "detection_access": "blind",
+      "payload": {
+        "kind": "identifier",
+        "message_bits": 64,
+        "coded_bits": 240
+      },
+      "implementation_paths": [
+        "SciWaterBench/owb/methods.py"
+      ],
+      "local_evidence": [
+        "SciWaterBench/artifacts/mvp_v0.2.1/SS/strength_search.json"
+      ],
+      "source_ids": [
+        "local_reference"
+      ],
+      "scans": [
+        {
+          "scan_id": "strength",
+          "axes": {
+            "strength": [
+              0.0001,
+              0.0003,
+              0.001,
+              0.003,
+              0.01,
+              0.03,
+              0.1
+            ]
+          },
+          "fixed": {
+            "coded_bits": 240
+          },
+          "origin": "INVESTIGATOR_DEFINED_EXPLORATORY_GRID"
+        }
+      ],
+      "parameter_explanation": {
+        "strength": "Additive magnitude a in Celsius: +/-a per selected scalar; all scalar locations participate in this reference."
+      },
+      "notes": [
+        "The old reference anchor is a=0.001.",
+        "Host interference can cause blind detection failure at low amplitude; keep these points.",
+        "Basic mechanism control; not a new research contribution."
+      ],
+      "requirements_before_new_OISST_runs": [
+        "Separate runner must consume this registry; old runner has hard-coded operating points.",
+        "Verify normal save/read, detector semantics, legal values and mask on development data first."
+      ],
+      "new_results_available": false
+    },
+    {
+      "method_id": "QIM",
+      "identity": "benchmark_reference_not_external_paper_reproduction",
+      "family": "scalar_QIM",
+      "status": "PARAMETER_GRID_DEFINED_PILOT_PENDING",
+      "priority": 1,
+      "detection_access": "blind",
+      "payload": {
+        "kind": "identifier",
+        "message_bits": 64,
+        "coded_bits": 240
+      },
+      "implementation_paths": [
+        "SciWaterBench/owb/methods.py"
+      ],
+      "local_evidence": [
+        "SciWaterBench/artifacts/mvp_v0.2.1/QIM/strength_search.json"
+      ],
+      "source_ids": [
+        "qim_paper",
+        "local_reference"
+      ],
+      "scans": [
+        {
+          "scan_id": "half_period",
+          "axes": {
+            "strength": [
+              0.0001,
+              0.0003,
+              0.001,
+              0.0017320508075688772,
+              0.003,
+              0.01,
+              0.03,
+              0.1
+            ]
+          },
+          "fixed": {
+            "coded_bits": 240
+          },
+          "origin": "INVESTIGATOR_DEFINED_EXPLORATORY_GRID"
+        }
+      ],
+      "parameter_explanation": {
+        "strength": "Coset half-period q in Celsius, not RMSE; nearest fixed-coset error is at most q before roundoff.",
+        "rms_reference": "q/sqrt(3) only under uniformly distributed quantization phase, not an empirical guarantee."
+      },
+      "notes": [
+        "Ordinary scalar QIM, completely separate from RP2 task-aware QIM.",
+        "CRC pass alone is not a complete false-positive validation.",
+        "Preserve native round/tie behavior and dither."
+      ],
+      "requirements_before_new_OISST_runs": [
+        "Separate runner must consume this registry; old runner has hard-coded operating points.",
+        "Verify normal save/read, detector semantics, legal values and mask on development data first."
+      ],
+      "new_results_available": false
+    },
+    {
+      "method_id": "TemporalDWT-QIM",
+      "identity": "benchmark_reference_not_STMark_or_audio_paper_reproduction",
+      "family": "temporal_Haar_QIM",
+      "status": "PARAMETER_GRID_DEFINED_PILOT_PENDING",
+      "priority": 1,
+      "detection_access": "blind",
+      "payload": {
+        "kind": "identifier",
+        "message_bits": 64,
+        "coded_bits": 240
+      },
+      "implementation_paths": [
+        "SciWaterBench/baselines_v07/methods.py"
+      ],
+      "local_evidence": [
+        "SciWaterBench/docs/TemporalDWT_QIM_Specification_v0.7.md",
+        "SciWaterBench/results/baselines_v0.7/DWT_strength_search.csv"
+      ],
+      "source_ids": [
+        "qim_paper",
+        "local_reference"
+      ],
+      "scans": [
+        {
+          "scan_id": "coefficient_half_period",
+          "axes": {
+            "delta": [
+              0.0001,
+              0.0003,
+              0.001,
+              0.003,
+              0.0034641016151377543,
+              0.01,
+              0.03,
+              0.1
+            ]
+          },
+          "fixed": {
+            "coded_bits": 240,
+            "haar_level": 2
+          },
+          "origin": "INVESTIGATOR_DEFINED_EXPLORATORY_GRID"
+        }
+      ],
+      "parameter_explanation": {
+        "delta": "Half-period of QIM on level-2 temporal Haar detail; inverse block updates are (+e/2,+e/2,-e/2,-e/2).",
+        "max_single_change_degree_C": "delta/2 before roundoff; actual decoded-file error must be measured."
+      },
+      "notes": [
+        "Four-week complete blocks; remainder unmodified; fixed coefficient assignment.",
+        "This is a defined reference, not a reproduction of the incompletely specified DWT comparison in ST-Mark."
+      ],
+      "requirements_before_new_OISST_runs": [
+        "Separate runner must consume this registry; old runner has hard-coded operating points.",
+        "Verify normal save/read, detector semantics, legal values and mask on development data first."
+      ],
+      "new_results_available": false
+    },
+    {
+      "method_id": "TabularMark",
+      "identity": "external_paper_priority_reproduction",
+      "family": "sparse_noise_domain",
+      "status": "REPRODUCTION_REQUIRED_RANGES_DOCUMENTED",
+      "priority": 2,
+      "detection_access": "non-blind_Original_required",
+      "payload": {
+        "kind": "presence",
+        "message_bits": null
+      },
+      "implementation_paths": [],
+      "local_evidence": [
+        "SciWaterBench/docs/OceanWaterBench_Numeric_Expansion_Audit_v1.4.md"
+      ],
+      "source_ids": [
+        "tabular_paper",
+        "tabular_code"
+      ],
+      "scans": [],
+      "parameter_explanation": {
+        "paper_ranges": {
+          "p_over_sigma": [
+            0.5,
+            1,
+            1.5,
+            2,
+            2.5
+          ],
+          "n_w": [
+            100,
+            200,
+            300,
+            400,
+            500
+          ],
+          "k": 500,
+          "green_fraction": 0.5
+        },
+        "paper_design": "p axis fixes n_w=300; n_w axis fixes p=2*sigma; published synthetic trade-off settings, NOT OISST recommendations.",
+        "OISST_proposed_ranges": {
+          "p_degree_C": [
+            0.0001,
+            0.0003,
+            0.001,
+            0.003,
+            0.01,
+            0.03,
+            0.1
+          ],
+          "n_w": [
+            100,
+            200,
+            300,
+            400,
+            500
+          ],
+          "k": 500,
+          "green_fraction": 0.5
+        },
+        "OISST_design": "First vary p with n_w=300, then n_w with p=0.01 C. Symbolic plan only; not exported into executable grid until implementation and host support are defined.",
+        "density_note": "Always report n_w / N for the identical declared host block; do not equate 300 cells over different dataset sizes.",
+        "sigma_note": "If using relative p, fit sigma to the explicitly named Original training attribute only; no automatic full-evaluation sigma."
+      },
+      "notes": [
+        "Absolute-Celsius range is investigator-defined; paper sigma multipliers are a separate literature reference, not a safety claim.",
+        "Do not create BER or a fictional 240-bit message for a presence detector."
+      ],
+      "requirements_before_new_OISST_runs": [
+        "Implement and verify paper Algorithm 1 accumulation; prior pinned script reset temp inside key-cell loop.",
+        "Resolve pinned source revision, single-SST mapping, coordinate-based row alignment, declared host size and null population.",
+        "Retain Original access during detection and list its storage cost; do not present as blind."
+      ],
+      "new_results_available": false
+    },
+    {
+      "method_id": "SCPW",
+      "identity": "external_paper_priority_source_recovery",
+      "family": "statistical_characteristic_preservation",
+      "status": "SOURCE_AND_REPRODUCTION_REQUIRED",
+      "priority": 2,
+      "detection_access": "not_verified",
+      "payload": {
+        "kind": "message",
+        "message_bits": null
+      },
+      "implementation_paths": [],
+      "local_evidence": [
+        "docs/SCPW_Source_Closure_v1.14.md",
+        "docs/SCPW_OISST_Evidence_Register_v1.15.md"
+      ],
+      "source_ids": [
+        "scpw_paper"
+      ],
+      "scans": [],
+      "parameter_explanation": {
+        "verified_numeric_range": null,
+        "required_parameter_roles": [
+          "grouping and message length",
+          "bit-position/numeric encoding",
+          "statistical-preserving modification",
+          "GA population/generations and stopping",
+          "detector acceptance"
+        ]
+      },
+      "notes": [
+        "User spelling SPCW maps to SCPW here. Not excluded because its disturbance exceeds 0.001 C. No guessed numerical range."
+      ],
+      "requirements_before_new_OISST_runs": [
+        "Recover primary paper equations or author implementation; abstract and patents do not establish exact algorithm.",
+        "Verify which moments/correlations are preserved and whether related numeric columns are required.",
+        "Current packed-bit/permutation prototype is not the original SCPW; keep it historical, not a substitute baseline."
+      ],
+      "new_results_available": false
+    },
+    {
+      "method_id": "RCV",
+      "identity": "external_paper_new_candidate",
+      "family": "time_group_statistical_preservation",
+      "status": "SOURCE_AND_REPRODUCTION_REQUIRED",
+      "priority": 2,
+      "detection_access": "not_verified",
+      "payload": {
+        "kind": "message",
+        "message_bits": null
+      },
+      "implementation_paths": [],
+      "local_evidence": [],
+      "source_ids": [
+        "rcv_paper"
+      ],
+      "scans": [],
+      "parameter_explanation": {
+        "verified_numeric_range": null,
+        "required_parameter_roles": [
+          "time-group definition and size",
+          "regression variables",
+          "error compensation",
+          "verification iterations/stopping",
+          "message length and detector"
+        ]
+      },
+      "notes": [
+        "Distinct from SCPW; cannot reuse SCPW parameters based on similar titles."
+      ],
+      "requirements_before_new_OISST_runs": [
+        "Read full algorithm and parameter tables; only publisher abstract verified this turn.",
+        "Confirm how grouped time series map to weekly scalar SST without changing coordinates or adding a fictional physical variable."
+      ],
+      "new_results_available": false
+    },
+    {
+      "method_id": "WGTD",
+      "identity": "historical_OISST_adaptation",
+      "family": "distributional_green_membership",
+      "status": "HISTORICAL_FAILURE_NEW_RANGE_UNRESOLVED",
+      "priority": 3,
+      "detection_access": "see_historical_profile",
+      "payload": {
+        "kind": "presence",
+        "message_bits": null
+      },
+      "implementation_paths": [
+        "SciWaterBench/owb/wgtd_synthetic.py"
+      ],
+      "local_evidence": [
+        "SciWaterBench/docs/WGTD_OISST_Smoke_v1.9.md"
+      ],
+      "source_ids": [
+        "wgtd_paper"
+      ],
+      "scans": [],
+      "parameter_explanation": {
+        "verified_new_numeric_range": null,
+        "historical_profile": "50 pairs / 100 intervals on the cent grid; not a generic tunable amplitude."
+      },
+      "notes": [
+        "Preserve historical failure; new correctly specified study may reevaluate, but cannot overwrite or relabel that failure."
+      ],
+      "requirements_before_new_OISST_runs": [
+        "Resolve original/structured-null separation without jittering data or deleting repeated cells to obtain a favorable result."
+      ],
+      "new_results_available": false
+    },
+    {
+      "method_id": "Shehab",
+      "identity": "historical_evidence_consistent_reimplementation",
+      "family": "optimization_statistical",
+      "status": "HISTORICAL_FAILURE_NEW_RANGE_UNRESOLVED",
+      "priority": 3,
+      "detection_access": "see_historical_profile",
+      "payload": {
+        "kind": "message",
+        "message_bits": null
+      },
+      "implementation_paths": [],
+      "local_evidence": [
+        "docs/Shehab_Calibration_v1.29.md"
+      ],
+      "source_ids": [
+        "shehab_paper"
+      ],
+      "scans": [],
+      "parameter_explanation": {
+        "verified_new_numeric_range": null
+      },
+      "notes": [],
+      "requirements_before_new_OISST_runs": [
+        "Correct-owner recovery and detector threshold calibration need a justified new definition before a sweep."
+      ],
+      "new_results_available": false
+    },
+    {
+      "method_id": "Farfoura-PEE",
+      "identity": "external_paper_pending_adaptation",
+      "family": "reversible_fractional_prediction_error",
+      "status": "ADAPTATION_REQUIRED",
+      "priority": 3,
+      "detection_access": "not_verified_for_OISST",
+      "payload": {
+        "kind": "message",
+        "message_bits": null
+      },
+      "implementation_paths": [],
+      "local_evidence": [
+        "SciWaterBench/docs/Farfoura_Reaudit_v0.9.md"
+      ],
+      "source_ids": [
+        "farfoura_paper"
+      ],
+      "scans": [],
+      "parameter_explanation": {
+        "verified_new_numeric_range": null
+      },
+      "notes": [],
+      "requirements_before_new_OISST_runs": [
+        "Resolve fractional precision, signed/zero values, expansion eligibility, integer carry and exact reconstruction."
+      ],
+      "new_results_available": false
+    },
+    {
+      "method_id": "GAHSW",
+      "identity": "external_paper_pending_adaptation",
+      "family": "optimization_reversible_histogram",
+      "status": "ADAPTATION_REQUIRED",
+      "priority": 3,
+      "detection_access": "not_verified_for_OISST",
+      "payload": {
+        "kind": "message",
+        "message_bits": null
+      },
+      "implementation_paths": [],
+      "local_evidence": [
+        "SciWaterBench/docs/GAHSW_Adaptation_Reaudit_v0.4.3.md"
+      ],
+      "source_ids": [
+        "gahsw_paper"
+      ],
+      "scans": [],
+      "parameter_explanation": {
+        "verified_new_numeric_range": null
+      },
+      "notes": [],
+      "requirements_before_new_OISST_runs": [
+        "Resolve single-SST extrema branch, modifiable columns, physical bin unit and decoder synchronization before choosing GA/grid numbers."
+      ],
+      "new_results_available": false
+    },
+    {
+      "method_id": "PKF",
+      "identity": "external_paper_host_mismatch",
+      "family": "primary_key_free_vector",
+      "status": "INAPPLICABLE_TO_CURRENT_SCALAR_PROFILE",
+      "priority": 4,
+      "detection_access": "not_applicable_current_scalar_profile",
+      "payload": {
+        "kind": "message",
+        "message_bits": null
+      },
+      "implementation_paths": [],
+      "local_evidence": [
+        "docs/RP1_Baseline_Coverage_Review_v1.69.md"
+      ],
+      "source_ids": [
+        "pkf_paper"
+      ],
+      "scans": [],
+      "parameter_explanation": {
+        "verified_new_numeric_range": null
+      },
+      "notes": [],
+      "requirements_before_new_OISST_runs": [
+        "Native construction requires at least two numeric dimensions; current profile modifies only SST. Do not silently use coordinates/duplicated SST as a second variable."
+      ],
+      "new_results_available": false
+    }
+  ],
+  "expected_grid_counts": {
+    "AK": 19,
+    "ST-Mark": 8,
+    "HGW-OISST-adapted": 6,
+    "SRP-WM": 8,
+    "SS": 7,
+    "QIM": 8,
+    "TemporalDWT-QIM": 8,
+    "TabularMark": 0,
+    "SCPW": 0,
+    "RCV": 0,
+    "WGTD": 0,
+    "Shehab": 0,
+    "Farfoura-PEE": 0,
+    "GAHSW": 0,
+    "PKF": 0
+  },
+  "source_conflicts": {
+    "TabularMark_commit": "Prior local documents contain inconsistent spellings of the commit. No unverified commit is promoted to a new execution pin; resolve from author repository before implementation."
+  }
+}

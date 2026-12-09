@@ -1,0 +1,12 @@
+{
+  "version": "numerical-expansion-v1",
+  "datasets": [
+    {
+      "id": "D17",
+      "directory": "data/derived/numerical_expansion_v1/D17",
+      "evaluator": "scripts.rp1.prepare_numerical_materials_v1:evaluate",
+      "baseline_path": "results/rp1_numerical_expansion_v1/materials/D17_baseline.json",
+      "source_url": "https://archive.ics.uci.edu/dataset/464/superconductivty%2Bdata"
+    }
+  ]
+}

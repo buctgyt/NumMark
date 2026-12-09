@@ -1,0 +1,9 @@
+{
+  "fixture_id": "unknown_status_rejected",
+  "phase": "phase1",
+  "statuses": [
+    "UNKNOWN_STATUS"
+  ],
+  "scientific_execution_started": false,
+  "denominator_eligible": false
+}

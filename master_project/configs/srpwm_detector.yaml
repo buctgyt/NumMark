@@ -1,0 +1,8 @@
+method_name: SRP-WM
+detector_version: native_Legacy_v1
+adapter_version: srpwm_adapter_v1.26.1
+native_detector: SciWaterBench.owb.methods:Legacy.detect
+adapter_detector: watermark.srpwm_adapter.detect:detect
+candidate_schema: 3D_time_lat_lon_exchange_or_2D_time_flattened_with_grid_shape
+threshold: native_detector_default_unchanged
+payload_semantics: native_detector_contract_unchanged

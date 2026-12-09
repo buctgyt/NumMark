@@ -1,0 +1,28 @@
+{
+  "version": "4.0-gpu-recovery",
+  "task": "电力负荷预测",
+  "selected_model": "DeepAR",
+  "status": "raw_baseline_completed",
+  "display_status": "DeepAR原始基线完成",
+  "next_action": "整理已完成模型输入用途结果；继续准备训练用途输入与目标分离适配",
+  "implementation": "author_GluonTS_source",
+  "config": "configs/rp1/k2_deepar_v4_gpu.json",
+  "runner": "scripts/rp1/run_k2_deepar_v4_gpu.py",
+  "worker": "scripts/rp1/k2_deepar_worker_v4_gpu.py",
+  "data_manifest": "data/rp1_k2_electricity_v1/manifest.json",
+  "report": "reports/rp1_k2_deepar_20261115_v4_gpu/电力负荷预测_DeepAR主模型.html",
+  "quality": "reports/rp1_k2_deepar_20261115_v4_gpu/baseline_quality.json",
+  "quality_is_historical_until_completion": false,
+  "run_manifest": "reports/rp1_k2_deepar_20261115_v4_gpu/run_manifest.json",
+  "raw_model_fits_completed": 1,
+  "runs_per_condition": 1,
+  "watermark_experiments_run": true,
+  "attack_experiments_run": false,
+  "model_choice_basis": "Monash NeurIPS2021 supplement Table 13, Electricity Hourly minimum mean RMSE = 477.99",
+  "retired_from_future_k2_runs": [
+    "pooled_regression",
+    "catboost"
+  ],
+  "rule": "One native fit; no automatic retry or test-based tuning. Weekly reference descriptive only.",
+  "watermark_current": "configs/rp1/k2_watermark_current.json"
+}

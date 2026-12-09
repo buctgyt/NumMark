@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-10-12T05:19:48.321795+00:00",
+  "reference_sha256": "0c978b7d98d4fa54910532dd5491ec7c5249325398e9c6cb699d66ad9d77b628",
+  "candidate_catalog_sha256": "839b9cf69513867af9b1b5b0f4f46d8fbe01afb6aba1738d5d2440e63fd12b2b",
+  "points": [
+    "rcv01",
+    "rcv02",
+    "rcv03",
+    "wgtd01",
+    "wgtd02",
+    "wgtd03",
+    "wgtd04",
+    "shehab03",
+    "shehab04"
+  ],
+  "eval_indices": [
+    1253,
+    1617
+  ],
+  "DMI": "Frozen existing 1991-2020 ISO-week anomalies, symmetric >=.4/<=-.4, at least 8 consecutive weeks. Report retrospective labels and causal confirmation separately. BOM-inspired adaptation, not official IOD declarations; no gap filling.",
+  "relative_nino": "Niño3.4 anomaly minus cosine-area-weighted 20S-20N tropical ocean anomaly; common frozen 1991-2020 ISO-week climate. Single scale sd(Niño)/sd(relative) fitted on 1990-2009. Weekly adapted index only, no RONI persistence claim.",
+  "PDO": "OISST adaptation: equal mean of weekly sample dates per calendar month, not true daily-weighted monthly SST. Study North Pacific rectangle 20N-65N,110E-260E. Remove training calendar-month climatology and global mean anomaly; cosine-area EOF1 fitted 1990-2009. Freeze EOF and training PC SD, project later data; no candidate refit.",
+  "monthly_comparison": "2014-02 through 2020-11 inclusive, only months whose represented weekly samples all fall within watermark coverage",
+  "temporal": "Frozen regional weekly anomalies; lag1/4/8 correlation, demeaned unwindowed FFT energy shares in 2-8,8-52,>52 week bands. Diagnostic, not official climate metric.",
+  "local": "pooled unweighted field |delta| q95/q99/q99.9, modified-cell RMS, maximum; existing field RMS remains distinct",
+  "acceptance": "DMI label/confirmation changes explicitly counted; no invented continuous-index/PDO tolerance. No overall RP1 verdict from these diagnostics alone.",
+  "source_data_sha256": "e7fb6850e2e8ca4d71b6be289636eef2f3aed4af1dc6797b055ca133837e3ea5",
+  "scripts": {
+    "scripts/rp1/run_science_extensions_v5.py": "b8764ff4514877733fda940d92c0e3e583fb49fd9fdc3c27f58e6c247f0cbc20",
+    "scripts/rp1/science_extensions_v5.py": "f0cc055c266159613261af8690c71d03e6880938f699c33d585fe6b9b9d2ca40"
+  },
+  "RP2": false
+}

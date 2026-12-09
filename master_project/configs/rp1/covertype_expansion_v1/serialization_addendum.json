@@ -1,0 +1,7 @@
+{
+  "scope": "JSON capability-set normalization only; no scientific or algorithmic changes",
+  "parent_protocol_sha256": "37f782f06a0f6827a60df03d42b3ef7f521216a26ca503a82886781bd8cb1c3e",
+  "file": "scripts/rp1/covertype_expansion_v1_execute.py",
+  "sha256": "6867cdf959e79c4e33f7929599baeb64bea7c48e577e7219b0b89e4349c4b266",
+  "existing_records": "20 successful development records and all zero records reused; four development records lacked JSON due to serializer exception"
+}

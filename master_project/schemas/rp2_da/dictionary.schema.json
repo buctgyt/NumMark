@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rp2_da/dictionary.schema.json",
+  "title": "RP2 dictionary metadata schema",
+  "$comment": "Phase 1 declarative metadata only; no data, arrays, solver or model execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "rp2_da.dictionary"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "lock_id": {
+      "const": "RP2_PreImplementation_Lock_v1.81"
+    },
+    "semantic_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "const": "phase1"
+    },
+    "precision": {
+      "const": "float64"
+    },
+    "public_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "private_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lock_id": {
+          "const": "RP2_PreImplementation_Lock_v1.81"
+        },
+        "lock_sha256": {
+          "const": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "const": "phase1"
+        }
+      },
+      "required": [
+        "lock_id",
+        "lock_sha256",
+        "authority",
+        "phase"
+      ]
+    },
+    "dictionary_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dimension": {
+      "const": 480
+    },
+    "ordering_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "direction_family_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "inactive_policy": {
+      "const": "retain_logical_column_zero_projection"
+    },
+    "zero_projection_tolerance_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "active_rank_diagnostic_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operator_shape": {
+      "const": [
+        44219,
+        1670,
+        480
+      ]
+    },
+    "coefficient_precision": {
+      "const": "float64"
+    },
+    "accumulation_order": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operator_execution_enabled": {
+      "const": false
+    },
+    "test_access": {
+      "const": "forbidden"
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lock_id",
+    "semantic_owner",
+    "phase",
+    "precision",
+    "public_permission",
+    "private_permission",
+    "lock",
+    "dictionary_id",
+    "dimension",
+    "ordering_id",
+    "direction_family_ids",
+    "inactive_policy",
+    "zero_projection_tolerance_reference",
+    "active_rank_diagnostic_id",
+    "operator_shape",
+    "coefficient_precision",
+    "accumulation_order",
+    "operator_execution_enabled",
+    "test_access"
+  ]
+}

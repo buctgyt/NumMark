@@ -1,0 +1,56 @@
+study: frozen_original_v1_v2_lstm_ab
+seeds: [30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+
+data:
+  test: /home/gaoyutao/OISSTv2/data/processed/oisst_test_original.nc
+  v2_candidate: /home/gaoyutao/OISSTv2/v2_srp_watermark/artifacts/oisst_train_watermarked_v2_srp.nc
+  sst_variable: sst
+
+branches:
+  original: /home/gaoyutao/OISSTv2/downstream/sdeim_python/artifacts/original
+  v1: /home/gaoyutao/OISSTv2/downstream/sdeim_python/artifacts/watermarked
+  v2: /home/gaoyutao/OISSTv2/v2_srp_watermark/artifacts
+
+model:
+  modes: 300
+  sensors: 100
+  burn_in: 50
+
+lstm:
+  hidden_size: 300
+  epochs: 300
+  learning_rate: 0.01
+  drop_period: 50
+  drop_factor: 0.1
+  weight_decay: 1.0e-4
+  std_ddof: 1
+  torch_threads: 32
+
+outputs:
+  artifacts: /home/gaoyutao/OISSTv2/downstream/sdeim_python/artifacts/v1_v2_lstm_ab
+  results: /home/gaoyutao/OISSTv2/downstream/sdeim_python/results/v1_v2_lstm_ab
+  report: /home/gaoyutao/OISSTv2/downstream/sdeim_python/reports/v1_v2_lstm_ab.md
+
+frozen_sha256:
+  data/processed/oisst_test_original.nc: 26e1caba3f91d53aa1c83107fdde1194fc2ee0e8ba6d6edb6c575146bfb76b1b
+  data/watermarked/oisst_train_watermarked_v1.nc: 809b2fa839e4a440c9ccf232c7a5e88abec1f5ce22e12bbe2ff32dc9103b5b72
+  downstream/sdeim_python/artifacts/original/train_anomalies.npy: 7912eb7cca57ca2741c60bebef6f427b8f5a8a794fdcb4d75ffb66338de5a47e
+  downstream/sdeim_python/artifacts/original/train_mean.npy: b8c7d5b18ae2f998b4a518b06167830c15a30e9749054429fed74694695f7f45
+  downstream/sdeim_python/artifacts/original/Phi_300.npy: c6524c74a75e2849d851e795c320245c14f9fdbf96bded56a706d7f575cde64f
+  downstream/sdeim_python/artifacts/original/cpqr_sensor_indices.npy: 42c4313006c2726499b0df794987205ee545f02464394483d29d329c2eb74bf8
+  downstream/sdeim_python/artifacts/original/B_pseudoinverse.npy: 70e3bcc429d0bf2139ab5a0ad7c0830e67226061daaf17cc92ea688238236118
+  downstream/sdeim_python/artifacts/original/Z.npy: bbf2b5c039a4118cfd716e34d1c0d1640fb9eaded44305b7b1d936b0b4906499
+  downstream/sdeim_python/artifacts/watermarked/train_anomalies.npy: dad8f0c87cc81f9aced0dfc5c9146153cfe6901b4c105d315830a0184c598485
+  downstream/sdeim_python/artifacts/watermarked/train_mean.npy: e70223e1144c7c1250deca587796a944b6a3babe6e419c5b804e4b3f96c1c1f6
+  downstream/sdeim_python/artifacts/watermarked/Phi_300.npy: b0514dfeb715bbff36f770b130b24e8e044df9c9b767f6570db2fe796a1478f8
+  downstream/sdeim_python/artifacts/watermarked/cpqr_sensor_indices.npy: cd0a9fb44c600799d98b49caa9ca5eaa35c903a13e0c48e815a9c8b5b8c3412a
+  downstream/sdeim_python/artifacts/watermarked/B_pseudoinverse.npy: 2d938ca4c8ca96e1cc823587ea1355e365d61eb2f8dfde8f23380a8ddd995636
+  downstream/sdeim_python/artifacts/watermarked/Z.npy: 826d429254a3d477a7e8c10ffa229a84cb56afe201fbce01f154fafb823b8569
+  v2_srp_watermark/artifacts/oisst_train_watermarked_v2_srp.nc: 11789e51f3ba86e366a4a7b89fd487ed2d272bfb6978938678ce37fdf1b3258f
+  v2_srp_watermark/artifacts/train_mean.npy: 730ee3183ad89012b6876e46d30d0951146703aad4b41162be44e3b4c6b16b9f
+  v2_srp_watermark/artifacts/Phi_300.npy: 4299f1fa6c4163877e332d4da4eead446610aea192943c6fba94bf24cb17fb20
+  v2_srp_watermark/artifacts/cpqr_sensor_indices.npy: 42c4313006c2726499b0df794987205ee545f02464394483d29d329c2eb74bf8
+  v2_srp_watermark/artifacts/B_pseudoinverse.npy: 73edeb973423c75107f125f55b71f24a6c9ccaf713afdc22a59b4cb67b849ceb
+  v2_srp_watermark/artifacts/Z.npy: f6b74bbe4d0d40d857eb1ebb0d18c36c1309525f0d5ea1840b392ee034690819
+  downstream/sdeim_python/src/sdeim/lstm.py: 0eac1137a272e72f068ae39a4b8ac229ad58d4b33384f95a9953204beea5d3cc
+  downstream/sdeim_python/src/sdeim/utils.py: 04b417ea44432951c15e092cbef66d4892449fa5a555ddd9b47460c997c42930

@@ -1,0 +1,52 @@
+{
+  "PhiMark-k1-v9": {
+    "id": "PhiMark-k1-v9",
+    "aliases": [],
+    "status": "admitted",
+    "canonical_method": "PhiMark",
+    "reason": "固定公开源码复现及Java逐位对照已通过；本批仅Dry Bean/HTRU2四个无攻击零水印注册条件。论文完整正文未取得，保留此材料状态。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 32,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "源码原生跨分区投票后的最终信息位；平票取1，提取不读取真值。"
+    },
+    "source": "scripts/rp1/k1_phimark_adapter_v1.py",
+    "approved_source_sha256": {
+      "configs/rp1/k1_phimark_v9.json": "3791da549a02a856cd63a421f73f4c3900c1aca3348cd93e82f1b96f7ad90059",
+      "reports/rp1_phimark_preparation_20261115/runtime/classes/PhiMark/Data$MyComparator.class": "179172e865a2b7e5f93e25e914ef2501b152699a417f584d7d9127f5e73b5b01",
+      "reports/rp1_phimark_preparation_20261115/runtime/classes/PhiMark/Data.class": "27d08e5ad75946b35bbd918703f426441600ed352769c76d7d3012a6647f43d1",
+      "reports/rp1_phimark_preparation_20261115/runtime/classes/PhiMark/SourceBridge.class": "a11bd3bb8f711a2306cd2e5acf06052521930cd4356a7e2d110a51f77d1fa05b",
+      "reports/rp1_phimark_preparation_20261115/runtime/classes/PhiMark/Util.class": "0515abcae3d8b1beabd3c8335034f45d82902729100e67ac5dfe069aeb9c8ac7",
+      "reports/rp1_phimark_preparation_20261115/runtime/classes/PhiMark/genetics.class": "496f29f2bcc00f4a228502ace6d838082b65436f25136dcce934b5ac0128f233",
+      "reports/rp1_phimark_preparation_20261115/runtime/classes/PhiMark/watermark.class": "8086b6a979aeefd1f205b6b63700912b1cb622989256da5cc22d69f4140fbdc5",
+      "scripts/rp1/k1_phimark_adapter_v1.py": "607fd06e2f306ff411ef326e34e91a9ecc8b94f146693752b750268a2d45a317",
+      "scripts/rp1/phimark/SourceBridge.java": "79d27ee5b9b6ae65c4660f39212bf55509214455b77b709cd5b930dc85c65a69",
+      "scripts/rp1/run_k1_phimark_v9.py": "a8498630e6d9455e70d716572fce8cf43ec5503c2477acf3836eedacefb7d77f",
+      "src/watermark/benchmark/phimark_source_v1.py": "9ef7a3815c72c87ad3b8be50a1d2170693de2834dfdfb9db4db9bded1acb6d31",
+      "third_party/phimark/b007f0b761ff2d54cafe9ae1985677dcde915c5c/PhiMark/Data.java": "0bb6497acfce7807ab5af4d3b6d9a475bfcd79e891daa980ad44a2a408c5f296",
+      "third_party/phimark/b007f0b761ff2d54cafe9ae1985677dcde915c5c/PhiMark/Util.java": "17045544bbc868a3759c35ba56d671cd966775fd3c310b91750b7e58f4edb48b",
+      "third_party/phimark/b007f0b761ff2d54cafe9ae1985677dcde915c5c/PhiMark/genetics.java": "4d622822e9ce4e6770857139ccd7618f152b891d679b18287d2706571faf6a42",
+      "third_party/phimark/b007f0b761ff2d54cafe9ae1985677dcde915c5c/PhiMark/watermark.java": "139f2ffbb94af481d4e19c754d0e03000108cf7e6ae0d88fe023adea23a1e79b",
+      "third_party/phimark/b007f0b761ff2d54cafe9ae1985677dcde915c5c/dependencies.json": "7f3cef0d6d2e21cba95a9a6d2c7201ff5a4281353045834bc29edb694203e467",
+      "third_party/phimark/b007f0b761ff2d54cafe9ae1985677dcde915c5c/lib/fastjson-1.2.47.jar": "a56d6baee62b36822879d60a961c37cb10cc06814aead115cf65a67917032ccf",
+      "third_party/phimark/b007f0b761ff2d54cafe9ae1985677dcde915c5c/lib/jenetics-4.3.0-sources.jar": "223f4dc66614c06503ecd988d048698d9d885902d741b75f4382626d1d295e4f",
+      "third_party/phimark/b007f0b761ff2d54cafe9ae1985677dcde915c5c/lib/jenetics-4.3.0.jar": "af31579ad75b69253122eb814fb13de685600837abc724a31ac5181844ad4f8b",
+      "third_party/phimark/b007f0b761ff2d54cafe9ae1985677dcde915c5c/lib/opencsv-5.0.jar": "3a845f8137fad07d456e11032e9e519203ff9a937c2fa828911583ae4110300a",
+      "third_party/phimark/b007f0b761ff2d54cafe9ae1985677dcde915c5c/pom.xml": "e28d0f2f0ce39309b6ad65bc23ec0410b2c73afe0a44f3ecb2fdcdfb9b50eaa5"
+    },
+    "approval_scope": "单条件一次；数据不修改；无alpha重复；BER=0且数据原样才复用原始用途结果；不重训、不预测。",
+    "runner": "scripts/rp1/run_k1_phimark_v9.py",
+    "implementation_basis": "jecopeng/PhiMark b007f0b761ff2d54cafe9ae1985677dcde915c5c fixed-source reproduction",
+    "paper_fulltext_verified": false,
+    "zero_watermark": true
+  }
+}

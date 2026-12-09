@@ -1,0 +1,144 @@
+{
+  "version": "1.0",
+  "authorization": "用户授权海温场重建原始基线与首批水印用途实验，整批交付",
+  "output": "reports/rp1_k3_reconstruction_20261115_v1",
+  "dataset": "oisst_v2_weekly_global_1990_2016",
+  "stage": "S1",
+  "purpose": "模型输入用途",
+  "source_data": "data/sst.wkmean.1990-present.nc",
+  "source_mask": "data/lsmask.nc",
+  "author_commit": "b264ebdb96dc86c4d497a9b516a44be1d2357a70",
+  "author_source": "sources/sspor_FIG_13_14_ENSO_LS.m",
+  "data": {
+    "date_filter": [
+      "1990-01-01",
+      "2016-12-31"
+    ],
+    "weekly_interval_days": 7,
+    "mask": "official mask==1, all ocean cells, unchanged spatial ordering",
+    "numeric_decode": "float64(raw)*float64(recorded scale_factor)+add_offset, matching MATLAB ncread double output; reject missing ocean values",
+    "matrix_order": "Python [lat,lon] C flatten equals MATLAB [lon,lat] column-major flatten",
+    "training_snapshots": 832,
+    "evaluation": "all remaining weekly snapshots through 2016, no subset or retuning"
+  },
+  "model": {
+    "rank": 100,
+    "sensors": 100,
+    "centering": "per-grid original training mean",
+    "fit": "exact thin SVD of full centered ocean-by-training matrix",
+    "device": "cuda:0",
+    "torch_driver": "gesvd",
+    "dtype": "float64",
+    "gpu": "Tesla V100-DGXS-32GB",
+    "sensor_selection": "SciPy pivoted QR of transpose of first100 left singular vectors",
+    "solve": "unregularized square full-rank linear solve, equivalent to author MATLAB backslash",
+    "held_fixed": "mean, basis, sensor locations and clean full-field targets",
+    "score_support": "all unobserved ocean grid cells in all evaluation weeks; uniform grid-day weights, no cos(latitude) weighting",
+    "selection_changes": "none; rank and sensors are fixed before evaluating held-out weeks"
+  },
+  "methods": [
+    {
+      "id": "QIM-sst-reconstruction-s1-v1",
+      "parent": "QIM-grouped64-v2",
+      "label": "QIM",
+      "divisor": 1.0,
+      "native_field": "bits"
+    },
+    {
+      "id": "LiT-sst-reconstruction-s1-v1",
+      "parent": "Li-T-lattice64",
+      "label": "Li-T",
+      "divisor": 1.5,
+      "native_field": "bits"
+    },
+    {
+      "id": "ATBaM-sst-reconstruction-s1-v1",
+      "parent": "ATBaM-lattice64-v1",
+      "label": "ATBaM",
+      "divisor": 4.5,
+      "native_field": "paper_bits"
+    },
+    {
+      "id": "Li2005-sst-reconstruction-s1-v1",
+      "parent": "Li2005-lattice64-v1",
+      "label": "Li2005",
+      "divisor": 1.5,
+      "native_field": "bits"
+    },
+    {
+      "id": "Zhang2011-sst-reconstruction-s1-v1",
+      "parent": "Zhang2011-lattice64-v1",
+      "label": "Zhang2011",
+      "divisor": 1.5,
+      "native_field": "bits"
+    },
+    {
+      "id": "Gort2017-sst-reconstruction-s1-v1",
+      "parent": "Gort2017-lattice64-v1",
+      "label": "Gort2017",
+      "divisor": 4.5,
+      "native_field": "bits"
+    },
+    {
+      "id": "Huang2009-sst-reconstruction-s1-v1",
+      "parent": "Huang2009-lattice64-v1",
+      "label": "Huang2009",
+      "divisor": 1.5,
+      "native_field": "bits"
+    },
+    {
+      "id": "DCT2010-sst-reconstruction-s1-v1",
+      "parent": "DCT2010-lattice64-v1",
+      "label": "DCT2010",
+      "divisor": 7.5,
+      "native_field": "bits"
+    }
+  ],
+  "alphas": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "conditions": 24,
+  "message": "SHA256(K1-utility-20261114/message) first8 bytes, 64 raw information bits",
+  "key": "SHA256(K1-utility-20261114/key), public experimental key",
+  "seed": 20261114,
+  "repeats": 1,
+  "extra_ecc_crc": false,
+  "automatic_retry": false,
+  "carrier": {
+    "unit": "one selected observation location at one real evaluation week",
+    "organization": "all evaluation weeks x 100 sensors; single normalized SST field with stable global grid index + original time index as record ID",
+    "message_scope": "one64-bit message over the complete evaluation observation matrix per condition, not per week",
+    "scale": "population SD ddof=0 at each sensor in the original832 training snapshots; divide without centering for watermark only",
+    "receive": "Celsius float64 NPY, save/reload before independent native extraction",
+    "immutable": "training SST, unobserved reference targets, dates, grid coordinates, source mask and model",
+    "metadata": "sensor grid IDs, original weekly indices, fixed training SD; no original evaluation SST supplied to extraction"
+  },
+  "constraints": {
+    "finite": true,
+    "physical": "source valid_range [-500,4000] times stored scale_factor, no repair",
+    "per_cell": "abs(delta)<=alpha*sensor_training_SD",
+    "nrmse": "sqrt(mean((delta/sensor_training_SD)^2)); B=alpha across all observation cells",
+    "constant": "constant sensor fields forbidden in profile; fail before embedding if selected",
+    "repair": "no clipping, projection, tune or retry"
+  },
+  "gate": "BER=0, native output complete, all budgets and constraints valid before reconstruction or conversion control",
+  "utility": {
+    "primary": "U06:100*(RMSE_watermarked/RMSE_original-1)",
+    "secondary": "U07:RMSE(watermarked reconstructed field - original reconstructed field) on same unobserved support",
+    "rmse": "sqrt(total_squared_error / (evaluation_weeks * unobserved_ocean_cells))",
+    "conversion": "after gate only; exact float64 input hash cache; compare both to clean reference and watermark output to conversion output",
+    "baseline_control": "training mean field, algebraic checks and fixed first evaluation week source-equation check; no repeated fitting",
+    "storage": "baseline full reconstructed field; all watermarked coefficients and per-week scores retained; full fields deterministically recoverable from frozen basis and coefficients"
+  },
+  "resources": {
+    "workers": 4,
+    "threads_per_worker": 1,
+    "baseline_cpu_threads": 8,
+    "baseline_timeout_seconds": 3600,
+    "condition_timeout_seconds": 1800
+  },
+  "scope": "no retraining on watermarked data, no attacks, no capacity/retention tests; historical reconstructions not merged",
+  "source_adaptation": "Translate MATLAB numerical pipeline to Python; retain specified rank100 QR reconstruction; use project predeclared date-filtered split and all held-out weeks rather than source figure first snapshot only"
+}

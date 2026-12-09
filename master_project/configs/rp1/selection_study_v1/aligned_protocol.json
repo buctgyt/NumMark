@@ -1,0 +1,18 @@
+{
+  "dataset": "D15",
+  "method": "HGW",
+  "message_rule": "identical to scientific-expansion-v3 QIM/NSHGW/SCPW; calibration r0/r1/r2, validation r0",
+  "budget_ticks": 10,
+  "calibration_negatives": 99,
+  "validation_negatives": 199,
+  "task": "same frozen model and complete validation scoring positions",
+  "native_differences": "HGW16384-scalar cap, auxiliary information, native redundancy retained; not a one-factor mechanism ablation",
+  "sources": {
+    "scripts/rp1/selection_aligned_v1.py": "624840bff25aa3a558894d1d8c7d00a06b1c8d85d3dbc40a380705b663dfa6a1",
+    "scripts/rp1/scientific_expansion_v3.py": "7531596dcbb5276b7c671851bca89e02e5b7dda1d433f7a7a66e35116d68ca9c",
+    "data/derived/numerical_expansion_v1/hydraulic/prepared.npz": "2ef74be4f41e6d8cb0cafaa37ad34962b9ac06e79902025bc173ff9338bc3eed",
+    "data/derived/numerical_expansion_v1/hydraulic/model.npz": "a1b327f289b27f892542f8a5b8a1999356b729be20bcf02c508fc71d37b39251",
+    "configs/rp1/scientific_expansion_v3/D15.json": "f0a337a3bf794d43bc260736cf1fcf2ec1988df150ac4f838d741ff4e427838e",
+    "src/watermark/benchmark/domain_methods_v5.py": "0a4decf7ec628dc44bee97e1746255878b1d3122dfb06cec6fa0d07013dd934c"
+  }
+}

@@ -1,0 +1,489 @@
+{
+  "version": "domain-expansion-v5",
+  "dataset": "D11",
+  "methods": [
+    "HGW",
+    "Medical-CP",
+    "ST-Mark",
+    "DEM-DCT",
+    "Physics-aware",
+    "Energy-frequency-NN"
+  ],
+  "phases": {
+    "development": {
+      "dataset": "D11",
+      "phase": "development",
+      "shape": [
+        1848,
+        9
+      ],
+      "support_samples": 1848,
+      "support_cells": 16632,
+      "phase_eligible_samples": 1848,
+      "clean_task": {
+        "accuracy": 0.8674242424242424,
+        "macro_f1": 0.6182639085034,
+        "balanced_accuracy_present_classes": 0.5916724120949474,
+        "classes": [
+          0,
+          1
+        ],
+        "support": [
+          1562,
+          286
+        ],
+        "f1_per_class": [
+          0.9266686620772224,
+          0.30985915492957744
+        ],
+        "confusion_matrix": [
+          [
+            1548,
+            14
+          ],
+          [
+            231,
+            55
+          ]
+        ],
+        "macro_policy": "all training classes; absent classes get F1=0",
+        "auroc": 0.8810271034982943
+      },
+      "represented_task": {
+        "accuracy": 0.8674242424242424,
+        "macro_f1": 0.6182639085034,
+        "balanced_accuracy_present_classes": 0.5916724120949474,
+        "classes": [
+          0,
+          1
+        ],
+        "support": [
+          1562,
+          286
+        ],
+        "f1_per_class": [
+          0.9266686620772224,
+          0.30985915492957744
+        ],
+        "confusion_matrix": [
+          [
+            1548,
+            14
+          ],
+          [
+            231,
+            55
+          ]
+        ],
+        "macro_policy": "all training classes; absent classes get F1=0",
+        "auroc": 0.8810494882838033
+      },
+      "controls_sha256": "d8e5c3e1761846ad80aeeb8cc7c1140132336cb81a5294bd3cda306e94bfd54d",
+      "prepared_sha256": "20bd34e9264cf6b324180e0bd3a0d6c8ef22ea295e36af8f32901d3576d01160",
+      "representation": {
+        "columns": [
+          "Administrative",
+          "Administrative_Duration",
+          "Informational",
+          "Informational_Duration",
+          "ProductRelated",
+          "ProductRelated_Duration",
+          "BounceRates",
+          "ExitRates",
+          "PageValues"
+        ],
+        "quantum": [
+          1.0,
+          0.17412848288916527,
+          1.0,
+          0.14160662318198475,
+          1.0,
+          1.8536056052697185,
+          4.9532649599548834e-05,
+          4.937520434638509e-05,
+          0.019301685858597106
+        ],
+        "training_std": [
+          3.361722892274082,
+          174.12848288916527,
+          1.2739618983269276,
+          141.60662318198476,
+          45.107160820387506,
+          1853.6056052697186,
+          0.04953264959954883,
+          0.04937520434638509,
+          19.301685858597107
+        ],
+        "integer_fields": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nonnegative_fields": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "physical_budget": [
+          0.03361722892274082,
+          1.7412848288916527,
+          0.012739618983269276,
+          1.4160662318198476,
+          0.45107160820387504,
+          18.536056052697187,
+          0.0004953264959954883,
+          0.000493752043463851,
+          0.19301685858597106
+        ],
+        "budget_ticks": [
+          0.0,
+          10.0,
+          0.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    },
+    "calibration": {
+      "dataset": "D11",
+      "phase": "calibration",
+      "shape": [
+        1227,
+        9
+      ],
+      "support_samples": 1227,
+      "support_cells": 11043,
+      "phase_eligible_samples": 1227,
+      "clean_task": {
+        "accuracy": 0.8769356153219234,
+        "macro_f1": 0.6649317392255761,
+        "balanced_accuracy_present_classes": 0.6260637975297662,
+        "classes": [
+          0,
+          1
+        ],
+        "support": [
+          1036,
+          191
+        ],
+        "f1_per_class": [
+          0.9314571039491603,
+          0.398406374501992
+        ],
+        "confusion_matrix": [
+          [
+            1026,
+            10
+          ],
+          [
+            141,
+            50
+          ]
+        ],
+        "macro_policy": "all training classes; absent classes get F1=0",
+        "auroc": 0.9011047322565647
+      },
+      "represented_task": {
+        "accuracy": 0.8769356153219234,
+        "macro_f1": 0.6649317392255761,
+        "balanced_accuracy_present_classes": 0.6260637975297662,
+        "classes": [
+          0,
+          1
+        ],
+        "support": [
+          1036,
+          191
+        ],
+        "f1_per_class": [
+          0.9314571039491603,
+          0.398406374501992
+        ],
+        "confusion_matrix": [
+          [
+            1026,
+            10
+          ],
+          [
+            141,
+            50
+          ]
+        ],
+        "macro_policy": "all training classes; absent classes get F1=0",
+        "auroc": 0.901079463906689
+      },
+      "controls_sha256": "591f2d2fde95f9aea1080edb3959978c992a70aba1488258ed2c48efef1ed855",
+      "prepared_sha256": "20bd34e9264cf6b324180e0bd3a0d6c8ef22ea295e36af8f32901d3576d01160",
+      "representation": {
+        "columns": [
+          "Administrative",
+          "Administrative_Duration",
+          "Informational",
+          "Informational_Duration",
+          "ProductRelated",
+          "ProductRelated_Duration",
+          "BounceRates",
+          "ExitRates",
+          "PageValues"
+        ],
+        "quantum": [
+          1.0,
+          0.17412848288916527,
+          1.0,
+          0.14160662318198475,
+          1.0,
+          1.8536056052697185,
+          4.9532649599548834e-05,
+          4.937520434638509e-05,
+          0.019301685858597106
+        ],
+        "training_std": [
+          3.361722892274082,
+          174.12848288916527,
+          1.2739618983269276,
+          141.60662318198476,
+          45.107160820387506,
+          1853.6056052697186,
+          0.04953264959954883,
+          0.04937520434638509,
+          19.301685858597107
+        ],
+        "integer_fields": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nonnegative_fields": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "physical_budget": [
+          0.03361722892274082,
+          1.7412848288916527,
+          0.012739618983269276,
+          1.4160662318198476,
+          0.45107160820387504,
+          18.536056052697187,
+          0.0004953264959954883,
+          0.000493752043463851,
+          0.19301685858597106
+        ],
+        "budget_ticks": [
+          0.0,
+          10.0,
+          0.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    },
+    "validation": {
+      "dataset": "D11",
+      "phase": "validation",
+      "shape": [
+        1837,
+        9
+      ],
+      "support_samples": 1837,
+      "support_cells": 16533,
+      "phase_eligible_samples": 1837,
+      "clean_task": {
+        "accuracy": 0.8649972781709309,
+        "macro_f1": 0.6273345985210392,
+        "balanced_accuracy_present_classes": 0.5992287853989982,
+        "classes": [
+          0,
+          1
+        ],
+        "support": [
+          1551,
+          286
+        ],
+        "f1_per_class": [
+          0.9249394673123487,
+          0.32972972972972975
+        ],
+        "confusion_matrix": [
+          [
+            1528,
+            23
+          ],
+          [
+            225,
+            61
+          ]
+        ],
+        "macro_policy": "all training classes; absent classes get F1=0",
+        "auroc": 0.8832762981699152
+      },
+      "represented_task": {
+        "accuracy": 0.8649972781709309,
+        "macro_f1": 0.6273345985210392,
+        "balanced_accuracy_present_classes": 0.5992287853989982,
+        "classes": [
+          0,
+          1
+        ],
+        "support": [
+          1551,
+          286
+        ],
+        "f1_per_class": [
+          0.9249394673123487,
+          0.32972972972972975
+        ],
+        "confusion_matrix": [
+          [
+            1528,
+            23
+          ],
+          [
+            225,
+            61
+          ]
+        ],
+        "macro_policy": "all training classes; absent classes get F1=0",
+        "auroc": 0.8832853155870564
+      },
+      "controls_sha256": "3789774e72fd0673c9dd7c3b7296eae33488bf46ed008b6ba948f093084bfb0a",
+      "prepared_sha256": "20bd34e9264cf6b324180e0bd3a0d6c8ef22ea295e36af8f32901d3576d01160",
+      "representation": {
+        "columns": [
+          "Administrative",
+          "Administrative_Duration",
+          "Informational",
+          "Informational_Duration",
+          "ProductRelated",
+          "ProductRelated_Duration",
+          "BounceRates",
+          "ExitRates",
+          "PageValues"
+        ],
+        "quantum": [
+          1.0,
+          0.17412848288916527,
+          1.0,
+          0.14160662318198475,
+          1.0,
+          1.8536056052697185,
+          4.9532649599548834e-05,
+          4.937520434638509e-05,
+          0.019301685858597106
+        ],
+        "training_std": [
+          3.361722892274082,
+          174.12848288916527,
+          1.2739618983269276,
+          141.60662318198476,
+          45.107160820387506,
+          1853.6056052697186,
+          0.04953264959954883,
+          0.04937520434638509,
+          19.301685858597107
+        ],
+        "integer_fields": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nonnegative_fields": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "physical_budget": [
+          0.03361722892274082,
+          1.7412848288916527,
+          0.012739618983269276,
+          1.4160662318198476,
+          0.45107160820387504,
+          18.536056052697187,
+          0.0004953264959954883,
+          0.000493752043463851,
+          0.19301685858597106
+        ],
+        "budget_ticks": [
+          0.0,
+          10.0,
+          0.0,
+          10.0,
+          0.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    }
+  },
+  "budget_ticks": 10,
+  "physical_budget_fraction": 0.01,
+  "repeats": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "negative_families": {
+    "calibration": 99,
+    "validation": 199
+  },
+  "false_rate_target": 0.05,
+  "seed": "rp1-domain-expansion-v5",
+  "scope": "Per-dataset engineering budget, frozen models and actual task definitions; prior306 rows keep protocol identity; no pooled universal ranking",
+  "files": {
+    "data/derived/numerical_expansion_v1/online_shoppers/model.npz": "4949d2297c41aff14e5e7f4a47d280ef8aa59c81c957e8ae76538b5dba0ada8b",
+    "data/derived/numerical_expansion_v1/online_shoppers/prepared.npz": "20bd34e9264cf6b324180e0bd3a0d6c8ef22ea295e36af8f32901d3576d01160",
+    "data/derived/numerical_expansion_v1/online_shoppers/metadata.json": "5a70a945573442c813add50630ad36603b1f88e859f04ef7053686a36c17ac88"
+  }
+}

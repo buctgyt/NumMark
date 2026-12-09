@@ -1,0 +1,12 @@
+{
+  "status": "drybean_first_batch_completed_htru2_reused",
+  "current_batch": "configs/rp1/drybean_capacity_v1.json",
+  "report": "reports/rp1_drybean_capacity_20261123_v1/DryBean容量实验结果.html",
+  "verification": "reports/rp1_drybean_capacity_20261123_v1/verification.json",
+  "htru2_existing": "configs/rp1/htru2_capacity_current.json",
+  "interfaces": "reports/rp1_priority_interfaces_20261123_v1/interface_audit.json",
+  "remaining": "其余数据与用途的容量条件尚未执行；面板新变长和结构接收接口仅通过合成验证。",
+  "new_training": 0,
+  "new_predictions": 0,
+  "new_attacks": 0
+}

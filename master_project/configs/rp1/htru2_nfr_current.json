@@ -1,0 +1,7 @@
+{
+  "protocol": "configs/rp1/classification_nfr_v1.json",
+  "report": "reports/rp1_htru2_nfr_20261118_v1/HTRU2_负向翻转率.html",
+  "results": "reports/rp1_htru2_nfr_20261118_v1/results.json",
+  "status": "completed",
+  "comparisons": 99
+}

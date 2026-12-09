@@ -1,0 +1,102 @@
+{
+  "updated_at_utc": "2026-10-12T02:24:25.931129+00:00",
+  "source_plan": "docs/RP1_Baselines_and_Parameter_Ranges_v3.0.md",
+  "registered_methods": 15,
+  "implemented_methods": 8,
+  "scanned_parameter_points": 75,
+  "methods": [
+    {
+      "method_id": "AK",
+      "identity": "external_algorithm_reimplementation_with_OISST_mapping",
+      "status": "已有参数扫描与七区域结果",
+      "scientific_failure_inferred_from_missing_implementation": false
+    },
+    {
+      "method_id": "ST-Mark",
+      "identity": "external_published_code_variant_with_known_paper_differences",
+      "status": "已有参数扫描与七区域结果；完整标识验证单列",
+      "scientific_failure_inferred_from_missing_implementation": false
+    },
+    {
+      "method_id": "HGW-OISST-adapted",
+      "identity": "external_mechanism_structural_adaptation_profile_B",
+      "status": "已有参数扫描与七区域结果；容量重复点不独立",
+      "scientific_failure_inferred_from_missing_implementation": false
+    },
+    {
+      "method_id": "SRP-WM",
+      "identity": "project_internal_preexisting_method_not_external_baseline",
+      "status": "3个可检测点已有七区域结果，5点未检测成功",
+      "scientific_failure_inferred_from_missing_implementation": false
+    },
+    {
+      "method_id": "SS",
+      "identity": "benchmark_reference_not_external_paper_reproduction",
+      "status": "7个扫描点未检测成功；不判断科学失败",
+      "scientific_failure_inferred_from_missing_implementation": false
+    },
+    {
+      "method_id": "QIM",
+      "identity": "benchmark_reference_not_external_paper_reproduction",
+      "status": "已有参数扫描与七区域结果",
+      "scientific_failure_inferred_from_missing_implementation": false
+    },
+    {
+      "method_id": "TemporalDWT-QIM",
+      "identity": "benchmark_reference_not_STMark_or_audio_paper_reproduction",
+      "status": "已有参数扫描与七区域结果",
+      "scientific_failure_inferred_from_missing_implementation": false
+    },
+    {
+      "method_id": "TabularMark",
+      "identity": "external_paper_priority_reproduction",
+      "status": "新增11点完成保存、检测及七区域评价；未运行LSTM",
+      "scientific_failure_inferred_from_missing_implementation": false
+    },
+    {
+      "method_id": "SCPW",
+      "identity": "external_paper_priority_source_recovery",
+      "status": "待取得完整方程或作者实现；不得以packed-bit置换原型代替",
+      "scientific_failure_inferred_from_missing_implementation": false
+    },
+    {
+      "method_id": "RCV",
+      "identity": "external_paper_new_candidate",
+      "status": "本轮已取得并核实全文；待明确参考数值列与OISST时间分组",
+      "scientific_failure_inferred_from_missing_implementation": false
+    },
+    {
+      "method_id": "WGTD",
+      "identity": "historical_OISST_adaptation",
+      "status": "未加水印OISST误接受问题未解决；待检测定义与离散数据适配",
+      "scientific_failure_inferred_from_missing_implementation": false
+    },
+    {
+      "method_id": "Shehab",
+      "identity": "historical_evidence_consistent_reimplementation",
+      "status": "正确消息恢复与误报校准未完成",
+      "scientific_failure_inferred_from_missing_implementation": false
+    },
+    {
+      "method_id": "Farfoura-PEE",
+      "identity": "external_paper_pending_adaptation",
+      "status": "负数/零、小数表示、溢出与可逆性适配未完成",
+      "scientific_failure_inferred_from_missing_implementation": false
+    },
+    {
+      "method_id": "GAHSW",
+      "identity": "external_paper_pending_adaptation",
+      "status": "单SST极值分支、直方图单位及同步待适配",
+      "scientific_failure_inferred_from_missing_implementation": false
+    },
+    {
+      "method_id": "PKF",
+      "identity": "external_paper_host_mismatch",
+      "status": "原式需要至少两个数值维度；当前单SST设定不适用",
+      "scientific_failure_inferred_from_missing_implementation": false
+    }
+  ],
+  "tabularmark_registry": "configs/rp1/rp1_tabularmark_registry_v3.json",
+  "RCV_source_update": "docs/RP1_RCV_Source_and_Applicability_v3.1.md",
+  "RP2": false
+}

@@ -1,0 +1,19 @@
+{
+  "parent_protocol_sha256": "37f782f06a0f6827a60df03d42b3ef7f521216a26ca503a82886781bd8cb1c3e",
+  "method": "Li2005-adapted",
+  "datasets": [
+    "D24",
+    "D08",
+    "D17"
+  ],
+  "scope": "section2/Figs1-2 main fingerprint algorithm; section5 collusion codes excluded",
+  "adaptation": "S1..S5 independent HMAC-SHA256 counter outputs; 64-bit SHA256(key||buyer); gamma1 xi1 tau0.5; same budgets/support/calibration/tasks",
+  "replacement": "Li-T-fingerprint remains historical CCS2003 mechanism diagnostic, not a second current baseline",
+  "frozen_files": {
+    "scripts/rp1/li2005_comparison_v1.py": "271817fce61ffa692461e3d75e4aef277d011f4328b642f80159e11d2ca38774",
+    "src/watermark/benchmark/li2005_numeric_v1.py": "07f8389d2b48ea1d2ba5b612d5909b5575a1077d8b5d6be1d62f2580643d8de8",
+    "tests/test_li2005_numeric_v1.py": "96816b25f6df92d4fa42d5fd74dad6e69c64487c17d0fda099119dee8d6b148c",
+    "Fingerprinting Relational Databases Schemes and Specialties.pdf": "76f30a754fe19b4ee5c5ff2526e0299fd4f1499cb41a572b81b686ca9394ab0c",
+    "reports/rp1_covertype_expansion_v1/sources/li2005.preflight.json": "14485135a14255c1e6da64a34861e8d657068150b28ed8b5462dbf44d3a98090"
+  }
+}

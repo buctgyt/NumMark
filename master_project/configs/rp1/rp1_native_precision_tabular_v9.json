@@ -1,0 +1,63 @@
+{
+  "points": [
+    {
+      "id": "ntm_p0.01_k2_n100",
+      "method": "TabularMark",
+      "p": 0.01,
+      "k": 2,
+      "nw": 100
+    },
+    {
+      "id": "ntm_p0.01_k2_n300",
+      "method": "TabularMark",
+      "p": 0.01,
+      "k": 2,
+      "nw": 300
+    },
+    {
+      "id": "ntm_p0.02_k2_n100",
+      "method": "TabularMark",
+      "p": 0.02,
+      "k": 2,
+      "nw": 100
+    },
+    {
+      "id": "ntm_p0.02_k2_n300",
+      "method": "TabularMark",
+      "p": 0.02,
+      "k": 2,
+      "nw": 300
+    },
+    {
+      "id": "ntm_p0.02_k4_n100",
+      "method": "TabularMark",
+      "p": 0.02,
+      "k": 4,
+      "nw": 100
+    },
+    {
+      "id": "ntm_p0.02_k4_n300",
+      "method": "TabularMark",
+      "p": 0.02,
+      "k": 4,
+      "nw": 300
+    },
+    {
+      "id": "ntm_p0.05_k10_n100",
+      "method": "TabularMark",
+      "p": 0.05,
+      "k": 10,
+      "nw": 100
+    },
+    {
+      "id": "ntm_p0.05_k10_n300",
+      "method": "TabularMark",
+      "p": 0.05,
+      "k": 10,
+      "nw": 300
+    }
+  ],
+  "reason": "Detection-only diagnosis: old k500 subintervals are narrower than .01C storage. Test native even partition counts tied to product step and two keyed sample sizes; no science outcomes used.",
+  "timing": "after first extension correct-key detection began, before any v9 scientific outputs",
+  "new_algorithm": false
+}

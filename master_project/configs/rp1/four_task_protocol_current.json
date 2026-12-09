@@ -1,0 +1,16 @@
+{
+  "version": "v2.7",
+  "config": "configs/rp1/four_task_dataset_algorithm_rules_v2.json",
+  "report": "reports/rp1_task_protocol_audit_20261114_v2/四项任务协议对齐与简化审查.html",
+  "entry": "reports/rp1_metric_framework_20261112_v4/数据集与任务表_四项任务版.html",
+  "task_configs": {
+    "K1": "configs/rp1/k1_dry_bean_task_v1.json",
+    "K2": "configs/rp1/k2_deepar_v4_gpu.json"
+  },
+  "classification_rules": "configs/rp1/classification_evaluation_coverage_v1.json",
+  "implementation_review": "configs/rp1/classification_implementation_review_v1.json",
+  "experiments_authorized": true,
+  "k1_current_execution": "configs/rp1/k1_current_execution.json",
+  "authorization_scope": "K1既有结果保留；K2依用户要求采用论文平均RMSE最优的DeepAR，GPU恢复原始基线，完成后执行已授权的24个S1水印条件；不开展攻击。",
+  "k2_current_execution": "configs/rp1/k2_current_execution.json"
+}

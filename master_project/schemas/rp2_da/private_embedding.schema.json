@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rp2_da/private_embedding.schema.json",
+  "title": "RP2 private_embedding metadata schema",
+  "$comment": "Phase 1 declarative metadata only; no data, arrays, solver or model execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "rp2_da.private_embedding"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "lock_id": {
+      "const": "RP2_PreImplementation_Lock_v1.81"
+    },
+    "semantic_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "const": "phase1"
+    },
+    "precision": {
+      "const": "float64"
+    },
+    "public_permission": {
+      "const": "metadata_only"
+    },
+    "private_permission": {
+      "const": "allowed"
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lock_id": {
+          "const": "RP2_PreImplementation_Lock_v1.81"
+        },
+        "lock_sha256": {
+          "const": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "const": "phase1"
+        }
+      },
+      "required": [
+        "lock_id",
+        "lock_sha256",
+        "authority",
+        "phase"
+      ]
+    },
+    "method_id": {
+      "const": "RP2-DA-OISST-CANONICAL-v1.81"
+    },
+    "workflow_id": {
+      "const": "OISST_LSTM_SDEIM_LOCKED"
+    },
+    "profile": {
+      "enum": [
+        "V1_HISTORICAL_REFERENCE",
+        "V2_ONLY",
+        "TASK_OFF",
+        "SENSOR_NULL",
+        "FULL_RP2_DA"
+      ]
+    },
+    "opaque_key_handle_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dictionary_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "basis_reference_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "teacher_reference_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "jvp_reference_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "solver_problem_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "residual_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "private_construction_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "coefficient_metadata_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_access": {
+      "const": "forbidden"
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lock_id",
+    "semantic_owner",
+    "phase",
+    "precision",
+    "public_permission",
+    "private_permission",
+    "lock",
+    "method_id",
+    "workflow_id",
+    "profile",
+    "opaque_key_handle_id",
+    "dictionary_id",
+    "basis_reference_ids",
+    "teacher_reference_ids",
+    "jvp_reference_id",
+    "solver_problem_reference",
+    "residual_reference",
+    "private_construction_id",
+    "coefficient_metadata_reference",
+    "test_access"
+  ]
+}

@@ -1,0 +1,6882 @@
+{
+  "scope": "no-attack recovery-qualified candidates; not replacements for task/attack ranking yet",
+  "configurations": [
+    {
+      "dataset": "D01",
+      "dataset_name": "Credit Default",
+      "method": "NSHGW",
+      "historical_ber_mean": 0.07291666666666667,
+      "historical_ber_max": 0.109375,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.109375,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          0
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 4.889511688199731e-07,
+      "new_nrmse_max": 5.468397735429721e-07,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D01/NSHGW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D01/NSHGW/verification.json",
+      "source_records": [
+        "results/rp1_legacy_uniform_v4/execution/D01/NSHGW/validation/r0/record.json",
+        "results/rp1_legacy_uniform_v4/execution/D01/NSHGW/validation/r1/record.json",
+        "results/rp1_legacy_uniform_v4/execution/D01/NSHGW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 10,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ],
+        "selected_original_columns": [
+          0
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.003983859604176007,
+      "changed_fraction_max": 0.004983026964708897,
+      "full_input_shape": [
+        6005,
+        13
+      ],
+      "selected_columns": [
+        0
+      ],
+      "side_bytes": 3796,
+      "input_sha256": "f8a4a6960f331d422ffeef47fa1df7764f6e4aa4c6fc44544d15ec1775e591fe",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D01/NSHGW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D01",
+      "dataset_name": "Credit Default",
+      "method": "HGW",
+      "historical_ber_mean": 0.4375,
+      "historical_ber_max": 0.484375,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.40625,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          0
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 4.897366330513217e-07,
+      "new_nrmse_max": 5.600352657708648e-07,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D01/HGW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D01/HGW/verification.json",
+      "source_records": [
+        "results/rp1_domain_expansion_v5/execution/D01/HGW/validation/r0/record.json",
+        "results/rp1_domain_expansion_v5/execution/D01/HGW/validation/r1/record.json",
+        "results/rp1_domain_expansion_v5/execution/D01/HGW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "profile": "A",
+        "range_ticks": [
+          -35184372088832,
+          35184372088832
+        ],
+        "support_scalars": 6005,
+        "information_bits": 64,
+        "selected_original_columns": [
+          0
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.003996669442131557,
+      "changed_fraction_max": 0.005226413885864344,
+      "full_input_shape": [
+        6005,
+        13
+      ],
+      "selected_columns": [
+        0
+      ],
+      "side_bytes": 8793,
+      "input_sha256": "f8a4a6960f331d422ffeef47fa1df7764f6e4aa4c6fc44544d15ec1775e591fe",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D01/HGW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D03",
+      "dataset_name": "Bike Sharing",
+      "method": "Zhang2011-numeric-adapted",
+      "historical_ber_mean": 1.0,
+      "historical_ber_max": 1.0,
+      "replay_exact": true,
+      "replay_cause": "约束处理前已误码，需区分实现、参数、容量和数值表示",
+      "replay_native_ber": 1.0,
+      "replay_rounded_ber": 1.0,
+      "replay_projected_ber": 1.0,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "low_strength",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.005188143575789677,
+      "new_nrmse_max": 0.005330462702707501,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D03/Zhang2011-numeric-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D03/Zhang2011-numeric-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v3/execution/D03/Zhang2011-numeric-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v3/execution/D03/Zhang2011-numeric-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v3/execution/D03/Zhang2011-numeric-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "fixed_column": 0,
+        "group_multiplier": 1,
+        "gamma": 1,
+        "epsilon": 1,
+        "min_decimal_tick_digits": 1,
+        "message_shape": [
+          8,
+          8
+        ],
+        "information_bits": 64,
+        "arnold_rounds": 5
+      },
+      "original_budget_ticks": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wider_budget_ticks": [
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.4788411458333333,
+      "changed_fraction_max": 0.5055338541666666,
+      "full_input_shape": [
+        512,
+        6
+      ],
+      "selected_columns": null,
+      "side_bytes": 3,
+      "input_sha256": "acecd0707f871cce44c966e7dc8d06cc03a9bba5496abb21e377dd8b5c7d4b19",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D03/Zhang2011-numeric-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D03",
+      "dataset_name": "Bike Sharing",
+      "method": "ATBaM-adapted",
+      "historical_ber_mean": 0.07291666666666667,
+      "historical_ber_max": 0.125,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.046875,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "low_strength",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.002131652337952512,
+      "new_nrmse_max": 0.0022324152800205486,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D03/ATBaM-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D03/ATBaM-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v3/execution/D03/ATBaM-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v3/execution/D03/ATBaM-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v3/execution/D03/ATBaM-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "fixed_column": 0,
+        "group_multiplier": 2,
+        "gamma": 1,
+        "epsilon": 1,
+        "min_decimal_tick_digits": 4,
+        "message_shape": [
+          8,
+          8
+        ],
+        "information_bits": 64,
+        "arnold_rounds": 5
+      },
+      "original_budget_ticks": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wider_budget_ticks": [
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.08072916666666667,
+      "changed_fraction_max": 0.08854166666666667,
+      "full_input_shape": [
+        512,
+        6
+      ],
+      "selected_columns": null,
+      "side_bytes": 3,
+      "input_sha256": "acecd0707f871cce44c966e7dc8d06cc03a9bba5496abb21e377dd8b5c7d4b19",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D03/ATBaM-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D03",
+      "dataset_name": "Bike Sharing",
+      "method": "Zhou2007-BCH-core-adapted",
+      "historical_ber_mean": 0.11979166666666667,
+      "historical_ber_max": 0.1875,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.109375,
+      "status": "zero_ber_wider_budget",
+      "status_zh": "扩大预算后BER=0",
+      "selected_configuration": "native_default",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.005463104158500015,
+      "new_nrmse_max": 0.00601396938496763,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D03/Zhou2007-BCH-core-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D03/Zhou2007-BCH-core-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v4/execution/D03/Zhou2007-BCH-core-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D03/Zhou2007-BCH-core-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D03/Zhou2007-BCH-core-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "information_bits": 64,
+        "message_shape": [
+          8,
+          8
+        ],
+        "gamma": 1,
+        "epsilon": 3,
+        "sha256_encoding": "ordered length-prefix",
+        "numeric_encoding": "integer ticks",
+        "coded_bits": 112,
+        "ecc": "binary BCH(7,4), systematic generator x^3+x+1",
+        "header": "54-byte8x8 BMP metadata plus32-byte derived owner token",
+        "native_postprocessing": "one synchronous isolated-pixel removal pass"
+      },
+      "original_budget_ticks": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "wider_budget_ticks": [
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0
+      ],
+      "max_tick_change": 4.0,
+      "changed_fraction_min": 0.07779947916666667,
+      "changed_fraction_max": 0.087890625,
+      "full_input_shape": [
+        512,
+        6
+      ],
+      "selected_columns": null,
+      "side_bytes": 3,
+      "input_sha256": "acecd0707f871cce44c966e7dc8d06cc03a9bba5496abb21e377dd8b5c7d4b19",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D03/Zhou2007-BCH-core-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D04",
+      "dataset_name": "OISST",
+      "method": "Sion",
+      "historical_ber_mean": 0.24479166666666666,
+      "historical_ber_max": 0.265625,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.265625,
+      "status": "zero_ber_wider_budget",
+      "status_zh": "扩大预算后BER=0",
+      "selected_configuration": {
+        "label": "wider_algorithm_budget",
+        "columns": [
+          0
+        ],
+        "budget_ticks": 36
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0020796196206565643,
+      "new_nrmse_max": 0.002167906340884977,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D04/Sion",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D04/Sion/verification.json",
+      "source_records": [
+        "results/rp1_legacy_uniform_v4/execution/D04/Sion/validation/r0/record.json",
+        "results/rp1_legacy_uniform_v4/execution/D04/Sion/validation/r1/record.json",
+        "results/rp1_legacy_uniform_v4/execution/D04/Sion/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 36,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ],
+        "search_iterations": 128,
+        "selected_original_columns": [
+          0
+        ]
+      },
+      "original_budget_ticks": [
+        7.0
+      ],
+      "wider_budget_ticks": [
+        36.0
+      ],
+      "max_tick_change": 36.0,
+      "changed_fraction_min": 0.0019840535740713334,
+      "changed_fraction_max": 0.0021181737457451532,
+      "full_input_shape": [
+        432448,
+        1
+      ],
+      "selected_columns": [
+        0
+      ],
+      "side_bytes": 3,
+      "input_sha256": "873a583864f3191bdc31d456b17c6903508807e0ccc1eb088a932fc6fe0f6c96",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D04/Sion",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D08",
+      "dataset_name": "Wine Quality",
+      "method": "Zhang2011-numeric-adapted",
+      "historical_ber_mean": 0.020833333333333332,
+      "historical_ber_max": 0.03125,
+      "replay_exact": true,
+      "replay_cause": "本次复算的历史第一个密钥无误码，其他重复有误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.0,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "low_strength",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0006999137528035686,
+      "new_nrmse_max": 0.0007172043657651422,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D08/Zhang2011-numeric-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D08/Zhang2011-numeric-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v2/execution/D08/Zhang2011-numeric-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v2/execution/D08/Zhang2011-numeric-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v2/execution/D08/Zhang2011-numeric-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "fixed_column": 0,
+        "group_multiplier": 1,
+        "gamma": 1,
+        "epsilon": 1,
+        "min_decimal_tick_digits": 1,
+        "message_shape": [
+          8,
+          8
+        ],
+        "information_bits": 64,
+        "arnold_rounds": 5
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        49.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.48987926136363635,
+      "changed_fraction_max": 0.5143821022727273,
+      "full_input_shape": [
+        512,
+        11
+      ],
+      "selected_columns": null,
+      "side_bytes": 3,
+      "input_sha256": "2db271a3bb9b50390c5977da8c77604ef64a616e60fc48cf028242c60c30dcb6",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D08/Zhang2011-numeric-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D08",
+      "dataset_name": "Wine Quality",
+      "method": "SCPW",
+      "historical_ber_mean": 0.15104166666666666,
+      "historical_ber_max": 0.21875,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": null,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.109375,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          0
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.00014416400481949052,
+      "new_nrmse_max": 0.00014922392193419173,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D08/SCPW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D08/SCPW/verification.json",
+      "source_records": [
+        "results/rp1_legacy_uniform_v4/execution/D08/SCPW/validation/r0/record.json",
+        "results/rp1_legacy_uniform_v4/execution/D08/SCPW/validation/r1/record.json",
+        "results/rp1_legacy_uniform_v4/execution/D08/SCPW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 10,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ],
+        "residual_fraction": 0.001,
+        "amplitude_ticks": 5,
+        "width_ticks": 32.0,
+        "selected_original_columns": [
+          0
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        49.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 3.0,
+      "changed_fraction_min": 0.02021772939346812,
+      "changed_fraction_max": 0.021136717093171213,
+      "full_input_shape": [
+        1286,
+        11
+      ],
+      "selected_columns": [
+        0
+      ],
+      "side_bytes": 297,
+      "input_sha256": "578a79ea54f6fd67106751740987a1a22629993273584360d2ea4e302c129530",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D08/SCPW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D09",
+      "dataset_name": "Household Power",
+      "method": "WATERMILL",
+      "historical_ber_mean": 0.041666666666666664,
+      "historical_ber_max": 0.046875,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.03125,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "eligible_low",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 6.565260124719162e-05,
+      "new_nrmse_max": 7.447900664104166e-05,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D09/WATERMILL",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/WATERMILL/verification.json",
+      "source_records": [
+        "results/rp1_legacy_uniform_v4/execution/D09/WATERMILL/validation/r0/record.json",
+        "results/rp1_legacy_uniform_v4/execution/D09/WATERMILL/validation/r1/record.json",
+        "results/rp1_legacy_uniform_v4/execution/D09/WATERMILL/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 10,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.004310264050523791,
+      "changed_fraction_max": 0.005547122430239314,
+      "full_input_shape": [
+        7623,
+        7
+      ],
+      "selected_columns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "side_bytes": 11613,
+      "input_sha256": "514c63be74bf313c1ffd6c17a55ea86552fc0c0a2f270c125a684d2049297c6b",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/WATERMILL",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D09",
+      "dataset_name": "Household Power",
+      "method": "NSHGW",
+      "historical_ber_mean": 0.17708333333333334,
+      "historical_ber_max": 0.234375,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.234375,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "eligible_low",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.00010656739069343005,
+      "new_nrmse_max": 0.00012709885935846923,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D09/NSHGW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/NSHGW/verification.json",
+      "source_records": [
+        "results/rp1_legacy_uniform_v4/execution/D09/NSHGW/validation/r0/record.json",
+        "results/rp1_legacy_uniform_v4/execution/D09/NSHGW/validation/r1/record.json",
+        "results/rp1_legacy_uniform_v4/execution/D09/NSHGW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 10,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.011356608759206162,
+      "changed_fraction_max": 0.016154120050223948,
+      "full_input_shape": [
+        7623,
+        7
+      ],
+      "selected_columns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "side_bytes": 3725,
+      "input_sha256": "514c63be74bf313c1ffd6c17a55ea86552fc0c0a2f270c125a684d2049297c6b",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/NSHGW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D09",
+      "dataset_name": "Household Power",
+      "method": "GAHSW",
+      "historical_ber_mean": 0.453125,
+      "historical_ber_max": 0.53125,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.53125,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "eligible_low",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.00035553224657015447,
+      "new_nrmse_max": 0.00036796536796537225,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D09/GAHSW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/GAHSW/verification.json",
+      "source_records": [
+        "results/rp1_legacy_uniform_v4/execution/D09/GAHSW/validation/r0/record.json",
+        "results/rp1_legacy_uniform_v4/execution/D09/GAHSW/validation/r1/record.json",
+        "results/rp1_legacy_uniform_v4/execution/D09/GAHSW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 10,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ],
+        "residual_fraction": 0.1,
+        "amplitude_ticks": 5,
+        "width_ticks": 32.0
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.1264031783512303,
+      "changed_fraction_max": 0.13539851202188866,
+      "full_input_shape": [
+        7623,
+        7
+      ],
+      "selected_columns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "side_bytes": 401394,
+      "input_sha256": "514c63be74bf313c1ffd6c17a55ea86552fc0c0a2f270c125a684d2049297c6b",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/GAHSW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D09",
+      "dataset_name": "Household Power",
+      "method": "SCPW",
+      "historical_ber_mean": 0.453125,
+      "historical_ber_max": 0.53125,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": null,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.53125,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          0
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.00018594572809449753,
+      "new_nrmse_max": 0.00018810009508571834,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D09/SCPW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/SCPW/verification.json",
+      "source_records": [
+        "results/rp1_legacy_uniform_v4/execution/D09/SCPW/validation/r0/record.json",
+        "results/rp1_legacy_uniform_v4/execution/D09/SCPW/validation/r1/record.json",
+        "results/rp1_legacy_uniform_v4/execution/D09/SCPW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 10,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ],
+        "residual_fraction": 0.001,
+        "amplitude_ticks": 5,
+        "width_ticks": 32.0,
+        "selected_original_columns": [
+          0
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 3.0,
+      "changed_fraction_min": 0.03397612488521579,
+      "changed_fraction_max": 0.034669515188995706,
+      "full_input_shape": [
+        7623,
+        7
+      ],
+      "selected_columns": [
+        0
+      ],
+      "side_bytes": 295,
+      "input_sha256": "514c63be74bf313c1ffd6c17a55ea86552fc0c0a2f270c125a684d2049297c6b",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/SCPW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D09",
+      "dataset_name": "Household Power",
+      "method": "HGW",
+      "historical_ber_mean": 0.4895833333333333,
+      "historical_ber_max": 0.515625,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.484375,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          0
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 4.014553461253558e-05,
+      "new_nrmse_max": 4.3290043290043215e-05,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D09/HGW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/HGW/verification.json",
+      "source_records": [
+        "results/rp1_domain_expansion_v5/execution/D09/HGW/validation/r0/record.json",
+        "results/rp1_domain_expansion_v5/execution/D09/HGW/validation/r1/record.json",
+        "results/rp1_domain_expansion_v5/execution/D09/HGW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "profile": "A",
+        "range_ticks": [
+          -35184372088832,
+          35184372088832
+        ],
+        "support_scalars": 7623,
+        "information_bits": 64,
+        "selected_original_columns": [
+          0
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.001611663949326287,
+      "changed_fraction_max": 0.0018740278480538222,
+      "full_input_shape": [
+        7623,
+        7
+      ],
+      "selected_columns": [
+        0
+      ],
+      "side_bytes": 8528,
+      "input_sha256": "514c63be74bf313c1ffd6c17a55ea86552fc0c0a2f270c125a684d2049297c6b",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/HGW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D09",
+      "dataset_name": "Household Power",
+      "method": "Li2005-adapted",
+      "historical_ber_mean": 0.057291666666666664,
+      "historical_ber_max": 0.078125,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.078125,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "safe_columns",
+        "columns": [
+          0,
+          2,
+          3
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0002533260885555345,
+      "new_nrmse_max": 0.0002688226645950644,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D09/Li2005-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/Li2005-adapted/verification.json",
+      "source_records": [
+        "results/rp1_coverage_scale_v1/coverage/D09/Li2005-adapted/shared/validation/r0/record.json",
+        "results/rp1_coverage_scale_v1/coverage/D09/Li2005-adapted/shared/validation/r1/record.json",
+        "results/rp1_coverage_scale_v1/coverage/D09/Li2005-adapted/shared/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "variant": "T",
+        "gamma": 1,
+        "xi": 1,
+        "tau": 0.5,
+        "information_bits": 64,
+        "generator": "HMAC-SHA256 seeded by key and public row ID, five domain-separated counter outputs",
+        "buyer_code": "SHA256(key||buyer)[:8]",
+        "selected_original_columns": [
+          0,
+          2,
+          3
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.06417410714285714,
+      "changed_fraction_max": 0.072265625,
+      "full_input_shape": [
+        512,
+        7
+      ],
+      "selected_columns": [
+        0,
+        2,
+        3
+      ],
+      "side_bytes": 3,
+      "input_sha256": "9613b4e5f216ea9da9a886fe53ac86da2540341dbc636e3f59842b8df5c97ad8",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/Li2005-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D09",
+      "dataset_name": "Household Power",
+      "method": "Zhang2011-numeric-adapted",
+      "historical_ber_mean": 0.015625,
+      "historical_ber_max": 0.03125,
+      "replay_exact": true,
+      "replay_cause": "本次复算的历史第一个密钥无误码，其他重复有误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.0,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          0
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.00026198929912716164,
+      "new_nrmse_max": 0.00027649754584289227,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D09/Zhang2011-numeric-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/Zhang2011-numeric-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v3/execution/D09/Zhang2011-numeric-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v3/execution/D09/Zhang2011-numeric-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v3/execution/D09/Zhang2011-numeric-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "fixed_column": 0,
+        "group_multiplier": 1,
+        "gamma": 1,
+        "epsilon": 1,
+        "min_decimal_tick_digits": 1,
+        "message_shape": [
+          8,
+          8
+        ],
+        "information_bits": 64,
+        "arnold_rounds": 5,
+        "selected_original_columns": [
+          0
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.06863839285714286,
+      "changed_fraction_max": 0.07645089285714286,
+      "full_input_shape": [
+        512,
+        7
+      ],
+      "selected_columns": [
+        0
+      ],
+      "side_bytes": 3,
+      "input_sha256": "9613b4e5f216ea9da9a886fe53ac86da2540341dbc636e3f59842b8df5c97ad8",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/Zhang2011-numeric-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D09",
+      "dataset_name": "Household Power",
+      "method": "Hu2009-numeric-adapted",
+      "historical_ber_mean": 0.16666666666666666,
+      "historical_ber_max": 0.21875,
+      "replay_exact": true,
+      "replay_cause": "约束处理前已误码，需区分实现、参数、容量和数值表示",
+      "replay_native_ber": 0.21875,
+      "replay_rounded_ber": 0.21875,
+      "replay_projected_ber": 0.21875,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "safe_columns",
+        "columns": [
+          0,
+          2,
+          3
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0006752149128769875,
+      "new_nrmse_max": 0.0007443987266819358,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D09/Hu2009-numeric-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/Hu2009-numeric-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v4/execution/D09/Hu2009-numeric-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D09/Hu2009-numeric-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D09/Hu2009-numeric-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "information_bits": 64,
+        "message_shape": [
+          8,
+          8
+        ],
+        "gamma": 1,
+        "epsilon": 1,
+        "sha256_encoding": "ordered length-prefix",
+        "numeric_encoding": "integer ticks",
+        "message_encoding": "reversible SHA256-key-stream XOR, following prose XOR branch; not literal irreversible H(key,W)",
+        "native_tie": "zero in encoded message space",
+        "selected_original_columns": [
+          0,
+          2,
+          3
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 4.0,
+      "changed_fraction_min": 0.06947544642857142,
+      "changed_fraction_max": 0.07449776785714286,
+      "full_input_shape": [
+        512,
+        7
+      ],
+      "selected_columns": [
+        0,
+        2,
+        3
+      ],
+      "side_bytes": 3,
+      "input_sha256": "9613b4e5f216ea9da9a886fe53ac86da2540341dbc636e3f59842b8df5c97ad8",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/Hu2009-numeric-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D09",
+      "dataset_name": "Household Power",
+      "method": "Zhou2007-BCH-core-adapted",
+      "historical_ber_mean": 0.21354166666666666,
+      "historical_ber_max": 0.234375,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.203125,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          0
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.000652305321259037,
+      "new_nrmse_max": 0.0007364853795464725,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D09/Zhou2007-BCH-core-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/Zhou2007-BCH-core-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v4/execution/D09/Zhou2007-BCH-core-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D09/Zhou2007-BCH-core-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D09/Zhou2007-BCH-core-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "information_bits": 64,
+        "message_shape": [
+          8,
+          8
+        ],
+        "gamma": 1,
+        "epsilon": 1,
+        "sha256_encoding": "ordered length-prefix",
+        "numeric_encoding": "integer ticks",
+        "coded_bits": 112,
+        "ecc": "binary BCH(7,4), systematic generator x^3+x+1",
+        "header": "54-byte8x8 BMP metadata plus32-byte derived owner token",
+        "native_postprocessing": "one synchronous isolated-pixel removal pass",
+        "selected_original_columns": [
+          0
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 4.0,
+      "changed_fraction_min": 0.06389508928571429,
+      "changed_fraction_max": 0.07533482142857142,
+      "full_input_shape": [
+        512,
+        7
+      ],
+      "selected_columns": [
+        0
+      ],
+      "side_bytes": 3,
+      "input_sha256": "9613b4e5f216ea9da9a886fe53ac86da2540341dbc636e3f59842b8df5c97ad8",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/Zhou2007-BCH-core-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D09",
+      "dataset_name": "Household Power",
+      "method": "Sardroudi2010-adapted",
+      "historical_ber_mean": 0.020833333333333332,
+      "historical_ber_max": 0.03125,
+      "replay_exact": true,
+      "replay_cause": "约束处理前已误码，需区分实现、参数、容量和数值表示",
+      "replay_native_ber": 0.03125,
+      "replay_rounded_ber": 0.03125,
+      "replay_projected_ber": 0.03125,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          0
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0005049973479421181,
+      "new_nrmse_max": 0.000543837226172895,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D09/Sardroudi2010-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/Sardroudi2010-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v4/execution/D09/Sardroudi2010-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D09/Sardroudi2010-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D09/Sardroudi2010-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "information_bits": 64,
+        "message_shape": [
+          8,
+          8
+        ],
+        "gamma": 1,
+        "epsilon": 1,
+        "sha256_encoding": "ordered length-prefix",
+        "numeric_encoding": "signed magnitude",
+        "msb": 1,
+        "compensation": "at most one unmarked low-bit flip; nearest value, ties retain unmodified candidate",
+        "native_postprocessing": "one8-neighbour pass; horizontal symmetry on missing ties; isolated-pixel filtering",
+        "selected_original_columns": [
+          0
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 4.0,
+      "changed_fraction_min": 0.06919642857142858,
+      "changed_fraction_max": 0.07282366071428571,
+      "full_input_shape": [
+        512,
+        7
+      ],
+      "selected_columns": [
+        0
+      ],
+      "side_bytes": 3,
+      "input_sha256": "9613b4e5f216ea9da9a886fe53ac86da2540341dbc636e3f59842b8df5c97ad8",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/Sardroudi2010-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D09",
+      "dataset_name": "Household Power",
+      "method": "Huang2009-cluster-adapted",
+      "historical_ber_mean": 0.3125,
+      "historical_ber_max": 0.40625,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.171875,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          0
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.00026358195391295425,
+      "new_nrmse_max": 0.0002764975458428926,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D09/Huang2009-cluster-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/Huang2009-cluster-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v4/execution/D09/Huang2009-cluster-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D09/Huang2009-cluster-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D09/Huang2009-cluster-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "information_bits": 64,
+        "message_shape": [
+          8,
+          8
+        ],
+        "gamma": 1,
+        "epsilon": 1,
+        "sha256_encoding": "ordered length-prefix",
+        "numeric_encoding": "signed magnitude decimal last-digit parity",
+        "clusters": 4,
+        "kmeans_max_iterations": 100,
+        "allocation": "largest-remainder64 proportional to received cluster counts",
+        "normalization": "training-frozen tick standard deviations",
+        "cluster_thresholds": [
+          0,
+          0
+        ],
+        "selected_original_columns": [
+          0
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.06947544642857142,
+      "changed_fraction_max": 0.07645089285714286,
+      "full_input_shape": [
+        512,
+        7
+      ],
+      "selected_columns": [
+        0
+      ],
+      "side_bytes": 200,
+      "input_sha256": "9613b4e5f216ea9da9a886fe53ac86da2540341dbc636e3f59842b8df5c97ad8",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D09/Huang2009-cluster-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D10",
+      "dataset_name": "Beijing Air",
+      "method": "Zhang2011-numeric-adapted",
+      "historical_ber_mean": 0.005208333333333333,
+      "historical_ber_max": 0.015625,
+      "replay_exact": true,
+      "replay_cause": "本次复算的历史第一个密钥无误码，其他重复有误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.0,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "low_strength",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0006734093210197969,
+      "new_nrmse_max": 0.0006962256197787464,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D10/Zhang2011-numeric-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D10/Zhang2011-numeric-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v3/execution/D10/Zhang2011-numeric-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v3/execution/D10/Zhang2011-numeric-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v3/execution/D10/Zhang2011-numeric-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "fixed_column": 0,
+        "group_multiplier": 1,
+        "gamma": 1,
+        "epsilon": 1,
+        "min_decimal_tick_digits": 1,
+        "message_shape": [
+          8,
+          8
+        ],
+        "information_bits": 64,
+        "arnold_rounds": 5
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        49.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.45348011363636365,
+      "changed_fraction_max": 0.48473011363636365,
+      "full_input_shape": [
+        512,
+        11
+      ],
+      "selected_columns": null,
+      "side_bytes": 3,
+      "input_sha256": "56eb49bad8b63e54ed0999f25731f6ef17f1ec2ea252b380b5386697e0d8a152",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D10/Zhang2011-numeric-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D10",
+      "dataset_name": "Beijing Air",
+      "method": "HGW",
+      "historical_ber_mean": 0.4895833333333333,
+      "historical_ber_max": 0.515625,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.484375,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          0
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 3.0599254650147224e-05,
+      "new_nrmse_max": 3.41912258622122e-05,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D10/HGW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D10/HGW/verification.json",
+      "source_records": [
+        "results/rp1_domain_expansion_v5/execution/D10/HGW/validation/r0/record.json",
+        "results/rp1_domain_expansion_v5/execution/D10/HGW/validation/r1/record.json",
+        "results/rp1_domain_expansion_v5/execution/D10/HGW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "profile": "A",
+        "range_ticks": [
+          -35184372088832,
+          35184372088832
+        ],
+        "support_scalars": 16384,
+        "information_bits": 64,
+        "selected_original_columns": [
+          0
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        49.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.0009363143851445334,
+      "changed_fraction_max": 0.0011690399259608047,
+      "full_input_shape": [
+        16797,
+        11
+      ],
+      "selected_columns": [
+        0
+      ],
+      "side_bytes": 8530,
+      "input_sha256": "d39a25b6d762957c11667f22c3aa4e9e619034f34e5dd01dda7307b60fdd4aed",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D10/HGW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D11",
+      "dataset_name": "Online Shoppers",
+      "method": "Huang2009-cluster-adapted",
+      "historical_ber_mean": 0.328125,
+      "historical_ber_max": 0.5,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.484375,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "safe_columns",
+        "columns": [
+          7
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.00023058274605394246,
+      "new_nrmse_max": 0.00024473625259314053,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D11/Huang2009-cluster-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D11/Huang2009-cluster-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v4/execution/D11/Huang2009-cluster-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D11/Huang2009-cluster-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D11/Huang2009-cluster-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "information_bits": 64,
+        "message_shape": [
+          8,
+          8
+        ],
+        "gamma": 1,
+        "epsilon": 1,
+        "sha256_encoding": "ordered length-prefix",
+        "numeric_encoding": "signed magnitude decimal last-digit parity",
+        "clusters": 4,
+        "kmeans_max_iterations": 100,
+        "allocation": "largest-remainder64 proportional to received cluster counts",
+        "normalization": "training-frozen tick standard deviations",
+        "cluster_thresholds": [
+          0,
+          0
+        ],
+        "selected_original_columns": [
+          7
+        ]
+      },
+      "original_budget_ticks": [
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        1.0,
+        50.0,
+        1.0,
+        50.0,
+        2.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.053168402777777776,
+      "changed_fraction_max": 0.059895833333333336,
+      "full_input_shape": [
+        512,
+        9
+      ],
+      "selected_columns": [
+        7
+      ],
+      "side_bytes": 197,
+      "input_sha256": "f7588c2bfe184e41111d83d13ceec2720d4a221e84164dc8db7107d7780105c6",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D11/Huang2009-cluster-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D11",
+      "dataset_name": "Online Shoppers",
+      "method": "Zhang2011-numeric-adapted",
+      "historical_ber_mean": 0.125,
+      "historical_ber_max": 0.171875,
+      "replay_exact": true,
+      "replay_cause": "约束处理前已误码，需区分实现、参数、容量和数值表示",
+      "replay_native_ber": 0.140625,
+      "replay_rounded_ber": 0.140625,
+      "replay_projected_ber": 0.140625,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "safe_columns",
+        "columns": [
+          7
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.00022582795196540302,
+      "new_nrmse_max": 0.00023753654689565257,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D11/Zhang2011-numeric-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D11/Zhang2011-numeric-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v3/execution/D11/Zhang2011-numeric-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v3/execution/D11/Zhang2011-numeric-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v3/execution/D11/Zhang2011-numeric-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "fixed_column": 0,
+        "group_multiplier": 1,
+        "gamma": 1,
+        "epsilon": 1,
+        "min_decimal_tick_digits": 1,
+        "message_shape": [
+          8,
+          8
+        ],
+        "information_bits": 64,
+        "arnold_rounds": 5,
+        "selected_original_columns": [
+          7
+        ]
+      },
+      "original_budget_ticks": [
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        1.0,
+        50.0,
+        1.0,
+        50.0,
+        2.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.05099826388888889,
+      "changed_fraction_max": 0.05642361111111111,
+      "full_input_shape": [
+        512,
+        9
+      ],
+      "selected_columns": [
+        7
+      ],
+      "side_bytes": 3,
+      "input_sha256": "f7588c2bfe184e41111d83d13ceec2720d4a221e84164dc8db7107d7780105c6",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D11/Zhang2011-numeric-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D11",
+      "dataset_name": "Online Shoppers",
+      "method": "Hu2009-numeric-adapted",
+      "historical_ber_mean": 0.052083333333333336,
+      "historical_ber_max": 0.109375,
+      "replay_exact": true,
+      "replay_cause": "约束处理前已误码，需区分实现、参数、容量和数值表示",
+      "replay_native_ber": 0.109375,
+      "replay_rounded_ber": 0.109375,
+      "replay_projected_ber": 0.109375,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "safe_columns",
+        "columns": [
+          7
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0005747130926722359,
+      "new_nrmse_max": 0.0006635670128597058,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D11/Hu2009-numeric-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D11/Hu2009-numeric-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v4/execution/D11/Hu2009-numeric-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D11/Hu2009-numeric-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D11/Hu2009-numeric-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "information_bits": 64,
+        "message_shape": [
+          8,
+          8
+        ],
+        "gamma": 1,
+        "epsilon": 1,
+        "sha256_encoding": "ordered length-prefix",
+        "numeric_encoding": "integer ticks",
+        "message_encoding": "reversible SHA256-key-stream XOR, following prose XOR branch; not literal irreversible H(key,W)",
+        "native_tie": "zero in encoded message space",
+        "selected_original_columns": [
+          7
+        ]
+      },
+      "original_budget_ticks": [
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        1.0,
+        50.0,
+        1.0,
+        50.0,
+        2.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 4.0,
+      "changed_fraction_min": 0.05099826388888889,
+      "changed_fraction_max": 0.06141493055555555,
+      "full_input_shape": [
+        512,
+        9
+      ],
+      "selected_columns": [
+        7
+      ],
+      "side_bytes": 3,
+      "input_sha256": "f7588c2bfe184e41111d83d13ceec2720d4a221e84164dc8db7107d7780105c6",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D11/Hu2009-numeric-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D11",
+      "dataset_name": "Online Shoppers",
+      "method": "Zhou2007-BCH-core-adapted",
+      "historical_ber_mean": 0.15104166666666666,
+      "historical_ber_max": 0.203125,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.203125,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "safe_columns",
+        "columns": [
+          7
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.000615906062462269,
+      "new_nrmse_max": 0.0006586431233140499,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D11/Zhou2007-BCH-core-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D11/Zhou2007-BCH-core-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v4/execution/D11/Zhou2007-BCH-core-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D11/Zhou2007-BCH-core-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D11/Zhou2007-BCH-core-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "information_bits": 64,
+        "message_shape": [
+          8,
+          8
+        ],
+        "gamma": 1,
+        "epsilon": 1,
+        "sha256_encoding": "ordered length-prefix",
+        "numeric_encoding": "integer ticks",
+        "coded_bits": 112,
+        "ecc": "binary BCH(7,4), systematic generator x^3+x+1",
+        "header": "54-byte8x8 BMP metadata plus32-byte derived owner token",
+        "native_postprocessing": "one synchronous isolated-pixel removal pass",
+        "selected_original_columns": [
+          7
+        ]
+      },
+      "original_budget_ticks": [
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        1.0,
+        50.0,
+        1.0,
+        50.0,
+        2.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 4.0,
+      "changed_fraction_min": 0.053168402777777776,
+      "changed_fraction_max": 0.05967881944444445,
+      "full_input_shape": [
+        512,
+        9
+      ],
+      "selected_columns": [
+        7
+      ],
+      "side_bytes": 3,
+      "input_sha256": "f7588c2bfe184e41111d83d13ceec2720d4a221e84164dc8db7107d7780105c6",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D11/Zhou2007-BCH-core-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D11",
+      "dataset_name": "Online Shoppers",
+      "method": "Sardroudi2010-adapted",
+      "historical_ber_mean": 0.057291666666666664,
+      "historical_ber_max": 0.0625,
+      "replay_exact": true,
+      "replay_cause": "约束处理前已误码，需区分实现、参数、容量和数值表示",
+      "replay_native_ber": 0.046875,
+      "replay_rounded_ber": 0.046875,
+      "replay_projected_ber": 0.046875,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "safe_columns",
+        "columns": [
+          7
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0004106334030088949,
+      "new_nrmse_max": 0.00044463429105027195,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D11/Sardroudi2010-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D11/Sardroudi2010-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v4/execution/D11/Sardroudi2010-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D11/Sardroudi2010-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D11/Sardroudi2010-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "information_bits": 64,
+        "message_shape": [
+          8,
+          8
+        ],
+        "gamma": 1,
+        "epsilon": 1,
+        "sha256_encoding": "ordered length-prefix",
+        "numeric_encoding": "signed magnitude",
+        "msb": 1,
+        "compensation": "at most one unmarked low-bit flip; nearest value, ties retain unmodified candidate",
+        "native_postprocessing": "one8-neighbour pass; horizontal symmetry on missing ties; isolated-pixel filtering",
+        "selected_original_columns": [
+          7
+        ]
+      },
+      "original_budget_ticks": [
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        1.0,
+        50.0,
+        1.0,
+        50.0,
+        2.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 4.0,
+      "changed_fraction_min": 0.050130208333333336,
+      "changed_fraction_max": 0.05360243055555555,
+      "full_input_shape": [
+        512,
+        9
+      ],
+      "selected_columns": [
+        7
+      ],
+      "side_bytes": 3,
+      "input_sha256": "f7588c2bfe184e41111d83d13ceec2720d4a221e84164dc8db7107d7780105c6",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D11/Sardroudi2010-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D11",
+      "dataset_name": "Online Shoppers",
+      "method": "WATERMILL",
+      "historical_ber_mean": 0.036458333333333336,
+      "historical_ber_max": 0.0625,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.015625,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "eligible_low",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.00012148399920874885,
+      "new_nrmse_max": 0.00013648958880062932,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D11/WATERMILL",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D11/WATERMILL/verification.json",
+      "source_records": [
+        "results/rp1_numerical_methods_v2/execution/D11/WATERMILL/validation/r0/record.json",
+        "results/rp1_numerical_methods_v2/execution/D11/WATERMILL/validation/r1/record.json",
+        "results/rp1_numerical_methods_v2/execution/D11/WATERMILL/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 10,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ]
+      },
+      "original_budget_ticks": [
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        1.0,
+        50.0,
+        1.0,
+        50.0,
+        2.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.014758362063751286,
+      "changed_fraction_max": 0.018629407850964737,
+      "full_input_shape": [
+        1837,
+        9
+      ],
+      "selected_columns": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "side_bytes": 11669,
+      "input_sha256": "c025cee27082f1f7294eae052d09d736d488b95bde992f7ba76e80f3f0a6c409",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D11/WATERMILL",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D11",
+      "dataset_name": "Online Shoppers",
+      "method": "NSHGW",
+      "historical_ber_mean": 0.22916666666666666,
+      "historical_ber_max": 0.296875,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.1875,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "eligible_low",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0003780559068111113,
+      "new_nrmse_max": 0.00042348352165196245,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D11/NSHGW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D11/NSHGW/verification.json",
+      "source_records": [
+        "results/rp1_numerical_methods_v2/execution/D11/NSHGW/validation/r0/record.json",
+        "results/rp1_numerical_methods_v2/execution/D11/NSHGW/validation/r1/record.json",
+        "results/rp1_numerical_methods_v2/execution/D11/NSHGW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 10,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ]
+      },
+      "original_budget_ticks": [
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        1.0,
+        50.0,
+        1.0,
+        50.0,
+        2.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.14292626867477168,
+      "changed_fraction_max": 0.1793382931107482,
+      "full_input_shape": [
+        1837,
+        9
+      ],
+      "selected_columns": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "side_bytes": 3725,
+      "input_sha256": "c025cee27082f1f7294eae052d09d736d488b95bde992f7ba76e80f3f0a6c409",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D11/NSHGW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D11",
+      "dataset_name": "Online Shoppers",
+      "method": "GAHSW",
+      "historical_ber_mean": 0.19791666666666666,
+      "historical_ber_max": 0.234375,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.140625,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "eligible_low",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.00044111283805609334,
+      "new_nrmse_max": 0.00044248190664297933,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D11/GAHSW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D11/GAHSW/verification.json",
+      "source_records": [
+        "results/rp1_numerical_methods_v2/execution/D11/GAHSW/validation/r0/record.json",
+        "results/rp1_numerical_methods_v2/execution/D11/GAHSW/validation/r1/record.json",
+        "results/rp1_numerical_methods_v2/execution/D11/GAHSW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 10,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ],
+        "residual_fraction": 0.1,
+        "amplitude_ticks": 5,
+        "width_ticks": 32.0
+      },
+      "original_budget_ticks": [
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        0.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        1.0,
+        50.0,
+        1.0,
+        50.0,
+        2.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.19458053589790117,
+      "changed_fraction_max": 0.19579023770640538,
+      "full_input_shape": [
+        1837,
+        9
+      ],
+      "selected_columns": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "side_bytes": 149393,
+      "input_sha256": "c025cee27082f1f7294eae052d09d736d488b95bde992f7ba76e80f3f0a6c409",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D11/GAHSW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D12",
+      "dataset_name": "Shuttle",
+      "method": "QIM",
+      "historical_ber_mean": 0.2864583333333333,
+      "historical_ber_max": 0.34375,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.234375,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "safe_columns",
+        "columns": [
+          4
+        ],
+        "budget_ticks": 1
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0016794882049890381,
+      "new_nrmse_max": 0.001715895135637593,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D12/QIM",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D12/QIM/verification.json",
+      "source_records": [
+        "results/rp1_numerical_methods_v2/execution/D12/QIM/validation/r0/record.json",
+        "results/rp1_numerical_methods_v2/execution/D12/QIM/validation/r1/record.json",
+        "results/rp1_numerical_methods_v2/execution/D12/QIM/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "strength": 1.0,
+        "selected_original_columns": [
+          4
+        ]
+      },
+      "original_budget_ticks": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        3.0,
+        1.0,
+        2.0,
+        1.0,
+        7.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.061279296875,
+      "changed_fraction_max": 0.06396484375,
+      "full_input_shape": [
+        2048,
+        8
+      ],
+      "selected_columns": [
+        4
+      ],
+      "side_bytes": 3,
+      "input_sha256": "4709c97322248c02453dcba17c4e08e09818e2343d867b2599c3f656c152cb6d",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D12/QIM",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D12",
+      "dataset_name": "Shuttle",
+      "method": "WATERMILL",
+      "historical_ber_mean": 0.3958333333333333,
+      "historical_ber_max": 0.46875,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.46875,
+      "status": "zero_ber_wider_budget",
+      "status_zh": "扩大预算后BER=0",
+      "selected_configuration": "native_default",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.00836083691754906,
+      "new_nrmse_max": 0.00957780648750714,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D12/WATERMILL",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D12/WATERMILL/verification.json",
+      "source_records": [
+        "results/rp1_numerical_methods_v2/execution/D12/WATERMILL/validation/r0/record.json",
+        "results/rp1_numerical_methods_v2/execution/D12/WATERMILL/validation/r1/record.json",
+        "results/rp1_numerical_methods_v2/execution/D12/WATERMILL/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 10,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ]
+      },
+      "original_budget_ticks": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        3.0,
+        1.0,
+        2.0,
+        1.0,
+        7.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.01904296875,
+      "changed_fraction_max": 0.0225830078125,
+      "full_input_shape": [
+        2048,
+        8
+      ],
+      "selected_columns": null,
+      "side_bytes": 15595,
+      "input_sha256": "4709c97322248c02453dcba17c4e08e09818e2343d867b2599c3f656c152cb6d",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D12/WATERMILL",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D12",
+      "dataset_name": "Shuttle",
+      "method": "NSHGW",
+      "historical_ber_mean": 0.5208333333333334,
+      "historical_ber_max": 0.53125,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.53125,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "eligible_low",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0007915211668774488,
+      "new_nrmse_max": 0.0009511259646765007,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D12/NSHGW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D12/NSHGW/verification.json",
+      "source_records": [
+        "results/rp1_numerical_methods_v2/execution/D12/NSHGW/validation/r0/record.json",
+        "results/rp1_numerical_methods_v2/execution/D12/NSHGW/validation/r1/record.json",
+        "results/rp1_numerical_methods_v2/execution/D12/NSHGW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 1,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ]
+      },
+      "original_budget_ticks": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        3.0,
+        1.0,
+        2.0,
+        1.0,
+        7.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.01361083984375,
+      "changed_fraction_max": 0.0196533203125,
+      "full_input_shape": [
+        2048,
+        8
+      ],
+      "selected_columns": [
+        4
+      ],
+      "side_bytes": 3641,
+      "input_sha256": "4709c97322248c02453dcba17c4e08e09818e2343d867b2599c3f656c152cb6d",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D12/NSHGW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D12",
+      "dataset_name": "Shuttle",
+      "method": "GAHSW",
+      "historical_ber_mean": 0.5208333333333334,
+      "historical_ber_max": 0.53125,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.53125,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "eligible_low",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.001209842853297318,
+      "new_nrmse_max": 0.001256545616722396,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D12/GAHSW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D12/GAHSW/verification.json",
+      "source_records": [
+        "results/rp1_numerical_methods_v2/execution/D12/GAHSW/validation/r0/record.json",
+        "results/rp1_numerical_methods_v2/execution/D12/GAHSW/validation/r1/record.json",
+        "results/rp1_numerical_methods_v2/execution/D12/GAHSW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 1,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ],
+        "residual_fraction": 0.1,
+        "amplitude_ticks": 1,
+        "width_ticks": 32.0
+      },
+      "original_budget_ticks": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        3.0,
+        1.0,
+        2.0,
+        1.0,
+        7.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.03179931640625,
+      "changed_fraction_max": 0.0343017578125,
+      "full_input_shape": [
+        2048,
+        8
+      ],
+      "selected_columns": [
+        4
+      ],
+      "side_bytes": 27891,
+      "input_sha256": "4709c97322248c02453dcba17c4e08e09818e2343d867b2599c3f656c152cb6d",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D12/GAHSW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D12",
+      "dataset_name": "Shuttle",
+      "method": "SCPW",
+      "historical_ber_mean": 0.5208333333333334,
+      "historical_ber_max": 0.53125,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": null,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.53125,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "safe_columns",
+        "columns": [
+          4
+        ],
+        "budget_ticks": 1
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0011330999014570336,
+      "new_nrmse_max": 0.0011946534947440668,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D12/SCPW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D12/SCPW/verification.json",
+      "source_records": [
+        "results/rp1_numerical_methods_v2/execution/D12/SCPW/validation/r0/record.json",
+        "results/rp1_numerical_methods_v2/execution/D12/SCPW/validation/r1/record.json",
+        "results/rp1_numerical_methods_v2/execution/D12/SCPW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 1,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ],
+        "residual_fraction": 0.001,
+        "amplitude_ticks": 1,
+        "width_ticks": 32.0,
+        "selected_original_columns": [
+          4
+        ]
+      },
+      "original_budget_ticks": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        3.0,
+        1.0,
+        2.0,
+        1.0,
+        7.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.02789306640625,
+      "changed_fraction_max": 0.031005859375,
+      "full_input_shape": [
+        2048,
+        8
+      ],
+      "selected_columns": [
+        4
+      ],
+      "side_bytes": 297,
+      "input_sha256": "4709c97322248c02453dcba17c4e08e09818e2343d867b2599c3f656c152cb6d",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D12/SCPW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D12",
+      "dataset_name": "Shuttle",
+      "method": "HGW",
+      "historical_ber_mean": 0.5885416666666666,
+      "historical_ber_max": 0.671875,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.671875,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "safe_columns",
+        "columns": [
+          4
+        ],
+        "budget_ticks": 1
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0009672354791536893,
+      "new_nrmse_max": 0.001170900557399734,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D12/HGW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D12/HGW/verification.json",
+      "source_records": [
+        "results/rp1_domain_expansion_v5/execution/D12/HGW/validation/r0/record.json",
+        "results/rp1_domain_expansion_v5/execution/D12/HGW/validation/r1/record.json",
+        "results/rp1_domain_expansion_v5/execution/D12/HGW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "profile": "A",
+        "range_ticks": [
+          -35184372088832,
+          35184372088832
+        ],
+        "support_scalars": 2048,
+        "information_bits": 64,
+        "selected_original_columns": [
+          4
+        ]
+      },
+      "original_budget_ticks": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        3.0,
+        1.0,
+        2.0,
+        1.0,
+        7.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.02032470703125,
+      "changed_fraction_max": 0.02978515625,
+      "full_input_shape": [
+        2048,
+        8
+      ],
+      "selected_columns": [
+        4
+      ],
+      "side_bytes": 8505,
+      "input_sha256": "4709c97322248c02453dcba17c4e08e09818e2343d867b2599c3f656c152cb6d",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D12/HGW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D12",
+      "dataset_name": "Shuttle",
+      "method": "ATBaM-adapted",
+      "historical_ber_mean": 0.11979166666666667,
+      "historical_ber_max": 0.15625,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.140625,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "low_strength",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0016041975124910272,
+      "new_nrmse_max": 0.0017451177780992671,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D12/ATBaM-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D12/ATBaM-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v3/execution/D12/ATBaM-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v3/execution/D12/ATBaM-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v3/execution/D12/ATBaM-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "fixed_column": 4,
+        "group_multiplier": 2,
+        "gamma": 1,
+        "epsilon": 1,
+        "min_decimal_tick_digits": 4,
+        "message_shape": [
+          8,
+          8
+        ],
+        "information_bits": 64,
+        "arnold_rounds": 5
+      },
+      "original_budget_ticks": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        3.0,
+        1.0,
+        2.0,
+        1.0,
+        7.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.055908203125,
+      "changed_fraction_max": 0.066162109375,
+      "full_input_shape": [
+        512,
+        8
+      ],
+      "selected_columns": null,
+      "side_bytes": 3,
+      "input_sha256": "fc830926fc1dd84b2cfc180ffa6b35eefd78749497e84d843780947b318a22d5",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D12/ATBaM-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D12",
+      "dataset_name": "Shuttle",
+      "method": "Zhou2007-BCH-core-adapted",
+      "historical_ber_mean": 0.640625,
+      "historical_ber_max": 0.6875,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.6875,
+      "status": "zero_ber_wider_budget",
+      "status_zh": "扩大预算后BER=0",
+      "selected_configuration": {
+        "label": "safe_columns",
+        "columns": [
+          4
+        ],
+        "budget_ticks": 1
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.004120712637562709,
+      "new_nrmse_max": 0.004689596859250199,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D12/Zhou2007-BCH-core-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D12/Zhou2007-BCH-core-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v4/execution/D12/Zhou2007-BCH-core-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D12/Zhou2007-BCH-core-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D12/Zhou2007-BCH-core-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "information_bits": 64,
+        "message_shape": [
+          8,
+          8
+        ],
+        "gamma": 1,
+        "epsilon": 1,
+        "sha256_encoding": "ordered length-prefix",
+        "numeric_encoding": "integer ticks",
+        "coded_bits": 112,
+        "ecc": "binary BCH(7,4), systematic generator x^3+x+1",
+        "header": "54-byte8x8 BMP metadata plus32-byte derived owner token",
+        "native_postprocessing": "one synchronous isolated-pixel removal pass",
+        "selected_original_columns": [
+          4
+        ]
+      },
+      "original_budget_ticks": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        3.0,
+        1.0,
+        2.0,
+        1.0,
+        7.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_tick_change": 4.0,
+      "changed_fraction_min": 0.0576171875,
+      "changed_fraction_max": 0.064697265625,
+      "full_input_shape": [
+        512,
+        8
+      ],
+      "selected_columns": [
+        4
+      ],
+      "side_bytes": 3,
+      "input_sha256": "fc830926fc1dd84b2cfc180ffa6b35eefd78749497e84d843780947b318a22d5",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D12/Zhou2007-BCH-core-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D13",
+      "dataset_name": "Concrete",
+      "method": "WATERMILL",
+      "historical_ber_mean": 0.005208333333333333,
+      "historical_ber_max": 0.015625,
+      "replay_exact": true,
+      "replay_cause": "本次复算的历史第一个密钥无误码，其他重复有误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.0,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "eligible_low",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0004448064306372193,
+      "new_nrmse_max": 0.0004844198351503994,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D13/WATERMILL",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D13/WATERMILL/verification.json",
+      "source_records": [
+        "results/rp1_numerical_methods_v2/execution/D13/WATERMILL/validation/r0/record.json",
+        "results/rp1_numerical_methods_v2/execution/D13/WATERMILL/validation/r1/record.json",
+        "results/rp1_numerical_methods_v2/execution/D13/WATERMILL/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 10,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        3.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.19785276073619631,
+      "changed_fraction_max": 0.23466257668711657,
+      "full_input_shape": [
+        163,
+        8
+      ],
+      "selected_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "side_bytes": 10524,
+      "input_sha256": "6fd63170f11f5ea1577e6fd163c1968b02abea962cc284cbdf9be46db8cffffd",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D13/WATERMILL",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D13",
+      "dataset_name": "Concrete",
+      "method": "NSHGW",
+      "historical_ber_mean": 0.08854166666666667,
+      "historical_ber_max": 0.09375,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.09375,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "eligible_low",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0002461357797758906,
+      "new_nrmse_max": 0.00031084685436910746,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D13/NSHGW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D13/NSHGW/verification.json",
+      "source_records": [
+        "results/rp1_numerical_methods_v2/execution/D13/NSHGW/validation/r0/record.json",
+        "results/rp1_numerical_methods_v2/execution/D13/NSHGW/validation/r1/record.json",
+        "results/rp1_numerical_methods_v2/execution/D13/NSHGW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 10,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        3.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.06058282208588957,
+      "changed_fraction_max": 0.09662576687116564,
+      "full_input_shape": [
+        163,
+        8
+      ],
+      "selected_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "side_bytes": 3654,
+      "input_sha256": "6fd63170f11f5ea1577e6fd163c1968b02abea962cc284cbdf9be46db8cffffd",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D13/NSHGW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D13",
+      "dataset_name": "Concrete",
+      "method": "HGW",
+      "historical_ber_mean": 0.4114583333333333,
+      "historical_ber_max": 0.4375,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.40625,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "safe_columns",
+        "columns": [
+          0,
+          3,
+          5,
+          6
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0001729392247586766,
+      "new_nrmse_max": 0.00019581511249700507,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D13/HGW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D13/HGW/verification.json",
+      "source_records": [
+        "results/rp1_domain_expansion_v5/execution/D13/HGW/validation/r0/record.json",
+        "results/rp1_domain_expansion_v5/execution/D13/HGW/validation/r1/record.json",
+        "results/rp1_domain_expansion_v5/execution/D13/HGW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "profile": "A",
+        "range_ticks": [
+          -35184372088832,
+          35184372088832
+        ],
+        "support_scalars": 652,
+        "information_bits": 64,
+        "selected_original_columns": [
+          0,
+          3,
+          5,
+          6
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        0.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        3.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.0299079754601227,
+      "changed_fraction_max": 0.03834355828220859,
+      "full_input_shape": [
+        163,
+        8
+      ],
+      "selected_columns": [
+        0,
+        3,
+        5,
+        6
+      ],
+      "side_bytes": 8429,
+      "input_sha256": "6fd63170f11f5ea1577e6fd163c1968b02abea962cc284cbdf9be46db8cffffd",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D13/HGW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D14",
+      "dataset_name": "HAR",
+      "method": "Ontology-guided",
+      "historical_ber_mean": 0.052083333333333336,
+      "historical_ber_max": 0.078125,
+      "replay_exact": true,
+      "replay_cause": "约束处理前已误码，需区分实现、参数、容量和数值表示",
+      "replay_native_ber": 0.0625,
+      "replay_rounded_ber": 0.0625,
+      "replay_projected_ber": 0.0625,
+      "status": "zero_ber_wider_budget",
+      "status_zh": "扩大预算后BER=0",
+      "selected_configuration": {
+        "label": "wider_algorithm_budget",
+        "columns": [
+          0
+        ],
+        "budget_ticks": 50
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.01811906161372652,
+      "new_nrmse_max": 0.018953433902844805,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D14/Ontology-guided",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D14/Ontology-guided/verification.json",
+      "source_records": [
+        "results/rp1_scientific_expansion_v3/execution/D14/Ontology-guided/validation/r0/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D14/Ontology-guided/validation/r1/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D14/Ontology-guided/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 50,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ],
+        "window_length": 8,
+        "information_bits": 64,
+        "coefficient_frame": 4,
+        "ratio": 1.001,
+        "reference_base": 1.0,
+        "max_cells": 2147483648,
+        "selected_original_columns": [
+          0
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 50.0,
+      "changed_fraction_min": 0.16661453031331297,
+      "changed_fraction_max": 0.16662027414885194,
+      "full_input_shape": [
+        377216,
+        6
+      ],
+      "selected_columns": [
+        0
+      ],
+      "side_bytes": 123,
+      "input_sha256": "52b3fab809de6553994a04276eb56eb93dcacea7abf4a956813533a07576c196",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D14/Ontology-guided",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D16",
+      "dataset_name": "Appliances",
+      "method": "Zhang2011-numeric-adapted",
+      "historical_ber_mean": 0.041666666666666664,
+      "historical_ber_max": 0.0625,
+      "replay_exact": true,
+      "replay_cause": "约束处理前已误码，需区分实现、参数、容量和数值表示",
+      "replay_native_ber": 0.046875,
+      "replay_rounded_ber": 0.046875,
+      "replay_projected_ber": 0.046875,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          2
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0001373141226139213,
+      "new_nrmse_max": 0.00014215249463438165,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D16/Zhang2011-numeric-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D16/Zhang2011-numeric-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v3/execution/D16/Zhang2011-numeric-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v3/execution/D16/Zhang2011-numeric-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v3/execution/D16/Zhang2011-numeric-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "fixed_column": 0,
+        "group_multiplier": 1,
+        "gamma": 1,
+        "epsilon": 1,
+        "min_decimal_tick_digits": 1,
+        "message_shape": [
+          8,
+          8
+        ],
+        "information_bits": 64,
+        "arnold_rounds": 5,
+        "selected_original_columns": [
+          2
+        ]
+      },
+      "original_budget_ticks": [
+        1.0,
+        0.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        5.0,
+        1.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        49.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.018855168269230768,
+      "changed_fraction_max": 0.020207331730769232,
+      "full_input_shape": [
+        512,
+        26
+      ],
+      "selected_columns": [
+        2
+      ],
+      "side_bytes": 3,
+      "input_sha256": "cf79bda8a5bed6c361c880fc67245742c8a116d30ec72ee6bcba94e45da259a3",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D16/Zhang2011-numeric-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D16",
+      "dataset_name": "Appliances",
+      "method": "ATBaM-adapted",
+      "historical_ber_mean": 0.10416666666666667,
+      "historical_ber_max": 0.203125,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.203125,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "low_strength",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0012416098624053096,
+      "new_nrmse_max": 0.0014736479379222438,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D16/ATBaM-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D16/ATBaM-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v3/execution/D16/ATBaM-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v3/execution/D16/ATBaM-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v3/execution/D16/ATBaM-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "fixed_column": 0,
+        "group_multiplier": 2,
+        "gamma": 1,
+        "epsilon": 1,
+        "min_decimal_tick_digits": 4,
+        "message_shape": [
+          8,
+          8
+        ],
+        "information_bits": 64,
+        "arnold_rounds": 5
+      },
+      "original_budget_ticks": [
+        1.0,
+        0.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        5.0,
+        1.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        49.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.017277644230769232,
+      "changed_fraction_max": 0.024338942307692308,
+      "full_input_shape": [
+        512,
+        26
+      ],
+      "selected_columns": null,
+      "side_bytes": 3,
+      "input_sha256": "cf79bda8a5bed6c361c880fc67245742c8a116d30ec72ee6bcba94e45da259a3",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D16/ATBaM-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D17",
+      "dataset_name": "Superconductivity",
+      "method": "HGW",
+      "historical_ber_mean": 0.13541666666666666,
+      "historical_ber_max": 0.203125,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.09375,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          0
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 2.0963137289061473e-05,
+      "new_nrmse_max": 2.3567348639063704e-05,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D17/HGW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D17/HGW/verification.json",
+      "source_records": [
+        "results/rp1_domain_expansion_v5/execution/D17/HGW/validation/r0/record.json",
+        "results/rp1_domain_expansion_v5/execution/D17/HGW/validation/r1/record.json",
+        "results/rp1_domain_expansion_v5/execution/D17/HGW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "profile": "A",
+        "range_ticks": [
+          -35184372088832,
+          35184372088832
+        ],
+        "support_scalars": 2048,
+        "information_bits": 64,
+        "selected_original_columns": [
+          0
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        49.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.000439453125,
+      "changed_fraction_max": 0.000555419921875,
+      "full_input_shape": [
+        2048,
+        80
+      ],
+      "selected_columns": [
+        0
+      ],
+      "side_bytes": 8421,
+      "input_sha256": "8cbdc55b285893d14e44388b9884efb12c78773861b44f8eaf99ac03d357bba1",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D17/HGW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D17",
+      "dataset_name": "Superconductivity",
+      "method": "Zhang2011-numeric-adapted",
+      "historical_ber_mean": 0.015625,
+      "historical_ber_max": 0.046875,
+      "replay_exact": true,
+      "replay_cause": "约束处理前已误码，需区分实现、参数、容量和数值表示",
+      "replay_native_ber": 0.046875,
+      "replay_rounded_ber": 0.046875,
+      "replay_projected_ber": 0.046875,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          0
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 7.525996611745491e-05,
+      "new_nrmse_max": 8.178907705189385e-05,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D17/Zhang2011-numeric-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D17/Zhang2011-numeric-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v2/execution/D17/Zhang2011-numeric-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v2/execution/D17/Zhang2011-numeric-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v2/execution/D17/Zhang2011-numeric-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "fixed_column": 0,
+        "group_multiplier": 1,
+        "gamma": 1,
+        "epsilon": 1,
+        "min_decimal_tick_digits": 1,
+        "message_shape": [
+          8,
+          8
+        ],
+        "information_bits": 64,
+        "arnold_rounds": 5,
+        "selected_original_columns": [
+          0
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        49.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.0056640625,
+      "changed_fraction_max": 0.006689453125,
+      "full_input_shape": [
+        512,
+        80
+      ],
+      "selected_columns": [
+        0
+      ],
+      "side_bytes": 3,
+      "input_sha256": "7ac7966c71b1819413b24b187d8f81470ee1c96a8ef18eaee188cda9480fd61f",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D17/Zhang2011-numeric-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D19",
+      "dataset_name": "CAMELS-US",
+      "method": "NSHGW",
+      "historical_ber_mean": 0.4010416666666667,
+      "historical_ber_max": 0.453125,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.453125,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          1
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 2.168769452891424e-05,
+      "new_nrmse_max": 2.5004588418869568e-05,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D19/NSHGW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D19/NSHGW/verification.json",
+      "source_records": [
+        "results/rp1_scientific_expansion_v3/execution/D19/NSHGW/validation/r0/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D19/NSHGW/validation/r1/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D19/NSHGW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 10,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ],
+        "selected_original_columns": [
+          1
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.000470356093979442,
+      "changed_fraction_max": 0.0006252294419970631,
+      "full_input_shape": [
+        29056,
+        6
+      ],
+      "selected_columns": [
+        1
+      ],
+      "side_bytes": 3561,
+      "input_sha256": "9e93cbefa345f4b4881ebb4cd030102731c829999c79bed39a52461eaa95a233",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D19/NSHGW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D19",
+      "dataset_name": "CAMELS-US",
+      "method": "HGW",
+      "historical_ber_mean": 0.5104166666666666,
+      "historical_ber_max": 0.59375,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.421875,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "safe_columns",
+        "columns": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 1.945711425556688e-05,
+      "new_nrmse_max": 2.430664811193864e-05,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D19/HGW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D19/HGW/verification.json",
+      "source_records": [
+        "results/rp1_domain_expansion_v5/execution/D19/HGW/validation/r0/record.json",
+        "results/rp1_domain_expansion_v5/execution/D19/HGW/validation/r1/record.json",
+        "results/rp1_domain_expansion_v5/execution/D19/HGW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "profile": "A",
+        "range_ticks": [
+          -35184372088832,
+          35184372088832
+        ],
+        "support_scalars": 16384,
+        "information_bits": 64,
+        "selected_original_columns": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.00037857929515418504,
+      "changed_fraction_max": 0.0005908131424375918,
+      "full_input_shape": [
+        29056,
+        6
+      ],
+      "selected_columns": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "side_bytes": 8358,
+      "input_sha256": "9e93cbefa345f4b4881ebb4cd030102731c829999c79bed39a52461eaa95a233",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D19/HGW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D20",
+      "dataset_name": "PTB-XL",
+      "method": "DCT2010-relational-adapted",
+      "historical_ber_mean": 0.020833333333333332,
+      "historical_ber_max": 0.03125,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.015625,
+      "status": "zero_ber_wider_budget",
+      "status_zh": "扩大预算后BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          7
+        ],
+        "budget_ticks": 3
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0012084339100088398,
+      "new_nrmse_max": 0.001246837365846192,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D20/DCT2010-relational-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D20/DCT2010-relational-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v4/execution/D20/DCT2010-relational-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D20/DCT2010-relational-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D20/DCT2010-relational-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "information_bits": 64,
+        "message_shape": [
+          8,
+          8
+        ],
+        "gamma": 1,
+        "epsilon": 1,
+        "sha256_encoding": "ordered length-prefix",
+        "numeric_encoding": "integer ticks",
+        "average_group_size": 4,
+        "transform_shape": [
+          8,
+          8
+        ],
+        "low_bits": 3,
+        "medium_coefficients": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "coefficient_policy": "retain magnitude; bit0 positive and bit1 negative; exact zero remains zero",
+        "normalization": "unsigned3-bit residue /7; inverse round and clip0..7",
+        "selected_original_columns": [
+          7
+        ]
+      },
+      "original_budget_ticks": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "wider_budget_ticks": [
+        8.0,
+        7.0,
+        8.0,
+        6.0,
+        6.0,
+        6.0,
+        11.0,
+        16.0,
+        16.0,
+        14.0,
+        13.0,
+        14.0
+      ],
+      "max_tick_change": 7.0,
+      "changed_fraction_min": 0.051921875,
+      "changed_fraction_max": 0.05328125,
+      "full_input_shape": [
+        32000,
+        12
+      ],
+      "selected_columns": [
+        7
+      ],
+      "side_bytes": 49,
+      "input_sha256": "009ba9e8092467595a742e81db0be4d8cc305f6eba3bf202bb01b02a461ecd77",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D20/DCT2010-relational-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D20",
+      "dataset_name": "PTB-XL",
+      "method": "Ontology-guided",
+      "historical_ber_mean": 0.14583333333333334,
+      "historical_ber_max": 0.203125,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.109375,
+      "status": "zero_ber_wider_budget",
+      "status_zh": "扩大预算后BER=0",
+      "selected_configuration": {
+        "label": "wider_algorithm_budget",
+        "columns": [
+          7
+        ],
+        "budget_ticks": 16
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.01222242031337095,
+      "new_nrmse_max": 0.012676411559440019,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D20/Ontology-guided",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D20/Ontology-guided/verification.json",
+      "source_records": [
+        "results/rp1_scientific_expansion_v3/execution/D20/Ontology-guided/validation/r0/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D20/Ontology-guided/validation/r1/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D20/Ontology-guided/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 16,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ],
+        "window_length": 8,
+        "information_bits": 64,
+        "coefficient_frame": 4,
+        "ratio": 1.001,
+        "reference_base": 1.0,
+        "max_cells": 2147483648,
+        "selected_original_columns": [
+          7
+        ]
+      },
+      "original_budget_ticks": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "wider_budget_ticks": [
+        8.0,
+        7.0,
+        8.0,
+        6.0,
+        6.0,
+        6.0,
+        11.0,
+        16.0,
+        16.0,
+        14.0,
+        13.0,
+        14.0
+      ],
+      "max_tick_change": 16.0,
+      "changed_fraction_min": 0.08267610677083333,
+      "changed_fraction_max": 0.0827021484375,
+      "full_input_shape": [
+        256000,
+        12
+      ],
+      "selected_columns": [
+        7
+      ],
+      "side_bytes": 118,
+      "input_sha256": "6f6a17dc4d6f3154a8cf207c21918e1666960ebe2a947ddf74683bbf28195c03",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D20/Ontology-guided",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D22",
+      "dataset_name": "Gas Sensor Drift",
+      "method": "SCPW",
+      "historical_ber_mean": 0.005208333333333333,
+      "historical_ber_max": 0.015625,
+      "replay_exact": true,
+      "replay_cause": "本次复算的历史第一个密钥无误码，其他重复有误码",
+      "replay_native_ber": null,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.0,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "safe_columns",
+        "columns": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0005781249999999996,
+      "new_nrmse_max": 0.000589675576191054,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D22/SCPW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D22/SCPW/verification.json",
+      "source_records": [
+        "results/rp1_domain_expansion_v5/execution/D22/SCPW/validation/r0/record.json",
+        "results/rp1_domain_expansion_v5/execution/D22/SCPW/validation/r1/record.json",
+        "results/rp1_domain_expansion_v5/execution/D22/SCPW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 10,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ],
+        "residual_fraction": 0.001,
+        "amplitude_ticks": 5,
+        "width_ticks": 32.0,
+        "selected_original_columns": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        49.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        49.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        49.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 9.0,
+      "changed_fraction_min": 0.22998046875,
+      "changed_fraction_max": 0.233917236328125,
+      "full_input_shape": [
+        256,
+        128
+      ],
+      "selected_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "side_bytes": 296,
+      "input_sha256": "3cc54e0949a11346fc49ddd2a413eee06aee486dd477bcce6b6caf7fa441e36c",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D22/SCPW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D23",
+      "dataset_name": "HIGGS",
+      "method": "SCPW",
+      "historical_ber_mean": 0.07291666666666667,
+      "historical_ber_max": 0.125,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": null,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.046875,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          0
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.00012599008060994518,
+      "new_nrmse_max": 0.0001339748702205244,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D23/SCPW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D23/SCPW/verification.json",
+      "source_records": [
+        "results/rp1_domain_expansion_v5/execution/D23/SCPW/validation/r0/record.json",
+        "results/rp1_domain_expansion_v5/execution/D23/SCPW/validation/r1/record.json",
+        "results/rp1_domain_expansion_v5/execution/D23/SCPW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 10,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ],
+        "residual_fraction": 0.001,
+        "amplitude_ticks": 5,
+        "width_ticks": 32.0,
+        "selected_original_columns": [
+          0
+        ]
+      },
+      "original_budget_ticks": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        49.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "max_tick_change": 3.0,
+      "changed_fraction_min": 0.013217741689306756,
+      "changed_fraction_max": 0.013858786898256967,
+      "full_input_shape": [
+        1927,
+        17
+      ],
+      "selected_columns": [
+        0
+      ],
+      "side_bytes": 297,
+      "input_sha256": "228e5059bd33e9d5246deecf2c72b89947f6de71074d6f296032fb11f2183812",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D23/SCPW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D24",
+      "dataset_name": "Forest CoverType",
+      "method": "Zhang2011-numeric-adapted",
+      "historical_ber_mean": 0.005208333333333333,
+      "historical_ber_max": 0.015625,
+      "replay_exact": true,
+      "replay_cause": "约束处理前已误码，需区分实现、参数、容量和数值表示",
+      "replay_native_ber": 0.015625,
+      "replay_rounded_ber": 0.015625,
+      "replay_projected_ber": 0.015625,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          5
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.00013784306198991414,
+      "new_nrmse_max": 0.00014630742588892515,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D24/Zhang2011-numeric-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/Zhang2011-numeric-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v2/execution/D24/Zhang2011-numeric-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v2/execution/D24/Zhang2011-numeric-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v2/execution/D24/Zhang2011-numeric-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "fixed_column": 0,
+        "group_multiplier": 1,
+        "gamma": 1,
+        "epsilon": 1,
+        "min_decimal_tick_digits": 1,
+        "message_shape": [
+          8,
+          8
+        ],
+        "information_bits": 64,
+        "arnold_rounds": 5,
+        "selected_original_columns": [
+          5
+        ]
+      },
+      "original_budget_ticks": [
+        2.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        14.0,
+        5.0,
+        1.0,
+        10.0,
+        2.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.0462890625,
+      "changed_fraction_max": 0.0521484375,
+      "full_input_shape": [
+        512,
+        10
+      ],
+      "selected_columns": [
+        5
+      ],
+      "side_bytes": 3,
+      "input_sha256": "a16112152a2adaae71e6f4755dbc6cae967b35e14d55b08ed5a66142899945b4",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/Zhang2011-numeric-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D24",
+      "dataset_name": "Forest CoverType",
+      "method": "Hu2009-numeric-adapted",
+      "historical_ber_mean": 0.20833333333333334,
+      "historical_ber_max": 0.296875,
+      "replay_exact": true,
+      "replay_cause": "约束处理前已误码，需区分实现、参数、容量和数值表示",
+      "replay_native_ber": 0.171875,
+      "replay_rounded_ber": 0.171875,
+      "replay_projected_ber": 0.171875,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          5
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.000353536124132071,
+      "new_nrmse_max": 0.0004037192224106226,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D24/Hu2009-numeric-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/Hu2009-numeric-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v4/execution/D24/Hu2009-numeric-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D24/Hu2009-numeric-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D24/Hu2009-numeric-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "information_bits": 64,
+        "message_shape": [
+          8,
+          8
+        ],
+        "gamma": 1,
+        "epsilon": 1,
+        "sha256_encoding": "ordered length-prefix",
+        "numeric_encoding": "integer ticks",
+        "message_encoding": "reversible SHA256-key-stream XOR, following prose XOR branch; not literal irreversible H(key,W)",
+        "native_tie": "zero in encoded message space",
+        "selected_original_columns": [
+          5
+        ]
+      },
+      "original_budget_ticks": [
+        2.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        14.0,
+        5.0,
+        1.0,
+        10.0,
+        2.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0,
+        50.0
+      ],
+      "max_tick_change": 4.0,
+      "changed_fraction_min": 0.0466796875,
+      "changed_fraction_max": 0.0509765625,
+      "full_input_shape": [
+        512,
+        10
+      ],
+      "selected_columns": [
+        5
+      ],
+      "side_bytes": 3,
+      "input_sha256": "a16112152a2adaae71e6f4755dbc6cae967b35e14d55b08ed5a66142899945b4",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/Hu2009-numeric-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D24",
+      "dataset_name": "Forest CoverType",
+      "method": "Zhou2007-BCH-core-adapted",
+      "historical_ber_mean": 0.4114583333333333,
+      "historical_ber_max": 0.484375,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.40625,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          5
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.00035658439237390405,
+      "new_nrmse_max": 0.00040933971404405044,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D24/Zhou2007-BCH-core-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/Zhou2007-BCH-core-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v4/execution/D24/Zhou2007-BCH-core-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D24/Zhou2007-BCH-core-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D24/Zhou2007-BCH-core-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "information_bits": 64,
+        "message_shape": [
+          8,
+          8
+        ],
+        "gamma": 1,
+        "epsilon": 1,
+        "sha256_encoding": "ordered length-prefix",
+        "numeric_encoding": "integer ticks",
+        "coded_bits": 112,
+        "ecc": "binary BCH(7,4), systematic generator x^3+x+1",
+        "header": "54-byte8x8 BMP metadata plus32-byte derived owner token",
+        "native_postprocessing": "one synchronous isolated-pixel removal pass",
+        "selected_original_columns": [
+          5
+        ]
+      },
+      "original_budget_ticks": [
+        2.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        14.0,
+        5.0,
+        1.0,
+        10.0,
+        2.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0,
+        50.0
+      ],
+      "max_tick_change": 4.0,
+      "changed_fraction_min": 0.046875,
+      "changed_fraction_max": 0.05546875,
+      "full_input_shape": [
+        512,
+        10
+      ],
+      "selected_columns": [
+        5
+      ],
+      "side_bytes": 3,
+      "input_sha256": "a16112152a2adaae71e6f4755dbc6cae967b35e14d55b08ed5a66142899945b4",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/Zhou2007-BCH-core-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D24",
+      "dataset_name": "Forest CoverType",
+      "method": "Li2005-adapted",
+      "historical_ber_mean": 0.09895833333333333,
+      "historical_ber_max": 0.140625,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.09375,
+      "status": "zero_ber_wider_budget",
+      "status_zh": "扩大预算后BER=0",
+      "selected_configuration": null,
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.009551131884943503,
+      "new_nrmse_max": 0.010486130285955693,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D24/Li2005-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/Li2005-adapted/verification.json",
+      "source_records": [
+        "results/rp1_covertype_expansion_v1/execution/D24/Li2005-adapted/validation/r0/record.json",
+        "results/rp1_covertype_expansion_v1/execution/D24/Li2005-adapted/validation/r1/record.json",
+        "results/rp1_covertype_expansion_v1/execution/D24/Li2005-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "variant": "T",
+        "gamma": 1,
+        "xi": 1,
+        "tau": 0.5,
+        "information_bits": 64,
+        "generator": "HMAC-SHA256 seeded by key and public row ID, five domain-separated counter outputs",
+        "buyer_code": "SHA256(key||buyer)[:8]"
+      },
+      "original_budget_ticks": [
+        2.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        14.0,
+        5.0,
+        1.0,
+        10.0,
+        2.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.04609375,
+      "changed_fraction_max": 0.0529296875,
+      "full_input_shape": [
+        512,
+        10
+      ],
+      "selected_columns": null,
+      "side_bytes": 3,
+      "input_sha256": "a16112152a2adaae71e6f4755dbc6cae967b35e14d55b08ed5a66142899945b4",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/Li2005-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D24",
+      "dataset_name": "Forest CoverType",
+      "method": "GAHSW",
+      "historical_ber_mean": 0.3645833333333333,
+      "historical_ber_max": 0.453125,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.453125,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "eligible_low",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0021087813964702916,
+      "new_nrmse_max": 0.002175309584605446,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D24/GAHSW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/GAHSW/verification.json",
+      "source_records": [
+        "results/rp1_covertype_expansion_v1/execution/D24/GAHSW/validation/r0/record.json",
+        "results/rp1_covertype_expansion_v1/execution/D24/GAHSW/validation/r1/record.json",
+        "results/rp1_covertype_expansion_v1/execution/D24/GAHSW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 1,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ],
+        "residual_fraction": 0.1,
+        "amplitude_ticks": 1,
+        "width_ticks": 32.0
+      },
+      "original_budget_ticks": [
+        2.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        14.0,
+        5.0,
+        1.0,
+        10.0,
+        2.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.19765625,
+      "changed_fraction_max": 0.210546875,
+      "full_input_shape": [
+        512,
+        10
+      ],
+      "selected_columns": [
+        0,
+        1,
+        3,
+        5,
+        9
+      ],
+      "side_bytes": 39540,
+      "input_sha256": "a16112152a2adaae71e6f4755dbc6cae967b35e14d55b08ed5a66142899945b4",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/GAHSW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D24",
+      "dataset_name": "Forest CoverType",
+      "method": "HGW",
+      "historical_ber_mean": 0.3489583333333333,
+      "historical_ber_max": 0.390625,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.328125,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          5
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 4.652566838143448e-05,
+      "new_nrmse_max": 5.59168943248319e-05,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D24/HGW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/HGW/verification.json",
+      "source_records": [
+        "results/rp1_covertype_expansion_v1/execution/D24/HGW/validation/r0/record.json",
+        "results/rp1_covertype_expansion_v1/execution/D24/HGW/validation/r1/record.json",
+        "results/rp1_covertype_expansion_v1/execution/D24/HGW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "profile": "A",
+        "range_ticks": [
+          -35184372088832,
+          35184372088832
+        ],
+        "support_scalars": 512,
+        "information_bits": 64,
+        "selected_original_columns": [
+          5
+        ]
+      },
+      "original_budget_ticks": [
+        2.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        14.0,
+        5.0,
+        1.0,
+        10.0,
+        2.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.0052734375,
+      "changed_fraction_max": 0.0076171875,
+      "full_input_shape": [
+        512,
+        10
+      ],
+      "selected_columns": [
+        5
+      ],
+      "side_bytes": 8389,
+      "input_sha256": "a16112152a2adaae71e6f4755dbc6cae967b35e14d55b08ed5a66142899945b4",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/HGW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D24",
+      "dataset_name": "Forest CoverType",
+      "method": "NSHGW",
+      "historical_ber_mean": 0.3385416666666667,
+      "historical_ber_max": 0.390625,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.390625,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "eligible_low",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.00043705815912037333,
+      "new_nrmse_max": 0.0005987786060343893,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D24/NSHGW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/NSHGW/verification.json",
+      "source_records": [
+        "results/rp1_covertype_expansion_v1/execution/D24/NSHGW/validation/r0/record.json",
+        "results/rp1_covertype_expansion_v1/execution/D24/NSHGW/validation/r1/record.json",
+        "results/rp1_covertype_expansion_v1/execution/D24/NSHGW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 1,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ]
+      },
+      "original_budget_ticks": [
+        2.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        14.0,
+        5.0,
+        1.0,
+        10.0,
+        2.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.0087890625,
+      "changed_fraction_max": 0.0140625,
+      "full_input_shape": [
+        512,
+        10
+      ],
+      "selected_columns": [
+        0,
+        1,
+        3,
+        5,
+        9
+      ],
+      "side_bytes": 3617,
+      "input_sha256": "a16112152a2adaae71e6f4755dbc6cae967b35e14d55b08ed5a66142899945b4",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/NSHGW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D24",
+      "dataset_name": "Forest CoverType",
+      "method": "QIM",
+      "historical_ber_mean": 0.005208333333333333,
+      "historical_ber_max": 0.015625,
+      "replay_exact": true,
+      "replay_cause": "本次复算的历史第一个密钥无误码，其他重复有误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.0,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          5
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.00013986390576593562,
+      "new_nrmse_max": 0.00014465418156398287,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D24/QIM",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/QIM/verification.json",
+      "source_records": [
+        "results/rp1_covertype_expansion_v1/execution/D24/QIM/validation/r0/record.json",
+        "results/rp1_covertype_expansion_v1/execution/D24/QIM/validation/r1/record.json",
+        "results/rp1_covertype_expansion_v1/execution/D24/QIM/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "strength": 1.0,
+        "selected_original_columns": [
+          5
+        ]
+      },
+      "original_budget_ticks": [
+        2.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        14.0,
+        5.0,
+        1.0,
+        10.0,
+        2.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.04765625,
+      "changed_fraction_max": 0.0509765625,
+      "full_input_shape": [
+        512,
+        10
+      ],
+      "selected_columns": [
+        5
+      ],
+      "side_bytes": 3,
+      "input_sha256": "a16112152a2adaae71e6f4755dbc6cae967b35e14d55b08ed5a66142899945b4",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/QIM",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D24",
+      "dataset_name": "Forest CoverType",
+      "method": "SCPW",
+      "historical_ber_mean": 0.17708333333333334,
+      "historical_ber_max": 0.25,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": null,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.25,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "safe_columns",
+        "columns": [
+          0,
+          5,
+          9
+        ],
+        "budget_ticks": 2
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0005516830250931618,
+      "new_nrmse_max": 0.000610703384018175,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D24/SCPW",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/SCPW/verification.json",
+      "source_records": [
+        "results/rp1_covertype_expansion_v1/execution/D24/SCPW/validation/r0/record.json",
+        "results/rp1_covertype_expansion_v1/execution/D24/SCPW/validation/r1/record.json",
+        "results/rp1_covertype_expansion_v1/execution/D24/SCPW/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 2,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ],
+        "residual_fraction": 0.001,
+        "amplitude_ticks": 1,
+        "width_ticks": 32.0,
+        "selected_original_columns": [
+          0,
+          5,
+          9
+        ]
+      },
+      "original_budget_ticks": [
+        2.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        14.0,
+        5.0,
+        1.0,
+        10.0,
+        2.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0,
+        50.0
+      ],
+      "max_tick_change": 3.0,
+      "changed_fraction_min": 0.0669921875,
+      "changed_fraction_max": 0.06953125,
+      "full_input_shape": [
+        512,
+        10
+      ],
+      "selected_columns": [
+        0,
+        5,
+        9
+      ],
+      "side_bytes": 297,
+      "input_sha256": "a16112152a2adaae71e6f4755dbc6cae967b35e14d55b08ed5a66142899945b4",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/SCPW",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D24",
+      "dataset_name": "Forest CoverType",
+      "method": "WATERMILL",
+      "historical_ber_mean": 0.041666666666666664,
+      "historical_ber_max": 0.0625,
+      "replay_exact": true,
+      "replay_cause": "整数表示后可恢复，后续约束处理引入误码",
+      "replay_native_ber": 0.0,
+      "replay_rounded_ber": 0.0,
+      "replay_projected_ber": 0.015625,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": "eligible_low",
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.001092636204817887,
+      "new_nrmse_max": 0.0012971973201631084,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/execution/D24/WATERMILL",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/WATERMILL/verification.json",
+      "source_records": [
+        "results/rp1_covertype_expansion_v1/execution/D24/WATERMILL/validation/r0/record.json",
+        "results/rp1_covertype_expansion_v1/execution/D24/WATERMILL/validation/r1/record.json",
+        "results/rp1_covertype_expansion_v1/execution/D24/WATERMILL/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "quantum": 1.0,
+        "budget_ticks": 1,
+        "bounds_ticks": [
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ],
+          [
+            -1099511627776,
+            1099511627776
+          ]
+        ]
+      },
+      "original_budget_ticks": [
+        2.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        14.0,
+        5.0,
+        1.0,
+        10.0,
+        2.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.05234375,
+      "changed_fraction_max": 0.064453125,
+      "full_input_shape": [
+        512,
+        10
+      ],
+      "selected_columns": [
+        0,
+        1,
+        3,
+        5,
+        9
+      ],
+      "side_bytes": 13706,
+      "input_sha256": "a16112152a2adaae71e6f4755dbc6cae967b35e14d55b08ed5a66142899945b4",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/WATERMILL",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    },
+    {
+      "dataset": "D24",
+      "dataset_name": "Forest CoverType",
+      "method": "Huang2009-cluster-adapted",
+      "historical_ber_mean": 0.3854166666666667,
+      "historical_ber_max": 0.5625,
+      "replay_exact": true,
+      "replay_cause": "约束处理前已误码，需区分实现、参数、容量和数值表示",
+      "replay_native_ber": 0.5,
+      "replay_rounded_ber": 0.5,
+      "replay_projected_ber": 0.5625,
+      "status": "zero_ber_original_budget",
+      "status_zh": "原预算内BER=0",
+      "selected_configuration": {
+        "label": "one_safe_field",
+        "columns": [
+          5
+        ],
+        "budget_ticks": 10
+      },
+      "new_ber_min": 0.0,
+      "new_ber_max": 0.0,
+      "new_nrmse_min": 0.0001424200058824213,
+      "new_nrmse_max": 0.00014658115377255332,
+      "original_message_bits": 64,
+      "selection_folder": "results/rp1_no_attack_recovery_v1/refinement/D24/Huang2009-cluster-adapted",
+      "verification": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/Huang2009-cluster-adapted/verification.json",
+      "source_records": [
+        "results/rp1_image_payload_v4/execution/D24/Huang2009-cluster-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D24/Huang2009-cluster-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D24/Huang2009-cluster-adapted/validation/r2/record.json"
+      ],
+      "actual_parameters": {
+        "information_bits": 64,
+        "message_shape": [
+          8,
+          8
+        ],
+        "gamma": 1,
+        "epsilon": 1,
+        "sha256_encoding": "ordered length-prefix",
+        "numeric_encoding": "signed magnitude decimal last-digit parity",
+        "clusters": 4,
+        "kmeans_max_iterations": 100,
+        "allocation": "largest-remainder64 proportional to received cluster counts",
+        "normalization": "training-frozen tick standard deviations",
+        "cluster_thresholds": [
+          0,
+          0
+        ],
+        "selected_original_columns": [
+          5
+        ]
+      },
+      "original_budget_ticks": [
+        2.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ],
+      "wider_budget_ticks": [
+        14.0,
+        5.0,
+        1.0,
+        10.0,
+        2.0,
+        50.0,
+        1.0,
+        1.0,
+        1.0,
+        50.0
+      ],
+      "max_tick_change": 1.0,
+      "changed_fraction_min": 0.0494140625,
+      "changed_fraction_max": 0.05234375,
+      "full_input_shape": [
+        512,
+        10
+      ],
+      "selected_columns": [
+        5
+      ],
+      "side_bytes": 201,
+      "input_sha256": "a16112152a2adaae71e6f4755dbc6cae967b35e14d55b08ed5a66142899945b4",
+      "new_product_path": "results/rp1_no_attack_recovery_v1/paired_confirmation/D24/Huang2009-cluster-adapted",
+      "task_evaluation": "not_yet_evaluated_for_this_configuration",
+      "robustness": "not_yet_evaluated_for_this_configuration"
+    }
+  ]
+}

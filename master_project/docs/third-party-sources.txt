@@ -1,0 +1,4 @@
+PhiMark: https://github.com/jecopeng/PhiMark (b007f0b761ff2d54cafe9ae1985677dcde915c5c)
+Monash TSForecasting: https://github.com/rakshitha123/TSForecasting (d187b057af25a203f8b321ad52edf11bc3c8b619)
+R forecast 8.12: https://cran.r-project.org/src/contrib/Archive/forecast/forecast_8.12.tar.gz
+Marine heatwaves: https://github.com/ecjoliver/marineHeatWaves

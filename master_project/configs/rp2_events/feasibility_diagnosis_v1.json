@@ -1,0 +1,25 @@
+{
+  "id": "rp2_events_feasibility_diagnosis_v1",
+  "purpose": "Identify real constraint losses and distinguish fixed-QIM lower bounds from the task's minimum modification cost",
+  "years": [2014, 2020],
+  "case_source": "configs/rp2_events/pilot_v1.json",
+  "fixed_requirements": "64 information bits, same CRC and repetition-3 240 coded bits, native integer storage, abs(delta)<Original err, MHW/DHW registered labels and catalog, no per-file detector auxiliary information",
+  "scientific_changes": "none; same fixed Original references and annual substitution context",
+  "diagnostics": ["physical vs point-task vs conservative-local vs individually window-safe edits", "QIM per-bit gain requirements and maximum available independent-local gain", "first Original-ordered real witness of conservative rejection with unchanged scientific results"],
+  "witness_selection": "For each year take first date/cell/direction rejected by conservative local but individually window-safe; separately seek adjacent same-cell opposite edits where first is initially window-unsafe and joint final window sums remain in Original bins. These are mechanism witnesses, not watermark candidates or incidence estimates.",
+  "parity_control": {
+    "identity": "internal partition-parity control inspired by established syndrome/wet-paper coding; not a full WPC/STC reproduction or a proposed novel method",
+    "groups": 240,
+    "public_mapping": "balanced partition of canonical cell-major host order by key-based full SHA256 digest order, domain RP2-feasibility-parity-v1/group",
+    "encoding": "message bit = XOR of native SST integer parities within each group; if mismatch flip one locally safe point by one tick; choose first safe point in keyed digest order and first permitted sign in order -1,+1",
+    "decoding": "candidate integers, key and public shape/order only; XOR all group parities, decode the common CRC/repetition frame; accept iff CRC passes",
+    "comparison_boundary": "This changes the detector; it does not match QIM analog margins. Tests only the user's clean saved-file recovery + empirical false-accept requirement, not attack robustness.",
+    "wrong_key_families": 300,
+    "null_domain": "RP2-feasibility-parity-v1/validation/{index}",
+    "null_family_unit": "union across both years Original and all six saved controls; new families, no calibration or acceptance-rule tuning"
+  },
+  "independent_confirmation": false,
+  "old_candidate_overwrite": false,
+  "neural_or_robustness_tasks": false,
+  "claims": "No payload inflation or task tolerance tightening to manufacture baseline failure; report when extra feasible edits have no benefit at current payload. Rank/minimum-cost formulae must be credited as standard coding consequences, not new theory."
+}

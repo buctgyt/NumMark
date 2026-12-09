@@ -1,0 +1,12 @@
+{
+  "status": "completed_analyzed",
+  "protocol": "configs/rp1/htru2_joint_comparison_v1.json",
+  "report": "reports/rp1_htru2_joint_20261115_v1/HTRU2_保护—用途联合对照.html",
+  "one_page": "reports/rp1_htru2_joint_20261115_v1/HTRU2_研究结论一页版.html",
+  "one_page_pdf": "reports/rp1_htru2_joint_20261115_v1/HTRU2_研究结论一页版.pdf",
+  "workbook": "reports/rp1_htru2_joint_20261115_v1/HTRU2_保护—用途联合对照.xlsx",
+  "results": "reports/rp1_htru2_joint_20261115_v1/joint_results.json",
+  "verification": "reports/rp1_htru2_joint_20261115_v1/verification.json",
+  "scope": "HTRU2 S1 alpha=0.01, 16 modified methods plus 3 zero-watermarks; S2 and capacity reported separately",
+  "new_experiments": 0
+}

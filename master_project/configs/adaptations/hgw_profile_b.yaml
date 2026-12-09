@@ -1,0 +1,4 @@
+method: HGW-OISST-adapted
+profile: restricted_reversible_profile_B
+implementation_contract: watermark.hgw_adapter.core
+semantic_status: adaptation_defined

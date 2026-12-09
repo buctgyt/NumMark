@@ -1,0 +1,1271 @@
+{
+  "schema_version": 1,
+  "registry_id": "rp1_method_capabilities_v1",
+  "created": "2026-10-17",
+  "scope_source": "configs/rp1/rp1_current_baseline_scope.json",
+  "scope_sha256": "d0b887a6e1f8186ad77f7c1774f8776e43c1a8d243b973b26649802f96c71357",
+  "methods": [
+    {
+      "method_id": "AK",
+      "implementation_identity": "local_OISST_implementation_or_explicit_adaptation",
+      "detection_function": "presence",
+      "unknown_message_extraction": false,
+      "original_required": false,
+      "secret_key": true,
+      "detection_entry": "AK.prepare/embed_prepared; ak_score",
+      "statistic": "keyed bit-match standardized score",
+      "side_information": "coordinates/time and gamma/xi; no Original values",
+      "input_structure": "time x fixed ocean cells; method adapter may transpose or form adjacent pairs",
+      "implementation_boundaries": "Integer SST codes; generates expected keyed pattern, no arbitrary payload recovery.",
+      "restoration": "not_registered",
+      "source_sha256": {
+        "SciWaterBench/baselines_v07/methods.py": "bcdd8a1f7f3b9fb1f9ba947b93d105abfbf32bb6586b3f061d52ba7a6d053fc9",
+        "scripts/rp1/run_daily_watermarks_v1.py": "2a23c675ed33904d27b28a44908391d14dac4ec87c361af05522cf1e5239be19"
+      },
+      "operation_scope": [
+        "saved_complete_host"
+      ],
+      "unverified_operations": [
+        "spatial_crop",
+        "temporal_crop",
+        "resampling",
+        "lossy_compression",
+        "arbitrary_new_domain"
+      ],
+      "message_trials": "one registered payload and embedding key; arbitrary message generalization unverified",
+      "source_evidence": "implementation audit; not a complete original-paper reproduction",
+      "observed_configurations": {
+        "daily": {
+          "count": 6,
+          "ids": [
+            "ak_gamma10001",
+            "ak_gamma1001",
+            "ak_gamma101",
+            "ak_xi1",
+            "ak_xi4",
+            "ak_xi8"
+          ],
+          "parameter_values": {
+            "gamma": [
+              10001,
+              1001,
+              101,
+              11
+            ],
+            "xi": [
+              1,
+              4,
+              8
+            ]
+          },
+          "historical_cohorts": [
+            "presence_without_Original"
+          ],
+          "comparison_cohorts": [
+            "presence_without_Original"
+          ]
+        },
+        "weekly": {
+          "count": 19,
+          "ids": [
+            "p001",
+            "p002",
+            "p003",
+            "p004",
+            "p005",
+            "p006",
+            "p007",
+            "p008",
+            "p009",
+            "p010",
+            "p011",
+            "p012",
+            "p013",
+            "p014",
+            "p015",
+            "p016",
+            "p017",
+            "p018",
+            "p019"
+          ],
+          "parameter_values": {
+            "alpha": [
+              0.01
+            ],
+            "gamma": [
+              1,
+              11,
+              51,
+              101,
+              1001,
+              10001,
+              50
+            ],
+            "xi": [
+              1,
+              2,
+              4
+            ]
+          },
+          "historical_cohorts": [
+            "presence_without_Original"
+          ],
+          "comparison_cohorts": [
+            "presence_without_Original"
+          ]
+        }
+      },
+      "threshold_policy": "configuration-specific frozen historical calibration; report host/null-family scope and detection requirement separately",
+      "side_information_size_policy": "measure per-host JSON plus binary arrays; full Original dependency reported separately; no zero-size assumption"
+    },
+    {
+      "method_id": "HGW-OISST-adapted",
+      "implementation_identity": "local_OISST_implementation_or_explicit_adaptation",
+      "detection_function": "message_extraction",
+      "unknown_message_extraction": true,
+      "original_required": false,
+      "secret_key": true,
+      "detection_entry": "detect_one/HGW branch",
+      "statistic": "decoded-bit agreement; erasures counted as errors",
+      "side_information": "per-host predictor, histogram peak/direction and restoration information",
+      "input_structure": "time x fixed ocean cells; method adapter may transpose or form adjacent pairs",
+      "implementation_boundaries": "Integer-code histogram adaptation; 128 coded bits repeat 64 information bits, not 128 independent bits.",
+      "restoration": "implemented; scope must follow specific saved-host restoration evidence",
+      "source_sha256": {
+        "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+        "scripts/rp1/native_precision_v9.py": "41a34805bf88469ac24a32e428b8574eb82399b16fae3edbe2fa3569a5db75be"
+      },
+      "operation_scope": [
+        "saved_complete_host"
+      ],
+      "unverified_operations": [
+        "spatial_crop",
+        "temporal_crop",
+        "resampling",
+        "lossy_compression",
+        "arbitrary_new_domain"
+      ],
+      "message_trials": "one registered payload and embedding key; arbitrary message generalization unverified",
+      "source_evidence": "implementation audit; not a complete original-paper reproduction",
+      "observed_configurations": {
+        "daily": {
+          "count": 3,
+          "ids": [
+            "hgw_128",
+            "hgw_32",
+            "hgw_64"
+          ],
+          "parameter_values": {
+            "payload_bits": [
+              128,
+              32,
+              64
+            ],
+            "profile": [
+              "A"
+            ]
+          },
+          "historical_cohorts": [
+            "message_32",
+            "message_64"
+          ],
+          "comparison_cohorts": [
+            "message_32",
+            "message_64"
+          ]
+        },
+        "weekly": {
+          "count": 6,
+          "ids": [
+            "p028",
+            "p029",
+            "p030",
+            "p031",
+            "p032",
+            "p033"
+          ],
+          "parameter_values": {
+            "payload_bits": [
+              8,
+              16,
+              32,
+              64,
+              128,
+              256
+            ],
+            "profile": [
+              "B"
+            ]
+          },
+          "historical_cohorts": [
+            "message_16",
+            "message_32",
+            "message_64",
+            "message_8"
+          ],
+          "comparison_cohorts": [
+            "message_16",
+            "message_32",
+            "message_64",
+            "message_8"
+          ]
+        }
+      },
+      "threshold_policy": "configuration-specific frozen historical calibration; report host/null-family scope and detection requirement separately",
+      "side_information_size_policy": "measure per-host JSON plus binary arrays; full Original dependency reported separately; no zero-size assumption"
+    },
+    {
+      "method_id": "ST-Mark",
+      "implementation_identity": "local_OISST_implementation_or_explicit_adaptation",
+      "detection_function": "message_extraction",
+      "unknown_message_extraction": true,
+      "original_required": false,
+      "secret_key": false,
+      "detection_entry": "st_decode",
+      "statistic": "decoded-bit agreement and nonempty feature groups",
+      "side_information": "public geometric anchors Pa/Pb; grid and resolution",
+      "input_structure": "time x fixed ocean cells; method adapter may transpose or form adjacent pairs",
+      "implementation_boundaries": "Pinned author-code variant; native 216-bit vs explicit 16-bit capacity adaptation. No secret-key claim; null references replace geometric anchors.",
+      "restoration": "not_registered",
+      "source_sha256": {
+        "scripts/rp1/daily_remaining_v2.py": "d907acbead789fa21898c737c46249d8702f832a8102aeb72b660ab9eb9aea68",
+        "SciWaterBench/reproduction_phase1/stmark_phase1.py": "9727c2a6a5c7f3b7f7ac84e5892729eeeab16c00aaa4e28f7e4ca7ce3f8a30f8"
+      },
+      "operation_scope": [
+        "saved_complete_host"
+      ],
+      "unverified_operations": [
+        "spatial_crop",
+        "temporal_crop",
+        "resampling",
+        "lossy_compression",
+        "arbitrary_new_domain"
+      ],
+      "message_trials": "one registered payload and embedding key; arbitrary message generalization unverified",
+      "source_evidence": "implementation audit; not a complete original-paper reproduction",
+      "observed_configurations": {
+        "daily": {
+          "count": 8,
+          "ids": [
+            "nst16_0.02",
+            "nst16_0.04",
+            "st_16_0.001",
+            "st_16_0.01",
+            "st_16_0.1",
+            "st_216_0.001",
+            "st_216_0.01",
+            "st_216_0.1"
+          ],
+          "parameter_values": {
+            "delta": [
+              0.02,
+              0.04,
+              0.001,
+              0.01,
+              0.1
+            ],
+            "payload_bits": [
+              16,
+              216
+            ]
+          },
+          "historical_cohorts": [
+            "public_reference_message_16",
+            "public_reference_message_216"
+          ],
+          "comparison_cohorts": [
+            "public_reference_message_16",
+            "public_reference_message_216"
+          ]
+        },
+        "weekly": {
+          "count": 8,
+          "ids": [
+            "p020",
+            "p021",
+            "p022",
+            "p023",
+            "p024",
+            "p025",
+            "p026",
+            "p027"
+          ],
+          "parameter_values": {
+            "delta": [
+              0.0001,
+              0.0003,
+              0.001,
+              0.003,
+              0.0040839627,
+              0.01,
+              0.03,
+              0.1
+            ],
+            "grid_resolution_degree": [
+              1.0
+            ],
+            "payload_bits": [
+              216
+            ]
+          },
+          "historical_cohorts": [
+            "public_reference_message_216"
+          ],
+          "comparison_cohorts": [
+            "public_reference_message_216"
+          ]
+        }
+      },
+      "threshold_policy": "configuration-specific frozen historical calibration; report host/null-family scope and detection requirement separately",
+      "side_information_size_policy": "measure per-host JSON plus binary arrays; full Original dependency reported separately; no zero-size assumption"
+    },
+    {
+      "method_id": "QIM",
+      "implementation_identity": "local_OISST_implementation_or_explicit_adaptation",
+      "detection_function": "message_extraction",
+      "unknown_message_extraction": true,
+      "original_required": false,
+      "secret_key": true,
+      "detection_entry": "ScalarMethod/lattice_scores; payload.result",
+      "statistic": "coded BER plus CRC and exact target-payload recovery",
+      "side_information": "key-derived maps, strength, known code/CRC structure",
+      "input_structure": "time x fixed ocean cells; method adapter may transpose or form adjacent pairs",
+      "implementation_boundaries": "64 information bits + 16 CRC bits, repetition encoded to 240; decoder independent of truth, evaluation uses named target. Native packing can remove information.",
+      "restoration": "not_registered",
+      "source_sha256": {
+        "SciWaterBench/owb/methods.py": "1496a850a0a276c7c61d18155a244fff562dd0f8508e5775619f292f26d8613d",
+        "SciWaterBench/owb/payload.py": "c20c8e92f625d507b3e06c522d9b085ec540f6f421b4f425ac280271b0f51b8a",
+        "scripts/rp1/native_precision_v9.py": "41a34805bf88469ac24a32e428b8574eb82399b16fae3edbe2fa3569a5db75be"
+      },
+      "operation_scope": [
+        "saved_complete_host"
+      ],
+      "unverified_operations": [
+        "spatial_crop",
+        "temporal_crop",
+        "resampling",
+        "lossy_compression",
+        "arbitrary_new_domain"
+      ],
+      "message_trials": "one registered payload and embedding key; arbitrary message generalization unverified",
+      "source_evidence": "implementation audit; not a complete original-paper reproduction",
+      "observed_configurations": {
+        "daily": {
+          "count": 11,
+          "ids": [
+            "nqim_0.004",
+            "nqim_0.006",
+            "nqim_0.008",
+            "nqim_0.012",
+            "nqim_0.02",
+            "nqim_0.03",
+            "qim_0.0001",
+            "qim_0.0003",
+            "qim_0.001",
+            "qim_0.01",
+            "qim_0.1"
+          ],
+          "parameter_values": {
+            "strength": [
+              0.004,
+              0.006,
+              0.008,
+              0.012,
+              0.02,
+              0.03,
+              0.0001,
+              0.0003,
+              0.001,
+              0.01,
+              0.1
+            ]
+          },
+          "historical_cohorts": [
+            "message_64"
+          ],
+          "comparison_cohorts": [
+            "message_64"
+          ]
+        },
+        "weekly": {
+          "count": 8,
+          "ids": [
+            "p049",
+            "p050",
+            "p051",
+            "p052",
+            "p053",
+            "p054",
+            "p055",
+            "p056"
+          ],
+          "parameter_values": {
+            "coded_bits": [
+              240
+            ],
+            "strength": [
+              0.0001,
+              0.0003,
+              0.001,
+              0.0017320508075688772,
+              0.003,
+              0.01,
+              0.03,
+              0.1
+            ]
+          },
+          "historical_cohorts": [
+            "message_64"
+          ],
+          "comparison_cohorts": [
+            "message_64"
+          ]
+        }
+      },
+      "threshold_policy": "configuration-specific frozen historical calibration; report host/null-family scope and detection requirement separately",
+      "side_information_size_policy": "measure per-host JSON plus binary arrays; full Original dependency reported separately; no zero-size assumption"
+    },
+    {
+      "method_id": "TabularMark",
+      "implementation_identity": "local_OISST_implementation_or_explicit_adaptation",
+      "detection_function": "presence",
+      "unknown_message_extraction": false,
+      "original_required": true,
+      "secret_key": true,
+      "detection_entry": "detect / native packed evaluation",
+      "statistic": "z score of differences relative to Original",
+      "side_information": "full corresponding Original, noise and selection parameters",
+      "input_structure": "time x fixed ocean cells; method adapter may transpose or form adjacent pairs",
+      "implementation_boundaries": "Nonblind Original-dependent numeric adaptation; no message BER.",
+      "restoration": "not_registered",
+      "source_sha256": {
+        "scripts/rp1/tabularmark_v3.py": "809626daa32e1a28c868a81b254a62d16136f95b1203ab8d78f411d21120622c",
+        "scripts/rp1/native_precision_tabular_v9.py": "f47544e97d76accee88d594d01e4ae9d70bd922118e663444cd1142baaf3be08",
+        "scripts/rp1/native_precision_tabular_detect_v9.py": "4036bd01238e6af867d6c1b4d17be6ed4d2413a0563cdbfd6e479a84b704db63"
+      },
+      "operation_scope": [
+        "saved_complete_host"
+      ],
+      "unverified_operations": [
+        "spatial_crop",
+        "temporal_crop",
+        "resampling",
+        "lossy_compression",
+        "arbitrary_new_domain"
+      ],
+      "message_trials": "one registered payload and embedding key; arbitrary message generalization unverified",
+      "source_evidence": "implementation audit; not a complete original-paper reproduction",
+      "observed_configurations": {
+        "daily": {
+          "count": 17,
+          "ids": [
+            "ntm_0.02",
+            "ntm_0.03",
+            "ntm_0.05",
+            "ntm_p0.01_k2_n100",
+            "ntm_p0.01_k2_n300",
+            "ntm_p0.02_k2_n100",
+            "ntm_p0.02_k2_n300",
+            "ntm_p0.02_k4_n100",
+            "ntm_p0.02_k4_n300",
+            "ntm_p0.05_k10_n100",
+            "ntm_p0.05_k10_n300",
+            "tabular_0.0001",
+            "tabular_0.001",
+            "tabular_0.01",
+            "tabular_0.1",
+            "tabular_1.0",
+            "tabular_3.0"
+          ],
+          "parameter_values": {
+            "k": [
+              500,
+              2,
+              4,
+              10
+            ],
+            "nw": [
+              300,
+              100
+            ],
+            "p": [
+              0.02,
+              0.03,
+              0.05,
+              0.01,
+              0.0001,
+              0.001,
+              0.1,
+              1.0,
+              3.0
+            ]
+          },
+          "historical_cohorts": [
+            "presence_with_Original"
+          ],
+          "comparison_cohorts": [
+            "presence_with_Original"
+          ]
+        },
+        "weekly": {
+          "count": 11,
+          "ids": [
+            "tm001",
+            "tm002",
+            "tm003",
+            "tm004",
+            "tm005",
+            "tm006",
+            "tm007",
+            "tm008",
+            "tm009",
+            "tm010",
+            "tm011"
+          ],
+          "parameter_values": {
+            "k": [
+              500
+            ],
+            "n_w": [
+              300,
+              100,
+              200,
+              400,
+              500
+            ],
+            "p_C": [
+              0.0001,
+              0.0003,
+              0.001,
+              0.003,
+              0.01,
+              0.03,
+              0.1
+            ]
+          },
+          "historical_cohorts": [
+            "presence_with_Original"
+          ],
+          "comparison_cohorts": [
+            "presence_with_Original"
+          ]
+        }
+      },
+      "threshold_policy": "configuration-specific frozen historical calibration; report host/null-family scope and detection requirement separately",
+      "side_information_size_policy": "measure per-host JSON plus binary arrays; full Original dependency reported separately; no zero-size assumption"
+    },
+    {
+      "method_id": "RCV-adapted",
+      "implementation_identity": "local_OISST_implementation_or_explicit_adaptation",
+      "detection_function": "message_extraction",
+      "unknown_message_extraction": true,
+      "original_required": false,
+      "secret_key": true,
+      "detection_entry": "rcv_detect/rcv_decode",
+      "statistic": "recovered-bit agreement",
+      "side_information": "coordinates/time, pair and group selection parameters",
+      "input_structure": "time x fixed ocean cells; method adapter may transpose or form adjacent pairs",
+      "implementation_boundaries": "Uses real adjacent spatial reference series and temporal groups; incomplete trailing group unchanged; statistical preservation before packing does not prove preservation after packing.",
+      "restoration": "not_registered",
+      "source_sha256": {
+        "scripts/rp1/expanded_methods_v4.py": "4526074381ea56c6cf755b84854598e1c910831caf5b1e8ff663a8a84e5faa2f",
+        "scripts/rp1/daily_remaining_v2.py": "d907acbead789fa21898c737c46249d8702f832a8102aeb72b660ab9eb9aea68"
+      },
+      "operation_scope": [
+        "saved_complete_host"
+      ],
+      "unverified_operations": [
+        "spatial_crop",
+        "temporal_crop",
+        "resampling",
+        "lossy_compression",
+        "arbitrary_new_domain"
+      ],
+      "message_trials": "one registered payload and embedding key; arbitrary message generalization unverified",
+      "source_evidence": "implementation audit; not a complete original-paper reproduction",
+      "observed_configurations": {
+        "daily": {
+          "count": 5,
+          "ids": [
+            "nrcv_13",
+            "nrcv_26",
+            "rcv_13",
+            "rcv_26",
+            "rcv_52"
+          ],
+          "parameter_values": {
+            "group_days": [
+              13,
+              26,
+              52
+            ],
+            "n_pairs": [
+              16,
+              400
+            ]
+          },
+          "historical_cohorts": [
+            "message_64"
+          ],
+          "comparison_cohorts": [
+            "message_64"
+          ]
+        },
+        "weekly": {
+          "count": 3,
+          "ids": [
+            "rcv01",
+            "rcv02",
+            "rcv03"
+          ],
+          "parameter_values": {
+            "group_weeks": [
+              13,
+              26,
+              52
+            ],
+            "n_pairs": [
+              512
+            ],
+            "point_id": [
+              "rcv01",
+              "rcv02",
+              "rcv03"
+            ]
+          },
+          "historical_cohorts": [
+            "message_64"
+          ],
+          "comparison_cohorts": [
+            "message_64"
+          ]
+        }
+      },
+      "threshold_policy": "configuration-specific frozen historical calibration; report host/null-family scope and detection requirement separately",
+      "side_information_size_policy": "measure per-host JSON plus binary arrays; full Original dependency reported separately; no zero-size assumption"
+    },
+    {
+      "method_id": "WGTD-float-adapted",
+      "implementation_identity": "local_OISST_implementation_or_explicit_adaptation",
+      "detection_function": "presence",
+      "unknown_message_extraction": false,
+      "original_required": false,
+      "secret_key": true,
+      "detection_entry": "wgtd_membership",
+      "statistic": "fraction in keyed green intervals",
+      "side_information": "key and interval resolution m",
+      "input_structure": "time x fixed ocean cells; method adapter may transpose or form adjacent pairs",
+      "implementation_boundaries": "Generative-tabular mechanism adapted to SST decimals; no unknown message extraction.",
+      "restoration": "not_registered",
+      "source_sha256": {
+        "scripts/rp1/expanded_methods_v4.py": "4526074381ea56c6cf755b84854598e1c910831caf5b1e8ff663a8a84e5faa2f"
+      },
+      "operation_scope": [
+        "saved_complete_host"
+      ],
+      "unverified_operations": [
+        "spatial_crop",
+        "temporal_crop",
+        "resampling",
+        "lossy_compression",
+        "arbitrary_new_domain"
+      ],
+      "message_trials": "one registered payload and embedding key; arbitrary message generalization unverified",
+      "source_evidence": "implementation audit; not a complete original-paper reproduction",
+      "observed_configurations": {
+        "daily": {
+          "count": 5,
+          "ids": [
+            "nwgtd_100",
+            "nwgtd_20",
+            "wgtd_10",
+            "wgtd_50",
+            "wgtd_500"
+          ],
+          "parameter_values": {
+            "m": [
+              100,
+              20,
+              10,
+              50,
+              500
+            ]
+          },
+          "historical_cohorts": [
+            "presence_without_Original"
+          ],
+          "comparison_cohorts": [
+            "presence_without_Original"
+          ]
+        },
+        "weekly": {
+          "count": 4,
+          "ids": [
+            "wgtd01",
+            "wgtd02",
+            "wgtd03",
+            "wgtd04"
+          ],
+          "parameter_values": {
+            "m": [
+              10,
+              50,
+              100,
+              500
+            ],
+            "point_id": [
+              "wgtd01",
+              "wgtd02",
+              "wgtd03",
+              "wgtd04"
+            ]
+          },
+          "historical_cohorts": [
+            "presence_without_Original"
+          ],
+          "comparison_cohorts": [
+            "presence_without_Original"
+          ]
+        }
+      },
+      "threshold_policy": "configuration-specific frozen historical calibration; report host/null-family scope and detection requirement separately",
+      "side_information_size_policy": "measure per-host JSON plus binary arrays; full Original dependency reported separately; no zero-size assumption"
+    },
+    {
+      "method_id": "Shehab-sparse-adapted",
+      "implementation_identity": "local_OISST_implementation_or_explicit_adaptation",
+      "detection_function": "message_extraction",
+      "unknown_message_extraction": true,
+      "original_required": false,
+      "secret_key": true,
+      "detection_entry": "sh.detect via selected numeric records",
+      "statistic": "decoded-bit agreement",
+      "side_information": "per-host T_star and embedding side parameters",
+      "input_structure": "time x fixed ocean cells; method adapter may transpose or form adjacent pairs",
+      "implementation_boundaries": "Local sparse optimization adaptation; keyed selected records, profile-specific constraints, 16-bit daily target; full file packing can change unselected values.",
+      "restoration": "not_registered",
+      "source_sha256": {
+        "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+        "scripts/rp1/daily_remaining_v2.py": "d907acbead789fa21898c737c46249d8702f832a8102aeb72b660ab9eb9aea68"
+      },
+      "operation_scope": [
+        "saved_complete_host"
+      ],
+      "unverified_operations": [
+        "spatial_crop",
+        "temporal_crop",
+        "resampling",
+        "lossy_compression",
+        "arbitrary_new_domain"
+      ],
+      "message_trials": "one registered payload and embedding key; arbitrary message generalization unverified",
+      "source_evidence": "implementation audit; not a complete original-paper reproduction",
+      "observed_configurations": {
+        "daily": {
+          "count": 5,
+          "ids": [
+            "nshehab_0.03",
+            "nshehab_0.1",
+            "shehab_0.3",
+            "shehab_1.0",
+            "shehab_3.0"
+          ],
+          "parameter_values": {
+            "bound_C": [
+              0.03,
+              0.1,
+              0.3,
+              1.0,
+              3.0
+            ],
+            "n_selected": [
+              8192
+            ]
+          },
+          "historical_cohorts": [
+            "message_16"
+          ],
+          "comparison_cohorts": [
+            "message_16"
+          ]
+        },
+        "weekly": {
+          "count": 2,
+          "ids": [
+            "shehab03",
+            "shehab04"
+          ],
+          "parameter_values": {
+            "bound_C": [
+              1.0,
+              3.0
+            ],
+            "n_selected": [
+              8192
+            ],
+            "point_id": [
+              "shehab03",
+              "shehab04"
+            ]
+          },
+          "historical_cohorts": [
+            "message_16"
+          ],
+          "comparison_cohorts": [
+            "message_16"
+          ]
+        }
+      },
+      "threshold_policy": "configuration-specific frozen historical calibration; report host/null-family scope and detection requirement separately",
+      "side_information_size_policy": "measure per-host JSON plus binary arrays; full Original dependency reported separately; no zero-size assumption"
+    },
+    {
+      "method_id": "B2Mark-numeric-presence-adapted",
+      "implementation_identity": "local_OISST_implementation_or_explicit_adaptation",
+      "detection_function": "presence",
+      "unknown_message_extraction": false,
+      "original_required": false,
+      "secret_key": true,
+      "detection_entry": "b2_score",
+      "statistic": "selected numeric values in keyed green domains",
+      "side_information": "coordinate-based selection, domain count/range and key",
+      "input_structure": "time x fixed ocean cells; method adapter may transpose or form adjacent pairs",
+      "implementation_boundaries": "Numeric presence-only adaptation; no multi-bit payload claims from original B2Mark transferred here.",
+      "restoration": "not_registered",
+      "source_sha256": {
+        "scripts/rp1/expanded_methods_v5.py": "971a41b830984eb86fc275dcd40ae049b1aa6f74dcf7a7c9fcc07567747d1aa0"
+      },
+      "operation_scope": [
+        "saved_complete_host"
+      ],
+      "unverified_operations": [
+        "spatial_crop",
+        "temporal_crop",
+        "resampling",
+        "lossy_compression",
+        "arbitrary_new_domain"
+      ],
+      "message_trials": "one registered payload and embedding key; arbitrary message generalization unverified",
+      "source_evidence": "implementation audit; not a complete original-paper reproduction",
+      "observed_configurations": {
+        "daily": {
+          "count": 3,
+          "ids": [
+            "b2_100",
+            "b2_1000",
+            "b2_10000"
+          ],
+          "parameter_values": {
+            "bounds": [
+              [
+                -3.0,
+                45.0
+              ]
+            ],
+            "g": [
+              10
+            ],
+            "k": [
+              100,
+              1000,
+              10000
+            ]
+          },
+          "historical_cohorts": [
+            "presence_without_Original"
+          ],
+          "comparison_cohorts": [
+            "presence_without_Original"
+          ]
+        },
+        "weekly": {
+          "count": 3,
+          "ids": [
+            "b2_100",
+            "b2_1000",
+            "b2_10000"
+          ],
+          "parameter_values": {
+            "bounds": [
+              [
+                -3.0,
+                45.0
+              ]
+            ],
+            "g": [
+              10
+            ],
+            "k": [
+              100,
+              1000,
+              10000
+            ]
+          },
+          "historical_cohorts": [
+            "presence_without_Original"
+          ],
+          "comparison_cohorts": [
+            "presence_without_Original"
+          ]
+        }
+      },
+      "threshold_policy": "configuration-specific frozen historical calibration; report host/null-family scope and detection requirement separately",
+      "side_information_size_policy": "measure per-host JSON plus binary arrays; full Original dependency reported separately; no zero-size assumption"
+    },
+    {
+      "method_id": "PKF-adapted",
+      "implementation_identity": "local_OISST_implementation_or_explicit_adaptation",
+      "detection_function": "presence",
+      "unknown_message_extraction": false,
+      "original_required": false,
+      "secret_key": true,
+      "detection_entry": "pkf_score",
+      "statistic": "floating-mean Lomb-Scargle power at key-specified frequency",
+      "side_information": "key-derived projection/frequency and bin width",
+      "input_structure": "time x fixed ocean cells; method adapter may transpose or form adjacent pairs",
+      "implementation_boundaries": "Pairs adjacent temporal numeric attributes; fixed-frequency evidence only, not decoding an arbitrary 64-bit message. Historical weekly message_64 labels require correction in new reports.",
+      "restoration": "not_registered",
+      "source_sha256": {
+        "scripts/rp1/expanded_methods_v5.py": "971a41b830984eb86fc275dcd40ae049b1aa6f74dcf7a7c9fcc07567747d1aa0",
+        "scripts/rp1/recalibrate_pkf_v4.py": "32025afcb190b2d2bb48aa86298b54809264fe423e7e1264e52753b000107882"
+      },
+      "operation_scope": [
+        "saved_complete_host"
+      ],
+      "unverified_operations": [
+        "spatial_crop",
+        "temporal_crop",
+        "resampling",
+        "lossy_compression",
+        "arbitrary_new_domain"
+      ],
+      "message_trials": "one registered payload and embedding key; arbitrary message generalization unverified",
+      "source_evidence": "implementation audit; not a complete original-paper reproduction",
+      "observed_configurations": {
+        "daily": {
+          "count": 8,
+          "ids": [
+            "npkf_0.03",
+            "npkf_0.05",
+            "pkf_0.001",
+            "pkf_0.01",
+            "pkf_0.1",
+            "pkf_0.3",
+            "pkf_1.0",
+            "pkf_3.0"
+          ],
+          "parameter_values": {
+            "amplitude": [
+              0.03,
+              0.05,
+              0.001,
+              0.01,
+              0.1,
+              0.3,
+              1.0,
+              3.0
+            ],
+            "width": [
+              0.05
+            ]
+          },
+          "historical_cohorts": [
+            "presence_without_Original"
+          ],
+          "comparison_cohorts": [
+            "presence_without_Original"
+          ]
+        },
+        "weekly": {
+          "count": 6,
+          "ids": [
+            "pkf_0.001",
+            "pkf_0.01",
+            "pkf_0.1",
+            "pkf_0.3",
+            "pkf_1.0",
+            "pkf_3.0"
+          ],
+          "parameter_values": {
+            "amplitude": [
+              0.001,
+              0.01,
+              0.1,
+              0.3,
+              1.0,
+              3.0
+            ],
+            "width": [
+              0.05
+            ]
+          },
+          "historical_cohorts": [
+            "message_64"
+          ],
+          "comparison_cohorts": [
+            "presence_without_Original"
+          ]
+        }
+      },
+      "threshold_policy": "configuration-specific frozen historical calibration; report host/null-family scope and detection requirement separately",
+      "side_information_size_policy": "measure per-host JSON plus binary arrays; full Original dependency reported separately; no zero-size assumption"
+    },
+    {
+      "method_id": "SCPW-OISST-adapted",
+      "implementation_identity": "local_OISST_implementation_or_explicit_adaptation",
+      "detection_function": "message_extraction",
+      "unknown_message_extraction": true,
+      "original_required": false,
+      "secret_key": true,
+      "detection_entry": "scpw_detect",
+      "statistic": "group votes and recovered-bit agreement",
+      "side_information": "per-host salt, scale and public context",
+      "input_structure": "time x fixed ocean cells; method adapter may transpose or form adjacent pairs",
+      "implementation_boundaries": "Good-number selection and correlated proposal adaptation; finite-sample mean/variance/covariance equality not guaranteed.",
+      "restoration": "not_registered",
+      "source_sha256": {
+        "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+        "scripts/rp1/adapted_hash_v4.c": "43a8a2cdb3d1e81c21819f0f6b57c260260db03efaa3b636d4e391f26067751a"
+      },
+      "operation_scope": [
+        "saved_complete_host"
+      ],
+      "unverified_operations": [
+        "spatial_crop",
+        "temporal_crop",
+        "resampling",
+        "lossy_compression",
+        "arbitrary_new_domain"
+      ],
+      "message_trials": "one registered payload and embedding key; arbitrary message generalization unverified",
+      "source_evidence": "implementation audit; not a complete original-paper reproduction",
+      "observed_configurations": {
+        "daily": {
+          "count": 5,
+          "ids": [
+            "nscpw_0.01",
+            "nscpw_0.03",
+            "scpw_a0.1",
+            "scpw_a0.3",
+            "scpw_a0.7"
+          ],
+          "parameter_values": {
+            "payload_bits": [
+              48
+            ],
+            "residual_fraction": [
+              0.01,
+              0.03,
+              0.1,
+              0.3,
+              0.7
+            ]
+          },
+          "historical_cohorts": [
+            "message_48"
+          ],
+          "comparison_cohorts": [
+            "message_48"
+          ]
+        },
+        "weekly": {
+          "count": 3,
+          "ids": [
+            "scpw_a0.1",
+            "scpw_a0.3",
+            "scpw_a0.7"
+          ],
+          "parameter_values": {
+            "payload_bits": [
+              48
+            ],
+            "residual_fraction": [
+              0.1,
+              0.3,
+              0.7
+            ]
+          },
+          "historical_cohorts": [
+            "message_48"
+          ],
+          "comparison_cohorts": [
+            "message_48"
+          ]
+        }
+      },
+      "threshold_policy": "configuration-specific frozen historical calibration; report host/null-family scope and detection requirement separately",
+      "side_information_size_policy": "measure per-host JSON plus binary arrays; full Original dependency reported separately; no zero-size assumption"
+    },
+    {
+      "method_id": "GAHSW-OISST-adapted",
+      "implementation_identity": "local_OISST_implementation_or_explicit_adaptation",
+      "detection_function": "message_extraction",
+      "unknown_message_extraction": true,
+      "original_required": false,
+      "secret_key": true,
+      "detection_entry": "gahsw_detect",
+      "statistic": "histogram group votes and bit agreement",
+      "side_information": "salt, predictors/peaks, column-selection and skip arrays",
+      "input_structure": "time x fixed ocean cells; method adapter may transpose or form adjacent pairs",
+      "implementation_boundaries": "Real adjacent-time pairs, local genetic-search and boundary rules; side arrays required for detection and restoration.",
+      "restoration": "implemented; saved native integer recovery verified only within recorded configurations",
+      "source_sha256": {
+        "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+        "scripts/rp1/adapted_hash_v4.c": "43a8a2cdb3d1e81c21819f0f6b57c260260db03efaa3b636d4e391f26067751a"
+      },
+      "operation_scope": [
+        "saved_complete_host"
+      ],
+      "unverified_operations": [
+        "spatial_crop",
+        "temporal_crop",
+        "resampling",
+        "lossy_compression",
+        "arbitrary_new_domain"
+      ],
+      "message_trials": "one registered payload and embedding key; arbitrary message generalization unverified",
+      "source_evidence": "implementation audit; not a complete original-paper reproduction",
+      "observed_configurations": {
+        "daily": {
+          "count": 3,
+          "ids": [
+            "gahsw_b32",
+            "gahsw_b48",
+            "gahsw_b64"
+          ],
+          "parameter_values": {
+            "payload_bits": [
+              32,
+              48,
+              64
+            ]
+          },
+          "historical_cohorts": [
+            "message_32",
+            "message_48",
+            "message_64"
+          ],
+          "comparison_cohorts": [
+            "message_32",
+            "message_48",
+            "message_64"
+          ]
+        },
+        "weekly": {
+          "count": 3,
+          "ids": [
+            "gahsw_b32",
+            "gahsw_b48",
+            "gahsw_b64"
+          ],
+          "parameter_values": {
+            "payload_bits": [
+              32,
+              48,
+              64
+            ]
+          },
+          "historical_cohorts": [
+            "message_32",
+            "message_48",
+            "message_64"
+          ],
+          "comparison_cohorts": [
+            "message_32",
+            "message_48",
+            "message_64"
+          ]
+        }
+      },
+      "threshold_policy": "configuration-specific frozen historical calibration; report host/null-family scope and detection requirement separately",
+      "side_information_size_policy": "measure per-host JSON plus binary arrays; full Original dependency reported separately; no zero-size assumption"
+    },
+    {
+      "method_id": "Farfoura-PEE-OISST-adapted",
+      "implementation_identity": "local_OISST_implementation_or_explicit_adaptation",
+      "detection_function": "message_extraction",
+      "unknown_message_extraction": true,
+      "original_required": false,
+      "secret_key": true,
+      "detection_entry": "farfoura_detect",
+      "statistic": "selected position votes and bit agreement",
+      "side_information": "eligible-position table, scale, context and key",
+      "input_structure": "time x fixed ocean cells; method adapter may transpose or form adjacent pairs",
+      "implementation_boundaries": "Semi-blind local bounded prediction, signed floor fractions and position map; original paper not reproduced equation-for-equation.",
+      "restoration": "implemented; requires the registered position map",
+      "source_sha256": {
+        "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+        "scripts/rp1/adapted_hash_v4.c": "43a8a2cdb3d1e81c21819f0f6b57c260260db03efaa3b636d4e391f26067751a"
+      },
+      "operation_scope": [
+        "saved_complete_host"
+      ],
+      "unverified_operations": [
+        "spatial_crop",
+        "temporal_crop",
+        "resampling",
+        "lossy_compression",
+        "arbitrary_new_domain"
+      ],
+      "message_trials": "one registered payload and embedding key; arbitrary message generalization unverified",
+      "source_evidence": "implementation audit; not a complete original-paper reproduction",
+      "observed_configurations": {
+        "daily": {
+          "count": 5,
+          "ids": [
+            "farfoura_g11",
+            "farfoura_g23",
+            "farfoura_g5",
+            "nfarfoura_1001",
+            "nfarfoura_101"
+          ],
+          "parameter_values": {
+            "gamma": [
+              11,
+              23,
+              5,
+              1001,
+              101
+            ],
+            "payload_bits": [
+              48
+            ]
+          },
+          "historical_cohorts": [
+            "message_48"
+          ],
+          "comparison_cohorts": [
+            "message_48"
+          ]
+        },
+        "weekly": {
+          "count": 3,
+          "ids": [
+            "farfoura_g5",
+            "farfoura_g11",
+            "farfoura_g23"
+          ],
+          "parameter_values": {
+            "gamma": [
+              5,
+              11,
+              23
+            ],
+            "payload_bits": [
+              48
+            ]
+          },
+          "historical_cohorts": [
+            "message_48"
+          ],
+          "comparison_cohorts": [
+            "message_48"
+          ]
+        }
+      },
+      "threshold_policy": "configuration-specific frozen historical calibration; report host/null-family scope and detection requirement separately",
+      "side_information_size_policy": "measure per-host JSON plus binary arrays; full Original dependency reported separately; no zero-size assumption"
+    }
+  ],
+  "private_keys_in_registry": false
+}

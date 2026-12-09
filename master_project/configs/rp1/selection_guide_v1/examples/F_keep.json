@@ -1,0 +1,13 @@
+{
+  "dataset": "D24",
+  "function": "message",
+  "allow_modify": true,
+  "information_bits": 64,
+  "max_ber": 0,
+  "operation": "none",
+  "maximum_side_json_bytes": null,
+  "task_limits": {
+    "f1_loss_pp": 0.1
+  },
+  "tolerance_source": "illustrative scenario, not a domain usability standard"
+}

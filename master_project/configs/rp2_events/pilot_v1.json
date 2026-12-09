@@ -1,0 +1,38 @@
+{
+  "id": "rp2_events_pilot_v1",
+  "stage": "development_feasibility_not_independent_confirmation",
+  "embedding_year": 2014,
+  "context_dates": ["2013-01-01", "2021-12-31"],
+  "data_scope": "RP1 fixed 932 native daily cells; DHW on 422 tropical cells",
+  "payload_bits": 64,
+  "coded_bits": 240,
+  "qim_strength_C": 0.006,
+  "methods": ["QIM", "Local-safe-QIM", "Window-safe-QIM"],
+  "tasks": ["mhw", "dhw"],
+  "cases": [
+    {"id": "rp1_reference", "key_id": "embed_001", "payload_hex": "4f49535354563231"},
+    {"id": "new_01", "key_id": "rp2-events-pilot-01", "payload_hex": "e194af380d62b507"},
+    {"id": "new_02", "key_id": "rp2-events-pilot-02", "payload_hex": "72ca05d9b3418ef6"}
+  ],
+  "detector": {
+    "uses_original": false,
+    "uses_expected_payload": false,
+    "uses_selected_position_map": false,
+    "acceptance": "CRC passes and mean absolute coded score >= 0.1",
+    "score_floor": 0.1,
+    "wrong_key_families": 30,
+    "status": "fixed pilot rule; not a final calibrated false-positive guarantee"
+  },
+  "constraints": {
+    "storage": "Original int16 scale_factor, no extra decimal precision",
+    "perturbation": "abs(changed integer ticks) < Original err integer ticks",
+    "mhw": "preserve threshold crossing and clipped instantaneous category; sufficient for existing membership, boundaries and event category",
+    "dhw": "preserve HotSpot branches and 84-day accumulation bins at 4/8/12/16/20 C-weeks; implies existing daily and trailing 7-day alert levels",
+    "guard_C_days": 1e-8
+  },
+  "selection": "no parameter selection; all three registered cases and all methods reported including failures",
+  "historical_HGW": "hgw_128 / 2014, reference case only; repeated 64 distinct bits, original auxiliary information retained",
+  "next_gate": "If simple Local-safe-QIM already preserves all target states with payload recovery, do not claim an algorithmic advantage of Window-safe-QIM. Establish a capacity, efficiency or side-information difference before extending to ML.",
+  "reserved_confirmation": "Previously unused complete years not inspected in this pilot; confirm availability and prior use before selecting.",
+  "compute": "deterministic numerical CPU work only; no neural task or CPU replacement of GPU tasks"
+}

@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rp2_da/method.schema.json",
+  "title": "RP2 method metadata schema",
+  "$comment": "Component/fixture contract for method metadata. Whole-file configs/rp2_da/method.yaml are validated by runtime_config.schema.json plus io.py::_validate_method.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "rp2_da.method"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "lock_id": {
+      "const": "RP2_PreImplementation_Lock_v1.81"
+    },
+    "semantic_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "const": "phase1"
+    },
+    "precision": {
+      "const": "float64"
+    },
+    "public_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "private_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lock_id": {
+          "const": "RP2_PreImplementation_Lock_v1.81"
+        },
+        "lock_sha256": {
+          "const": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "const": "phase1"
+        }
+      },
+      "required": [
+        "lock_id",
+        "lock_sha256",
+        "authority",
+        "phase"
+      ]
+    },
+    "method_id": {
+      "const": "RP2-DA-OISST-CANONICAL-v1.81"
+    },
+    "public_profile": {
+      "const": "RP2_DA_CANONICAL"
+    },
+    "workflow_id": {
+      "const": "OISST_LSTM_SDEIM_LOCKED"
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "N": {
+          "const": 44219
+        },
+        "M": {
+          "const": 1670
+        },
+        "k": {
+          "const": 300
+        },
+        "r": {
+          "const": 100
+        },
+        "P": {
+          "const": 832
+        },
+        "d": {
+          "const": 480
+        }
+      },
+      "required": [
+        "N",
+        "M",
+        "k",
+        "r",
+        "P",
+        "d"
+      ]
+    },
+    "profiles": {
+      "const": [
+        "V1_HISTORICAL_REFERENCE",
+        "V2_ONLY",
+        "TASK_OFF",
+        "SENSOR_NULL",
+        "FULL_RP2_DA"
+      ]
+    },
+    "test_access": {
+      "const": "forbidden"
+    },
+    "candidate_generation": {
+      "const": false
+    },
+    "solver_execution": {
+      "const": false
+    },
+    "embedding": {
+      "const": false
+    },
+    "detection": {
+      "const": false
+    },
+    "lstm": {
+      "const": false
+    },
+    "result_creation": {
+      "const": false
+    },
+    "task_objective": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "terms": {
+          "const": [
+            "L_Y",
+            "L_Q",
+            "L_J",
+            "L_E"
+          ]
+        },
+        "lambda_Y": {
+          "const": "1"
+        },
+        "lambda_Q": {
+          "const": "1"
+        },
+        "lambda_J": {
+          "const": "1"
+        },
+        "lambda_E": {
+          "const": "1e-2"
+        },
+        "task_as_hard_constraint": {
+          "const": false
+        }
+      },
+      "required": [
+        "terms",
+        "lambda_Y",
+        "lambda_Q",
+        "lambda_J",
+        "lambda_E",
+        "task_as_hard_constraint"
+      ]
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lock_id",
+    "semantic_owner",
+    "phase",
+    "precision",
+    "public_permission",
+    "private_permission",
+    "lock",
+    "method_id",
+    "public_profile",
+    "workflow_id",
+    "dimensions",
+    "profiles",
+    "test_access",
+    "candidate_generation",
+    "solver_execution",
+    "embedding",
+    "detection",
+    "lstm",
+    "result_creation",
+    "task_objective"
+  ]
+}

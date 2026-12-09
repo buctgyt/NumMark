@@ -1,0 +1,997 @@
+{
+  "version": "v4.2",
+  "scope": "重整已有任务与指标映射；未运行实验",
+  "dataset_source": "reports/rp1_teacher_delivery_20261112_v3/数据集任务明细.csv",
+  "tasks": [
+    {
+      "task_id": "D01-T01",
+      "dataset_id": "D01",
+      "task": "违约分类",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U05"
+      ],
+      "program": "L2逻辑回归（L2=1）",
+      "reference": "同一干净评价集的真实标签",
+      "scoring_scope": "共同客户记录；固定类别集合",
+      "decision": "保留：任务性能",
+      "note": "沿用既有配置；后续按统一开发集选择规则登记，不将既有设置写成已完成统一模型比较。",
+      "evidence": [
+        "data/derived/legacy_uniform_v4/D01/metadata.json",
+        "data/derived/legacy_uniform_v4/D01/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D03-T01",
+      "dataset_id": "D03",
+      "task": "小时租借量预测",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U06"
+      ],
+      "program": "Ridge（L2=1）",
+      "reference": "同一干净评价集的真实目标值",
+      "scoring_scope": "共同验证记录",
+      "decision": "保留：任务性能",
+      "note": "沿用既有配置；后续按统一开发集选择规则登记，不将既有设置写成已完成统一模型比较。",
+      "evidence": [
+        "data/derived/legacy_uniform_v4/D03/metadata.json",
+        "data/derived/legacy_uniform_v4/D03/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D07-T01",
+      "dataset_id": "D07",
+      "task": "速度场固定POD重建",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U06"
+      ],
+      "program": "固定rank-8 POD；25%观测、75%非观测位置评分",
+      "reference": "原始场在固定非观测位置的真实数值",
+      "scoring_scope": "相同验证帧、共同非观测评分位置，观测位置不混入评分",
+      "decision": "保留：任务性能",
+      "note": "固定POD重建单列；真实参照是原始场非观测位置，不归入监督学习模型比较。",
+      "evidence": [
+        "data/derived/legacy_uniform_v4/D07/metadata.json",
+        "data/derived/legacy_uniform_v4/D07/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D08-T01",
+      "dataset_id": "D08",
+      "task": "葡萄酒质量评分回归",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U06"
+      ],
+      "program": "Ridge（L2=1）",
+      "reference": "同一干净评价集的真实目标值",
+      "scoring_scope": "共同验证记录",
+      "decision": "保留：任务性能",
+      "note": "沿用既有配置；后续按统一开发集选择规则登记，不将既有设置写成已完成统一模型比较。",
+      "evidence": [
+        "data/derived/legacy_uniform_v4/D08/metadata.json",
+        "data/derived/legacy_uniform_v4/D08/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D09-T01",
+      "dataset_id": "D09",
+      "task": "下一小时功率预测",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U06"
+      ],
+      "program": "固定标准化Ridge（alpha=1）",
+      "reference": "同一干净评价集的真实目标值",
+      "scoring_scope": "同一批输入窗口对应的有效预测目标；不能用输入行数替代目标数",
+      "decision": "保留：任务性能",
+      "note": "沿用既有配置；后续按统一开发集选择规则登记，不将既有设置写成已完成统一模型比较。",
+      "evidence": [
+        "data/derived/legacy_uniform_v4/D09/metadata.json",
+        "data/derived/legacy_uniform_v4/D09/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D10-T01",
+      "dataset_id": "D10",
+      "task": "下一小时PM2.5预测",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U06"
+      ],
+      "program": "固定标准化Ridge（alpha=1）",
+      "reference": "同一干净评价集的真实目标值",
+      "scoring_scope": "同一站点及有效预测目标；跨缺测窗口不拼接",
+      "decision": "保留：任务性能",
+      "note": "沿用既有配置；后续按统一开发集选择规则登记，不将既有设置写成已完成统一模型比较。",
+      "evidence": [
+        "data/derived/legacy_uniform_v4/D10/metadata.json",
+        "data/derived/legacy_uniform_v4/D10/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D11-T01",
+      "dataset_id": "D11",
+      "task": "购买分类",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U05"
+      ],
+      "program": "标准化Ridge分类器（one-hot最小二乘＋argmax）",
+      "reference": "同一干净评价集的真实标签",
+      "scoring_scope": "共同访问记录",
+      "decision": "保留：任务性能",
+      "note": "沿用既有配置；后续按统一开发集选择规则登记，不将既有设置写成已完成统一模型比较。",
+      "evidence": [
+        "data/derived/numerical_expansion_v1/online_shoppers/metadata.json",
+        "data/derived/numerical_expansion_v1/online_shoppers/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D12-T01",
+      "dataset_id": "D12",
+      "task": "航天器状态分类",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U05"
+      ],
+      "program": "ExtraTrees（开发集选择，替代旧Ridge）",
+      "reference": "同一干净评价集的真实标签",
+      "scoring_scope": "相同验证记录；原模型与补充模型分别报告",
+      "decision": "保留：任务性能",
+      "note": "保留既有开发集选择ExtraTrees的记录；后续按统一规则登记原始任务基线。",
+      "evidence": [
+        "data/derived/numerical_expansion_v1/shuttle/metadata.json",
+        "results/rp1_task_model_validation_v1/selection.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D13-T01",
+      "dataset_id": "D13",
+      "task": "混凝土抗压强度回归",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U06"
+      ],
+      "program": "标准化Ridge（alpha=1）",
+      "reference": "同一干净评价集的真实目标值",
+      "scoring_scope": "共同配比试验记录",
+      "decision": "保留：任务性能",
+      "note": "沿用既有配置；后续按统一开发集选择规则登记，不将既有设置写成已完成统一模型比较。",
+      "evidence": [
+        "data/derived/numerical_expansion_v1/concrete/metadata.json",
+        "data/derived/numerical_expansion_v1/concrete/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D14-T01",
+      "dataset_id": "D14",
+      "task": "六类活动分类",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U05"
+      ],
+      "program": "L2 softmax＋重计算窗口统计特征",
+      "reference": "同一干净评价集的真实标签",
+      "scoring_scope": "相同128点传感器窗口；不能打散成独立样本",
+      "decision": "保留：任务性能",
+      "note": "沿用既有配置；后续按统一开发集选择规则登记，不将既有设置写成已完成统一模型比较。",
+      "evidence": [
+        "data/derived/numerical_expansion_v1/har/metadata.json",
+        "data/derived/numerical_expansion_v1/har/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D15-T01",
+      "dataset_id": "D15",
+      "task": "冷却器状态分类",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U05"
+      ],
+      "program": "L2 softmax＋重计算周期统计特征",
+      "reference": "同一干净评价集的真实标签",
+      "scoring_scope": "相同完整采集周期",
+      "decision": "保留：任务性能",
+      "note": "沿用既有配置；后续按统一开发集选择规则登记，不将既有设置写成已完成统一模型比较。",
+      "evidence": [
+        "data/derived/numerical_expansion_v1/hydraulic/metadata.json",
+        "data/derived/numerical_expansion_v1/hydraulic/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D16-T01",
+      "dataset_id": "D16",
+      "task": "下一10分钟能耗预测",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U06"
+      ],
+      "program": "固定Ridge（alpha=10，六步历史）",
+      "reference": "同一干净评价集的真实目标值",
+      "scoring_scope": "同一批有效预测目标，保持时间顺序",
+      "decision": "保留：任务性能",
+      "note": "沿用既有配置；后续按统一开发集选择规则登记，不将既有设置写成已完成统一模型比较。",
+      "evidence": [
+        "data/derived/numerical_expansion_v1/appliances/metadata.json",
+        "data/derived/numerical_expansion_v1/appliances/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D17-T01",
+      "dataset_id": "D17",
+      "task": "超导临界温度回归",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U06"
+      ],
+      "program": "标准化Ridge（alpha=1）",
+      "reference": "同一干净评价集的真实目标值",
+      "scoring_scope": "共同材料记录",
+      "decision": "保留：任务性能",
+      "note": "沿用既有配置；后续按统一开发集选择规则登记，不将既有设置写成已完成统一模型比较。",
+      "evidence": [
+        "data/derived/numerical_expansion_v1/D17/metadata.json",
+        "data/derived/numerical_expansion_v1/D17/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D18-T01",
+      "dataset_id": "D18",
+      "task": "下一6小时2米温度预测",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U06"
+      ],
+      "program": "位置池化Ridge（alpha=10）＋位置one-hot",
+      "reference": "同一干净评价集的真实目标值",
+      "scoring_scope": "同一时空块的16个位置与预测时刻；面积加权误差另列",
+      "decision": "保留：任务性能",
+      "note": "沿用既有配置；后续按统一开发集选择规则登记，不将既有设置写成已完成统一模型比较。",
+      "evidence": [
+        "data/derived/scientific_expansion_v3/D18/metadata.json",
+        "data/derived/scientific_expansion_v3/D18/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D19-T01",
+      "dataset_id": "D19",
+      "task": "下一日流量预测",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U06"
+      ],
+      "program": "标准化Ridge（alpha=10，输出非负截断）",
+      "reference": "同一干净评价集的真实目标值",
+      "scoring_scope": "同一流域—日期；逐流域结果与合并结果分列",
+      "decision": "保留：任务性能",
+      "note": "沿用既有配置；后续按统一开发集选择规则登记，不将既有设置写成已完成统一模型比较。",
+      "evidence": [
+        "data/derived/scientific_expansion_v3/D19/metadata.json",
+        "data/derived/scientific_expansion_v3/D19/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D20-T01",
+      "dataset_id": "D20",
+      "task": "五个心电超类多标签分类",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U05"
+      ],
+      "program": "逐标签L2逻辑回归＋336个固定特征",
+      "reference": "同一干净评价集的真实标签",
+      "scoring_scope": "同一批10秒、12导联记录；标签集合固定",
+      "decision": "保留：任务性能",
+      "note": "沿用既有配置；后续按统一开发集选择规则登记，不将既有设置写成已完成统一模型比较。",
+      "evidence": [
+        "data/derived/scientific_expansion_v3/D20/metadata.json",
+        "data/derived/scientific_expansion_v3/D20/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D21-T01",
+      "dataset_id": "D21",
+      "task": "癌症类别分类",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U05"
+      ],
+      "program": "标准化多项逻辑回归（sumNLL＋0.5L2）",
+      "reference": "同一干净评价集的真实标签",
+      "scoring_scope": "同一验证样本及选定512个表达字段",
+      "decision": "保留：任务性能",
+      "note": "沿用既有配置；后续按统一开发集选择规则登记，不将既有设置写成已完成统一模型比较。",
+      "evidence": [
+        "data/derived/domain_expansion_v5/D21/metadata.json",
+        "data/derived/domain_expansion_v5/D21/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D22-T01",
+      "dataset_id": "D22",
+      "task": "气体分类",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U05"
+      ],
+      "program": "现有逻辑回归／ExtraTrees均不纳入主模型比较",
+      "reference": "同一干净评价集的真实标签",
+      "scoring_scope": "相同验证记录与批次；补充模型单列",
+      "decision": "暂停：基线不合格",
+      "note": "既有模型未通过类别召回检查；暂停性能比较，不能以分数不变证明用途保持。",
+      "evidence": [
+        "data/derived/domain_expansion_v5/D22/metadata.json",
+        "results/rp1_task_model_validation_v1/selection.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D23-T01",
+      "dataset_id": "D23",
+      "task": "粒子事件分类",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U05"
+      ],
+      "program": "标准化多项逻辑回归（sumNLL＋0.5L2）",
+      "reference": "同一干净评价集的真实标签",
+      "scoring_scope": "共同事件记录",
+      "decision": "保留：任务性能",
+      "note": "沿用既有配置；后续按统一开发集选择规则登记，不将既有设置写成已完成统一模型比较。",
+      "evidence": [
+        "data/derived/domain_expansion_v5/D23/metadata.json",
+        "data/derived/domain_expansion_v5/D23/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D24-T01",
+      "dataset_id": "D24",
+      "task": "森林覆盖类型分类",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U05"
+      ],
+      "program": "多项逻辑回归（54特征，10个可修改）",
+      "reference": "同一干净评价集的真实标签",
+      "scoring_scope": "同一批记录；512行攻击输入与主任务其他输入分别报告",
+      "decision": "保留：任务性能",
+      "note": "沿用既有配置；后续按统一开发集选择规则登记，不将既有设置写成已完成统一模型比较。",
+      "evidence": [
+        "data/derived/covertype_v1/D24/metadata.json",
+        "data/derived/covertype_v1/D24/metadata.json"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D04-T01",
+      "dataset_id": "D04",
+      "task": "海洋热浪事件成员识别",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U08"
+      ],
+      "program": "固定气候参考、阈值和MHW事件程序",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "同一网格×365个评分日期；记录成员改变数及分母",
+      "decision": "保留：任务输出",
+      "note": "保持事件成员不等于事件目录完全不变；事件边界、合并规则随程序版本冻结。",
+      "evidence": [
+        "scripts/rp1/prepare_legacy_grids_v4.py#scientific_output",
+        "scripts/rp1/prepare_legacy_grids_v4.py#event_metrics"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D04-T02",
+      "dataset_id": "D04",
+      "task": "热应激累计量DHW计算",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U07"
+      ],
+      "program": "固定MMM参考与DHW程序",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "同一网格和日期；输出单位℃·周",
+      "decision": "保留：任务输出",
+      "note": "这是项目OISST适配任务；用途容差须给出应用依据。",
+      "evidence": [
+        "scripts/rp1/prepare_legacy_grids_v4.py#scientific_output",
+        "scripts/rp1/prepare_legacy_grids_v4.py#event_metrics"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D07-T02",
+      "dataset_id": "D07",
+      "task": "速度模长计算",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U07"
+      ],
+      "program": "sqrt(u²+v²)",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "同一轨迹、时刻和空间位置；原速度单位",
+      "decision": "保留：任务输出",
+      "note": "旧表“速度变化”具体指模长变化，是派生量；与直接分量误差分开。",
+      "evidence": [
+        "scripts/rp1/evaluation_revision_v1.py#pde_quantities",
+        "scripts/rp1/recovery_use_update_v1.py#science"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D07-T03",
+      "dataset_id": "D07",
+      "task": "离散散度计算",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U07"
+      ],
+      "program": "固定源网格索引间距的中心差分",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "共同内部网格、轨迹和时刻；速度／源网格索引",
+      "decision": "保留：任务输出",
+      "note": "冻结差分间距及程序版本；不同实现的/2与/16尺度不合并，不将输出保持称为PDE物理残差验收。",
+      "evidence": [
+        "scripts/rp1/evaluation_revision_v1.py#pde_quantities",
+        "scripts/rp1/prepare_legacy_grids_v4.py#evaluate"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D09-T02",
+      "dataset_id": "D09",
+      "task": "采样分钟分表外电量计算",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U07"
+      ],
+      "program": "有功功率×1000/60−三个分表电量之和",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "各整点采样分钟；Wh",
+      "decision": "保留：任务输出",
+      "note": "保留具体采样分钟用途；不是小时累计或整日电量。",
+      "evidence": [
+        "scripts/rp1/scientific_existing_v1.py#derive"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D10-T02",
+      "dataset_id": "D10",
+      "task": "站点完整日PM2.5均值计算",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U07"
+      ],
+      "program": "按站点和日历将完整24小时分组求均值",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "共同完整站点日；μg/m³",
+      "decision": "保留：任务输出",
+      "note": "这是固定日历尺度的输出，区别于对全部评价数据求全局均值的U02。",
+      "evidence": [
+        "scripts/rp1/scientific_expansion_v2.py#day_groups",
+        "scripts/rp1/scientific_expansion_v2.py#day_metrics"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D10-T03",
+      "dataset_id": "D10",
+      "task": "站点日PM2.5峰时识别",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U08"
+      ],
+      "program": "固定24小时日历分组及唯一峰定义",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "预定日期内的共同唯一峰日期；改变数／有效日期数",
+      "decision": "保留：任务输出",
+      "note": "同时记录并列峰与无定义日期；历史改变次数缺分母时不能改名为改变率。",
+      "evidence": [
+        "scripts/rp1/scientific_expansion_v2.py#day_metrics"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D13-T02",
+      "dataset_id": "D13",
+      "task": "水胶比计算",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U07"
+      ],
+      "program": "Water/(Cement+Slag+FlyAsh)",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "共同分母为正的记录；无量纲",
+      "decision": "保留：任务输出",
+      "note": "登记分母有效性；输出接近不等于抗压强度满足工程要求。",
+      "evidence": [
+        "scripts/rp1/scientific_existing_v1.py#derive"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D14-T02",
+      "dataset_id": "D14",
+      "task": "合加速度计算",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U07"
+      ],
+      "program": "三轴加速度的欧氏模长",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "固定128点窗口；窗口×时间点；g",
+      "decision": "保留：任务输出",
+      "note": "采用全评分元素RMSE；历史逐窗RMSE均值另存，不能直接改名并入。",
+      "evidence": [
+        "scripts/rp1/scientific_existing_v1.py#derive",
+        "scripts/rp1/scientific_existing_v1.py#metrics"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D14-T03",
+      "dataset_id": "D14",
+      "task": "合加速度主峰频率提取",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U08"
+      ],
+      "program": "去均值、Hann窗、固定FFT频点并去直流分量",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "固定128点窗口；有效主峰频点发生改变的窗口比例",
+      "decision": "保留：任务输出",
+      "note": "冻结零能量及并列峰规则；主峰频率不是实际步频，缺分母的旧次数不直接换算。",
+      "evidence": [
+        "scripts/rp1/scientific_existing_v1.py#derive",
+        "scripts/rp1/scientific_existing_v1.py#metrics"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D18-T02",
+      "dataset_id": "D18",
+      "task": "温度相邻时刻增量计算",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U07"
+      ],
+      "program": "固定时间轴上一阶差分",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "相同窗口、位置和相邻时刻；K",
+      "decision": "保留：结构诊断",
+      "note": "作为时间结构诊断保留；差分没有除以时间间隔，不称升温速率或完整天气用途验收。",
+      "evidence": [
+        "scripts/rp1/interface_uses_v1.py",
+        "scripts/rp1/recovery_use_update_v1.py#science"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D19-T02",
+      "dataset_id": "D19",
+      "task": "32日径流深累计",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U07"
+      ],
+      "program": "32个日径流深率×1日后求和",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "同一流域的32日窗口；mm",
+      "decision": "保留：任务输出",
+      "note": "窗口均值与累计量在完整等长32日窗口下为固定比例，均值归并到本任务，不重复计证据。",
+      "evidence": [
+        "scripts/rp1/evaluation_revision_v1.py#flow_quantities"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D20-T02",
+      "dataset_id": "D20",
+      "task": "心电波形时间差分",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U07"
+      ],
+      "program": "diff(waveform)/0.01秒",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "同一10秒记录、12导联和999个相邻时间间隔；mV/s",
+      "decision": "保留：结构诊断",
+      "note": "作为信号结构诊断保留；不直接证明临床用途。总影响与仅嵌入增量须分开记录。",
+      "evidence": [
+        "scripts/rp1/recovery_use_update_v1.py#science",
+        "scripts/rp1/scientific_coverage_v1.py#signal_metrics"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D21-T02",
+      "dataset_id": "D21",
+      "task": "选定表达字段Top20集合提取",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U09"
+      ],
+      "program": "固定训练侧选定512字段，降序取Top20；并列按字段顺序",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "同一记录与512字段集合",
+      "decision": "保留：结构诊断",
+      "note": "保留为集合结构诊断；K=20为已有设置，字段筛选与K须在测试前固定，不据此声称生物通路保持。",
+      "evidence": [
+        "scripts/rp1/scientific_existing_v1.py#derive"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D21-T03",
+      "dataset_id": "D21",
+      "task": "选定表达字段排序",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U10"
+      ],
+      "program": "512字段取平均秩后计算Spearman相关",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "同一记录与字段集合；常量排序单列",
+      "decision": "保留：结构诊断",
+      "note": "与Top20描述不同输出；两者不重复加权为多份独立用途证据。",
+      "evidence": [
+        "scripts/rp1/scientific_existing_v1.py#derive",
+        "scripts/rp1/scientific_existing_v1.py#metrics"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D22-T02",
+      "dataset_id": "D22",
+      "task": "传感器响应排序",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U10"
+      ],
+      "program": "固定每个传感器同一类响应特征；16传感器取平均秩",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "每条记录的16传感器；原始响应与归一化响应分别登记",
+      "decision": "保留：结构诊断",
+      "note": "保留为结构诊断；旧1−ρ只按明确公式换算，不替代被暂停的气体分类任务。",
+      "evidence": [
+        "scripts/rp1/scientific_expansion_v2.py#gas_rank",
+        "scripts/rp1/scientific_expansion_v2.py#gas_metrics"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D25-T01",
+      "dataset_id": "D25",
+      "task": "地形坡度计算",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U07"
+      ],
+      "program": "固定中心差分与WGS84局地距离后计算坡度",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "相同62×62内部网格；度",
+      "decision": "保留：任务输出",
+      "note": "保留地形派生量；单瓦片多区域不代表跨地理来源验证。",
+      "evidence": [
+        "scripts/rp1/dem_benchmark_v1.py#terrain",
+        "scripts/rp1/dem_benchmark_v1.py#task"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D25-T02",
+      "dataset_id": "D25",
+      "task": "地形坡向计算",
+      "view": "下游用途／任务输出保持",
+      "metric_ids": [
+        "U07"
+      ],
+      "program": "固定坡向程序；差值=(候选−原始+180) mod 360−180",
+      "reference": "原始数据经同一固定程序得到的输出",
+      "scoring_scope": "共同有定义的内部网格；度；平坦点及变为无定义的点单列",
+      "decision": "保留：任务输出",
+      "note": "现有代码已使用环形角差；本次补齐表格定义。普通减法RMSE不得用于角度。",
+      "evidence": [
+        "scripts/rp1/dem_benchmark_v1.py#angular_delta",
+        "scripts/rp1/dem_benchmark_v1.py#task"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D19-S01",
+      "dataset_id": "D19",
+      "task": "含水印训练数据的流量预测",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U11b"
+      ],
+      "program": "标准化Ridge（alpha=10，输出非负截断）；历史训练批次的具体模型以原记录为准",
+      "reference": "同一干净测试集真实目标",
+      "scoring_scope": "同一流域—日期；逐流域结果与合并结果分列",
+      "decision": "补充：历史批次单列",
+      "note": "历史训练产物、参数与主比较不同；保留原始模型记录，不与固定模型输入结果合并。",
+      "evidence": [
+        "results/rp1_training_use_v1/details.json",
+        "scripts/rp1/utility_framework_v1.py#main"
+      ],
+      "watermark_stage": "训练数据"
+    },
+    {
+      "task_id": "D23-S01",
+      "dataset_id": "D23",
+      "task": "含水印训练数据的分类",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U11a"
+      ],
+      "program": "标准化多项逻辑回归（sumNLL＋0.5L2）；历史训练批次的具体模型以原记录为准",
+      "reference": "同一干净测试集真实目标",
+      "scoring_scope": "共同事件记录",
+      "decision": "补充：历史批次单列",
+      "note": "历史训练产物、参数与主比较不同；保留原始模型记录，不与固定模型输入结果合并。",
+      "evidence": [
+        "results/rp1_training_use_v1/details.json",
+        "scripts/rp1/utility_framework_v1.py#main"
+      ],
+      "watermark_stage": "训练数据"
+    },
+    {
+      "task_id": "D24-S01",
+      "dataset_id": "D24",
+      "task": "含水印训练数据的分类",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U11a"
+      ],
+      "program": "多项逻辑回归（54特征，10个可修改）；历史训练批次的具体模型以原记录为准",
+      "reference": "同一干净测试集真实目标",
+      "scoring_scope": "同一批记录；512行攻击输入与主任务其他输入分别报告",
+      "decision": "补充：历史批次单列",
+      "note": "历史训练产物、参数与主比较不同；保留原始模型记录，不与固定模型输入结果合并。",
+      "evidence": [
+        "results/rp1_training_use_v1/details.json",
+        "scripts/rp1/utility_framework_v1.py#main"
+      ],
+      "watermark_stage": "训练数据"
+    },
+    {
+      "task_id": "D21-S01",
+      "dataset_id": "D21",
+      "task": "固定聚类的外部质量与输出一致性",
+      "view": "下游用途／任务性能变化＋任务输出保持",
+      "metric_ids": [
+        "U12a",
+        "U12b"
+      ],
+      "program": "已有固定聚类模型；模型版本与中心冻结",
+      "reference": "U12a参照真实类别；U12b参照原始输入的聚类输出",
+      "scoring_scope": "同一记录、字段和聚类设置",
+      "decision": "补充：已有任务",
+      "note": "一项任务两个评价视角，分别报告；不能把1−ARI解释成改变样本比例。",
+      "evidence": [
+        "scripts/rp1/recovery_use_update_v1.py#supplementary",
+        "scripts/rp1/zero_cluster_v1.py"
+      ],
+      "watermark_stage": "固定流程输入"
+    },
+    {
+      "task_id": "D15-S01",
+      "dataset_id": "D15",
+      "task": "冷却器异常检测",
+      "view": "下游用途／任务性能变化",
+      "metric_ids": [
+        "U13a",
+        "U13b"
+      ],
+      "program": "已有固定异常评分模型与阈值",
+      "reference": "原始冷却器状态标签：target≠100为异常",
+      "scoring_scope": "同一周期记录；AP与正常样本FPR分别计分",
+      "decision": "补充：已有任务",
+      "note": "阈值不随含水印数据重新校准；评价检测质量，不新增核验误接受指标。",
+      "evidence": [
+        "scripts/rp1/recovery_use_update_v1.py#supplementary",
+        "scripts/rp1/parameter_anomaly_v1.py"
+      ],
+      "watermark_stage": "固定流程输入"
+    }
+  ],
+  "audit": [
+    {
+      "数据集": "D20",
+      "原条目": "波形变化RMSE",
+      "处理决定": "并入数据失真",
+      "对应位置": "S01／U01",
+      "依据与结果解释": "对原始与含水印波形直接求差，没有独立下游处理。RMSE可由同范围MSE开方；逐元素汇总方式先核对。",
+      "核查来源": "scripts/rp1/recovery_use_update_v1.py#science"
+    },
+    {
+      "数据集": "D22",
+      "原条目": "标准化响应逐记录RMSE均值",
+      "处理决定": "并入数据失真",
+      "对应位置": "U01",
+      "依据与结果解释": "直接标准化输入差，属于数值失真。历史mean_i(sqrt(mean_j(e²)))与当前sqrt(mean_j(MSE_j/s_j²))聚合不同，不能直接改名或重算旧值。",
+      "核查来源": "scripts/rp1/scientific_expansion_v2.py#gas_metrics"
+    },
+    {
+      "数据集": "D19",
+      "原条目": "窗口平均流量变化RMSE",
+      "处理决定": "归并等价用途",
+      "对应位置": "D19-T02／U07",
+      "依据与结果解释": "完整等长32日窗口下，径流累计与均值为固定倍数；保留累计任务，均值可作原单位说明。",
+      "核查来源": "scripts/rp1/evaluation_revision_v1.py#flow_quantities"
+    },
+    {
+      "数据集": "D07",
+      "原条目": "速度变化RMSE",
+      "处理决定": "保留并明确名称",
+      "对应位置": "D07-T02／U07",
+      "依据与结果解释": "代码计算sqrt(u²+v²)的变化，属于速度模长派生量，不是直接分量误差。",
+      "核查来源": "scripts/rp1/evaluation_revision_v1.py#pde_quantities"
+    },
+    {
+      "数据集": "D07",
+      "原条目": "散度变化RMSE",
+      "处理决定": "保留并分开版本",
+      "对应位置": "D07-T03／U07",
+      "依据与结果解释": "已发现中心差分/2与/16两种尺度；记录网格间距和实现，不把不同尺度的历史结果合并。",
+      "核查来源": "scripts/rp1/prepare_legacy_grids_v4.py#evaluate；scripts/rp1/evaluation_revision_v1.py#pde_quantities"
+    },
+    {
+      "数据集": "D25",
+      "原条目": "坡向变化RMSE",
+      "处理决定": "保留并补全定义",
+      "对应位置": "D25-T02／U07",
+      "依据与结果解释": "已核查代码采用[-180,180)环形角差；平坦点无定义，现阶段无需修改算法。",
+      "核查来源": "scripts/rp1/dem_benchmark_v1.py#angular_delta"
+    },
+    {
+      "数据集": "D18／D20",
+      "原条目": "温度增量／心电时间差分",
+      "处理决定": "保留为结构诊断",
+      "对应位置": "D18-T02／D20-T02／U07",
+      "依据与结果解释": "有明确差分运算，但没有完整气象或临床决策任务；结论限定为时间结构保持。",
+      "核查来源": "scripts/rp1/recovery_use_update_v1.py#science"
+    },
+    {
+      "数据集": "D21／D22",
+      "原条目": "Top20与排序",
+      "处理决定": "保留为结构诊断",
+      "对应位置": "U09／U10",
+      "依据与结果解释": "有集合或排序输出；固定字段和对象，不据此宣称生物学结论或气体识别保持。",
+      "核查来源": "scripts/rp1/scientific_existing_v1.py#derive；scripts/rp1/scientific_expansion_v2.py#gas_metrics"
+    },
+    {
+      "数据集": "D10",
+      "原条目": "完整日PM2.5均值",
+      "处理决定": "保留下游任务",
+      "对应位置": "D10-T02／U07",
+      "依据与结果解释": "按站点日历24小时分组的业务输出，区别于全局字段均值U02；禁止两者重复计分。",
+      "核查来源": "scripts/rp1/scientific_expansion_v2.py#day_view"
+    },
+    {
+      "数据集": "D22",
+      "原条目": "气体分类",
+      "处理决定": "暂停性能比较",
+      "对应位置": "D22-T01／U05",
+      "依据与结果解释": "已有模型未通过类别召回检查；不能用其他诊断指标替代分类任务成功的证据。",
+      "核查来源": "results/rp1_task_model_validation_v1/selection.json"
+    },
+    {
+      "数据集": "D20",
+      "原条目": "II导联QRS峰序列变化（既有扩展）",
+      "处理决定": "备选，不纳入当前任务清单",
+      "对应位置": "可对应U08",
+      "依据与结果解释": "代码存在固定QRS提取任务；本轮不自动替换或增加任务。若后续采用，需登记导联、检测器版本及临床解释范围。",
+      "核查来源": "scripts/rp1/scientific_expansion_v2.py#peak_metrics"
+    }
+  ],
+  "rules": [
+    {
+      "编号": "Q01",
+      "规则主题": "分类依据",
+      "规则内容": "研究内容二分为数据性质保持和下游用途保持。下游用途按评价参照区分任务性能变化与任务输出保持，两种视角可用于同一任务。机器学习、固定公式与数值算法列入方法；应用领域独立登记，不作为互斥一级分类。"
+    },
+    {
+      "编号": "Q02",
+      "规则主题": "任务与指标关联",
+      "规则内容": "一个任务编号登记一个明确用途及流程；多个输出可分别登记，也可作为同一任务的多个端点，但不重复计为独立证据。任务表使用指标编号引用主表或补充表；同一数据集可以对应多个任务。数据性质指标S01、U01、U04、U02、U03覆盖全部适用数据集，复用同一保存产物。"
+    },
+    {
+      "编号": "Q03",
+      "规则主题": "数据集选择",
+      "规则内容": "按研究声称覆盖的数据结构、数值类型和用途挑选数据集；每个入选数据集须说明其新增覆盖作用与输入、标签、参考是否齐备。不要求每个数据集同时有预测与领域计算。当前覆盖是既有数据的事后归纳，不写成已预注册；未覆盖范围不外推。"
+    },
+    {
+      "编号": "Q04",
+      "规则主题": "任务准入",
+      "规则内容": "任务须给出具体使用目的、输入字段、目标或输出、程序、评价参照和评分单元。原值或标准化原值的直接差并入数据失真；固定倍数或单调换算的重复端点不重复计证据。仅有差分、排序等诊断时标记结构诊断，不代替完整应用用途。"
+    },
+    {
+      "编号": "Q05",
+      "规则主题": "模型选择",
+      "规则内容": "当前保留已用模型并登记历史选择依据。后续同类任务使用预先冻结的候选范围、开发集评分准则、预处理及调参预算；只在原始开发数据上选择，最终测试前冻结。分类按宏F1、连续目标按RMSE选择；同分时按预先登记的复杂度与候选顺序处理。不得依据水印后结果挑模型，也不要求所有任务使用同一模型。"
+    },
+    {
+      "编号": "Q06",
+      "规则主题": "原始任务基线",
+      "规则内容": "测试前登记原始任务结果、简单参照和有依据的质量门槛。分类检查多数类参照及逐类召回；回归检查训练均值参照；预测检查持久性参照；POD重建检查固定均值场参照。参照用于判断任务是否有效，不新增水印评价指标。不合格任务暂停，不能用性能不变宣称用途保持。"
+    },
+    {
+      "编号": "Q07",
+      "规则主题": "水印作用位置",
+      "规则内容": "固定模型输入、训练数据、固定程序输入分别登记。主比较固定训练所得模型、预处理、领域参考量、真实目标和测试划分，仅改变规定的输入数据。训练用途对原始与含水印训练数据分别拟合一次，同一干净测试集评分，不混入固定模型输入结论；本阶段不执行。"
+    },
+    {
+      "编号": "Q08",
+      "规则主题": "任务输出与评分",
+      "规则内容": "每个输出固定单位、形状、字段、时间窗、边界、评分位置及差值定义。普通连续量用直接差；角度用环形差；集合与排序采用对应指标。零分母、常量秩、平坦坡向及并列峰规则预先登记；报告原始有效范围、实际评分数和新增无定义输出，不通过删除异常位置宣称保持。"
+    },
+    {
+      "编号": "Q09",
+      "规则主题": "总影响与聚合",
+      "规则内容": "统一比较Xraw到保存重读后的Xw，默认攻击前用途评价。原始到表示数据、表示到水印数据分别存档，不代替总影响。全元素RMSE、逐窗口RMSE均值、次数和比例不得直接合并；旧结果只在公式、尺度、范围一致时引用。本轮不重算或换写历史数值。"
+    },
+    {
+      "编号": "Q10",
+      "规则主题": "容差与结论",
+      "规则内容": "每个任务分别登记容差数值、单位、适用场景和出处；没有依据时报告变化大小，不判定领域可用。任务性能评价对真实参照的质量；输出保持评价与原始输出的一致性，不能互相替代。诊断项不计作完整应用验证。"
+    },
+    {
+      "编号": "Q11",
+      "规则主题": "单次执行与独立条件",
+      "规则内容": "未来每个固定条件执行一次，不增加多消息、多密钥、多种子重复。长度、配置与任务只按实质差异登记；复用相同产物和相同评分结果。训练用途每个原始／水印训练分支一次是两个明确对照条件，不计算重复实验成功概率。"
+    },
+    {
+      "编号": "Q12",
+      "规则主题": "当前交付与执行前清单",
+      "规则内容": "本版只重整文档。执行前逐任务填定输入字段与范围、数据和程序版本、输出及有效位置、模型选择记录、质量门槛、任务容差与依据；补充任务还须核对产物和配置是否与主比较一致。保留任务不等于通过新规范，未登记内容不得标为已完成。"
+    }
+  ],
+  "dataset_domains": {
+    "D01": "金融信用",
+    "D03": "交通出行",
+    "D04": "海洋环境",
+    "D07": "流体场计算",
+    "D08": "食品质量",
+    "D09": "住宅用电",
+    "D10": "空气质量",
+    "D11": "电子商务",
+    "D12": "航天器状态",
+    "D13": "建筑材料",
+    "D14": "人体活动信号",
+    "D15": "液压设备状态",
+    "D16": "建筑能耗",
+    "D17": "材料性能",
+    "D18": "气象",
+    "D19": "水文",
+    "D20": "心电信号",
+    "D21": "基因表达",
+    "D22": "气体传感",
+    "D23": "粒子事件",
+    "D24": "森林覆盖",
+    "D25": "地形分析"
+  }
+}

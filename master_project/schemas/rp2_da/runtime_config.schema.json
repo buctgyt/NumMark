@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rp2_da/runtime_config.schema.json",
+  "title": "RP2 Phase 1 runtime configuration envelope",
+  "$comment": "Whole-file envelope for configs/rp2_da/*.yaml. Semantic validation remains fail-closed in src/watermark/rp2_da/io.py; the older method/solver/lock schemas are component/fixture schemas and are not whole-file validators.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "schema_id": {
+      "enum": [
+        "rp2_da.phase1",
+        "rp2_da.method",
+        "rp2_da.solver_spec",
+        "rp2_da.experiment_lock",
+        "rp2_da.full_rp2_da.template"
+      ]
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "lock_id": {
+      "const": "RP2_PreImplementation_Lock_v1.81"
+    },
+    "lock_sha256": {
+      "const": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999"
+    },
+    "semantic_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "const": "phase1"
+    },
+    "precision": {
+      "enum": [
+        "float64",
+        "not_applicable"
+      ]
+    },
+    "public_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "private_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "test_access": {
+      "enum": [
+        "forbidden",
+        false
+      ]
+    },
+    "execution_enabled": {
+      "const": false
+    },
+    "candidate_generation": {
+      "const": false
+    },
+    "solver_execution": {
+      "const": false
+    },
+    "embedding": {
+      "const": false
+    },
+    "detection": {
+      "const": false
+    },
+    "lstm": {
+      "const": false
+    },
+    "result_creation": {
+      "const": false
+    },
+    "allow_campaign_start": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lock_id",
+    "lock_sha256",
+    "semantic_owner",
+    "phase",
+    "precision",
+    "public_permission",
+    "private_permission"
+  ]
+}

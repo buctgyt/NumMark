@@ -1,0 +1,22 @@
+{
+  "schema_version": "rp1_parameter_pilot_execution_v3.0",
+  "completed_at_utc": "2026-10-12T00:40:12.256005+00:00",
+  "status": "PILOT_COMPLETED_NOT_FINAL_SCIENTIFIC_CONFIRMATION",
+  "baseline_plan": "configs/rp1/rp1_baseline_parameter_registry_v3.json",
+  "protocols": [
+    "results/rp1_strength_study_v3/pilot_v1/protocol.json",
+    "results/rp1_strength_study_v3/srp_long_host_v1/protocol.json"
+  ],
+  "registered_points": 64,
+  "valid_candidates": 64,
+  "short_host_incompatible_points_preserved": 8,
+  "candidate_model_evaluations": 640,
+  "results_csv": "results/rp1_strength_study_v3/pilot_results_combined.csv",
+  "report": "docs/RP1_Parameter_Pilot_Results_v3.0.md",
+  "verification": "results/rp1_strength_study_v3/verification.json",
+  "old_results_unchanged": true,
+  "rp2_started": false,
+  "new_universal_safe_threshold": null,
+  "false_positive_rate_certified": false,
+  "scientific_event_evaluation_in_this_pilot": false
+}

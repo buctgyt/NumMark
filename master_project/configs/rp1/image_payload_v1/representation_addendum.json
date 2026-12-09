@@ -1,0 +1,9 @@
+{
+  "version": "representation-interface-v1",
+  "reason": "Development-only AttributeError on legacy representation; physical bounds already frozen in mapping/metadata.",
+  "prior_successful_records_reused": 12,
+  "algorithm_changed": false,
+  "validation_seen": false,
+  "underlying_protocol_sha256": "891c01340497c95504813d6d37193ae56a2f39c9495b5f3adf5673d4a7d61906",
+  "code_sha256": "66ae278d9ee1254eee92e6acb4acffd3c495db3fd5ac0378ea4f9b194cbfa50e"
+}

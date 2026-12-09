@@ -1,0 +1,1322 @@
+{
+  "version": "3.0",
+  "updated": "2026-11-15",
+  "registry": "configs/rp1/benchmark_registry_v1.json",
+  "current_runner": "scripts/rp1/run_k1_phimark_v9.py",
+  "purpose": "由统一名单生成；历史清单不提供当前准入",
+  "active_methods": [
+    {
+      "method": "QIM-grouped64-v2",
+      "name": "QIM-grouped64-v2",
+      "include_in_current_rp1": true,
+      "reason": "已完成 Dry Bean、HTRU2 的指定 S1/S2 接口及保存产物核验",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "Li-T-lattice64",
+      "name": "Li-T-lattice64",
+      "include_in_current_rp1": true,
+      "reason": "已完成 Dry Bean、HTRU2 的指定 S1/S2 接口及保存产物核验",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "ATBaM-lattice64-v1",
+      "name": "ATBaM-lattice64-v1",
+      "include_in_current_rp1": true,
+      "reason": "原文流程、数值适配与合成输入核验通过；新条件按固定配置执行，实测BER和字段/预算结果单独判定",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "Li2005-lattice64-v1",
+      "name": "Li2005-lattice64-v1",
+      "include_in_current_rp1": true,
+      "reason": "原文流程、数值适配与合成输入核验通过；新条件按固定配置执行，实测BER和字段/预算结果单独判定",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "Zhang2011-lattice64-v1",
+      "name": "Zhang2011-lattice64-v1",
+      "include_in_current_rp1": true,
+      "reason": "已核对原文机制和固定数值适配；实验按登记配置执行，BER非零及字段约束不通过均保留。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "Gort2017-lattice64-v1",
+      "name": "Gort2017-lattice64-v1",
+      "include_in_current_rp1": true,
+      "reason": "已核对原文机制和固定数值适配；实验按登记配置执行，BER非零及字段约束不通过均保留。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "Huang2009-lattice64-v1",
+      "name": "Huang2009-lattice64-v1",
+      "include_in_current_rp1": true,
+      "reason": "已核对原文机制和固定数值适配；实验按登记配置执行，BER非零及字段约束不通过均保留。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "DCT2010-lattice64-v1",
+      "name": "DCT2010-lattice64-v1",
+      "include_in_current_rp1": true,
+      "reason": "已核对原文机制和固定数值适配；实验按登记配置执行，BER非零及字段约束不通过均保留。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "Sion-k1-v7",
+      "name": "Sion-k1-v7",
+      "include_in_current_rp1": true,
+      "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "Shehab-k1-v7",
+      "name": "Shehab-k1-v7",
+      "include_in_current_rp1": true,
+      "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "WATERMILL-k1-v7",
+      "name": "WATERMILL-k1-v7",
+      "include_in_current_rp1": true,
+      "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "Farfoura-PEE-k1-v7",
+      "name": "Farfoura-PEE-k1-v7",
+      "include_in_current_rp1": true,
+      "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "GAHSW-k1-v7",
+      "name": "GAHSW-k1-v7",
+      "include_in_current_rp1": true,
+      "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "HGW-k1-v7",
+      "name": "HGW-k1-v7",
+      "include_in_current_rp1": true,
+      "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "NSHGW-k1-v7",
+      "name": "NSHGW-k1-v7",
+      "include_in_current_rp1": true,
+      "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "SDHSW-k1-v7",
+      "name": "SDHSW-k1-v7",
+      "include_in_current_rp1": true,
+      "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "Medical-CP-k1-v7",
+      "name": "Medical-CP-k1-v7",
+      "include_in_current_rp1": true,
+      "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "Hu2009-k1-v7",
+      "name": "Hu2009-k1-v7",
+      "include_in_current_rp1": true,
+      "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "Zhou2007-k1-v7",
+      "name": "Zhou2007-k1-v7",
+      "include_in_current_rp1": true,
+      "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "Sardroudi2010-k1-v7",
+      "name": "Sardroudi2010-k1-v7",
+      "include_in_current_rp1": true,
+      "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "SelfID-k1-v7",
+      "name": "SelfID-k1-v7",
+      "include_in_current_rp1": true,
+      "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "CuiXu2020-k1-v7",
+      "name": "CuiXu2020-k1-v7",
+      "include_in_current_rp1": true,
+      "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "Zhao2024-RSD-k1-v7",
+      "name": "Zhao2024-RSD-k1-v7",
+      "include_in_current_rp1": true,
+      "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "SCPW-k1-v8",
+      "name": "SCPW-k1-v8",
+      "include_in_current_rp1": true,
+      "reason": "用户授权的SCPW真实分类数据实验：两套真实属性对、digits_only、固定精度、原生GA80×200及高斯采样，单条件一次；任意原生嵌入未完成或BER/约束不通过均跳过用途。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "PhiMark-k1-v9",
+      "name": "PhiMark-k1-v9",
+      "include_in_current_rp1": true,
+      "reason": "固定公开源码复现及Java逐位对照已通过；本批仅Dry Bean/HTRU2四个无攻击零水印注册条件。论文完整正文未取得，保留此材料状态。",
+      "aliases": [],
+      "datasets": [
+        "dry_bean",
+        "htru2"
+      ],
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "method": "QIM-electricity-s1-v2",
+      "name": "QIM-electricity-s1-v2",
+      "include_in_current_rp1": true,
+      "reason": "已登记真实客户小时载体、共同非负约束、原生输出和预算；合成接口检查通过，实际BER逐条件判定",
+      "aliases": [],
+      "datasets": [
+        "electricity_hourly_v3"
+      ],
+      "stages": [
+        "S1"
+      ]
+    },
+    {
+      "method": "LiT-electricity-s1-v2",
+      "name": "LiT-electricity-s1-v2",
+      "include_in_current_rp1": true,
+      "reason": "已登记真实客户小时载体、共同非负约束、原生输出和预算；合成接口检查通过，实际BER逐条件判定",
+      "aliases": [],
+      "datasets": [
+        "electricity_hourly_v3"
+      ],
+      "stages": [
+        "S1"
+      ]
+    },
+    {
+      "method": "ATBaM-electricity-s1-v2",
+      "name": "ATBaM-electricity-s1-v2",
+      "include_in_current_rp1": true,
+      "reason": "已登记真实客户小时载体、共同非负约束、原生输出和预算；合成接口检查通过，实际BER逐条件判定",
+      "aliases": [],
+      "datasets": [
+        "electricity_hourly_v3"
+      ],
+      "stages": [
+        "S1"
+      ]
+    },
+    {
+      "method": "Li2005-electricity-s1-v2",
+      "name": "Li2005-electricity-s1-v2",
+      "include_in_current_rp1": true,
+      "reason": "已登记真实客户小时载体、共同非负约束、原生输出和预算；合成接口检查通过，实际BER逐条件判定",
+      "aliases": [],
+      "datasets": [
+        "electricity_hourly_v3"
+      ],
+      "stages": [
+        "S1"
+      ]
+    },
+    {
+      "method": "Zhang2011-electricity-s1-v2",
+      "name": "Zhang2011-electricity-s1-v2",
+      "include_in_current_rp1": true,
+      "reason": "已登记真实客户小时载体、共同非负约束、原生输出和预算；合成接口检查通过，实际BER逐条件判定",
+      "aliases": [],
+      "datasets": [
+        "electricity_hourly_v3"
+      ],
+      "stages": [
+        "S1"
+      ]
+    },
+    {
+      "method": "Gort2017-electricity-s1-v2",
+      "name": "Gort2017-electricity-s1-v2",
+      "include_in_current_rp1": true,
+      "reason": "已登记真实客户小时载体、共同非负约束、原生输出和预算；合成接口检查通过，实际BER逐条件判定",
+      "aliases": [],
+      "datasets": [
+        "electricity_hourly_v3"
+      ],
+      "stages": [
+        "S1"
+      ]
+    },
+    {
+      "method": "Huang2009-electricity-s1-v2",
+      "name": "Huang2009-electricity-s1-v2",
+      "include_in_current_rp1": true,
+      "reason": "已登记真实客户小时载体、共同非负约束、原生输出和预算；合成接口检查通过，实际BER逐条件判定",
+      "aliases": [],
+      "datasets": [
+        "electricity_hourly_v3"
+      ],
+      "stages": [
+        "S1"
+      ]
+    },
+    {
+      "method": "DCT2010-electricity-s1-v2",
+      "name": "DCT2010-electricity-s1-v2",
+      "include_in_current_rp1": true,
+      "reason": "已登记真实客户小时载体、共同非负约束、原生输出和预算；合成接口检查通过，实际BER逐条件判定",
+      "aliases": [],
+      "datasets": [
+        "electricity_hourly_v3"
+      ],
+      "stages": [
+        "S1"
+      ]
+    },
+    {
+      "method": "QIM-mhw-domain-v1",
+      "name": "QIM-mhw-domain-v1",
+      "include_in_current_rp1": true,
+      "reason": "登记真实海温格点日载体、原生消息位、固定气候参照与失真预算；实际BER逐条件判定",
+      "aliases": [],
+      "datasets": [
+        "oisst_v21_daily_NE_Pacific",
+        "oisst_v21_daily_West_Mediterranean",
+        "oisst_v21_daily_GBR_nearby",
+        "oisst_v21_daily_Caribbean"
+      ],
+      "stages": [
+        "S3"
+      ]
+    },
+    {
+      "method": "LiT-mhw-domain-v1",
+      "name": "LiT-mhw-domain-v1",
+      "include_in_current_rp1": true,
+      "reason": "登记真实海温格点日载体、原生消息位、固定气候参照与失真预算；实际BER逐条件判定",
+      "aliases": [],
+      "datasets": [
+        "oisst_v21_daily_NE_Pacific",
+        "oisst_v21_daily_West_Mediterranean",
+        "oisst_v21_daily_GBR_nearby",
+        "oisst_v21_daily_Caribbean"
+      ],
+      "stages": [
+        "S3"
+      ]
+    },
+    {
+      "method": "ATBaM-mhw-domain-v1",
+      "name": "ATBaM-mhw-domain-v1",
+      "include_in_current_rp1": true,
+      "reason": "登记真实海温格点日载体、原生消息位、固定气候参照与失真预算；实际BER逐条件判定",
+      "aliases": [],
+      "datasets": [
+        "oisst_v21_daily_NE_Pacific",
+        "oisst_v21_daily_West_Mediterranean",
+        "oisst_v21_daily_GBR_nearby",
+        "oisst_v21_daily_Caribbean"
+      ],
+      "stages": [
+        "S3"
+      ]
+    },
+    {
+      "method": "Li2005-mhw-domain-v1",
+      "name": "Li2005-mhw-domain-v1",
+      "include_in_current_rp1": true,
+      "reason": "登记真实海温格点日载体、原生消息位、固定气候参照与失真预算；实际BER逐条件判定",
+      "aliases": [],
+      "datasets": [
+        "oisst_v21_daily_NE_Pacific",
+        "oisst_v21_daily_West_Mediterranean",
+        "oisst_v21_daily_GBR_nearby",
+        "oisst_v21_daily_Caribbean"
+      ],
+      "stages": [
+        "S3"
+      ]
+    },
+    {
+      "method": "Zhang2011-mhw-domain-v1",
+      "name": "Zhang2011-mhw-domain-v1",
+      "include_in_current_rp1": true,
+      "reason": "登记真实海温格点日载体、原生消息位、固定气候参照与失真预算；实际BER逐条件判定",
+      "aliases": [],
+      "datasets": [
+        "oisst_v21_daily_NE_Pacific",
+        "oisst_v21_daily_West_Mediterranean",
+        "oisst_v21_daily_GBR_nearby",
+        "oisst_v21_daily_Caribbean"
+      ],
+      "stages": [
+        "S3"
+      ]
+    },
+    {
+      "method": "Gort2017-mhw-domain-v1",
+      "name": "Gort2017-mhw-domain-v1",
+      "include_in_current_rp1": true,
+      "reason": "登记真实海温格点日载体、原生消息位、固定气候参照与失真预算；实际BER逐条件判定",
+      "aliases": [],
+      "datasets": [
+        "oisst_v21_daily_NE_Pacific",
+        "oisst_v21_daily_West_Mediterranean",
+        "oisst_v21_daily_GBR_nearby",
+        "oisst_v21_daily_Caribbean"
+      ],
+      "stages": [
+        "S3"
+      ]
+    },
+    {
+      "method": "Huang2009-mhw-domain-v1",
+      "name": "Huang2009-mhw-domain-v1",
+      "include_in_current_rp1": true,
+      "reason": "登记真实海温格点日载体、原生消息位、固定气候参照与失真预算；实际BER逐条件判定",
+      "aliases": [],
+      "datasets": [
+        "oisst_v21_daily_NE_Pacific",
+        "oisst_v21_daily_West_Mediterranean",
+        "oisst_v21_daily_GBR_nearby",
+        "oisst_v21_daily_Caribbean"
+      ],
+      "stages": [
+        "S3"
+      ]
+    },
+    {
+      "method": "DCT2010-mhw-domain-v1",
+      "name": "DCT2010-mhw-domain-v1",
+      "include_in_current_rp1": true,
+      "reason": "登记真实海温格点日载体、原生消息位、固定气候参照与失真预算；实际BER逐条件判定",
+      "aliases": [],
+      "datasets": [
+        "oisst_v21_daily_NE_Pacific",
+        "oisst_v21_daily_West_Mediterranean",
+        "oisst_v21_daily_GBR_nearby",
+        "oisst_v21_daily_Caribbean"
+      ],
+      "stages": [
+        "S3"
+      ]
+    },
+    {
+      "method": "QIM-sst-reconstruction-s1-v1",
+      "name": "QIM-sst-reconstruction-s1-v1",
+      "include_in_current_rp1": true,
+      "reason": "已登记固定100观测位置、原生信息位与预算；原始模型完成并冻结后才能执行",
+      "aliases": [],
+      "datasets": [
+        "oisst_v2_weekly_global_1990_2016"
+      ],
+      "stages": [
+        "S1"
+      ]
+    },
+    {
+      "method": "LiT-sst-reconstruction-s1-v1",
+      "name": "LiT-sst-reconstruction-s1-v1",
+      "include_in_current_rp1": true,
+      "reason": "已登记固定100观测位置、原生信息位与预算；原始模型完成并冻结后才能执行",
+      "aliases": [],
+      "datasets": [
+        "oisst_v2_weekly_global_1990_2016"
+      ],
+      "stages": [
+        "S1"
+      ]
+    },
+    {
+      "method": "ATBaM-sst-reconstruction-s1-v1",
+      "name": "ATBaM-sst-reconstruction-s1-v1",
+      "include_in_current_rp1": true,
+      "reason": "已登记固定100观测位置、原生信息位与预算；原始模型完成并冻结后才能执行",
+      "aliases": [],
+      "datasets": [
+        "oisst_v2_weekly_global_1990_2016"
+      ],
+      "stages": [
+        "S1"
+      ]
+    },
+    {
+      "method": "Li2005-sst-reconstruction-s1-v1",
+      "name": "Li2005-sst-reconstruction-s1-v1",
+      "include_in_current_rp1": true,
+      "reason": "已登记固定100观测位置、原生信息位与预算；原始模型完成并冻结后才能执行",
+      "aliases": [],
+      "datasets": [
+        "oisst_v2_weekly_global_1990_2016"
+      ],
+      "stages": [
+        "S1"
+      ]
+    },
+    {
+      "method": "Zhang2011-sst-reconstruction-s1-v1",
+      "name": "Zhang2011-sst-reconstruction-s1-v1",
+      "include_in_current_rp1": true,
+      "reason": "已登记固定100观测位置、原生信息位与预算；原始模型完成并冻结后才能执行",
+      "aliases": [],
+      "datasets": [
+        "oisst_v2_weekly_global_1990_2016"
+      ],
+      "stages": [
+        "S1"
+      ]
+    },
+    {
+      "method": "Gort2017-sst-reconstruction-s1-v1",
+      "name": "Gort2017-sst-reconstruction-s1-v1",
+      "include_in_current_rp1": true,
+      "reason": "已登记固定100观测位置、原生信息位与预算；原始模型完成并冻结后才能执行",
+      "aliases": [],
+      "datasets": [
+        "oisst_v2_weekly_global_1990_2016"
+      ],
+      "stages": [
+        "S1"
+      ]
+    },
+    {
+      "method": "Huang2009-sst-reconstruction-s1-v1",
+      "name": "Huang2009-sst-reconstruction-s1-v1",
+      "include_in_current_rp1": true,
+      "reason": "已登记固定100观测位置、原生信息位与预算；原始模型完成并冻结后才能执行",
+      "aliases": [],
+      "datasets": [
+        "oisst_v2_weekly_global_1990_2016"
+      ],
+      "stages": [
+        "S1"
+      ]
+    },
+    {
+      "method": "DCT2010-sst-reconstruction-s1-v1",
+      "name": "DCT2010-sst-reconstruction-s1-v1",
+      "include_in_current_rp1": true,
+      "reason": "已登记固定100观测位置、原生信息位与预算；原始模型完成并冻结后才能执行",
+      "aliases": [],
+      "datasets": [
+        "oisst_v2_weekly_global_1990_2016"
+      ],
+      "stages": [
+        "S1"
+      ]
+    },
+    {
+      "method": "Farfoura-rowwise64-v2",
+      "name": "Farfoura-rowwise64-v2",
+      "include_in_current_rp1": true,
+      "reason": "原文按记录/属性/消息哈希选择已修正；7项合成测试通过。一次HTRU2无攻击前置检查，通过才运行19项攻击；保留明确整数格与预算资格适配。",
+      "aliases": [],
+      "datasets": [
+        "htru2"
+      ],
+      "stages": [
+        "S1"
+      ]
+    }
+  ],
+  "excluded_methods": [
+    {
+      "method": "AK",
+      "name": "AK",
+      "include_in_current_rp1": false,
+      "reason": "当前接口仅作存在性检测，不能独立提取对应消息位；退出整个 benchmark，不另设存在性比较组",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "TabularMark",
+      "name": "TabularMark",
+      "include_in_current_rp1": false,
+      "reason": "当前接口仅作存在性检测，不能独立提取对应消息位；退出整个 benchmark，不另设存在性比较组",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "B2Mark",
+      "name": "B2Mark",
+      "include_in_current_rp1": false,
+      "reason": "当前接口仅作存在性检测，不能独立提取对应消息位；退出整个 benchmark，不另设存在性比较组",
+      "aliases": [
+        "B2Mark-numeric-presence-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "PKF",
+      "name": "PKF",
+      "include_in_current_rp1": false,
+      "reason": "当前接口仅作存在性检测，不能独立提取对应消息位；退出整个 benchmark，不另设存在性比较组",
+      "aliases": [
+        "PKF-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "TAB-DRW",
+      "name": "TAB-DRW",
+      "include_in_current_rp1": false,
+      "reason": "原论文合成表格对象；用户确认后编辑适配也退出",
+      "aliases": [
+        "TAB-DRW-numeric-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Physics-aware",
+      "name": "Physics-aware",
+      "include_in_current_rp1": false,
+      "reason": "科学场图像表述；用户确认按原论文对象严格排除",
+      "aliases": [
+        "Physics-aware-fixed-message-OISST-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "MIC",
+      "name": "MIC",
+      "include_in_current_rp1": false,
+      "reason": "遥感影像水印",
+      "aliases": [
+        "MIC-channel-sensitivity-OISST-prototype"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "NearLossless-DWT",
+      "name": "NearLossless-DWT",
+      "include_in_current_rp1": false,
+      "reason": "遥感影像水印",
+      "aliases": [
+        "NearLossless-DWT-companion-OISST-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "WGTD",
+      "name": "WGTD",
+      "include_in_current_rp1": false,
+      "reason": "原论文生成表格对象；用户确认后编辑适配也退出",
+      "aliases": [
+        "WGTD-float-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "TabWak",
+      "name": "TabWak",
+      "include_in_current_rp1": false,
+      "reason": "生成表格水印",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "MUSE",
+      "name": "MUSE",
+      "include_in_current_rp1": false,
+      "reason": "生成候选选样水印",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "TableMark",
+      "name": "TableMark",
+      "include_in_current_rp1": false,
+      "reason": "合成表格水印",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "TimeWak",
+      "name": "TimeWak",
+      "include_in_current_rp1": false,
+      "reason": "生成序列水印",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "BC2009-int64-adapted",
+      "name": "BC2009-int64-adapted",
+      "include_in_current_rp1": false,
+      "reason": "当前接口比较数据特征或证书完整性，不能恢复预先给定的消息信息位；排除出benchmark",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "DCT2018-adapted",
+      "name": "DCT2018-adapted",
+      "include_in_current_rp1": false,
+      "reason": "当前接口比较数据特征或证书完整性，不能恢复预先给定的消息信息位；排除出benchmark",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "MomentCorr",
+      "name": "MomentCorr",
+      "include_in_current_rp1": false,
+      "reason": "当前接口仅作存在性检测，不能独立提取对应消息位；退出整个 benchmark，不另设存在性比较组",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "SRP-WM",
+      "name": "SRP-WM",
+      "include_in_current_rp1": false,
+      "reason": "项目内已有方法，不作为外部论文 baseline",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "SS",
+      "name": "SS",
+      "include_in_current_rp1": false,
+      "reason": "本地扩频机制参考，未对应特定外部论文实现",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "TemporalDWT-QIM",
+      "name": "TemporalDWT-QIM",
+      "include_in_current_rp1": false,
+      "reason": "项目定义的时间 Haar＋QIM 组合，不对应独立外部论文 baseline",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "QIM-raw64",
+      "name": "QIM-raw64",
+      "include_in_current_rp1": false,
+      "reason": "旧适配省略分组或附加项目编码；仅保留历史诊断",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "QIM-CRC16-Rep3",
+      "name": "QIM-CRC16-Rep3",
+      "include_in_current_rp1": false,
+      "reason": "旧适配省略分组或附加项目编码；仅保留历史诊断",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Camara2014-adapted",
+      "name": "Camara2014-adapted",
+      "include_in_current_rp1": false,
+      "reason": "当前接口比较数据特征或证书完整性，不能恢复预先给定的消息信息位；排除出benchmark",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "KhanHusain2013-adapted",
+      "name": "KhanHusain2013-adapted",
+      "include_in_current_rp1": false,
+      "reason": "当前接口比较数据特征或证书完整性，不能恢复预先给定的消息信息位；排除出benchmark",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    }
+  ],
+  "pending_methods": [
+    {
+      "method": "QIM",
+      "name": "QIM",
+      "include_in_current_rp1": false,
+      "reason": "未指明版本的旧 QIM 不准入；当前使用 QIM-grouped64-v2",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Sion",
+      "name": "Sion",
+      "include_in_current_rp1": false,
+      "reason": "未指定配置的通用接口不执行；本轮已完成具体版本 Sion-k1-v7，见整批结果。",
+      "aliases": [
+        "Sion-statistical-OISST-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Shehab",
+      "name": "Shehab",
+      "include_in_current_rp1": false,
+      "reason": "未指定配置的通用接口不执行；本轮已完成具体版本 Shehab-k1-v7，见整批结果。",
+      "aliases": [
+        "Shehab-sparse-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "WATERMILL",
+      "name": "WATERMILL",
+      "include_in_current_rp1": false,
+      "reason": "未指定配置的通用接口不执行；本轮已完成具体版本 WATERMILL-k1-v7，见整批结果。",
+      "aliases": [
+        "WATERMILL-pairing-OISST-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "GADEW",
+      "name": "GADEW",
+      "include_in_current_rp1": false,
+      "reason": "用户已决定暂缓GADEW，不进入下一批实验。原文核心流程已有实现；部分嵌入接收端仍存在误恢复反例，具体K1配置尚未准入。",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Farfoura-PEE",
+      "name": "Farfoura-PEE",
+      "include_in_current_rp1": false,
+      "reason": "未指定配置的通用接口不执行；本轮已完成具体版本 Farfoura-PEE-k1-v7，见整批结果。",
+      "aliases": [
+        "Farfoura-PEE-OISST-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "GAHSW",
+      "name": "GAHSW",
+      "include_in_current_rp1": false,
+      "reason": "未指定配置的通用接口不执行；本轮已完成具体版本 GAHSW-k1-v7，见整批结果。",
+      "aliases": [
+        "GAHSW-OISST-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "HGW",
+      "name": "HGW",
+      "include_in_current_rp1": false,
+      "reason": "未指定配置的通用接口不执行；本轮已完成具体版本 HGW-k1-v7，见整批结果。",
+      "aliases": [
+        "HGW-OISST-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "NSHGW",
+      "name": "NSHGW",
+      "include_in_current_rp1": false,
+      "reason": "未指定配置的通用接口不执行；本轮已完成具体版本 NSHGW-k1-v7，见整批结果。",
+      "aliases": [
+        "NSHGW-OISST-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "SDHSW",
+      "name": "SDHSW",
+      "include_in_current_rp1": false,
+      "reason": "未指定配置的通用接口不执行；本轮已完成具体版本 SDHSW-k1-v7，见整批结果。",
+      "aliases": [
+        "SDHSW-OISST-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "RCV",
+      "name": "RCV",
+      "include_in_current_rp1": false,
+      "reason": "留在真实时序任务，选择连续版并登记参考/目标序列",
+      "aliases": [
+        "RCV-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "SCPW",
+      "name": "SCPW",
+      "include_in_current_rp1": false,
+      "reason": "具体K1版本SCPW-k1-v8已执行12个真实数据条件：BER及预算均通过，HTRU2中高强度S1/S2共4个条件完成用途评价；其他8个原生嵌入未完成。未指定版本的通用接口不执行。",
+      "aliases": [
+        "SCPW-OISST-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Ontology-guided",
+      "name": "Ontology-guided",
+      "include_in_current_rp1": false,
+      "reason": "先给出数据集状态关系，再决定是否适用",
+      "aliases": [
+        "Ontology-CHQIM-OISST-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "ST-Mark",
+      "name": "ST-Mark",
+      "include_in_current_rp1": false,
+      "reason": "留在空间任务，登记载体上限与参考信息",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Energy-frequency-NN",
+      "name": "Energy-frequency-NN",
+      "include_in_current_rp1": false,
+      "reason": "留在时序任务，登记帧覆盖、检查点与消息长度",
+      "aliases": [
+        "Energy-frequency-NN-OISST-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Dataset-DWT",
+      "name": "Dataset-DWT",
+      "include_in_current_rp1": false,
+      "reason": "留在时序任务，不以任意行顺序代替时间",
+      "aliases": [
+        "DatasetDWT-aligned-real-OISST-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Biomedical-SVDD",
+      "name": "Biomedical-SVDD",
+      "include_in_current_rp1": false,
+      "reason": "尚未按当前消息 BER 规范完成该实现和任务的准入",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Medical-CP",
+      "name": "Medical-CP",
+      "include_in_current_rp1": false,
+      "reason": "未指定配置的通用接口不执行；本轮已完成具体版本 Medical-CP-k1-v7，见整批结果。",
+      "aliases": [
+        "Medical-CP-preserving-OISST-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "DEM-DCT",
+      "name": "DEM-DCT",
+      "include_in_current_rp1": false,
+      "reason": "留在网格数据任务，不能把普通表格强制reshape为空间场",
+      "aliases": [
+        "DEM-DCT-accuracy-OISST-adapted"
+      ],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "TIN-DEM-zero",
+      "name": "TIN-DEM-zero",
+      "include_in_current_rp1": false,
+      "reason": "尚未按当前消息 BER 规范完成该实现和任务的准入",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Li2005-adapted",
+      "name": "Li2005-adapted",
+      "include_in_current_rp1": false,
+      "reason": "通用接口不直接执行；本批已核验的具体数值版本为Li2005-lattice64-v1，其他配置仍待核验",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Gort2017-adapted",
+      "name": "Gort2017-adapted",
+      "include_in_current_rp1": false,
+      "reason": "通用旧接口继续待定；本轮使用明确登记的同名lattice64-v1数值适配。",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Zhang2011-numeric-adapted",
+      "name": "Zhang2011-numeric-adapted",
+      "include_in_current_rp1": false,
+      "reason": "通用旧接口继续待定；本轮使用明确登记的同名lattice64-v1数值适配。",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "ATBaM-adapted",
+      "name": "ATBaM-adapted",
+      "include_in_current_rp1": false,
+      "reason": "通用接口不直接执行；本批已核验的具体数值版本为ATBaM-lattice64-v1，其他配置仍待核验",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Huang2009-cluster-adapted",
+      "name": "Huang2009-cluster-adapted",
+      "include_in_current_rp1": false,
+      "reason": "通用旧接口继续待定；本轮使用明确登记的同名lattice64-v1数值适配。",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Hu2009-numeric-adapted",
+      "name": "Hu2009-numeric-adapted",
+      "include_in_current_rp1": false,
+      "reason": "未指定配置的通用接口不执行；本轮已完成具体版本 Hu2009-k1-v7，见整批结果。",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Zhou2007-BCH-core-adapted",
+      "name": "Zhou2007-BCH-core-adapted",
+      "include_in_current_rp1": false,
+      "reason": "未指定配置的通用接口不执行；本轮已完成具体版本 Zhou2007-k1-v7，见整批结果。",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Sardroudi2010-adapted",
+      "name": "Sardroudi2010-adapted",
+      "include_in_current_rp1": false,
+      "reason": "未指定配置的通用接口不执行；本轮已完成具体版本 Sardroudi2010-k1-v7，见整批结果。",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "DCT2010-relational-adapted",
+      "name": "DCT2010-relational-adapted",
+      "include_in_current_rp1": false,
+      "reason": "通用旧接口继续待定；本轮使用明确登记的同名lattice64-v1数值适配。",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "SelfID",
+      "name": "SelfID",
+      "include_in_current_rp1": false,
+      "reason": "未指定配置的通用接口不执行；本轮已完成具体版本 SelfID-k1-v7，见整批结果。",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "SensorStream",
+      "name": "SensorStream",
+      "include_in_current_rp1": false,
+      "reason": "留在时序任务，保留原生长度并拆分提取和评分",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "ECGMetadata",
+      "name": "ECGMetadata",
+      "include_in_current_rp1": false,
+      "reason": "保留原生编码，32位信息BER与56位编码输出区分；只用于相应序列",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Li-T",
+      "name": "Li-T",
+      "include_in_current_rp1": false,
+      "reason": "未指明连续数值适配版本；当前使用 Li-T-lattice64",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "GADEW-principle-OISST-prototype",
+      "name": "GADEW-principle-OISST-prototype",
+      "include_in_current_rp1": false,
+      "reason": "旧实现，尚未按当前规则准入",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Biomedical-SVDD-ICPR2016-OISST-adapted",
+      "name": "Biomedical-SVDD-ICPR2016-OISST-adapted",
+      "include_in_current_rp1": false,
+      "reason": "旧实现，尚未按当前规则准入",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "CuiXu2020-adapted",
+      "name": "CuiXu2020-adapted",
+      "include_in_current_rp1": false,
+      "reason": "未指定配置的通用接口不执行；本轮已完成具体版本 CuiXu2020-k1-v7，见整批结果。",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    },
+    {
+      "method": "Zhao2024-RSD-adapted",
+      "name": "Zhao2024-RSD-adapted",
+      "include_in_current_rp1": false,
+      "reason": "未指定配置的通用接口不执行；本轮已完成具体版本 Zhao2024-RSD-k1-v7，见整批结果。",
+      "aliases": [],
+      "datasets": [],
+      "stages": []
+    }
+  ],
+  "historical_snapshot": "reports/rp1_benchmark_policy_20261114/备查/configs/rp1/rp1_current_baseline_scope.json"
+}

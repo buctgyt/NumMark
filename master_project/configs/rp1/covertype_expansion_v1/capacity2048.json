@@ -1,0 +1,24 @@
+{
+  "parent_protocol_sha256": "37f782f06a0f6827a60df03d42b3ef7f521216a26ca503a82886781bd8cb1c3e",
+  "reason": "512-row preflight failed before embedding; existing64-bit Shehab minimum1280 selected values",
+  "information_bits": 64,
+  "support_rows": 2048,
+  "other_rows": 2048,
+  "repeats": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "threshold": "same calibration-null protocol; separate larger support",
+  "code_file": "scripts/rp1/covertype_capacity_v1.py",
+  "code_sha256": "f5975c0486b14938458ead94ad8d4cee50d575e43ef855034e1129eeaaaeeff5",
+  "serializer_sha256": "6867cdf959e79c4e33f7929599baeb64bea7c48e577e7219b0b89e4349c4b266",
+  "controls": {
+    "results/rp1_covertype_expansion_v1/capacity_controls/D24/calibration/record.json": "a87420d5a8260428cb62eed375ee2f4674f186463dced024725d6ca71a3f56d7",
+    "results/rp1_covertype_expansion_v1/capacity_controls/D24/calibration/arrays.npz": "6c034ea4c22fd6696d87691fa55aa8c942f3bb9d6c49786545b3f06571d4081c",
+    "results/rp1_covertype_expansion_v1/capacity_controls/D24/validation/record.json": "434aec979e52e6d8975bb302763e61be94a145a8d321037eb38abe44ed81377c",
+    "results/rp1_covertype_expansion_v1/capacity_controls/D24/validation/arrays.npz": "5de45cca60e55466bea9932cefc0f7e0f77c3c4bcb4d92eaf4a8e7ee318d8262",
+    "results/rp1_covertype_expansion_v1/capacity_controls/D24/development/record.json": "5a6172ef583067c721a78516b302aa621433a3b4f09875495d3fd7d11d6007ec",
+    "results/rp1_covertype_expansion_v1/capacity_controls/D24/development/arrays.npz": "0ce0b9541792f05d66e8aedc8b2401e6db9d5ade0ae5db04d33bc235198b418f"
+  }
+}

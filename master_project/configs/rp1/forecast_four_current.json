@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "output": "reports/rp1_forecast_four_20261117_v1",
+  "entrypoint": "scripts/rp1/run_forecast_four_batch_v1.py",
+  "service": "rp1-forecast-four-20261117-v1.service",
+  "conditions": 16,
+  "alpha": 0.01,
+  "algorithms": [
+    "Hu2009",
+    "Zhou2007",
+    "Sardroudi2010",
+    "SelfID"
+  ],
+  "configs": [
+    "configs/rp1/forecast_four_s1_v1.json",
+    "configs/rp1/electricity_four_s2_v1.json",
+    "configs/rp1/tourism_four_s2_v1.json"
+  ],
+  "single_run": true,
+  "automatic_retry": false,
+  "report": "reports/rp1_forecast_four_20261117_v1/四种算法预测用途结果.html"
+}

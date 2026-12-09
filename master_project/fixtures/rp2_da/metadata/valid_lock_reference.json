@@ -1,0 +1,13 @@
+{
+  "schema_id": "rp2_da.lock_reference",
+  "schema_version": "1.0.0",
+  "lock_id": "RP2_PreImplementation_Lock_v1.81",
+  "lock_sha256": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999",
+  "semantic_owner": "RP2-fixture-test",
+  "phase": "phase1",
+  "precision": "not_applicable",
+  "public_permission": "metadata_only",
+  "private_permission": "forbidden",
+  "authority": "RP2_PreImplementation_Lock_v1.81",
+  "test_access": "forbidden"
+}

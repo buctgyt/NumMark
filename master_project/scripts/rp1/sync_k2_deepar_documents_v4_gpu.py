@@ -1,0 +1,48 @@
+"""Publish the selected DeepAR task and actual execution status."""
+from pathlib import Path
+import json
+ROOT=Path(__file__).resolve().parents[2]; OUT=ROOT/'reports/rp1_k2_deepar_20261115_v4_gpu'
+def load(p):return json.loads(p.read_text())
+def dump(p,d):p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+complete=(OUT/'independent_verification.json').exists() and load(OUT/'independent_verification.json')['status']=='PASS'
+failed=(OUT/'pipeline_failed.json').exists() or ((OUT/'condition/exit.json').exists() and load(OUT/'condition/exit.json')['exit_code']!=0)
+state='DeepAR原始基线完成' if complete else ('DeepAR执行异常，未自动重试' if failed else ('DeepAR原始模型训练中' if (OUT/'condition/started.json').exists() else 'GPU环境检查中，正式重跑尚未启动'))
+next_action='以保存的DeepAR模型登记模型输入用途水印配置，并补齐训练用途的输入与目标分离接口' if complete else ('检查已保存异常记录' if failed else '完成单次训练后自动核验和同步结果，再接入水印用途')
+quality=str((OUT/'baseline_quality.json').relative_to(ROOT)) if complete else 'reports/rp1_k2_author_source_20261115_v2/baseline_quality.json'
+current={'version':'4.0-gpu-recovery','task':'电力负荷预测','selected_model':'DeepAR',
+ 'status':'raw_baseline_completed' if complete else ('execution_failed' if failed else 'raw_baseline_running'),
+ 'display_status':state,'next_action':next_action,'implementation':'author_GluonTS_source',
+ 'config':'configs/rp1/k2_deepar_v4_gpu.json','runner':'scripts/rp1/run_k2_deepar_v4_gpu.py',
+ 'worker':'scripts/rp1/k2_deepar_worker_v4_gpu.py','data_manifest':'data/rp1_k2_electricity_v1/manifest.json',
+ 'report':str((OUT/'电力负荷预测_DeepAR主模型.html').relative_to(ROOT)),
+ 'quality':quality,'quality_is_historical_until_completion':not complete,
+ 'run_manifest':str((OUT/'run_manifest.json').relative_to(ROOT)),
+ 'raw_model_fits_completed':1 if (OUT/'condition/observed/fit_completed.json').exists() else 0,
+ 'runs_per_condition':1,'watermark_experiments_run':False,'attack_experiments_run':False,
+ 'model_choice_basis':'Monash NeurIPS2021 supplement Table 13, Electricity Hourly minimum mean RMSE = 477.99',
+ 'retired_from_future_k2_runs':['pooled_regression','catboost'],
+ 'rule':'One native fit; no automatic retry or test-based tuning. Weekly reference descriptive only.'}
+dump(ROOT/'configs/rp1/k2_current_execution.json',current)
+p=ROOT/'configs/rp1/research_three_tables_v5.json';d=load(p)
+for task in d['tasks']:
+ if task['id'] in ('EL-M','EL-T'):
+  task['model']='DeepAR；采用作者源码与固定配置'
+  task['status']=state+'；尚无水印结果';task['next']=next_action;task['source']='configs/rp1/k2_deepar_v4_gpu.json'
+  task['features']='321条小时负荷序列；原生季节滞后，历史输入长751小时'
+  if task['id']=='EL-M':
+   task['io']='历史负荷与时间特征 → 未来168小时负荷'
+   task['watermark']='修改预测时读取的历史负荷；原始DeepAR模型、时间戳、未来168小时真实目标固定。'
+  else:
+   task['io']='训练历史负荷及原始目标 → DeepAR模型'
+   task['watermark']='后续修改训练输入并重训；原始监督目标与干净评价数据固定。输入与目标分离接口待完成。'
+dump(p,d)
+p=ROOT/'configs/rp1/four_task_protocol_current.json';d=load(p);d['version']='v2.7';d['task_configs']['K2']='configs/rp1/k2_deepar_v4_gpu.json';d['authorization_scope']='K1既有结果保留；K2依用户要求采用论文平均RMSE最优的DeepAR，GPU恢复原始基线，完成后执行已授权的24个S1水印条件；不开展攻击。';dump(p,d)
+p=ROOT/'configs/rp1/research_tables_current.json';d=load(p);d['experiment_execution']='三表只读汇总保存结果。K2当前采用作者DeepAR源码v4 GPU：'+state+'。旧回归与CatBoost保留历史结果，不再新增运行；水印和攻击尚未开展。';dump(p,d)
+p=ROOT/'docs/README.md';text=p.read_text();marker='<!-- K2_DEEPAR_CURRENT -->';end='<!-- /K2_DEEPAR_CURRENT -->'
+entry=marker+'\n**电力负荷预测固定采用DeepAR（K2 v4 GPU）**：'+state+'。按论文Electricity Hourly平均RMSE最优模型选择，后续聚焦水印用途影响；合并回归和CatBoost不再新增运行。见[当前报告](../reports/rp1_k2_deepar_20261115_v4_gpu/电力负荷预测_DeepAR主模型.html)。\n'+end
+if marker in text:
+ a=text.index(marker);b=text.index(end,a)+len(end);text=text[:a]+entry+text[b:]
+else:
+ h,rest=text.split('\n',1);text=h+'\n\n'+entry+'\n\n'+rest.replace('**电力负荷预测已切换为作者R源码（K2 v2）**','**历史作者R源码结果（K2 v2）**')
+p.write_text(text)
+print(state)

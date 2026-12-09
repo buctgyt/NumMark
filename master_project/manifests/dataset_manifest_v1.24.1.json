@@ -1,0 +1,104 @@
+{
+  "manifest_version": "1.24.1",
+  "status": "REPAIRED_G0_PENDING_PREFLIGHT",
+  "product": "NOAA OISST v2 1-degree weekly",
+  "source": {
+    "path": "data/sst.wkmean.1990-present.nc",
+    "train_original_path": "data/processed/oisst_train_original.nc",
+    "test_original_path": "data/processed/oisst_test_original.nc",
+    "source_sha256": "07cb78dcda836d1322897141fbdd79be1bd20190eeb10ffe6e9596588d2160f8"
+  },
+  "dimensions": {
+    "time": 1670,
+    "lat": 180,
+    "lon": 360,
+    "ocean_points": 44219
+  },
+  "mask": {
+    "path": "data/lsmask.nc",
+    "variable": "mask",
+    "ocean_value": 1,
+    "land_value": 0,
+    "rule": "mask is authoritative; finite SST does not define ocean membership",
+    "immutable": true,
+    "sha256": "7f5a9e7459a42c29ec5658e1458f71205034de1a01fc30f8225d5905a8fe2078",
+    "dimensions": [
+      "time",
+      "lat",
+      "lon"
+    ],
+    "shape": [
+      1,
+      180,
+      360
+    ],
+    "coordinate_order": {
+      "lat": "descending",
+      "lon": "ascending"
+    },
+    "ocean_count": 44219
+  },
+  "primary_key": {
+    "fields": [
+      "time_index",
+      "lat_index",
+      "lon_index"
+    ],
+    "ordering": "C-order time, latitude, longitude after mask validation",
+    "coordinates_immutable": true
+  },
+  "packing": {
+    "variable": "sst",
+    "storage_dtype": "int16",
+    "scale_factor": 0.01,
+    "add_offset": 0.0,
+    "physical_unit": "degC",
+    "missing_value": 32767,
+    "valid_range_packed": [
+      -500,
+      4000
+    ],
+    "decode_once": true,
+    "metrics_domain": "decoded physical degC; preserve packed roundtrip audit"
+  },
+  "splits": {
+    "train_release": {
+      "start": "1989-12-31",
+      "end": "2021-12-26",
+      "weeks": 1670,
+      "purpose": "watermark release domain"
+    },
+    "development": {
+      "start": "1989-12-31",
+      "end": "2019-12-29",
+      "purpose": "strength, adapter and threshold calibration"
+    },
+    "validation": {
+      "start": "2020-01-05",
+      "end": "2020-12-27",
+      "purpose": "frozen-configuration selection check"
+    },
+    "confirmation": {
+      "start": "2021-01-03",
+      "end": "2021-12-26",
+      "purpose": "independent Level1/Level2/ownership confirmation"
+    },
+    "test": {
+      "start": "2022-01-02",
+      "end": "2023-01-29",
+      "weeks": 57,
+      "purpose": "untouched LSTM-S-DEIM scoring only"
+    }
+  },
+  "block_policy": {
+    "spatial": "pre-registered contiguous ocean blocks with fixed mask",
+    "temporal": "contiguous weekly blocks; no window crosses split boundary",
+    "manifest_required": true
+  },
+  "prohibitions": [
+    "no coordinate modification",
+    "no mask modification",
+    "no test-based threshold or strength tuning",
+    "no land inclusion"
+  ]
+}

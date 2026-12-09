@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rp2_da/failure_record.schema.json",
+  "title": "RP2 failure_record metadata schema",
+  "$comment": "Phase 1 declarative metadata only; no data, arrays, solver or model execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "rp2_da.failure_record"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "lock_id": {
+      "const": "RP2_PreImplementation_Lock_v1.81"
+    },
+    "semantic_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "const": "phase1"
+    },
+    "precision": {
+      "const": "float64"
+    },
+    "public_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "private_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lock_id": {
+          "const": "RP2_PreImplementation_Lock_v1.81"
+        },
+        "lock_sha256": {
+          "const": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "const": "phase1"
+        }
+      },
+      "required": [
+        "lock_id",
+        "lock_sha256",
+        "authority",
+        "phase"
+      ]
+    },
+    "status": {
+      "enum": [
+        "PENDING_CONTRACT",
+        "PHASE1_EXECUTION_DISABLED",
+        "FEASIBLE_VERIFIED",
+        "INFEASIBLE_CERTIFIED",
+        "NO_FEASIBLE_CANDIDATE_FOUND",
+        "SOLVER_NOT_CONVERGED",
+        "SERIALIZATION_CAP_OVERFLOW",
+        "REPRESENTATION_GATE_FAIL",
+        "DETECTION_GATE_FAIL",
+        "DATA_CONTRACT_MISMATCH"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attempt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "residual_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "certificate_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "denominator_eligible": {
+      "type": "boolean"
+    },
+    "failure_domain": {
+      "enum": [
+        "infrastructure",
+        "future_execution"
+      ]
+    },
+    "test_access": {
+      "const": "forbidden"
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lock_id",
+    "semantic_owner",
+    "phase",
+    "precision",
+    "public_permission",
+    "private_permission",
+    "lock",
+    "status",
+    "reason",
+    "stage",
+    "attempt_id",
+    "residual_reference",
+    "certificate_reference",
+    "denominator_eligible",
+    "failure_domain",
+    "test_access"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "PENDING_CONTRACT",
+              "PHASE1_EXECUTION_DISABLED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "failure_domain": {
+            "const": "infrastructure"
+          },
+          "denominator_eligible": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "FEASIBLE_VERIFIED",
+              "INFEASIBLE_CERTIFIED",
+              "NO_FEASIBLE_CANDIDATE_FOUND",
+              "SOLVER_NOT_CONVERGED",
+              "SERIALIZATION_CAP_OVERFLOW",
+              "REPRESENTATION_GATE_FAIL",
+              "DETECTION_GATE_FAIL",
+              "DATA_CONTRACT_MISMATCH"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "failure_domain": {
+            "const": "future_execution"
+          }
+        }
+      }
+    }
+  ]
+}

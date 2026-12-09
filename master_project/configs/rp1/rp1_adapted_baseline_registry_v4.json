@@ -1,0 +1,61 @@
+{
+  "status": "IMPLEMENTED_AND_COMMON_EVENT_EVALUATION_COMPLETE",
+  "user_authorized_adaptations": true,
+  "replacement_scope": "Three existing method entries, not three extra methods",
+  "methods": [
+    {
+      "scope": "√",
+      "original_entry": "SCPW（此前曾写 SPCW）",
+      "implementation_name": "SCPW-OISST-adapted",
+      "fidelity": "STRUCTURALLY_ADAPTED",
+      "definition": "docs/RP1_Three_Baseline_Adaptations_v4.0.md",
+      "parameters": "configs/rp1/rp1_three_adapted_weekly_v4.json",
+      "scientific_tasks": [
+        "regional_weekly_warm",
+        "nino34_weekly_proxy",
+        "relative_nino_persistent",
+        "IOD_persistent",
+        "grid_weekly_warm",
+        "daily_MHW",
+        "daily_DHW"
+      ]
+    },
+    {
+      "scope": "√",
+      "original_entry": "GAHSW",
+      "implementation_name": "GAHSW-OISST-adapted",
+      "fidelity": "STRUCTURALLY_ADAPTED",
+      "definition": "docs/RP1_Three_Baseline_Adaptations_v4.0.md",
+      "parameters": "configs/rp1/rp1_three_adapted_weekly_v4.json",
+      "scientific_tasks": [
+        "regional_weekly_warm",
+        "nino34_weekly_proxy",
+        "relative_nino_persistent",
+        "IOD_persistent",
+        "grid_weekly_warm",
+        "daily_MHW",
+        "daily_DHW"
+      ]
+    },
+    {
+      "scope": "√",
+      "original_entry": "Farfoura-PEE",
+      "implementation_name": "Farfoura-PEE-OISST-adapted",
+      "fidelity": "STRUCTURALLY_ADAPTED",
+      "definition": "docs/RP1_Three_Baseline_Adaptations_v4.0.md",
+      "parameters": "configs/rp1/rp1_three_adapted_weekly_v4.json",
+      "scientific_tasks": [
+        "regional_weekly_warm",
+        "nino34_weekly_proxy",
+        "relative_nino_persistent",
+        "IOD_persistent",
+        "grid_weekly_warm",
+        "daily_MHW",
+        "daily_DHW"
+      ]
+    }
+  ],
+  "results": "docs/RP1_Three_Adapted_Baseline_Results_v4.0.md",
+  "verification": "results/rp1_event_state_common_v4/verification.json",
+  "daily_parameters": "configs/rp1/rp1_three_adapted_daily_v4.json"
+}

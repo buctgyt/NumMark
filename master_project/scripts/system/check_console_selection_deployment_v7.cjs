@@ -1,0 +1,11 @@
+// Final read-only smoke check against the existing service; never submit a task.
+const {chromium}=require('/tmp/datamark-browser/node_modules/playwright');
+const fs=require('node:fs'),assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox']}),page=await browser.newPage({viewport:{width:1440,height:1050}}),errors=[],writes=[];
+page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',route=>{if(!['GET','HEAD'].includes(route.request().method())){writes.push(route.request().method());return route.abort()}return route.continue()});
+try{const health=await (await page.request.get('http://127.0.0.1:5188/api/console/v1/health')).json();assert.equal(health.status,'ready');
+await page.goto('http://127.0.0.1:5188/?v=selection-v7#cases/wine');await page.waitForFunction(()=>document.querySelector('[data-testid="selection-stage-3"] strong')?.textContent==='4组保留');await page.getByTestId('selection-stage-0').scrollIntoViewIfNeeded();await page.screenshot({path:'reports/system_maintenance/console_selection_v7/deployed-selection-flow.png'});
+await page.getByLabel('已有结果比较条件',{exact:true}).selectOption('delete_10_50');await page.waitForFunction(()=>document.querySelector('[data-testid="selection-stage-3"] strong')?.textContent==='0组保留');assert((await page.getByTestId('selection-stage-3').innerText()).includes('4 组待确认'));
+await page.goto('http://127.0.0.1:5188/?v=selection-v7#new/data');await page.getByText('FastAPI · 保护与用途联合评价',{exact:true}).waitFor();await page.getByRole('link',{name:'查看已有实验结果'}).click();await page.getByTestId('selection-flow').waitFor();assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);
+fs.writeFileSync('reports/system_maintenance/console_selection_v7/deployment_checks.json',JSON.stringify({status:'passed',url:'http://127.0.0.1:5188/?v=selection-v7#cases/wine',health,checks:['deployed static entry renders current selection','deletion shows four unresolved configurations','new-data workspace links to existing cases'],errors,writes,new_experiments:0},null,2));console.log('5188: ready; deployed selection and navigation verified, no mutations.');
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

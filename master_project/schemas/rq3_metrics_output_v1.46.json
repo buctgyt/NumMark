@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "owb://schemas/rq3_metrics_output/v1.46",
+  "type": "object",
+  "required": ["schema_version", "shape", "reference", "rmse", "mae", "mean_relative_error", "weekly_sufficient_statistics", "native_metric_modified"],
+  "properties": {
+    "schema_version": {"const": "rq3_common_metrics_v1.46"},
+    "shape": {"type": "object", "required": ["ocean_points", "weeks"]},
+    "reference": {"type": "object", "required": ["center", "epsilon_rule", "epsilon_ref", "clamped_week_count"]},
+    "rmse": {"type": "number"},
+    "mae": {"type": "number"},
+    "mean_relative_error": {"type": "number"},
+    "weekly_sufficient_statistics": {"type": "object", "required": ["sse", "sae", "l2_error", "raw_reference_denominator", "reference_denominator", "relative_error"]},
+    "native_metric_modified": {"const": false}
+  },
+  "additionalProperties": true
+}

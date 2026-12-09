@@ -1,0 +1,68 @@
+{
+  "points": [
+    {
+      "id": "scpw_a0.1",
+      "method": "SCPW-OISST-adapted",
+      "payload_bits": 48,
+      "residual_fraction": 0.1
+    },
+    {
+      "id": "scpw_a0.3",
+      "method": "SCPW-OISST-adapted",
+      "payload_bits": 48,
+      "residual_fraction": 0.3
+    },
+    {
+      "id": "scpw_a0.7",
+      "method": "SCPW-OISST-adapted",
+      "payload_bits": 48,
+      "residual_fraction": 0.7
+    },
+    {
+      "id": "gahsw_b32",
+      "method": "GAHSW-OISST-adapted",
+      "payload_bits": 32
+    },
+    {
+      "id": "gahsw_b48",
+      "method": "GAHSW-OISST-adapted",
+      "payload_bits": 48
+    },
+    {
+      "id": "gahsw_b64",
+      "method": "GAHSW-OISST-adapted",
+      "payload_bits": 64
+    },
+    {
+      "id": "farfoura_g5",
+      "method": "Farfoura-PEE-OISST-adapted",
+      "payload_bits": 48,
+      "gamma": 5
+    },
+    {
+      "id": "farfoura_g11",
+      "method": "Farfoura-PEE-OISST-adapted",
+      "payload_bits": 48,
+      "gamma": 11
+    },
+    {
+      "id": "farfoura_g23",
+      "method": "Farfoura-PEE-OISST-adapted",
+      "payload_bits": 48,
+      "gamma": 23
+    }
+  ],
+  "cadence": "weekly",
+  "method_status": "STRUCTURALLY_ADAPTED_BASELINES_NOT_EXACT_REPRODUCTIONS",
+  "user_authorization": "2026-10-12: adaptations explicitly accepted as baselines, complete common scientific evaluation",
+  "source_hashes": {
+    "scripts/rp1/run_three_adapted_v4.py": "65ac1a7d8073274acd086bf06aa405e5795c4ee2cc7f994a0f22b72ad53f6c2b",
+    "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+    "scripts/rp1/adapted_hash_v4.c": "43a8a2cdb3d1e81c21819f0f6b57c260260db03efaa3b636d4e391f26067751a",
+    "results/rp1_three_adapted_v4/adapted_hash_v4.so": "4fe91453da1f27b9de1e065df910aed110617b02afc7163dcffa4c6e36241868"
+  },
+  "description": "Definitions in docs/RP1_Three_Baseline_Adaptations_v4.0.md. Same existing Original periods/regions/reference thresholds, all saved candidates including detection failures.",
+  "detection": "Correct-key Original +20 calibration and60 independent validation key families, exact registered message plus calibrated score; one embedding key; all annual/52week hosts.",
+  "GA": "Fixed16bit salt search:12 chromosomes,8 generations,8192 deterministic evenly spaced host records for objective only. Embed/detect all eligible host records.",
+  "scientific_scope": "Five weekly event/state tasks and daily MHW/DHW only; continuous expansion and RP2 remain paused."
+}

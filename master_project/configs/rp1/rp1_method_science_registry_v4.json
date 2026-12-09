@@ -1,0 +1,122 @@
+{
+  "created_at_utc": "2026-10-12T03:21:45.691164+00:00",
+  "points": [
+    {
+      "point_id": "rcv01",
+      "method": "RCV-adapted",
+      "n_pairs": 512,
+      "group_weeks": 13
+    },
+    {
+      "point_id": "rcv02",
+      "method": "RCV-adapted",
+      "n_pairs": 512,
+      "group_weeks": 26
+    },
+    {
+      "point_id": "rcv03",
+      "method": "RCV-adapted",
+      "n_pairs": 512,
+      "group_weeks": 52
+    },
+    {
+      "point_id": "wgtd01",
+      "method": "WGTD-float-adapted",
+      "m": 10
+    },
+    {
+      "point_id": "wgtd02",
+      "method": "WGTD-float-adapted",
+      "m": 50
+    },
+    {
+      "point_id": "wgtd03",
+      "method": "WGTD-float-adapted",
+      "m": 100
+    },
+    {
+      "point_id": "wgtd04",
+      "method": "WGTD-float-adapted",
+      "m": 500
+    },
+    {
+      "point_id": "shehab03",
+      "method": "Shehab-sparse-adapted",
+      "bound_C": 1.0,
+      "n_selected": 8192
+    },
+    {
+      "point_id": "shehab04",
+      "method": "Shehab-sparse-adapted",
+      "bound_C": 3.0,
+      "n_selected": 8192
+    }
+  ],
+  "eval_indices": [
+    1253,
+    1617
+  ],
+  "hosts": [
+    [
+      1253,
+      1305
+    ],
+    [
+      1305,
+      1357
+    ],
+    [
+      1357,
+      1409
+    ],
+    [
+      1409,
+      1461
+    ],
+    [
+      1461,
+      1513
+    ],
+    [
+      1513,
+      1565
+    ],
+    [
+      1565,
+      1617
+    ]
+  ],
+  "source_sha256": {
+    "scripts/rp1/extend_method_science_v4.py": "e2d757d87c372126075e1cb5ada778e0b2fd2a9a792f11de9d2bfc5d0a129399",
+    "scripts/rp1/run_method_expansion_v4.py": "5c8a0c48d9562c28fdc5946d36465b4f2b790be9c9fa482c2ca6542e8e85b55b",
+    "scripts/rp1/expanded_methods_v4.py": "4526074381ea56c6cf755b84854598e1c910831caf5b1e8ff663a8a84e5faa2f",
+    "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+    "scripts/rp1/expand_regions_events_v3.py": "a9104d8fefaa5921059fda7c93348ba26a652146b91fe2eb94e549407bd2519e",
+    "scripts/rp1/evaluate_detection_science_v3.py": "f5327aeb3f4db94476f5fd4674787a93cd8f1ba4a57fe82246017df90be4e436",
+    "scripts/rp1/scan_baseline_parameters_v3.py": "ca032bcaaafac2a37948519ce51eb0b49dc0c6188dc4ceccc0205f298f4cbf6e",
+    "SciWaterBench/results/shehab_v0.8.1/preregistration.json": "d8a99a6c48622700ed7b13442489ffafb15851f337248ce4ceb9083031a536ff",
+    "configs/rp1/rp1_regions_events_registry_v3.json": "7b3d465044bad093d347ffb16afc952ffa09ea5d170df35308bd1bbe0c54048f",
+    "results/rp1_regions_events_v3/Original_reference.json": "0c978b7d98d4fa54910532dd5491ec7c5249325398e9c6cb699d66ad9d77b628",
+    "configs/rp1/rp1_method_expansion_registry_v4.json": "096c68185f2d4554b66866febe98410c10119e0bbc3437f110770d9ff75dcf75",
+    "results/rp1_method_expansion_v4/manifest.json": "17c040a4ff2f875caf96c481e1697692ac615a6731a546e7be060259a5a37c86",
+    "results/rp1_method_expansion_v4/threshold.json": "ccdb30490c4d08bfbec99e404bc7b6156e3166d48411c3694d81cd566895e617",
+    "results/rp1_regions_events_v3/final_manifest.json": "3c3bfcbb1359907448673a41f22a6d1d61b1949ed9e7c3043fee08e228c719b0",
+    "results/rp1_baseline_expansion_v3/final_manifest.json": "e92a3fdded4949a5aef897c1624081fbfab9c8c5db1c12c3aa3049b3599cd7a0"
+  },
+  "scope": "same seven regions, 27 complete seasons each, all Original complete events and all non-event weeks; DMI continuous comparison",
+  "old_pilot": "First 52 weeks read existing exact candidate and sidecar, never regenerate",
+  "key_schedule": "existing embed_001 and wrong_001; no key reselection",
+  "context": "pilot unchanged; later RCV/WGTD context point_id/block_START_STOP; Shehab fixed subset RNG and absolute-time primary keys",
+  "threshold": {
+    "WGTD_green_fraction": 0.95,
+    "calibration_keys": 20
+  },
+  "Shehab_sidecar": "one intrinsic T_star fitted during each block embedding as in pilot; blind detector uses frozen block sidecar, never Original",
+  "detection": "every saved/read host positive, Original, wrong-key checks; failed later blocks remain in science tables, no parameter repair",
+  "FPR": "pilot 60 negative key families only; no new-time or multi-embedding-key FPR claim",
+  "overall_rule": "any observed detection/science requirement failure: 不满足; observed checks pass but full extended-period FPR and downstream untested: 证据不足",
+  "reference": "Existing retrospective 1991-2020 Original climatology including evaluation years, unchanged",
+  "storage": "float64 NetCDF, no rounding attack",
+  "downstream": false,
+  "RP2": false
+}

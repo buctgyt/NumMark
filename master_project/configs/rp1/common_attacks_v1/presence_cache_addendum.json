@@ -1,0 +1,9 @@
+{
+  "status": "frozen_before_cached_resume",
+  "base_protocol_sha256": "8f10111d0fee8af8ed8eacb42c60d7ca654a0e7e18b6462181601aca356e081a",
+  "implementation": "scripts/rp1/common_attacks_presence_cached_v1.py",
+  "implementation_sha256": "a53517ba5781ef494e913d4a1ae13ba42711e2328f544a98fed24fca013b881d",
+  "changes": "Cache unchanged native B2Mark public-ID tags; cache unchanged native TabularMark partitions per size/context/parameter/key. No changes to watermark/attack/threshold/randomization/metrics.",
+  "verification": "All9 datasets: B2Mark five attacks at50%, correct and wrong key against native implementation, identical per-row tags; TabularMark native equality at every new cached key.",
+  "resume": "Reuse completed configurations and completed credential checkpoints; only unfinished computations are restarted. Base protocol unchanged."
+}

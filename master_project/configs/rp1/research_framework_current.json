@@ -1,0 +1,9 @@
+{
+  "version": "stage1-v1",
+  "entry": "reports/rp1_research_framework_stage1_v1/第一阶段研究框架与关联准备.html",
+  "framework": "reports/rp1_research_framework_stage1_v1/research_framework.json",
+  "workbook": "reports/rp1_research_framework_stage1_v1/研究框架与结果关联准备.xlsx",
+  "verification": "reports/rp1_research_framework_stage1_v1/verification.json",
+  "builder": "scripts/rp1/build_research_framework_stage1_v1.py",
+  "scope": "独立研究规划入口；不替换当前实验准入、执行入口、研究主表或投稿稿件。"
+}

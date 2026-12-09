@@ -1,0 +1,591 @@
+{
+  "version": "2.2",
+  "date": "2026-10-22",
+  "stage1_status": "scope_and_registry_prepared",
+  "stage2_status": "20-method fixed-configuration comparison on6 datasets;104 compatible combinations; full33 pending",
+  "execute": false,
+  "decisions": [
+    {
+      "id": "D1",
+      "question": "First additional scientific dataset: multispectral remote sensing or PDE simulation?",
+      "status": "resolved_defer_until_precheck",
+      "selected": "defer_until_precheck",
+      "user_reply": "两类都保留候选，完成数据预检后再决定",
+      "decision_source": "direct_user_reply_in_current_conversation",
+      "next_selection_requires": [
+        "D06_data_precheck",
+        "D07_data_precheck"
+      ],
+      "blocks": [],
+      "does_not_block": [
+        "scope_registration",
+        "D01_D04_precheck_planning"
+      ]
+    },
+    {
+      "id": "D2",
+      "question": "First additional scientific dataset after real prechecks?",
+      "status": "resolved_defer_priority",
+      "options": [
+        "D06",
+        "D07",
+        "retain_both_defer"
+      ],
+      "both_retained": true,
+      "evidence": "results/rp1_scientific_precheck_v1/report.md",
+      "selected": "retain_both_defer",
+      "user_reply": "本轮继续保留两者，暂不决定接入顺序",
+      "decision_source": "direct_user_reply_in_current_conversation",
+      "receipt": "configs/rp1/benchmark_redesign_v1/scientific_priority_decision.json",
+      "blocks": [],
+      "does_not_block": [
+        "common_protocol_for_12_connected_methods",
+        "evaluation_on_D01_D03_D04",
+        "remaining_method_adapters"
+      ],
+      "previous_assistant_recommendation": "D06"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "D01",
+      "name": "UCI Default of Credit Card Clients",
+      "use_group": "general",
+      "structure": "table",
+      "origin": "business_records",
+      "task": "classification_training_utility",
+      "priority": "pilot_core",
+      "status": "real_data_precheck_baseline_and_20_method_comparison_registered",
+      "source_url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+      "metrics": [
+        "roc_auc",
+        "average_precision",
+        "macro_f1",
+        "brier",
+        "logloss"
+      ],
+      "precheck": [
+        "numeric_semantics",
+        "amount_precision",
+        "protected_columns",
+        "stratified_splits",
+        "payload_capacity"
+      ],
+      "raw_data": "data/raw/uci_credit_default_350/data.csv",
+      "prepared_data": "data/processed/benchmark/D01_credit_default.csv",
+      "evidence": "reports/rp1_uci_oisst_pilot_v1/pilot_report.md",
+      "constraint_detection_followup": {
+        "status": "experiments_complete",
+        "report": "results/rp1_uci_constraints_v2/report.md",
+        "verification": "results/rp1_uci_constraints_v2/verification.json",
+        "conditional_false_rate_target": 0.05,
+        "one_sided_confidence": 0.95,
+        "full_training_adapted_detection_checks": {
+          "AK": "3/3",
+          "QIM": "3/3",
+          "TabularMark": "2/3",
+          "TAB-DRW": "0/3"
+        }
+      },
+      "coverage_batch1": "results/rp1_coverage_batch1/grouped_comparison.csv",
+      "coverage_batch2": "results/rp1_coverage_batch2/report.md",
+      "common_panel_evidence": "results/rp1_common_panel_v1/report.md",
+      "common_12_method_protocol_executed": true,
+      "current_evidence": "results/rp1_method_extension_v2/report.md"
+    },
+    {
+      "id": "D02",
+      "name": "UCI Real Estate Valuation",
+      "use_group": "general",
+      "structure": "table",
+      "origin": "business_records",
+      "task": "regression_training_utility",
+      "priority": "small_sample_stress",
+      "status": "source_checked_not_downloaded",
+      "source_url": "https://archive.ics.uci.edu/dataset/477/real+estate+valuation+data+set",
+      "metrics": [
+        "mae",
+        "rmse",
+        "r2"
+      ],
+      "precheck": [
+        "capacity_414_rows",
+        "coordinate_protection",
+        "numeric_precision",
+        "sampling_uncertainty",
+        "larger_regression_dataset_needed"
+      ]
+    },
+    {
+      "id": "D03",
+      "name": "UCI Bike Sharing hourly",
+      "use_group": "general",
+      "structure": "time_series",
+      "origin": "operational_records",
+      "task": "future_demand_prediction_and_aggregation",
+      "priority": "extended_candidate",
+      "status": "real_data_precheck_baseline_and_20_method_comparison_registered",
+      "source_url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+      "metrics": [
+        "mae",
+        "rmse",
+        "aggregate_query_error"
+      ],
+      "precheck": [
+        "time_gaps",
+        "lag_only_inputs",
+        "exclude_contemporaneous_target_components",
+        "integer_precision",
+        "chronological_split"
+      ],
+      "prepared_data": "data/processed/benchmark/D03_bike_hourly_lags.csv",
+      "evidence": "results/rp1_coverage_batch1/report.md",
+      "watermark_object": "materialized_lag_feature_table_not_raw_series",
+      "coverage_batch1": "results/rp1_coverage_batch1/grouped_comparison.csv",
+      "coverage_batch2": "results/rp1_coverage_batch2/report.md",
+      "common_panel_evidence": "results/rp1_common_panel_v1/report.md",
+      "common_12_method_protocol_executed": true,
+      "current_evidence": "results/rp1_method_extension_v2/report.md"
+    },
+    {
+      "id": "D04",
+      "name": "OISST v2.1 daily",
+      "use_group": "scientific",
+      "structure": "spatiotemporal_grid",
+      "origin": "observation_analysis_product",
+      "task": "mhw_dhw",
+      "priority": "existing_core",
+      "status": "real_data_precheck_baseline_and_20_method_comparison_registered",
+      "source_url": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst",
+      "metrics": [
+        "mhw_event_changes",
+        "dhw_change",
+        "threshold_state_changes"
+      ],
+      "precheck": [
+        "historical_exposure",
+        "native_precision",
+        "climatology_identity",
+        "event_window_support"
+      ],
+      "existing_protocol": "configs/rp1/boundary_validation_v14/protocol.json",
+      "evidence": "reports/rp1_uci_oisst_pilot_v1/pilot_report.md",
+      "independent_new_scientific_input": false,
+      "coverage_batch1": "results/rp1_coverage_batch1/grouped_comparison.csv",
+      "coverage_batch2": "results/rp1_coverage_batch2/report.md",
+      "common_panel_evidence": "results/rp1_common_panel_v1/report.md",
+      "common_12_method_protocol_executed": true,
+      "current_evidence": "results/rp1_method_extension_v2/report.md"
+    },
+    {
+      "id": "D05",
+      "name": "OI.v2 weekly",
+      "use_group": "scientific",
+      "structure": "spatiotemporal_grid",
+      "origin": "observation_analysis_product",
+      "task": "fixed_pod_lstm_reconstruction",
+      "priority": "existing_core",
+      "status": "existing_historical_evidence_new_protocol_not_run",
+      "source_url": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.html",
+      "metrics": [
+        "common_support_rmse",
+        "output_difference",
+        "tolerance_sensitivity"
+      ],
+      "precheck": [
+        "historical_exposure",
+        "model_identity",
+        "common_scoring_support",
+        "reference_not_error_free_truth"
+      ],
+      "existing_protocol": "configs/rp1/full_task_extension_v21/protocol.json"
+    },
+    {
+      "id": "D06",
+      "name": "EuroSAT multispectral",
+      "use_group": "scientific",
+      "structure": "multichannel_grid",
+      "origin": "satellite_observation",
+      "task": "land_cover_classification_fixed_input",
+      "priority": "equal_candidates_deferred_by_user",
+      "status": "ten_method_spatial_and_matched_rmse_complete",
+      "source_url": "https://github.com/phelber/EuroSAT",
+      "metrics": [
+        "macro_f1",
+        "class_recall",
+        "accuracy",
+        "per_band_error",
+        "band_correlation"
+      ],
+      "precheck": [
+        "multispectral_not_rgb",
+        "band_scale_units",
+        "geographic_split",
+        "nodata",
+        "storage_and_compute",
+        "local_baseline_model"
+      ],
+      "evidence": "results/rp1_scientific_grid_extension_v2/report.md",
+      "priority_decision": "D2",
+      "executed_task": "fixed_input_multiclass",
+      "planned_rollout_not_yet_executed": false
+    },
+    {
+      "id": "D07",
+      "name": "PDEBench 2D incompressible Navier-Stokes subset",
+      "use_group": "scientific",
+      "structure": "spatiotemporal_multichannel_grid",
+      "origin": "numerical_simulation",
+      "task": "fixed_model_rollout",
+      "priority": "equal_candidates_deferred_by_user",
+      "status": "eight_distinct_methods_separate_spatial_temporal_panels_complete",
+      "source_url": "https://github.com/pdebench/PDEBench",
+      "metrics": [
+        "lead_time_rmse",
+        "normalized_error",
+        "divergence_diagnostic"
+      ],
+      "precheck": [
+        "velocity_channels",
+        "grid_spacing",
+        "boundary_conditions",
+        "solver_reference",
+        "trajectory_split",
+        "storage_and_compute",
+        "local_baseline_model"
+      ],
+      "evidence": "results/rp1_scientific_grid_extension_v2/report.md",
+      "priority_decision": "D2",
+      "executed_task": "fixed_POD_reconstruction_common_hidden_positions",
+      "planned_rollout_not_yet_executed": true
+    },
+    {
+      "id": "D08",
+      "name": "UCI Wine Quality (red and white)",
+      "use_group": "general",
+      "structure": "mixed-unit continuous table",
+      "origin": "measurement",
+      "task": "physical_tabular_regression",
+      "task_scenario": "T",
+      "task_protocol": {
+        "kind": "physical_tabular_regression",
+        "scenario": "T",
+        "l2": 1.0,
+        "reference_path": "data/processed/benchmark/dataset_expansion_v1/D08_reference.npz"
+      },
+      "metrics": [
+        "rmse",
+        "mae",
+        "r2",
+        "prediction_change",
+        "per_field_input_error"
+      ],
+      "source_url": "https://archive.ics.uci.edu/dataset/186/wine+quality",
+      "status": "real_data_precheck_baseline_and_20_method_comparison_registered",
+      "evidence": "results/rp1_dataset_expansion_v1/report.md",
+      "source_files": {
+        "data/raw/wine_quality_186/download.json": "8fc27de5160063f282a2217633efd188d9cdd71071a874f0793f4e6f419ea5ca",
+        "data/raw/wine_quality_186/source.zip": "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4",
+        "data/raw/wine_quality_186/winequality-red.csv": "4a402cf041b025d4566d954c3b9ba8635a3a8a01e039005d97d6a710278cf05e",
+        "data/raw/wine_quality_186/winequality-white.csv": "76c3f809815c17c07212622f776311faeb31e87610d52c26d87d6e361b169836",
+        "data/raw/wine_quality_186/winequality.names": "15d215e73b39105952380fd487e4ce1bf5a6b83a425abb285c2ec55193d3ca92"
+      },
+      "current_evidence": "results/rp1_method_extension_v2/report.md"
+    },
+    {
+      "id": "D09",
+      "name": "UCI Household Power Consumption (exact hourly samples)",
+      "use_group": "general",
+      "structure": "raw multivariate hourly sequence",
+      "origin": "measurement",
+      "task": "rolling_raw_record_regression",
+      "task_scenario": "I",
+      "task_protocol": {
+        "kind": "rolling_raw_record_regression",
+        "scenario": "I",
+        "l2": 1.0,
+        "reference_path": "data/processed/benchmark/dataset_expansion_v1/D09_reference.npz",
+        "lags_hours": [
+          1,
+          2,
+          3,
+          24,
+          48,
+          168
+        ]
+      },
+      "metrics": [
+        "rmse",
+        "mae",
+        "r2",
+        "prediction_change",
+        "per_field_input_error"
+      ],
+      "source_url": "https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption",
+      "status": "real_data_precheck_baseline_and_20_method_comparison_registered",
+      "evidence": "results/rp1_dataset_expansion_v1/report.md",
+      "source_files": {
+        "data/raw/household_power_235/download.json": "23a55b97787494245e4233fe530ea9e0398aacc6c2c723d597a3148d9f263881",
+        "data/raw/household_power_235/household_power_consumption.txt": "4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7",
+        "data/raw/household_power_235/source.zip": "9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff"
+      },
+      "current_evidence": "results/rp1_method_extension_v2/report.md"
+    },
+    {
+      "id": "D10",
+      "name": "UCI Beijing Multi-Site Air Quality (2015, all12 stations)",
+      "use_group": "scientific",
+      "structure": "raw multistation hourly sequence",
+      "origin": "measurement",
+      "task": "rolling_raw_record_regression",
+      "task_scenario": "I",
+      "task_protocol": {
+        "kind": "rolling_raw_record_regression",
+        "scenario": "I",
+        "l2": 1.0,
+        "reference_path": "data/processed/benchmark/dataset_expansion_v1/D10_reference.npz",
+        "lags_hours": [
+          1,
+          2,
+          3,
+          24,
+          48,
+          168
+        ]
+      },
+      "metrics": [
+        "rmse",
+        "mae",
+        "r2",
+        "prediction_change",
+        "per_field_input_error"
+      ],
+      "source_url": "https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data",
+      "status": "real_data_precheck_baseline_and_20_method_comparison_registered",
+      "evidence": "results/rp1_dataset_expansion_v1/report.md",
+      "source_files": {
+        "data/raw/beijing_air_501/2A2478DC-8517-4490-9FA7-36F9A7A542BE.JPG": "b18003e2f3612d683daea2c623e65327e7a2fab63f0ff23f7b3cbda1a704290a",
+        "data/raw/beijing_air_501/PRSA2017_Data_20130301-20170228.zip": "d1b9261c54132f04c374f762f1e5e512af19f95c95fd6bfa1e8ac7e927e3b0b8",
+        "data/raw/beijing_air_501/data.csv": "cfd747b9f7308e6e5ec84944f963bbb2ca39a90e1d235c0f1e2c565afed88b3d",
+        "data/raw/beijing_air_501/download.json": "a7210d1c155d914db0f8da581bd26ae5a136606f54f88fdf03d71aab37244ffa",
+        "data/raw/beijing_air_501/source.zip": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
+        "data/raw/beijing_air_501/test.csv": "0a1478eb69615e3673601dfd028251898faae73c73f0cbb0b7653b26c8b74b9e"
+      },
+      "current_evidence": "results/rp1_method_extension_v2/report.md"
+    }
+  ],
+  "candidate_detection_fpr": [
+    0.01,
+    0.05
+  ],
+  "candidate_message_bits": [
+    16,
+    64
+  ],
+  "pilot_repeats": 3,
+  "formal_repeats": null,
+  "sample_size_reason": "Determine after pilot from target precision and independent trial unit; three pilot seeds do not establish stability.",
+  "literature_registry": "configs/rp1/benchmark_redesign_v1/method_registry.csv",
+  "legacy_execution_scope_unchanged": "configs/rp1/rp1_current_baseline_scope.json",
+  "new_experiments_run": true,
+  "formal_protocol_executed": false,
+  "pilot_execution": {
+    "protocol": "configs/rp1/uci_oisst_pilot_v1/protocol.json",
+    "report": "reports/rp1_uci_oisst_pilot_v1/pilot_report.md",
+    "configurations": 30,
+    "completed_artifacts": 27,
+    "incompatible": 3,
+    "full_verification": "reports/rp1_uci_oisst_pilot_v1/verification.json",
+    "formal_protocol": false
+  },
+  "next_work": "Use grouped evidence to select remaining compatible coverage and independent data/model confirmation; no validation retuning; priorities unchanged.",
+  "common_12_method_protocol_executed": true,
+  "common_panel": {
+    "implementation": "src/watermark/benchmark/common_panel.py",
+    "entry": "scripts/rp1/common_panel_v1.py",
+    "independent_verifier": "scripts/rp1/verify_common_panel_v1.py",
+    "report_builder": "scripts/rp1/report_common_panel_v1.py",
+    "protocol": "configs/rp1/common_panel_v1/protocol.json",
+    "documentation": "docs/RP1_Common_12_Method_Protocol_v1.md",
+    "report": "results/rp1_common_panel_v1/report.md",
+    "main_table": "results/rp1_common_panel_v1/main_table.csv",
+    "verification": "results/rp1_common_panel_v1/verification.json",
+    "acceptance": "results/rp1_common_panel_v1/delivery_validation.json",
+    "combinations": 36,
+    "compatible_combinations": 34,
+    "planned_records": 252,
+    "validation_artifacts": 102,
+    "full_33_method_benchmark_complete": false,
+    "scope": "same fixed parameter points, shared per-dataset max budget; conditional key/message validation"
+  },
+  "formal_protocol_scope": "formal_protocol_executed remains false for the full registered 33 methods, attack protocol and additional datasets",
+  "dataset_expansion_executed": {
+    "id": "rp1_dataset_expansion_v1",
+    "implementation": "src/watermark/benchmark/dataset_expansion.py",
+    "tasks": "src/watermark/benchmark/expansion_tasks.py",
+    "entry": "scripts/rp1/dataset_expansion_v1.py",
+    "configuration": "configs/rp1/dataset_expansion_v1/protocol.json",
+    "results": "results/rp1_dataset_expansion_v1",
+    "report": "results/rp1_dataset_expansion_v1/report.md",
+    "main_table": "results/rp1_dataset_expansion_v1/main_table_6datasets.csv",
+    "verification": "results/rp1_dataset_expansion_v1/verification.json",
+    "acceptance": "results/rp1_dataset_expansion_v1/delivery_validation.json",
+    "preparation": "scripts/rp1/prepare_dataset_expansion_v1.py",
+    "raw_data": [
+      "data/raw/wine_quality_186",
+      "data/raw/household_power_235",
+      "data/raw/beijing_air_501"
+    ],
+    "prepared_data": "data/processed/benchmark/dataset_expansion_v1",
+    "datasets": [
+      "D08",
+      "D09",
+      "D10"
+    ],
+    "new_planned_records": 252,
+    "new_validation_artifacts": 99,
+    "datasets_with_comparison": 6,
+    "all_combinations": 72,
+    "connected_methods": 12,
+    "registered_methods": 33,
+    "full_33_method_benchmark_complete": false
+  },
+  "method_extension_executed": {
+    "id": "rp1_method_extension_v1",
+    "implementation": "src/watermark/benchmark/coverage3_methods.py",
+    "evaluation": "src/watermark/benchmark/method_extension.py",
+    "entry": "scripts/rp1/method_extension_v1.py",
+    "independent_verifier": "scripts/rp1/verify_method_extension_v1.py",
+    "configuration": "configs/rp1/method_extension_v1/protocol.json",
+    "results": "results/rp1_method_extension_v1",
+    "report": "results/rp1_method_extension_v1/report.md",
+    "main_table": "results/rp1_method_extension_v1/main_table_16methods_6datasets.csv",
+    "capabilities": "results/rp1_method_extension_v1/method_capabilities.csv",
+    "verification": "results/rp1_method_extension_v1/verification.json",
+    "acceptance": "results/rp1_method_extension_v1/delivery_validation.json",
+    "connected_methods": 16,
+    "registered_methods": 33,
+    "remaining_methods": 17,
+    "datasets": [
+      "D01",
+      "D03",
+      "D04",
+      "D08",
+      "D09",
+      "D10"
+    ],
+    "all_combinations": 96,
+    "new_combinations": 24,
+    "new_records": 168,
+    "new_validation_artifacts": 72,
+    "all_validation_artifacts": 273,
+    "full_33_method_benchmark_complete": false
+  },
+  "method_extension2_executed": {
+    "id": "rp1_method_extension_v2",
+    "implementation": "src/watermark/benchmark/coverage4_methods.py",
+    "evaluation": "src/watermark/benchmark/method_extension2.py",
+    "entry": "scripts/rp1/method_extension_v2.py",
+    "independent_verifier": "scripts/rp1/verify_method_extension_v2.py",
+    "configuration": "configs/rp1/method_extension_v2/protocol.json",
+    "results": "results/rp1_method_extension_v2",
+    "report": "results/rp1_method_extension_v2/report.md",
+    "main_table": "results/rp1_method_extension_v2/main_table_20methods_6datasets.csv",
+    "capabilities": "results/rp1_method_extension_v2/method_capabilities.csv",
+    "verification": "results/rp1_method_extension_v2/verification.json",
+    "acceptance": "results/rp1_method_extension_v2/delivery_validation.json",
+    "connected_methods": 20,
+    "registered_methods": 33,
+    "remaining_methods": 13,
+    "datasets": [
+      "D01",
+      "D03",
+      "D04",
+      "D08",
+      "D09",
+      "D10"
+    ],
+    "all_combinations": 120,
+    "new_combinations": 24,
+    "new_compatible_combinations": 13,
+    "new_incompatible_combinations": 11,
+    "new_records": 168,
+    "new_validation_artifacts": 39,
+    "all_validation_artifacts": 312,
+    "full_33_method_benchmark_complete": false
+  },
+  "scientific_grid_executed": {
+    "id": "rp1_scientific_grid_v1",
+    "implementation": "src/watermark/benchmark/scientific_grid.py",
+    "entry": "scripts/rp1/scientific_grid_v1.py",
+    "preparation": "scripts/rp1/prepare_scientific_grid_v1.py",
+    "verifier": "scripts/rp1/verify_scientific_grid_v1.py",
+    "protocol": "configs/rp1/scientific_grid_v1/protocol.json",
+    "report": "results/rp1_scientific_grid_v1/report.md",
+    "main_table": "results/rp1_scientific_grid_v1/main_table.csv",
+    "results": "results/rp1_scientific_grid_v1",
+    "acceptance": "results/rp1_scientific_grid_v1/delivery_validation.json",
+    "datasets": [
+      "D06",
+      "D07"
+    ],
+    "methods": [
+      "QIM",
+      "NearLossless-DWT"
+    ],
+    "method_ids": [
+      "N02",
+      "S10"
+    ],
+    "parameter_levels": 4,
+    "comparison_rows": 16,
+    "validation_artifacts": 48,
+    "total_records": 112,
+    "full_20_method_8_dataset_panel": false
+  },
+  "scientific_grid_extension_executed": {
+    "passed": true,
+    "methods": 6,
+    "datasets": 2,
+    "levels": 4,
+    "main_table_rows": 48,
+    "validation_artifacts": 144,
+    "new_records": 224,
+    "new_validation_artifacts": 96,
+    "new_task_replays": 224,
+    "new_null_detection_replays": 57216,
+    "detection_checks_pass": 115,
+    "tests_passed": 92,
+    "parent_files_unchanged": 486,
+    "parent_main_rows_preserved": 16,
+    "full_20_methods_on_8_datasets": false,
+    "scientific_usability_threshold_invented": false,
+    "decision_receipt_unchanged": true,
+    "parent_manifest_sha256": "f2fe1f11d7e044bd77e4073172f1b5e6fd78910248dc11174e97b18aa82900d6",
+    "report": "results/rp1_scientific_grid_extension_v1/report.md"
+  },
+  "scientific_grid_extension2_executed": {
+    "passed": true,
+    "eurosat_methods": 10,
+    "pde_distinct_methods": 8,
+    "pde_aligned_temporal_panel_methods": 4,
+    "total_grouped_main_rows": 84,
+    "total_validation_artifacts": 252,
+    "new_records": 252,
+    "new_validation_artifacts": 108,
+    "new_null_detection_calls_replayed": 64368,
+    "native_reversible_restorations": 56,
+    "tests_passed": 104,
+    "matched_rmse_pairs_within_10pct": 6,
+    "matched_rmse_pairs": 6,
+    "parent_main_rows_preserved": 48,
+    "parent_files_unchanged": 1595,
+    "new_data_download": false,
+    "rcv_pod_input_unaffected_cases": 12,
+    "rcv_zero_task_change_not_robustness_evidence": true,
+    "decision_receipt_unchanged": true,
+    "full_20_method_8_dataset_panel": false,
+    "parent_manifest_sha256": "494a18b09fc96f374f115a44fde4b148ba6814d3a8c1d360b454955920d5d647",
+    "report": "results/rp1_scientific_grid_extension_v2/report.md"
+  }
+}

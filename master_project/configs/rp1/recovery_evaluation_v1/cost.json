@@ -1,0 +1,153 @@
+{
+  "pairs": [
+    [
+      "D24",
+      "QIM"
+    ],
+    [
+      "D24",
+      "Sion"
+    ],
+    [
+      "D24",
+      "Shehab"
+    ],
+    [
+      "D24",
+      "WATERMILL"
+    ],
+    [
+      "D24",
+      "Farfoura-PEE"
+    ],
+    [
+      "D24",
+      "GAHSW"
+    ],
+    [
+      "D24",
+      "HGW"
+    ],
+    [
+      "D24",
+      "NSHGW"
+    ],
+    [
+      "D24",
+      "SDHSW"
+    ],
+    [
+      "D24",
+      "SCPW"
+    ],
+    [
+      "D24",
+      "Ontology-guided"
+    ],
+    [
+      "D24",
+      "Medical-CP"
+    ],
+    [
+      "D24",
+      "SelfID"
+    ],
+    [
+      "D24",
+      "Li2005-adapted"
+    ],
+    [
+      "D24",
+      "Zhang2011-numeric-adapted"
+    ],
+    [
+      "D24",
+      "ATBaM-adapted"
+    ],
+    [
+      "D24",
+      "Gort2017-adapted"
+    ],
+    [
+      "D24",
+      "Huang2009-cluster-adapted"
+    ],
+    [
+      "D24",
+      "Hu2009-numeric-adapted"
+    ],
+    [
+      "D24",
+      "Zhou2007-BCH-core-adapted"
+    ],
+    [
+      "D24",
+      "Sardroudi2010-adapted"
+    ],
+    [
+      "D24",
+      "DCT2010-relational-adapted"
+    ],
+    [
+      "D14",
+      "QIM"
+    ],
+    [
+      "D14",
+      "RCV"
+    ],
+    [
+      "D14",
+      "Energy-frequency-NN"
+    ],
+    [
+      "D14",
+      "Dataset-DWT"
+    ],
+    [
+      "D14",
+      "SensorStream"
+    ],
+    [
+      "D14",
+      "ECGMetadata"
+    ],
+    [
+      "D04",
+      "QIM"
+    ],
+    [
+      "D04",
+      "ST-Mark"
+    ],
+    [
+      "D04",
+      "DEM-DCT"
+    ]
+  ],
+  "scale_methods": [
+    "QIM",
+    "ATBaM-adapted",
+    "Li2005-adapted",
+    "Huang2009-cluster-adapted",
+    "DCT2010-relational-adapted",
+    "Sardroudi2010-adapted"
+  ],
+  "scale_sizes": [
+    512,
+    2048,
+    8192
+  ],
+  "cpu": 8,
+  "threads": 1,
+  "repeats": 3,
+  "serial": true,
+  "python": "3.13.2 | packaged by Anaconda, Inc. | (main, Feb  6 2025, 18:56:02) [GCC 11.2.0]",
+  "platform": "Linux-5.4.0-84-generic-x86_64-with-glibc2.28",
+  "cpu_model": "Intel(R) Xeon(R) Gold 6338 CPU @ 2.00GHz",
+  "scope": "native successful input/configuration groups; no cross-dataset total ranking",
+  "timing": "fresh subprocess each repeat; constructor/embedding/export/memory serialization/fresh receiver/extraction separated; disk I/O excluded",
+  "memory": "process high-water RSS including imports and prepared data; not core-only peak",
+  "scale": "six native scalable message methods, real nested validation subsets; message and selected amplitude fixed; failures reported, no retuning",
+  "credential": "same existing first key/message for timing, not new recovery repetitions"
+}

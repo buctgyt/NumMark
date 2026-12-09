@@ -1,0 +1,10 @@
+[
+  {
+    "path": "scripts/rp1/parameter_anomaly_v1.py",
+    "original_sha256": "06e4a842be639c5b2a71ba19d44beb674d6c0df56a128b16019f2fbe74412241",
+    "amended_sha256": "9d573997e399e4a528f86302b659aca49237cfae2d1f277c10d3163f4b855c77",
+    "reason": "Correct JSON serialization of capability sets; replace unavailable sklearn metrics with tie-aware mathematical definitions; recover two saved AK development candidates without embedding again. No change of parameters, samples, keys, calibration or model design.",
+    "prior_completed_parameter_records": 28,
+    "partial_saved_AK_development_candidates": 2
+  }
+]

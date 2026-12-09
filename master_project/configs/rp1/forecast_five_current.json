@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "output": "reports/rp1_forecast_five_20261116_v1",
+  "entrypoint": "scripts/rp1/run_forecast_five_batch_v1.py",
+  "service": "rp1-forecast-five-20261116-v1.service",
+  "conditions": 20,
+  "alpha": 0.01,
+  "algorithms": [
+    "Farfoura",
+    "Sion",
+    "Shehab",
+    "HGW",
+    "SDHSW"
+  ],
+  "configs": [
+    "configs/rp1/forecast_five_s1_v1.json",
+    "configs/rp1/electricity_five_s2_v1.json",
+    "configs/rp1/tourism_five_s2_v1.json"
+  ],
+  "report": "reports/rp1_forecast_five_20261116_v1/五种算法预测用途结果.html"
+}

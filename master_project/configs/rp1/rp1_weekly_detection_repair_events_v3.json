@@ -1,0 +1,782 @@
+{
+  "created_at": "2026-10-12T11:22:37.245051+00:00",
+  "points": [
+    {
+      "point_id": "ss_0.3",
+      "method": "SS",
+      "parameters": {
+        "strength": 0.3
+      },
+      "sources": [
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_0.3_1253.nc",
+          "sha256": "276042f9a68839dc9dd0644c2ed9d829eeebeb63f3c830ed3b004e45d90c331f",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_0.3_1305.nc",
+          "sha256": "eda67351e381058c646b4633aa64f3710e0b2ef17c90f41aeb2d428a4f9ee0cf",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_0.3_1357.nc",
+          "sha256": "86b04662bdaa5700e9222635bc4ac3663a13042c2cd961ad81ad67dc2d859302",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_0.3_1409.nc",
+          "sha256": "f842a048550c8fe9aea22f47a7ae2dd3811bc16dc2ccd17cd7ae63d3e1a68c96",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_0.3_1461.nc",
+          "sha256": "7848524aeca946ee3974c8f0cc7cc76d993de978261225364bef6c0540d345dc",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_0.3_1513.nc",
+          "sha256": "903f7ed0bd069caeced26c14e9a4d64fabdffdacefa3e9ed51cb87382b9f7d50",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_0.3_1565.nc",
+          "sha256": "58b3bdd826349c6d6fdd0fc25fa2831b83dbf8a555dddb552a7b71dfc4d17df5",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "science_dir": "results/rp1_weekly_detection_repair_v3/science/ss_0.3",
+      "detection_by_host": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "point_id": "ss_1.0",
+      "method": "SS",
+      "parameters": {
+        "strength": 1.0
+      },
+      "sources": [
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_1.0_1253.nc",
+          "sha256": "74b393488209e7775985ec6fa276597c99fb145bc58e192f2e3f1d88070c82bd",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_1.0_1305.nc",
+          "sha256": "d30152395c1e53fc40f063fd31a9036305f3c2cdb5ce037e5dc2e02a69b719f5",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_1.0_1357.nc",
+          "sha256": "727a99a4942de070ec2e41506a62996dc64a3235a15ed35a8fb7ba2627d84db9",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_1.0_1409.nc",
+          "sha256": "8fa64dd15fd0bfa555c03da1b8603f97961d6a6744feb35b3f5798af42a70030",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_1.0_1461.nc",
+          "sha256": "c94857cb5a3a97dda7a9e63b0724cd269de694c5bb05eda280a28867b1153a5c",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_1.0_1513.nc",
+          "sha256": "022c4e1afb4a04c81590c8cc2332eaa6e78ce0fed0b35f68aa3d6b04b358b21a",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_1.0_1565.nc",
+          "sha256": "822f9719e4f47cf1d94861fc3b0c6b961722e342f0c04f890e2dc7d3bd40d481",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "science_dir": "results/rp1_weekly_detection_repair_v3/science/ss_1.0",
+      "detection_by_host": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "point_id": "ss_3.0",
+      "method": "SS",
+      "parameters": {
+        "strength": 3.0
+      },
+      "sources": [
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_3.0_1253.nc",
+          "sha256": "c08c032208cec80033851f9720d7c8a26beaa730e1386983e08e1c1fc95f25fe",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_3.0_1305.nc",
+          "sha256": "f5048b1ece9408a63349590e9381b8090cc22fe83ab95e47aaf174fb22d7666f",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_3.0_1357.nc",
+          "sha256": "3627338da26a9d67894882749ba94e8e2a8e1808ed8664240eb2e9a279211eb8",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_3.0_1409.nc",
+          "sha256": "b51320debb2a47a4442beee26b9692716612ca3d3c6dc6a5687d9f2666f626e7",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_3.0_1461.nc",
+          "sha256": "0b8e65d535c45e655325f40c86984a7b975c279f2086ace35fa6675f67c3dd09",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_3.0_1513.nc",
+          "sha256": "a356cb06526c08edb4f8dc3edd22575c47b5bf5b6e545e567edc6baff3ceaa48",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/ss_3.0_1565.nc",
+          "sha256": "f915b151eb803bba6c8bc445e8dac95ec90fa537c09781dc8eb64ba5ef3741ba",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "science_dir": "results/rp1_weekly_detection_repair_v3/science/ss_3.0",
+      "detection_by_host": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "point_id": "pkf_0.001",
+      "method": "PKF-adapted",
+      "parameters": {
+        "amplitude": 0.001,
+        "width": 0.05
+      },
+      "sources": [
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.001_1253.nc",
+          "sha256": "e80fa1850aafe6575673f6a41be2bc6ad03b06060402cc7835fdaad70aaa979c",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.001_1305.nc",
+          "sha256": "18f42a0f43ae55d6ff188cfbf8fd04c04885025babaee152fe0d496f05edae6c",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.001_1357.nc",
+          "sha256": "b80e40fdc2c2de74c974c11d4d25fc048ca9d52422a141e52a68e85bae28c727",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.001_1409.nc",
+          "sha256": "1d98483b4565a42c8d4bd8c29047e8d6bdad32acd6e0534a2a6c0037e923fbcb",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.001_1461.nc",
+          "sha256": "c579fac5062a3fc144c27f7e8311fe65a0e5ebc57c40ef3f4e9200fdf40a815f",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.001_1513.nc",
+          "sha256": "f9db7015ec1cc4cb107336fc8581975660eff744b7a40dd2ddc4b9e4a59bbd5e",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.001_1565.nc",
+          "sha256": "3efe902ae1a19991d626186b06c40d970bc29790c748dd373d67afe115c8cb6c",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "science_dir": "results/rp1_weekly_detection_repair_v3/science/pkf_0.001",
+      "detection_by_host": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "point_id": "pkf_0.01",
+      "method": "PKF-adapted",
+      "parameters": {
+        "amplitude": 0.01,
+        "width": 0.05
+      },
+      "sources": [
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.01_1253.nc",
+          "sha256": "d22006bda84da3930e233aa08999eb60c600fd85859c99bbf9d4f471cb17c575",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.01_1305.nc",
+          "sha256": "34a373a5a55da3e4ee186b455b429160dcf1851b73d91b067a05cb9e2b078f99",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.01_1357.nc",
+          "sha256": "28e82c1dbb003489332713feb9feb31b95c46b9395c478a2c0de46f3d65f96bb",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.01_1409.nc",
+          "sha256": "d562977523ac0842f721ebbb6c2df254b69aa83c01dedb73bba945bb97ebde31",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.01_1461.nc",
+          "sha256": "24d3d162de55e4efe42a5d9a2eef24c4bb46c790ce0e251121097b4bd3468125",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.01_1513.nc",
+          "sha256": "37b4f08387ff140d12e85df6aa6f523c89bd349d861f28484f545a7f6cce5ab5",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.01_1565.nc",
+          "sha256": "bb73797ee060a0e1989c3c03232989b3e8b3ef8e6cd6feb021b1f87341276984",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "science_dir": "results/rp1_weekly_detection_repair_v3/science/pkf_0.01",
+      "detection_by_host": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "point_id": "pkf_0.1",
+      "method": "PKF-adapted",
+      "parameters": {
+        "amplitude": 0.1,
+        "width": 0.05
+      },
+      "sources": [
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.1_1253.nc",
+          "sha256": "44bb60e0208becfb593620f98056f4a50ba7407941436b4e5ba223e299c13559",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.1_1305.nc",
+          "sha256": "e06b7f9d39fafd269114a80027b98eeb28374646872c3c1b3d79540413ddb0bf",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.1_1357.nc",
+          "sha256": "01c869e83e2df8566d64471d92df85d690a60c307a3f3343844d21b149d96d7e",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.1_1409.nc",
+          "sha256": "8910f11dc8b983b5f55140557a61b24e8f2f7f883927ccb0d80ed789fe1dace2",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.1_1461.nc",
+          "sha256": "1e57db830a5e5a206c18f8759ff7d90058796a2e5d54e88dfb4cfe6fbfc78662",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.1_1513.nc",
+          "sha256": "92867952f80de9fff131d2743450d7742ba398b1c8e34ae7631c509556e25642",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.1_1565.nc",
+          "sha256": "eb3f945fd35cea5cda4df83895fd67e879758f895f9796a89fa5c78f4bad4d00",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "science_dir": "results/rp1_weekly_detection_repair_v3/science/pkf_0.1",
+      "detection_by_host": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "point_id": "pkf_0.3",
+      "method": "PKF-adapted",
+      "parameters": {
+        "amplitude": 0.3,
+        "width": 0.05
+      },
+      "sources": [
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.3_1253.nc",
+          "sha256": "6c9a9bab286cdbf737e0f5496f8a362baa96aafe13f01d554d048038a83f5ced",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.3_1305.nc",
+          "sha256": "95766c140424f06801149022a7b453d223b4392a471bb2188a7ae75356ee208d",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.3_1357.nc",
+          "sha256": "0feb04c216d7d0371ba52a84bb829164e5107440d3e61c75f17f2ea0dd314848",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.3_1409.nc",
+          "sha256": "0cc218f316804b80d03b36d44ed444859c2002d8082acb2fc9b8f1cb15d69901",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.3_1461.nc",
+          "sha256": "039bc3a9974d3a5e2a4f0529570892d2180e645057e3ba2317dc17df5cad83fb",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.3_1513.nc",
+          "sha256": "83e768b67f2d8bbdfbc6e77cd824db119a4db6fa0cb1fe4cf993343c00d23ff3",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_0.3_1565.nc",
+          "sha256": "da7ca626bf8e84a695a10d04bb155e65e16a0012ed326fb49df0e0f40e77af7d",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "science_dir": "results/rp1_weekly_detection_repair_v3/science/pkf_0.3",
+      "detection_by_host": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "point_id": "pkf_1.0",
+      "method": "PKF-adapted",
+      "parameters": {
+        "amplitude": 1.0,
+        "width": 0.05
+      },
+      "sources": [
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_1.0_1253.nc",
+          "sha256": "efb4a6944cfef8a379892e03e96f7f1403720f314abfe61d597b34dc4189bd49",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_1.0_1305.nc",
+          "sha256": "a5a667894de4face1d5118d0913db393a84e04e06c4917ccc9d13d6e080e034c",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_1.0_1357.nc",
+          "sha256": "7954009a2ad7e5e1c1218c6cfb122a0992677fa3da4288c8e57407ac5e794870",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_1.0_1409.nc",
+          "sha256": "7d09ab667048cce417cedea1331e50b8509b4488e2bdd7405e5f6ea44be10510",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_1.0_1461.nc",
+          "sha256": "95dee8cdd89411b38b4abb077a0dca45c4daf6688a7929923410ff72f4bf43c4",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_1.0_1513.nc",
+          "sha256": "0a56c10669934d2a01a253c0f155b8b075cdc5c2f12e6c8c7494eb307bb78301",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_1.0_1565.nc",
+          "sha256": "134d7094ab6385b61bce37bd8bd99a94a879788de0dfec8194973cd7c16689c0",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "science_dir": "results/rp1_weekly_detection_repair_v3/science/pkf_1.0",
+      "detection_by_host": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "point_id": "pkf_3.0",
+      "method": "PKF-adapted",
+      "parameters": {
+        "amplitude": 3.0,
+        "width": 0.05
+      },
+      "sources": [
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_3.0_1253.nc",
+          "sha256": "d2e02c73cb982df07e70b2cbf8211a8ce6a8fe6c100c140b7bc81594ddb70ff8",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_3.0_1305.nc",
+          "sha256": "a35d3b5315d744e3f331ccaf7bc58b4047c68ae729e080d4cfb9daaef3c97244",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_3.0_1357.nc",
+          "sha256": "374925d801867b73e39d4c3071ab53b2095dfda96d3c960f90b2d550eb618062",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_3.0_1409.nc",
+          "sha256": "a46e18a6c53977e76ee0d9d4cd5e2a1173043cc2badc2a40e4c397bd716fe6af",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_3.0_1461.nc",
+          "sha256": "d947042d8b351abbd0a9d4903262471de2dd3b6c49758a4fc0b2f0343708befa",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_3.0_1513.nc",
+          "sha256": "5383fe8bdd93f98ac02655152207aca38ceac91351d57b454389f6fc56e6fd0a",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_weekly_detection_repair_v3/candidates/pkf_3.0_1565.nc",
+          "sha256": "4cb4a58bcc66083459325c95a43a2ba1ebea3b0fac8d3ce407c3b4f137491660",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "science_dir": "results/rp1_weekly_detection_repair_v3/science/pkf_3.0",
+      "detection_by_host": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "eval_indices": [
+    1253,
+    1617
+  ],
+  "inputs": {
+    "configs/rp1/rp1_event_state_completion_v1.json": "4f4ee95983548e08c71d80cb7465560876aab118113c0e415db0b10ad26d5e3e",
+    "results/rp1_event_state_completion_v1/grid_reference.npz": "c0773c068a544530b29a287e173a0ffedef768e614077d3ce6a51491c204444f",
+    "results/rp1_event_state_completion_v1/relative_reference.npz": "1857ddbfb2a0e69c1f770b02b02018c0214cf64552576bf4010aeb905a2a501c",
+    "results/rp1_regions_events_v3/Original_reference.json": "0c978b7d98d4fa54910532dd5491ec7c5249325398e9c6cb699d66ad9d77b628",
+    "data/processed/oisst_train_original.nc": "e7fb6850e2e8ca4d71b6be289636eef2f3aed4af1dc6797b055ca133837e3ea5",
+    "scripts/rp1/event_state_completion_v1.py": "eeaae36c5f9a1645ffbf5276b07a8e8f91a3351d978427cf1a2b6d19e6517fb9",
+    "scripts/rp1/expand_regions_events_v3.py": "a9104d8fefaa5921059fda7c93348ba26a652146b91fe2eb94e549407bd2519e",
+    "scripts/rp1/science_extensions_v5.py": "f0cc055c266159613261af8690c71d03e6880938f699c33d585fe6b9b9d2ca40",
+    "scripts/rp1/scan_baseline_parameters_v3.py": "ca032bcaaafac2a37948519ce51eb0b49dc0c6188dc4ceccc0205f298f4cbf6e",
+    "scripts/rp1/evaluate_detection_science_v3.py": "f5327aeb3f4db94476f5fd4674787a93cd8f1ba4a57fe82246017df90be4e436",
+    "results/rp1_weekly_detection_repair_v3/science/ss_0.3/nino34.json": "6c9231ad87f0a4400f7de311516af454424b7b48aea68d4a9b9cecc6ab369dd6",
+    "results/rp1_weekly_detection_repair_v3/science/ss_0.3/nino12.json": "2f217458b9e6c8dc6622f05e20af4a1bed8230652880e00057b0058828521de4",
+    "results/rp1_weekly_detection_repair_v3/science/ss_0.3/nino4.json": "77f5236a6779a393943b8c484a04293e798c13ba18300aeec41ab6ed2968a629",
+    "results/rp1_weekly_detection_repair_v3/science/ss_0.3/wtio.json": "51e3358df3d55e0a23351e727a807a30fe80234dc497124a3500f73c7f548690",
+    "results/rp1_weekly_detection_repair_v3/science/ss_0.3/setio.json": "595d949ce7cc5396fbb45ddaf593f12775783a6f1858c9e7886084bc14248cb0",
+    "results/rp1_weekly_detection_repair_v3/science/ss_0.3/tna.json": "4fb3018fecb3e70aaa69b624c22242ce53662b9f403d9eb23e595fdb465dd707",
+    "results/rp1_weekly_detection_repair_v3/science/ss_0.3/tsa.json": "f22ae0ad17ffe8d787a2fca311bebd7690559669931b158bd23f9fb50875704f",
+    "results/rp1_weekly_detection_repair_v3/science/ss_1.0/nino34.json": "6452cc589cdb49eacf8cf0b4288d1f0d5a69a838af925d8ae1038228196574db",
+    "results/rp1_weekly_detection_repair_v3/science/ss_1.0/nino12.json": "bccf9868ee276e1a5f9412029d3a2a606db29e8d58121df637f26eec38d80df5",
+    "results/rp1_weekly_detection_repair_v3/science/ss_1.0/nino4.json": "cf8dd453afd72b76a4f5fa7abc0b86ab0c0b6871617b5ae66294c22a8965c7bc",
+    "results/rp1_weekly_detection_repair_v3/science/ss_1.0/wtio.json": "29ebd6b992f412bba775be19adec3768026cd4cb2460105f4524845b4c753664",
+    "results/rp1_weekly_detection_repair_v3/science/ss_1.0/setio.json": "2cf7028f505457fb9da6b40a6f6ae72e6848c55f1ae5d018920e85e4c7061bbd",
+    "results/rp1_weekly_detection_repair_v3/science/ss_1.0/tna.json": "c3ac8e7ab1cc239e641750c9451f93240c349f3f0952a394918e176dd3eefa2c",
+    "results/rp1_weekly_detection_repair_v3/science/ss_1.0/tsa.json": "41b0746f4e2f9200d408819fae97415d1cb5345f009193d9fd968e4165e5c967",
+    "results/rp1_weekly_detection_repair_v3/science/ss_3.0/nino34.json": "f032dc9828d8248bd08dfa2b27059db27f565996222753fc7a9d6bcd5267e594",
+    "results/rp1_weekly_detection_repair_v3/science/ss_3.0/nino12.json": "0948110b9594e0944df5aa3e6f8779db0eca1e844aae8d62eca6183991ee5e26",
+    "results/rp1_weekly_detection_repair_v3/science/ss_3.0/nino4.json": "13ff8706fa0c17f5fcad5e6784932e16ffb79131fc336e1b362240abb1694527",
+    "results/rp1_weekly_detection_repair_v3/science/ss_3.0/wtio.json": "d38f8dfdd9c53eeaaf5ebdf228caddf31f7d3f6608e4b6e1cfa9740336ffaaa3",
+    "results/rp1_weekly_detection_repair_v3/science/ss_3.0/setio.json": "22b450a3cad60b2901b929074c2d658ac54ac621d60d57859c5cf73c822a20d7",
+    "results/rp1_weekly_detection_repair_v3/science/ss_3.0/tna.json": "8698b353dbfaee3c63bdd790fbb83d0a646956760d1816418befeee95791ce01",
+    "results/rp1_weekly_detection_repair_v3/science/ss_3.0/tsa.json": "c4c30c5c003564507b13f26130c45786836ec41f2d1b4e264ff64fef590be160",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.001/nino34.json": "94d5d7faf385ea17d619eb86a57af982aa9aaaefee9ecc1f1d74a8cd1a25e06b",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.001/nino12.json": "15c0282c5224696118f5c4295a4545d2685ed23a354b1b835d37166e81e1b6fd",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.001/nino4.json": "5e2c8236a24b8f6b1cca113c925bd5b3b7c6b2ba7470f00e2c13db2d1161db7b",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.001/wtio.json": "ba6bb44c17826deb689bf7003ad92b06e209927c1b7d17755809afa87969ef54",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.001/setio.json": "941372778ecef2f3781d155cdaaa637ffe0ef2a689e123a42778e52b5a9ebb5d",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.001/tna.json": "a0122d3a187e5119c1d310f9f2eaf073fa397d81d183ff1a58ef0d66d81f4a7f",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.001/tsa.json": "b6eb8a37cdb2b84ae049adb322d92a3541bf4c122faba7f963c494a80aefcee2",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.01/nino34.json": "a863c7772d8367212917f5051dc86a21b3e88f5e6277c90b7b5fa40627256841",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.01/nino12.json": "c672ba2668f229b2db2cf1feb2bba5562eebeb00c6f3c681eb0002e726664211",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.01/nino4.json": "b2f5767b8b85a752deb00e387af2d5ca8c90b21b7b65aa0f23eee11bdd19846d",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.01/wtio.json": "e468564441175e79bc61ac284f0549d11eeba714c78c14e004bfa67eb54b10eb",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.01/setio.json": "7745c6d6ff21328839d98592fa514d4b252ef60d20e9cf62f3b05972fdb99d9c",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.01/tna.json": "f00ffc76759786aad4ed73f28775f34252e3fecb48c9db445e59812c734e7323",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.01/tsa.json": "1dfe66d05435620a8c3c3bf63c6e0eb7a0dfa1f7b1520c0853b97254299c2229",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.1/nino34.json": "ee8d3869f0728b28381dd866080f8d5e3723b71c807bf42c94a262794c399b7e",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.1/nino12.json": "8dcdf8df58c862eba6a1afebcacd736ad9e1514e01e4e02ee0140304ce212b10",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.1/nino4.json": "1f74b99e9d1b2a871c82ad284ca7a6fb83c0cedc3ecddf8022c60beec749d4f3",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.1/wtio.json": "0c696e8db1cdeff8a9a3b64db1cded1045d17e1b69ea53f7ccbfce36cd4e3285",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.1/setio.json": "54f4586d99dae6fd0e4c6bce197ec23a9f3aed2dfce0557ca4c9abff18304f08",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.1/tna.json": "3108b9d576242f95e35a3b69a882bdc8ab3c620cadf9a21bd00f7b9be26e3734",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.1/tsa.json": "6dd39a04ecbf25995d13a125d20f6eb5e068cae501571ab1893b0fcfe07b3424",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.3/nino34.json": "6428baf46772b74fa40de2c0f21286b388215ab95428ad329e83b721b067250f",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.3/nino12.json": "ed53b401a84a4229090fa828098b8ccffdd5fec242a5eb65478502fedfcc47b3",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.3/nino4.json": "af37ed88524a0a5ae0b29f8d8755828e00238560fcace43d7121fda520dc6626",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.3/wtio.json": "1723119d918912f21d2e77c8c9b383844f3e98ae702f1649f521ef8ea5616f40",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.3/setio.json": "5567dc8121ea74db9456d7e4f000de102949a8ea85b00951416326be1910949b",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.3/tna.json": "13048e5527e2da4db5fc0fa1286e1603624947e04c66f6ea32a09d76e669a64d",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_0.3/tsa.json": "e84ba365dcdb4c40c68f6d96772af9cee3109c2ecda693d56166540edc535854",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_1.0/nino34.json": "269d39951210b2460289fdede74a82d92371d3b557dee2faaddf8341a81e4674",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_1.0/nino12.json": "e08372b1a020860a3b8cf376dafbb7af4d28d79a3a89214dfa1d02cca76ef30e",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_1.0/nino4.json": "bd21774f09899335c22b6870d950d3bfd885eb4d2f77f65bbdd0cf7ac0d971a8",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_1.0/wtio.json": "a1f01a4030bcf8673115cecfdcc4e4cb1bf10abb9dd6d32ffe0e6806df73adf8",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_1.0/setio.json": "3368a7e35cec648f4b3bc4ff45ecda0c8ecab5d78bd9f8b984de418269ec28ac",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_1.0/tna.json": "ccdbaacf5c2ee729917e93564c91b19352c16323cbacbc34b139ae9b9fea7a30",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_1.0/tsa.json": "ae3572cc70de6e8207953578c034f0e563e7636191a4c8aea42c932bfe82d8b9",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_3.0/nino34.json": "9a3414534a43a19bd269dd799a03b76c18dafdb86f9dc3a431c9bb165d2ee1f2",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_3.0/nino12.json": "12062f58717a8c7d92ba086799618354f8e7ebba33a0748bf4a30202fbefb895",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_3.0/nino4.json": "f2a03a7e0b64bb828cf9a4466a0cf8135a28d8665ce142b87a5945d0440a4cc7",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_3.0/wtio.json": "494ca557321e3dc44d41538d72878c95429ce2f9d26d0d7867504006815b4fc0",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_3.0/setio.json": "2dc1acd9a294f39ed0e869c800c20b603d677901a2857c62944945302d4f33a1",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_3.0/tna.json": "fd0f44b597508f24630ea42b3b6fbef93fe7fcb1417a3d236a92a09bdb3e0b4e",
+    "results/rp1_weekly_detection_repair_v3/science/pkf_3.0/tsa.json": "6067fa43c7438378e1be84e33bb34af2037555e3e79c8a70003573ceef66f510"
+  },
+  "script_sha256": "7d3d75e90fcd85ad830447e9aba49ed96e8c1d02dca1e3b383d00c373dcd4c38",
+  "frozen_definition_config": "configs/rp1/rp1_event_state_completion_v1.json",
+  "selection": "All 72 existing full-period candidates; preserve detection failures. No result-based exclusion.",
+  "grid_primary": "Direct SST minus frozen climatology, direct sum of four trailing anomalies, strict > frozen q90.",
+  "DMI_context": "Original outside marked period; report all 364 and fully dependent interior 350 weeks (exclude first/last 7).",
+  "reused_tasks": [
+    "regional_weekly_warm",
+    "nino34_weekly_proxy"
+  ],
+  "recomputed_tasks": [
+    "relative_nino_persistence",
+    "IOD_persistence",
+    "grid_weekly_warm"
+  ],
+  "new_continuous_metrics": false,
+  "RP2": false,
+  "detection": "Reuse recorded fixed-threshold detections; this run provides no new FPR or embedding-key evidence."
+}

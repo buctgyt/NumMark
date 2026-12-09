@@ -1,0 +1,68 @@
+{
+  "id": "rp1_reconstruction_sensitivity_v6",
+  "identity": "Retrospective existing-v5 analysis; no new validation samples",
+  "tolerance_grid_C": [
+    0.0,
+    1e-10,
+    2e-10,
+    5e-10,
+    1e-09,
+    2e-09,
+    5e-09,
+    1e-08,
+    2e-08,
+    5e-08,
+    1e-07,
+    2e-07,
+    5e-07,
+    1e-06,
+    2e-06,
+    4.9999999999999996e-06,
+    1e-05,
+    2e-05,
+    5e-05,
+    0.0001,
+    0.0002,
+    0.0005,
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+  ],
+  "two_dimensional": {
+    "RMSE_degradation_C": [
+      0.0,
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001
+    ],
+    "local_output_difference_C": [
+      0.0,
+      0.0001,
+      0.001,
+      0.005,
+      0.01,
+      0.02
+    ]
+  },
+  "source_sha256": {
+    "scripts/rp1/analyze_reconstruction_sensitivity_v6.py": "0cdde3217b3fce7170979084ad832326c5277cd7cf4e85f7ba55aa5d25db73b2",
+    "tests/test_reconstruction_sensitivity_v6.py": "c447098f8d13189f4f0e12872014533b80273523bf44a1ab300cf7b8cbf3da4f",
+    "docs/RP1_Message_Boundary_and_Sensitivity_Protocol_v6.0.md": "2cac1583099123a6a202f0c54c8f68202602e880ccd97d02fbc194038b0f2864",
+    "results/rp1_reconstruction_validation_v5/report/metrics.csv": "027b2e26411d92561454555717c0daa9a632de06851408b7e8b7ac7af25cdbca",
+    "results/rp1_reconstruction_validation_v5/report/regions.csv": "9368bc5f7dfd932caafa01fc124e9c376c514a0bde91170028200009cdb40c90",
+    "results/rp1_reconstruction_validation_v5/report/capabilities.csv": "b8e4d381d1c3954281ed523ad914ffe22c074f1563a21e29d7c51640df27b471",
+    "results/rp1_reconstruction_validation_v5/report/condition_summary.csv": "fd1f124f01fcd3c36ac4df02f614fc1e84dbd7ce6bf51cfd17793c6c20cdc1d5",
+    "results/rp1_reconstruction_validation_v5/completion.json": "244642bd1c8b32129a49a07fd936566ac5147600f5024f96658feaea132ce130",
+    "results/rp1_reconstruction_validation_v5/verification.json": "d9ea5f32023546cad45c8b8dd047c1aa25720f7aac2dbd1339bda0482f5d5400",
+    "results/rp1_reconstruction_validation_v5/report_validation.json": "197e91494bb3adc0f64944510c1fd3db60db8581c083ce3cf026e49f7be95c2e",
+    "results/rp1_reconstruction_validation_v5/artifact_manifest.json": "7008d4ca522173ef744e2fa163a0c19316b37fb108d9282e83056c7b8dc6e5d0"
+  },
+  "actual_use_standard": null,
+  "confidence": "fixed-grid pointwise two-sided Clopper-Pearson 95%; no simultaneous guarantee",
+  "empirical_breakpoints": "descriptive, no confidence interval or endorsed tolerance"
+}

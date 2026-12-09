@@ -1,0 +1,20 @@
+{
+  "id": "independent-science-v1",
+  "datasets": ["D07", "D18", "D23"],
+  "methods": ["QIM", "NSHGW", "HGW", "Sion"],
+  "selection_reason": "Four existing 64-bit, no-original-reference configurations in matching historical comparison groups: quantization, two histogram adaptations, and partition-statistic control. Sion retains historical detection failures. Selection does not use new input outcomes.",
+  "pde": {"files": [4, 5, 6, 7], "trajectory_indices": [0, 1, 2, 3], "frame_indices": [0, 1, 2, 3, 4, 5, 6, 7], "spatial_stride": 8, "block_unit": "one previously unused source HDF5 file; four trajectories"},
+  "era5": {"years": [2019, 2020, 2021], "windows_per_year": 162, "input_steps": 8, "target_steps": 1, "block_unit": "calendar year at the same 16 existing grid cells", "selection": "first162 nonoverlapping nine-step windows of each year; discard remainder without score inspection"},
+  "higgs": {"source_row_start": 100000, "block_rows": 15000, "blocks": 3, "embedding_support_rows": 1927, "support_selection": "same v5/ID SHA256 ordering as historical protocol", "block_unit": "consecutive source-row block; no claim of randomly sampled population or official test split"},
+  "repeats_per_block": 3,
+  "negative_families_per_artifact": 199,
+  "seed": "rp1-independent-science-v1",
+  "budget_ticks": 10,
+  "physical_budget_fraction": 0.01,
+  "parameters": "Reuse historical dataset training representation, method parameters, task model, declared field bounds and calibration-derived detector threshold. Never refit, retune, reselect or recalibrate on new inputs.",
+  "task_scoring": "Original/represented/watermarked, full and affected scopes, paired output changes and accuracy/F1 or RMSE/MAE. PDE score only the fixed common unobserved positions; ERA5 unchanged temperature targets; HIGGS protected b-tags and labels unchanged.",
+  "interpretation": "Independent of recorded prior input IDs and timestamps, not a new dataset source or an IID population guarantee. Count four PDE source-file blocks, three ERA5 years and three HIGGS row blocks separately from keys, grid cells and snapshots. Keep failures. No universal usability cutoff.",
+  "historical_comparison": "Describe new-block distributions beside old fixed-input repeats; do not pool key repeats as independent data or claim an unbiased ranking of all methods.",
+  "no_new_robustness": true,
+  "no_zero_watermark_experiments": true
+}

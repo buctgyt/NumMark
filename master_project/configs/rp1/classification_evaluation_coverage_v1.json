@@ -1,0 +1,437 @@
+{
+  "version": "1.1",
+  "date": "2026-11-14",
+  "task_family": "K1 已知类别识别",
+  "title": "已知类别识别：评价规则与数据覆盖方案",
+  "status": "implementation_review_complete_baselines_pending",
+  "experiments_authorized": false,
+  "experiments_run": false,
+  "new_datasets_downloaded": true,
+  "material_passport": {
+    "type": "classification_protocol_and_candidate_screening",
+    "evidence": "已收集论文、官方数据文件及固定版本作者源码；已完成文件核查与一次划分",
+    "execution_status": "not_run",
+    "human_read_status": "not_attested"
+  },
+  "decision": {
+    "purpose": "检查数值特征表加水印后，是否仍能支持已知类别识别。",
+    "scope": "单标签分类：每条记录只有一个真实类别，评价类别均在训练阶段已知；覆盖二分类和多分类。",
+    "metrics": "宏F1为主，准确率作对照；两种用途都给出原始分数、水印分数和下降幅度。",
+    "datasets": "Dry Bean暂且保留；HTRU2和气体传感器数据已通过任务实现审查，建议纳入实施准备。",
+    "next": "下一步补齐两套任务的模型参数表、输入约束和数据适配代码，先完成不训练模型的接口检查。原始用途有效性检查另行安排。",
+    "current_status": "已检查两个官方数据包，保存哈希、类别数量和一次划分清单；已阅读作者源码。尚未训练模型、生成预测或运行水印实验。"
+  },
+  "stages": [
+    {
+      "id": "S1",
+      "name": "已有模型读取水印数据",
+      "watermark_location": "评价记录的数值特征",
+      "train": "原始训练数据",
+      "model": "复用原始数据训练并在开发集选定的模型",
+      "compare": "同一模型分别读取原始、水印评价特征；与同一份原始标签评分",
+      "primary_metric_id": "U05",
+      "accuracy_report": true,
+      "output_disagreement_metric_id": "U08"
+    },
+    {
+      "id": "S2",
+      "name": "用水印数据训练模型",
+      "watermark_location": "训练记录的数值特征；标签保持原始值",
+      "train": "原始训练分支与水印训练分支，模型参数和随机种子相同",
+      "model": "水印分支按原始开发集选定的参数训练一次；原始模型复用",
+      "compare": "两分支在同一份原始评价特征及标签上评分",
+      "primary_metric_id": "U11a",
+      "accuracy_report": true,
+      "output_disagreement_metric_id": null
+    }
+  ],
+  "scoring": {
+    "label_set": "逐数据集预先登记全部类别及顺序；原始和水印条件使用相同类别清单",
+    "population": "相同预登记评价记录，逐条等权；标签、行号及划分不嵌入水印",
+    "primary": {
+      "name": "宏F1",
+      "formula": "F1_k=2TP_k/(2TP_k+FP_k+FN_k); macro_F1=sum(F1_k)/K",
+      "range": [
+        0,
+        1
+      ],
+      "class_weight": "equal",
+      "zero_division": 0,
+      "binary_rule": "二分类也平均两个类别的F1，不自动改成仅正类F1",
+      "reason": "兼顾各类的查准与查全；少数类不会仅因样本少而被多数类分数淹没"
+    },
+    "accuracy": {
+      "name": "准确率",
+      "formula": "正确预测记录数/N",
+      "range": [
+        0,
+        1
+      ],
+      "role": "任务结果对照列，非新增研究创新指标",
+      "reason": "说明整体答对比例，便于阅读和与文献核对"
+    },
+    "decrease": {
+      "formula": "100*(score_original-score_watermarked)",
+      "unit": "百分点",
+      "positive": "性能下降",
+      "zero": "该分数未变",
+      "negative": "性能提高；保留负值",
+      "report": "宏F1与准确率均同时保存原始分数、水印分数和下降值；先用未舍入分数求差，再显示"
+    },
+    "diagnostics": {
+      "per_class": [
+        "真实样本数",
+        "预测样本数",
+        "TP",
+        "FP",
+        "FN",
+        "Precision",
+        "Recall",
+        "F1"
+      ],
+      "confusion_matrix": "行是真实类别，列是预测类别；固定类别顺序，保存原始计数",
+      "focus": "HTRU2必须单列正类（脉冲星）的Precision和Recall；各数据集都保存完整逐类记录",
+      "zero_precision_denominator": "预测样本数为0时Precision记0，同时保留该计数；不标为识别正确",
+      "recall": "TP/(TP+FN)"
+    },
+    "output_disagreement": {
+      "metric_id": "U08",
+      "stages": [
+        "S1"
+      ],
+      "formula": "100*count(pred_original!=pred_watermarked)/N",
+      "unit": "%",
+      "interpretation": "描述预测类别变化；变化可能是变错或改对，不能代替分类性能"
+    },
+    "exclude_as_common_metrics": [
+      "错误率：与准确率重复",
+      "特异性：不列为共同主指标",
+      "ROC-AUC、PR-AUC：本轮不增加概率排序评价",
+      "仅用输出不变判断用途有效"
+    ],
+    "result_fields": [
+      "dataset_id",
+      "dataset_version",
+      "split_hash",
+      "stage",
+      "model_id",
+      "model_config_hash",
+      "watermark_condition_id",
+      "n_test",
+      "macro_f1_original",
+      "macro_f1_watermarked",
+      "macro_f1_drop_pp",
+      "accuracy_original",
+      "accuracy_watermarked",
+      "accuracy_drop_pp",
+      "raw_quality_status",
+      "input_check_status",
+      "predictions_path",
+      "per_class_scores_path",
+      "confusion_matrix_path"
+    ],
+    "S1_extra_fields": [
+      "changed_predictions",
+      "prediction_change_percent"
+    ],
+    "invalid_output": "模型异常、缺少预测、标签不合法时保留记录并标为未完成；不删掉异常样本后用缩小的分母计算完整任务分数",
+    "cross_dataset_summary": "按数据集×用途×模型报告变化。不同数据集的原始分数不直接用于水印优劣排名；不拼接不同标签空间的预测，不计算本轮总分。",
+    "tolerance": "本轮给出变化量；若需要判定满足某项用途要求，执行前登记该用途的容差及来源。当前不规定统一下降百分比门槛。"
+  },
+  "baseline_and_training": {
+    "models": [
+      "LogisticRegression",
+      "HistGradientBoostingClassifier",
+      "RBF-SVM"
+    ],
+    "origin": "共同算法由项目规定；SVM属于Dry Bean原论文使用的算法族，LR/HGB为本项目安排。",
+    "data_partitions": "每套数据只固定一次训练/开发/评价划分；优先遵循来源中的对象、批次或时间依赖。无这些依赖的记录按类别和完整特征重复组划分。",
+    "split_requirements": "原始与水印共用划分；训练和评价必须覆盖登记类别，开发集也须覆盖用于选参的全部类别。批次规则与类别覆盖冲突时暂停该候选配置，不为了评分重排批次。",
+    "leakage_check": "真实对象ID存在时按对象隔离；无ID时检查完整特征重复组。跨期重复记录先查来源，不将后期记录移入早期训练集。",
+    "selection": "三类模型分别仅按原始开发集宏F1选参。各数据集在执行前登记候选范围与计算预算；不复制Dry Bean的选中参数，不按水印表现选参。",
+    "dimension_sensitive_parameters": "SVM的gamma等依赖特征尺度的参数须按各数据集维数登记；Dry Bean的1/16不作为所有数据的通用值。",
+    "preprocessing": "LR/SVM的标准化仅拟合训练输入。S1固定原始预处理器；S2各分支分别拟合自身训练输入。HGB使用规定的原始尺度输入。",
+    "repetitions": "同一条件一次，固定并登记种子；不同参数候选是开发配置，不增加随机种子或重复抽样；原始模型和预测能复用就复用。",
+    "simple_reference": "始终预测训练集中最多的类别；并列按登记类别顺序选取。保存其宏F1及准确率。",
+    "minimum_check": "数据与评分实现核验通过；原始模型宏F1高于多数类参照，且全部类别召回大于0。该检查用于排除没有基本辨别能力的模型。",
+    "evidence_strength": "同时展示原始分数、逐类结果和相同协议下可用的文献参照。超过多数类参照不直接写成满足农业、天文或传感业务要求。",
+    "poor_models": "保留所有预定模型结果；原始表现不足的模型单列，不用于支持有效分类用途得到保持，也不据评价结果更换划分或补调参数。",
+    "author_code": "每套数据分别记录数据、算法库和作者任务代码的来源。公开数据或特征提取工具不等于公开训练源码。"
+  },
+  "coverage_requirements": [
+    {
+      "id": "C1",
+      "requirement": "每条记录具有唯一、可解释的类别标签；真实用途能写成数值输入→类别输出",
+      "reason": "确保检查的是已有分类用途，而非临时造标签",
+      "verification": "核对官方任务说明、标签定义和类别清单",
+      "level": "逐数据集必须满足"
+    },
+    {
+      "id": "C2",
+      "requirement": "组合中同时包含二分类和多分类",
+      "reason": "覆盖两类判别与多个类别之间的混淆",
+      "verification": "登记各数据集类别数；至少一套2类、一套3类及以上",
+      "level": "组合必须覆盖"
+    },
+    {
+      "id": "C3",
+      "requirement": "覆盖整数与连续数值的混合特征，以及全连续数值特征",
+      "reason": "检验不同数值表示受到水印修改后的用途变化",
+      "verification": "按原始语义登记字段类型；类别编号、独热列不当作可连续扰动的数值测量",
+      "level": "组合必须覆盖"
+    },
+    {
+      "id": "C4",
+      "requirement": "包含少数类别明显稀少的数据，并保留原始类别比例",
+      "reason": "检验整体准确率是否掩盖少数类损失",
+      "verification": "报告每类数量、最小类占比与最大/最小类数比；HTRU2的正类1639/17898约9.16%提供这一覆盖",
+      "level": "组合必须覆盖；不另造均衡数据"
+    },
+    {
+      "id": "C5",
+      "requirement": "覆盖不同特征维数及生成机制，补充明显多于Dry Bean 16列的测量特征",
+      "reason": "检验多列输入和不同字段关系下的水印影响",
+      "verification": "登记列数及特征来源；当前为8列统计特征、16列形态特征、128列传感器特征",
+      "level": "组合覆盖目标；128列候选尚待划分核验"
+    },
+    {
+      "id": "C6",
+      "requirement": "覆盖不同领域和独立采集来源",
+      "reason": "避免只用同一种种子外形数据反复验证",
+      "verification": "至少两个领域；同源子集、两个水印用途或多个模型不计为新的独立数据来源",
+      "level": "组合必须覆盖"
+    },
+    {
+      "id": "C7",
+      "requirement": "来源、字段含义、合法使用条件及划分依赖可核查",
+      "reason": "保证后续能够按相同配置复查结果",
+      "verification": "取得文件后保存哈希、字典、ID/时间/批次、重复与缺失检查；只在满足划分规则后进入配置执行阶段",
+      "level": "执行前逐数据集必须满足"
+    }
+  ],
+  "coverage_origin": "上述覆盖要求是根据本研究的水印影响问题制定的项目规则；文献支持比较任务性能和重视数据差异，不规定本项目必须选这三套数据。",
+  "candidates": [
+    {
+      "id": "dry_bean",
+      "name": "Dry Bean",
+      "task": "豆类品种识别",
+      "decision": "保留",
+      "role": "已有任务实例",
+      "screen_status": "资料审查保留",
+      "execution_status": "未执行数据与原始模型核验",
+      "rows": 13611,
+      "features": 16,
+      "classes": 7,
+      "input": "每颗豆子的16项形态数值特征",
+      "output": "七个品种之一",
+      "use": "按形态识别品种，支持种子分选",
+      "coverage": "整数计数与连续特征；多分类；农业形态数据",
+      "label_reference": "原始Class标签",
+      "stages": [
+        "S1",
+        "S2"
+      ],
+      "split": "沿用已登记的一次60/20/20分层分组划分；完整16特征重复记录整组分配",
+      "implementation": "官方XLSX/ARFF；当前已有LR/HGB/RBF-SVM任务配置；作者训练源码尚未确认",
+      "pending": "文件哈希、字段约束、重复组、实际划分及原始模型结果",
+      "sources": [
+        "D1",
+        "P1"
+      ],
+      "task_config": "configs/rp1/k1_dry_bean_task_v1.json",
+      "file_status": "沿用上一轮任务配置，官方文件与原始模型表现尚未核验。"
+    },
+    {
+      "id": "htru2",
+      "name": "HTRU2",
+      "task": "脉冲星候选识别",
+      "decision": "建议纳入",
+      "role": "补充二分类与少数类识别",
+      "screen_status": "任务来源、官方文件与划分已核验",
+      "execution_status": "文件与划分完成；参数、适配代码及原始模型检查待完成",
+      "rows": 17898,
+      "features": 8,
+      "classes": 2,
+      "input": "候选射电信号的8项统计特征",
+      "output": "脉冲星或非脉冲星",
+      "use": "从候选记录中筛出可能的脉冲星，减少人工筛查",
+      "coverage": "二分类；全连续数值；正类约9.16%；天文测量来源",
+      "label_reference": "人工核查的原始0/1标签；正类为脉冲星",
+      "stages": [
+        "S1",
+        "S2"
+      ],
+      "split": "一次按类别分层、完整特征分组的60/20/20划分，固定种子20261114。训练10738条、开发3580条、评价3580条；三个集合均包含两类。已保存逐行清单。",
+      "implementation": "保留作者代码作来源与实现参照；主线采用共同的scikit-learn三模型。GH-VFDT能够按固定训练／评价文件运行，但加入它会新增模型族及Java依赖，本轮不加入。",
+      "pending": "登记候选超参数、逐字段输入约束、保存重读规则和适配程序；随后才能检查原始模型的实际性能。",
+      "sources": [
+        "D2",
+        "P4"
+      ],
+      "task_config": "configs/rp1/classification_implementation_review_v1.json（实现审查；完整模型配置待补）",
+      "file_status": "17898条、8个特征、2类；负类16259、正类1639。CSV与ARFF逐行一致；无非有限数值、完整特征重复或冲突标签。"
+    },
+    {
+      "id": "gas_drift",
+      "name": "Gas Sensor Array Drift",
+      "task": "气体类别识别",
+      "decision": "建议纳入",
+      "role": "补充高维测量特征",
+      "screen_status": "任务来源、官方文件与划分已核验",
+      "execution_status": "文件与划分完成；参数、适配代码及原始模型检查待完成",
+      "rows": 13910,
+      "features": 128,
+      "classes": 6,
+      "input": "16个传感器提取的128项响应特征",
+      "output": "六种气体之一",
+      "use": "利用电子鼻传感器响应识别气体类别",
+      "coverage": "128列实数；传感器来源；跨批次采集与漂移",
+      "label_reference": "实验中已知气体的原始类别标签",
+      "stages": [
+        "S1",
+        "S2"
+      ],
+      "split": "批次1—5训练（3633条，月份1—16的已发布记录）；批次6开发（2300条，月份17—20）；批次7—10评价（7977条，月份21—36的已发布记录）。各集合均覆盖6类。",
+      "implementation": "沿用官方文件格式和早期训练、后期评价的任务思路。重新编写轻量适配层，调用共同标准算法；不复用该仓库全数据标准化、30次随机划分及评分默认值。",
+      "pending": "登记128维对应的候选超参数、字段输入约束和适配程序；原始检查必须同时展示整体与逐批表现，并重点记录训练中仅79条的类别6。",
+      "sources": [
+        "D3",
+        "P3"
+      ],
+      "task_config": "configs/rp1/classification_implementation_review_v1.json（实现审查；完整模型配置待补）",
+      "file_status": "官方当前ZIP含10个批次，共13910条；每行特征索引完整覆盖1—128，标签为1—6。无非有限数值、完整特征重复或跨批次重复。保存batch10哈希；其3600行均完整可解析。"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Covertype",
+      "decision": "本轮暂不纳入",
+      "reason": "有真实森林覆盖类型用途，但54列含类别指示变量；需另外规定可嵌入数值列、固定独热列及空间依赖。当前先完成全数值特征分类，后续若扩大混合类型范围再评估。",
+      "source": "D4"
+    },
+    {
+      "name": "MAGIC Gamma Telescope",
+      "decision": "保留为备选",
+      "reason": "具有10项实数特征和二分类用途；数据由物理蒙特卡洛模拟产生。当前优先用HTRU2补充真实观测和少数类识别，暂不并列加入相近的低维二分类。",
+      "source": "D5"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "P1",
+      "finding": "Dry Bean原论文表12报告Accuracy、Precision、Recall、F1、Specificity和Error Rate；表8—11给出混淆矩阵",
+      "adoption": "保留分类表现和逐类检查的思路；宏F1平均方式由本项目明确，原论文10折分数不作一次划分验收线"
+    },
+    {
+      "source": "P2",
+      "finding": "指纹评价论文使用机器学习建模，报告准确率与F1的变化",
+      "adoption": "报告原始/水印分数及差值，既看原始能力也看性能变化"
+    },
+    {
+      "source": "P3",
+      "finding": "表格水印论文第8.2节用测试准确率评价水印训练数据的机器学习用途，包含LR和SVM等模型",
+      "adoption": "支撑S2分别训练、在原始测试集评分；不照搬其水印检测指标或重复实验安排"
+    },
+    {
+      "source": "P4",
+      "finding": "HTRU相关论文讨论少数正类识别，并报告F-Score、Recall、Precision及Accuracy等",
+      "adoption": "HTRU2单列正类Precision与Recall；共同主指标仍用两个类别等权的宏F1"
+    },
+    {
+      "source": "P5",
+      "finding": "TabZilla研究多套数据及其特征，分析数据性质与算法表现的关系",
+      "adoption": "从类别分布、特征维数、数值性质和来源补足覆盖；不把Dry Bean当作完整任务类别"
+    }
+  ],
+  "sources": [
+    {
+      "id": "D1",
+      "name": "UCI Dry Bean",
+      "url": "https://archive.ics.uci.edu/dataset/602/dry+bean+dataset",
+      "supports": "样本、特征、标签和来源"
+    },
+    {
+      "id": "D2",
+      "name": "UCI HTRU2",
+      "url": "https://archive.ics.uci.edu/dataset/372/htru2",
+      "supports": "17898条、8特征、1639正类、人工核查与缺少天文身份信息"
+    },
+    {
+      "id": "D3",
+      "name": "UCI Gas Sensor Array Drift（224）",
+      "url": "https://archive.ics.uci.edu/dataset/224/gas+sensor+array+drift+dataset",
+      "supports": "13910条、128特征、六气体、批次漂移及batch10修订"
+    },
+    {
+      "id": "D4",
+      "name": "UCI Covertype",
+      "url": "https://archive.ics.uci.edu/dataset/31/covertype",
+      "supports": "森林类型用途、54特征及类别变量"
+    },
+    {
+      "id": "D5",
+      "name": "UCI MAGIC Gamma Telescope",
+      "url": "https://archive.ics.uci.edu/dataset/159/magic+gamma+telescope",
+      "supports": "二分类、10实数特征、蒙特卡洛模拟来源"
+    },
+    {
+      "id": "P1",
+      "name": "Köklü & Özkan（2020），Multiclass classification of dry beans…，表8—12",
+      "url": "https://doi.org/10.1016/j.compag.2020.105507",
+      "supports": "原任务分类指标和模型安排"
+    },
+    {
+      "id": "P2",
+      "name": "Šarčević & Mayer（2019），An Evaluation on Robustness and Utility of Fingerprinting Schemes，第3节及表11—16",
+      "url": "https://inria.hal.science/hal-02520057v1",
+      "local_file": "baselines_paper/benchmark/An Evaluation on Robustness and Utility of Fingerprinting Schemes.pdf",
+      "supports": "分类准确率、F1及嵌入前后变化"
+    },
+    {
+      "id": "P3",
+      "name": "Che等（2026），Blind Watermarking for Tabular Datasets in Machine Learning，第8.1—8.2节",
+      "url": "https://doi.org/10.1145/3820040",
+      "local_file": "baselines_paper/Blind Watermarking for Tabular Datasets in Machine.pdf",
+      "supports": "水印训练用途的准确率评价、气体数据实例"
+    },
+    {
+      "id": "P4",
+      "name": "Lyon等（2016），Fifty years of pulsar candidate selection…",
+      "url": "https://doi.org/10.1093/MNRAS/STW656",
+      "supports": "脉冲星候选的真实用途、少数类和分类表现评价"
+    },
+    {
+      "id": "P5",
+      "name": "McElfresh等（2023），When Do Neural Nets Outperform Boosted Trees on Tabular Data?",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/f06d5ebd4ff40b40dd97e30cee632123-Paper-Datasets_and_Benchmarks.pdf",
+      "supports": "多数据集及数据性质覆盖的必要性"
+    },
+    {
+      "id": "M1",
+      "name": "scikit-learn 1.6.1：F1定义与macro平均",
+      "url": "https://scikit-learn.org/1.6/modules/generated/sklearn.metrics.f1_score.html",
+      "supports": "逐类F1后等权平均，与仅正类F1区分"
+    }
+  ],
+  "next_steps": [
+    {
+      "order": 1,
+      "action": "完成HTRU2模型参数、输入约束及适配代码",
+      "deliverable": "任务配置与不训练模型的接口检查记录"
+    },
+    {
+      "order": 2,
+      "action": "完成气体数据模型参数、批次读入和逐批评分接口",
+      "deliverable": "气体任务配置与不训练模型的接口检查记录"
+    },
+    {
+      "order": 3,
+      "action": "后续另行安排原始用途有效性检查",
+      "deliverable": "固定划分上的原始性能、逐类诊断与多数类参照；本轮不运行"
+    }
+  ],
+  "implementation_review": {
+    "config": "configs/rp1/classification_implementation_review_v1.json",
+    "report": "reports/rp1_task_protocol_audit_20261114_v2/新增分类数据集_任务实现审查.html"
+  }
+}

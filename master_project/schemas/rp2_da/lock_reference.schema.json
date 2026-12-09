@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rp2_da/lock_reference.schema.json",
+  "title": "RP2 lock reference metadata schema",
+  "$comment": "LockReference component/fixture contract. Whole-file configs/rp2_da/experiment_lock.yaml are validated by runtime_config.schema.json plus io.py::_validate_experiment.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "rp2_da.lock_reference"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "lock_id": {
+      "const": "RP2_PreImplementation_Lock_v1.81"
+    },
+    "lock_sha256": {
+      "const": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999"
+    },
+    "semantic_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "const": "phase1"
+    },
+    "precision": {
+      "const": "not_applicable"
+    },
+    "public_permission": {
+      "const": "metadata_only"
+    },
+    "private_permission": {
+      "const": "forbidden"
+    },
+    "authority": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_access": {
+      "const": "forbidden"
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lock_id",
+    "lock_sha256",
+    "semantic_owner",
+    "phase",
+    "precision",
+    "public_permission",
+    "private_permission",
+    "authority",
+    "test_access"
+  ]
+}

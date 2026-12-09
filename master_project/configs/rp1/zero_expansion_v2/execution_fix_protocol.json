@@ -1,0 +1,1103 @@
+{
+  "version": "zero-expansion-v2",
+  "jobs": [
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 0,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 1,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 2,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 0,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 1,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 64,
+      "method": "Camara2014-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 64,
+      "method": "CanonicalHash"
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 64,
+      "method": "KhanHusain2013-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 64,
+      "method": "CuiXu2020-adapted"
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 2,
+      "size": 512,
+      "method": "CuiXu2020-adapted"
+    }
+  ],
+  "methods": [
+    "Camara2014-adapted",
+    "CanonicalHash",
+    "KhanHusain2013-adapted",
+    "CuiXu2020-adapted"
+  ],
+  "literature_methods": [
+    "Camara2014-adapted",
+    "KhanHusain2013-adapted",
+    "CuiXu2020-adapted"
+  ],
+  "reference": "CanonicalHash",
+  "datasets": [
+    "D08",
+    "D10",
+    "D17",
+    "D19"
+  ],
+  "support": "64-row shared reference profile; additional512-row Cui profile predeclared to expose small-group effects. Same512 rows across3 keys, NOT3 independent datasets.",
+  "primary_robust_profile": "Cui n512; n64 is matched-small-support diagnostic; do not pool or select profile after results",
+  "cases": [
+    "self",
+    "row_reorder",
+    "lossless_serialization",
+    "single_cell_1q",
+    "round_1q",
+    "float32",
+    "delete_row",
+    "insert_row",
+    "column_reverse",
+    "other_data_same_ids",
+    "rename_ids",
+    "transpose_whitebox",
+    "certificate_owner_tamper",
+    "certificate_rehashed_tamper",
+    "q2",
+    "q4",
+    "keep75",
+    "keep50",
+    "within_column_permutation"
+  ],
+  "calibration": "Cui:3 calibration registrations per dataset/support; threshold nextafter(max correct-key other-data AND wrong-key AND alternative-message scores across5 CORE processing states), shared across operations",
+  "core": [
+    "self",
+    "q2",
+    "q4",
+    "keep75",
+    "keep50"
+  ],
+  "null_families": {
+    "calibration": 39,
+    "validation": 59
+  },
+  "robust_requirement": "self/reorder/lossless and proposed q2/q4/keep75/keep50 accepted under fixed threshold, foreign data and wrong credentials rejected; complete message recovery separate",
+  "fragile_requirement": "equivalent representations accepted; effective content changes rejected; no forced full-input hash added to statistical features",
+  "processing": "rint to1q/2q/4q; float32; retain deterministic key-independent subset; original stable row IDs; no re-registration after change",
+  "task": "unmodified registration reuses original task; precision-only task inputs shared by all methods; row deletion task unsupported for existing fixed-context tasks, not imputed",
+  "exposure": "previously exposed data; frozen implementation/protocol before this run; fresh methods not independent new datasets",
+  "trust": "Local immutable certificate hash; not deployed CA/blockchain. Khan HMAC replacement for unspecified encryption has no confidentiality claim.",
+  "files": {
+    "scripts/rp1/zero_expansion_v2.py": "735d2aadc2f29570aba3029cdb8527af6e131ae08287d80bec66e2ae8ca59ee5",
+    "src/watermark/benchmark/zero_numeric_v2.py": "58503919806c1e84a975c3b1a17797123f16ecffb47a5128b272692aecef6d72",
+    "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+    "scripts/rp1/zero_evaluation_v1.py": "387808ca6b0dff34e4bf9c1f4bb07c10c882daa17d904f8dafd5709db2cde53e",
+    "tests/test_zero_numeric_v2.py": "f4d85317a32531a6b001ecc2f65c85da8766816888b8d658257f230953fe9c64",
+    "reports/rp1_zero_expansion_v2/sources/cui2020.txt": "b30e7f781353f2e88bbff3f65074f3412912e75fd7ad658703e6ec698f721ec7",
+    "reports/rp1_zero_expansion_v2/sources/cui2020.pdf": "2cd3c50d4c7996ee6271e1c4e96bf566d6f59b8d042b5a7c2584937c9f8933f4",
+    "reports/rp1_zero_expansion_v2/sources/khan2013_http_challenge_NOT_PAPER.html": "0366c9368946a7f0c3afa5e1ae6ad78d7b922f7db822737809794a90798dd58e",
+    "reports/rp1_zero_expansion_v2/sources/khan2013_browser.json": "2065244c5ba30238103b3227d8224d9dcc4de6e9054dd9167c9e866b4ab21272",
+    "reports/rp1_zero_expansion_v2/sources/manifest.json": "3c74c19fc0bd377d5522b8b876c399a4ad5157d999064d06af5f9333da9419d0",
+    "configs/rp1/zero_expansion_v2/method_contracts.json": "b1ef29f2a1241137ea412809ec0674d6894f0b6fb14d9fb95ac81c18b557baf8",
+    "results/rp1_zero_evaluation_v1/cases.csv": "3806d53da979f1b69900f43f8b908a813015646c3bce8e35c0fe008563bd6c62",
+    "results/rp1_zero_evaluation_v1/registration_results.json": "6b746c6d95f53e45930cbac7f1dedb7d5a9e499b92f7e5dc4e67e8289c31c757",
+    "data/derived/legacy_uniform_v4/D08/model.npz": "b5c264a428e60732c2148c767937607604d411b12d274673f70555a1a8866720",
+    "data/derived/legacy_uniform_v4/D08/baseline_predictions.npz": "e61c9fa6873497b7f25cbc0756c853f9bae1977a0586b5fb82db80361fd6f3e6",
+    "data/derived/legacy_uniform_v4/D08/prepared.npz": "de1d2aa4db0c77870b6eb509eca6cdc6ffda4bca2abf1c920b695daa360e100d",
+    "data/derived/legacy_uniform_v4/D08/metadata.json": "2db9abbbdcf12b238d5aaa93f8f44865acd6b0d1b9bddd2693d6eea28c3833ac",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/calibration/r0/record.json": "21194f9b876c84a0581c10ecc705f7de62af96c63f9ef2a46f34a16910f4ed8b",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/calibration/r0/registry_entry.json": "8222a3c3989e22d09e0b7eef50fac880b204b9c44da2de75a3261eeaa4f76152",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/calibration/r0/certificate.json": "17e125300a5205821616d049b2ca979588cfd48fd8f97b0352b9899e17509fd7",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/calibration/r0/inputs.npz": "11b088271d45c3ffc4902d36cbc7420e5faa5817ddc7b2c87ee9e3b9b194e567",
+    "results/rp1_zero_expansion_v2/inputs/D08/calibration/n64/r0/record.json": "912345054beccbad3d339d3e793921f8aef85382787bacf2b211d0ad87dd4432",
+    "results/rp1_zero_expansion_v2/inputs/D08/calibration/n64/r0/arrays.npz": "d5296e36e976edff1ec66113336180c1563ff0f1d5e7b963d686a6a13d46eec4",
+    "results/rp1_zero_expansion_v2/inputs/D08/calibration/n512/r0/record.json": "11584aa6c5d5a33d61d428542647e6fe660acd086cbc2a4b6c473685074fb237",
+    "results/rp1_zero_expansion_v2/inputs/D08/calibration/n512/r0/arrays.npz": "bea8a1682f10fe7fb8b3f554ede898fb5d34e5c803829d6ac52b2af23809cad0",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/calibration/r1/record.json": "176232ab0dd3e1eaae5a1f0e0dca458403adfcd9faf5c90a79a3f6b9640e0074",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/calibration/r1/registry_entry.json": "73ec6eeefa99191caf77070b71e75adebd0cc10cefb0aac350004903db912475",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/calibration/r1/certificate.json": "b6bad225b6221f3fdf3f707e6ce522b6d355ea2e615544f682f2a3b1cb5bc97d",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/calibration/r1/inputs.npz": "0fda41b0ad20dc5daedf652d33d0fa96efc5d30f75587fcc42f58515a92264d7",
+    "results/rp1_zero_expansion_v2/inputs/D08/calibration/n64/r1/record.json": "4d0292c681d683a7c6617af4d5c075de40f0b3bbe0dfc1cfc666781ccf73f5cd",
+    "results/rp1_zero_expansion_v2/inputs/D08/calibration/n64/r1/arrays.npz": "293223095f8644f2a7f7e33f1729f37176da511725b4d7fa7c478eb9fee5a6f5",
+    "results/rp1_zero_expansion_v2/inputs/D08/calibration/n512/r1/record.json": "edf43867e1f313820882b2c50bce1fe304c2b223f7082e31a8d33c2e0dcae2d3",
+    "results/rp1_zero_expansion_v2/inputs/D08/calibration/n512/r1/arrays.npz": "bea8a1682f10fe7fb8b3f554ede898fb5d34e5c803829d6ac52b2af23809cad0",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/calibration/r2/record.json": "6d1f02834aeec16d13ebee47c215f27ec33493672b8f26d8e21b40c073ca2608",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/calibration/r2/registry_entry.json": "8f3bf4c0e1c90a56ee4e160c37d55ce33000099b9c5735b5d933e53a9066fa94",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/calibration/r2/certificate.json": "21ddac9219503738ee4ad36f6d4773475d869282d38d0c689292acce5bf4f0ae",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/calibration/r2/inputs.npz": "d840db62f1c637b086d482f884f76475e7dc5d5d3ff0efbd25af18b1bea3d357",
+    "results/rp1_zero_expansion_v2/inputs/D08/calibration/n64/r2/record.json": "9a8aca4014d64f4b3e62a3c97f090072e4aa984cf3ae24670fa371aac9d358b2",
+    "results/rp1_zero_expansion_v2/inputs/D08/calibration/n64/r2/arrays.npz": "aca3e405bfb754254bfe3c4147a335a3bb35ed8e0788c6f20c266e2b132590a0",
+    "results/rp1_zero_expansion_v2/inputs/D08/calibration/n512/r2/record.json": "091111d8512c32688361565fc6c1897ce3b86ae1d3057ed33ecb531b3704ee5c",
+    "results/rp1_zero_expansion_v2/inputs/D08/calibration/n512/r2/arrays.npz": "bea8a1682f10fe7fb8b3f554ede898fb5d34e5c803829d6ac52b2af23809cad0",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/validation/r0/record.json": "a4f999ecda052b817386400147a009ad791bc0530337d9fd1af4d05d075a77ce",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/validation/r0/registry_entry.json": "47aa71e470a9468333275921bb040485e32def895bc71fef72733e41bb992644",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/validation/r0/certificate.json": "c1a7cc44606d75eae59eb8007914dd3d199b7658a0ab75d27ae2975084ab1900",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/validation/r0/inputs.npz": "c6cddee6ce23d9a5fb988af1ce7fd791d71f27ecb66a74e75624ef957d8b0493",
+    "results/rp1_zero_expansion_v2/inputs/D08/validation/n64/r0/record.json": "96a44f94e308f7843562af4a9f53ce901e0b74404f19ea4f26bf83d541cc885e",
+    "results/rp1_zero_expansion_v2/inputs/D08/validation/n64/r0/arrays.npz": "b338b462b488ae4377bcf8fe96d56cb748ac99d2392e54ca06fea285481a7c97",
+    "results/rp1_zero_expansion_v2/inputs/D08/validation/n512/r0/record.json": "5c6d4e7e2fc74e6204779629c4be674f45f537b0ccbaf86d5ae989fc83ca8560",
+    "results/rp1_zero_expansion_v2/inputs/D08/validation/n512/r0/arrays.npz": "12330c3201d5ef32169bca355ad4719230481ec7a30502ed53ec0b298bd88dc0",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/validation/r1/record.json": "f212e201c4266fc85b42c7bafb8f9fb041eb3fe2d7304dc64445971abbd27883",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/validation/r1/registry_entry.json": "1b12be9e2702fbbab80e031bedf746ad45ebda97f0b2ebc47be962974ae35113",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/validation/r1/certificate.json": "583994943c8e3141f2787a3c979f7eb59babf83f9606587a77be6523d2ba3ab0",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/validation/r1/inputs.npz": "08365f0e7a527a139c104c950b02aca22588ffd2cabb59af46dbc1431520a761",
+    "results/rp1_zero_expansion_v2/inputs/D08/validation/n64/r1/record.json": "41694921b8a916ac8fe130f4d7b8e9e9bac9c863aafed14ff88e39bbc563de1a",
+    "results/rp1_zero_expansion_v2/inputs/D08/validation/n64/r1/arrays.npz": "fa95cb25bbe40b3bb2afc7d80fabe0e8c78d28569ad3b115cdf8869aed44eb96",
+    "results/rp1_zero_expansion_v2/inputs/D08/validation/n512/r1/record.json": "5fcb4be32317987f173e5ba983da1b94dfa244dc1dae46d37da0c6a333c08b40",
+    "results/rp1_zero_expansion_v2/inputs/D08/validation/n512/r1/arrays.npz": "12330c3201d5ef32169bca355ad4719230481ec7a30502ed53ec0b298bd88dc0",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/validation/r2/record.json": "f2a59866efff81c4476da176bc924ff755cd05ada2898bd47eff0a8f8ade2377",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/validation/r2/registry_entry.json": "d0d1c028555897676962d0bb6c6c42ecc94c9b0241ded796694ad861b4edf248",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/validation/r2/certificate.json": "3c136d06877657c438dc3447b6adaa907abe69c8c1681d93ee97adddb2daa7f1",
+    "results/rp1_literature_adaptation_v8/zero/D08/Camara2014-adapted/validation/r2/inputs.npz": "cac985af6e2a933422ce8b4e8cb02c1c1e9dbf415cdbb0d92641496532de8d1b",
+    "results/rp1_zero_expansion_v2/inputs/D08/validation/n64/r2/record.json": "72657a2abdf28528eb71ee4495e3d3b2f6e465b71322108a6bf58d6d299267ce",
+    "results/rp1_zero_expansion_v2/inputs/D08/validation/n64/r2/arrays.npz": "c1fd108f23483fb0d5336a44db1c819188dfa177b3887a42e492068f0789de9f",
+    "results/rp1_zero_expansion_v2/inputs/D08/validation/n512/r2/record.json": "5867f1a8c9ff6e91e8dcff2ea52faa00ea38c3a851be9d9d077a29c9deab86f7",
+    "results/rp1_zero_expansion_v2/inputs/D08/validation/n512/r2/arrays.npz": "12330c3201d5ef32169bca355ad4719230481ec7a30502ed53ec0b298bd88dc0",
+    "data/derived/legacy_uniform_v4/D10/model.npz": "4e83893924afba50f262d120e32ef2d6f195b7fabf2659bb22f50c0479cab746",
+    "data/derived/legacy_uniform_v4/D10/prepared.npz": "c8491f4e4ff75178c3207e0399ccb10e05052d927c2f4cad5d9f57772b12a1e3",
+    "data/derived/legacy_uniform_v4/D10/metadata.json": "22445654107e74a8e866e8afaa51933cfc385fd5211cb6007a1de78ba9468ce4",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/calibration/r0/record.json": "5606e94d6090a4baa84c0a3ec4ac1a1a7376d6e5ef0909e12b8d5358f7b9928f",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/calibration/r0/registry_entry.json": "8c445cb3d902cbb070f5b3e300cda04db49d6beff108e0533803790bebe91e51",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/calibration/r0/certificate.json": "c5c7ebe2c0555977211fc8c21b8f33a4a84e5cba1461d6748fe4a615054d5556",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/calibration/r0/inputs.npz": "54a845430d0ced706f2ce1f5b10e38082ce8bb3b6b1d3ec1bf42311021bf7e05",
+    "results/rp1_zero_expansion_v2/inputs/D10/calibration/n64/r0/record.json": "0339e230b62d3dd37e87ec892035659340d0aca3b854163839cbe56e2b3dac97",
+    "results/rp1_zero_expansion_v2/inputs/D10/calibration/n64/r0/arrays.npz": "e7f5fc014f77432335f5f8718f2bd94d5a7b97de96440a1af096b785e83cd6cd",
+    "results/rp1_zero_expansion_v2/inputs/D10/calibration/n512/r0/record.json": "9f7c4076e92e1bc9af5984ffbb44b2a9437aae4e7486622a56b4acdcc1445351",
+    "results/rp1_zero_expansion_v2/inputs/D10/calibration/n512/r0/arrays.npz": "83a99431a7337d3c949a865fdf29530169e5505838f6d7edc1249096440a550c",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/calibration/r1/record.json": "9e66d0b658686cb4f797469ac4a89a8effef56e0d740a645388ca0ae3ac9d3cf",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/calibration/r1/registry_entry.json": "5ade5f86e333ac46cf0d87085a97d294fa05b8157eafc424c6a757509beea541",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/calibration/r1/certificate.json": "a558aa53242e4c070f2b079776d1de1d6f5d4dda10bd117fe9900c4c64644f14",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/calibration/r1/inputs.npz": "98fb12a89f3e155705381c84d99591823df3843ba63c9a5cb55185e21eafaf07",
+    "results/rp1_zero_expansion_v2/inputs/D10/calibration/n64/r1/record.json": "b58fec94f72e718468b1ddcf505317b01620c470aa52add0746ad3c23b989b04",
+    "results/rp1_zero_expansion_v2/inputs/D10/calibration/n64/r1/arrays.npz": "a081b3f56ac1a9ff4f13b67b4a734efc1305d77302bdc0178ea810e7bee13090",
+    "results/rp1_zero_expansion_v2/inputs/D10/calibration/n512/r1/record.json": "a2a346471ed7f9ff98fe3c156d5fc354136c0c002695c355406e364e94cec833",
+    "results/rp1_zero_expansion_v2/inputs/D10/calibration/n512/r1/arrays.npz": "83a99431a7337d3c949a865fdf29530169e5505838f6d7edc1249096440a550c",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/calibration/r2/record.json": "2be5cde7e06ae6269f6e4f906384de2a0f78e7c0df7ad75609d4fb46a86752bc",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/calibration/r2/registry_entry.json": "7d15bad8149e99326e51d9a5938b26dc47a66dd4a44095bf3e4fd27e7661996d",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/calibration/r2/certificate.json": "25bbb6cd770067036a1f12da8f39c7a15eb5929d75afb89376bbe1feaf0d1064",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/calibration/r2/inputs.npz": "2b0fd08fa724968f89115e1df0fb6924527f78dad612df2e17da222a48b64cf0",
+    "results/rp1_zero_expansion_v2/inputs/D10/calibration/n64/r2/record.json": "c75b2f0c4be76f4ed383545888f4b63cbfdb21336356f77cc1e1aa531a3a5fea",
+    "results/rp1_zero_expansion_v2/inputs/D10/calibration/n64/r2/arrays.npz": "da633b277909d665876a9e384cd94a3aa339bb113734235f368ed4c0a9adbdd9",
+    "results/rp1_zero_expansion_v2/inputs/D10/calibration/n512/r2/record.json": "34f1d0dd9b228910d05a9b7347d2d39482775a1bbe2e63393d104d701176358b",
+    "results/rp1_zero_expansion_v2/inputs/D10/calibration/n512/r2/arrays.npz": "83a99431a7337d3c949a865fdf29530169e5505838f6d7edc1249096440a550c",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/validation/r0/record.json": "cdaa56022ed25890e046a02562127df616f8004b8ea9d05bdba9c52ec86921d5",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/validation/r0/registry_entry.json": "702bbe241c88bdc1bd007e59c6a0b693a8514962f3f7b8f54b6d071ae4c878f0",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/validation/r0/certificate.json": "e91456b9b582d6665320b25f1db1feaf51968d92f92815404f93dd63ba2a9e7c",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/validation/r0/inputs.npz": "17df404136254e01a5b94dc72e1c25ad2618dd8d66e03b1444f88a24451e00a1",
+    "results/rp1_zero_expansion_v2/inputs/D10/validation/n64/r0/record.json": "e8f30bab890f8188f74da97bc35cd80bed60d205ac2e47ae41019e604e982ae7",
+    "results/rp1_zero_expansion_v2/inputs/D10/validation/n64/r0/arrays.npz": "5a4cdfccd840e97985270d82523205e323b3127069d7a2aabc11cf208627123b",
+    "results/rp1_zero_expansion_v2/inputs/D10/validation/n512/r0/record.json": "cc046ce53996327afd10d3a2fa00ffd1d4403e346365b056b16ad2705f96e637",
+    "results/rp1_zero_expansion_v2/inputs/D10/validation/n512/r0/arrays.npz": "6cf4d83276eb0ba924b82b928a5fd27c26c5e5ee6134ade93b5ef6bc8960db08",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/validation/r1/record.json": "3f9fdb01582180f0d1190779ae11065403383afc17ddd45a60b81280f5251c19",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/validation/r1/registry_entry.json": "eef20f5d61435114dea6288d6363d0a48ea2224719df30ce1b9a9bc27a4c961f",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/validation/r1/certificate.json": "d3113a4e50d3b78c14d7e5b811521be354bd464ab919cfa53eb8a4fc380dbf0b",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/validation/r1/inputs.npz": "19109da16fd47dfacc0a5783263f7e56bd5b4ab6ba12d603607df95eb1476fdf",
+    "results/rp1_zero_expansion_v2/inputs/D10/validation/n64/r1/record.json": "89d30ae454b91f0bdd0d6f3d3091f90f403d19502d1f56c8d4d4a0d282521314",
+    "results/rp1_zero_expansion_v2/inputs/D10/validation/n64/r1/arrays.npz": "fe3d6f91c885f275197c1a2cfe6e5eb7a0c4af1ea212b0eda081aca09130e61e",
+    "results/rp1_zero_expansion_v2/inputs/D10/validation/n512/r1/record.json": "3912e62c8b68805d66d7a4afd1d7c3fedbce6edf3c603cce34e110f00e4647a7",
+    "results/rp1_zero_expansion_v2/inputs/D10/validation/n512/r1/arrays.npz": "6cf4d83276eb0ba924b82b928a5fd27c26c5e5ee6134ade93b5ef6bc8960db08",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/validation/r2/record.json": "77f49be94bf9d27b5ba14f9657aa3842b7c1ed610b6c8e7558f2ca4d38c80f24",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/validation/r2/registry_entry.json": "d86dfbf03a93f73734558316b6c381d8e15d7b3119406ef4e05113558eaab491",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/validation/r2/certificate.json": "267bf2fa341cc59b01401f766b18b992ec8f175f86cc870d6a243a39f4c9aad6",
+    "results/rp1_literature_adaptation_v8/zero/D10/Camara2014-adapted/validation/r2/inputs.npz": "26d9a67417aac941453f16888487fe6d08cf68e1394a2a5b45877be2a8233bd3",
+    "results/rp1_zero_expansion_v2/inputs/D10/validation/n64/r2/record.json": "d8abb28bec532f38dbf5be52e1efde2c4351cf779b594294b821a74d8d57e749",
+    "results/rp1_zero_expansion_v2/inputs/D10/validation/n64/r2/arrays.npz": "a40a60d5c785b8348849015ee4e9736cd673aa5a21a916e9bcd40ac46c5e2933",
+    "results/rp1_zero_expansion_v2/inputs/D10/validation/n512/r2/record.json": "70f969a340ccbbe426aad1cb038dd0373495207b2de2df6c23bc429104db0f72",
+    "results/rp1_zero_expansion_v2/inputs/D10/validation/n512/r2/arrays.npz": "6cf4d83276eb0ba924b82b928a5fd27c26c5e5ee6134ade93b5ef6bc8960db08",
+    "data/derived/numerical_expansion_v1/D17/model.npz": "e33708d29d29680d9b71739811f1ac61480282a7b1a3616f3aeae992845b4f7f",
+    "data/derived/numerical_expansion_v1/D17/prepared.npz": "05d12cc46c3c44c739f2d0b9cca4bf5ede7298706114dbe88a80c76553cadc24",
+    "data/derived/numerical_expansion_v1/D17/metadata.json": "c54835942391edbe4a8e2bb7374ccdcca58e2a3402625b8eedf966ef734e1752",
+    "results/rp1_zero_expansion_v2/inputs/D17/calibration/n64/r0/record.json": "034c3479ff1bfc18fbfb8bf4e51d629feeb94bb4f83ca7812a89ea6d6102d73c",
+    "results/rp1_zero_expansion_v2/inputs/D17/calibration/n64/r0/arrays.npz": "50071f9b9d0ad13ac5e750ecd3a831e4684dc481ce033dfbe73cf4a6f189ac0c",
+    "results/rp1_zero_expansion_v2/inputs/D17/calibration/n512/r0/record.json": "03770c982bc0c1bedfd80e141ff1194c3d3511b53cd01e215801bd096a749806",
+    "results/rp1_zero_expansion_v2/inputs/D17/calibration/n512/r0/arrays.npz": "42bc85992f8df552d8567ecfd16ccd9a40c5f3882da1af9da0467529a2ae8ddd",
+    "results/rp1_zero_expansion_v2/inputs/D17/calibration/n64/r1/record.json": "f8717d2aff86f2310f70f29c0a1d2ca323de7de5efb38148864b281faa0f0e86",
+    "results/rp1_zero_expansion_v2/inputs/D17/calibration/n64/r1/arrays.npz": "c19c11aa45817badc323840179ba0d7600743c43fb7a7d806a32b6b81d29cf61",
+    "results/rp1_zero_expansion_v2/inputs/D17/calibration/n512/r1/record.json": "0ddb43b235b84b8440ba572f71a1787ed5ff3eabce8725585bad1b3b73cf64a4",
+    "results/rp1_zero_expansion_v2/inputs/D17/calibration/n512/r1/arrays.npz": "42bc85992f8df552d8567ecfd16ccd9a40c5f3882da1af9da0467529a2ae8ddd",
+    "results/rp1_zero_expansion_v2/inputs/D17/calibration/n64/r2/record.json": "bf5a8e762702ef86d8b82b153578a84e1901e97be289b2a62aaa99727826c507",
+    "results/rp1_zero_expansion_v2/inputs/D17/calibration/n64/r2/arrays.npz": "adf31d5828c98b0925d3536ee3ca8eeb11611923c729deedf459330d2be05b64",
+    "results/rp1_zero_expansion_v2/inputs/D17/calibration/n512/r2/record.json": "fa158b1aa238d04d81c6509abc6577d48bb87b0c82cb63ff4bf26977a82f13a2",
+    "results/rp1_zero_expansion_v2/inputs/D17/calibration/n512/r2/arrays.npz": "42bc85992f8df552d8567ecfd16ccd9a40c5f3882da1af9da0467529a2ae8ddd",
+    "results/rp1_zero_expansion_v2/inputs/D17/validation/n64/r0/record.json": "3338bc6ddd1cc449134ec653cf410d791d9e8127c3d731d63a631b0d20007096",
+    "results/rp1_zero_expansion_v2/inputs/D17/validation/n64/r0/arrays.npz": "5a437d8e8334da28c23367c9c68d1079c4afd2c0059299c04e88525ccc23d02b",
+    "results/rp1_zero_expansion_v2/inputs/D17/validation/n512/r0/record.json": "0fc6e82c76f92fa823b247e975a04bb594a3b09eb6be825c3e76449c55bf62d1",
+    "results/rp1_zero_expansion_v2/inputs/D17/validation/n512/r0/arrays.npz": "0d6f76cc45a9479654d678c8d20e5dc027c7a9e04f358f05530a5357abdf542e",
+    "results/rp1_zero_expansion_v2/inputs/D17/validation/n64/r1/record.json": "30c24af50fa8c9a5896c28949ce7261a0abcdf412fcf704999d4e29f4f2df056",
+    "results/rp1_zero_expansion_v2/inputs/D17/validation/n64/r1/arrays.npz": "0a72b274431d62d739f97fdf5ef5cedf7ffa6265307ef7af9a70aadadc90fa39",
+    "results/rp1_zero_expansion_v2/inputs/D17/validation/n512/r1/record.json": "8fcdab831a125b5b56d31e4639d6f184429e3e9481dd24496ef2c0428b6f44f1",
+    "results/rp1_zero_expansion_v2/inputs/D17/validation/n512/r1/arrays.npz": "0d6f76cc45a9479654d678c8d20e5dc027c7a9e04f358f05530a5357abdf542e",
+    "results/rp1_zero_expansion_v2/inputs/D17/validation/n64/r2/record.json": "57b58bbbfd8049cf65de07c637b36007035f3864eec8e88bb1029e69c7ce2c53",
+    "results/rp1_zero_expansion_v2/inputs/D17/validation/n64/r2/arrays.npz": "9761543270a56d65c0554b4940acfd1d9069505614ebe7d66d46e4d67ba0933d",
+    "results/rp1_zero_expansion_v2/inputs/D17/validation/n512/r2/record.json": "8e5d132f3a166759f8b62d7ef2441fa306b862e227336455c1b5609b92475f3a",
+    "results/rp1_zero_expansion_v2/inputs/D17/validation/n512/r2/arrays.npz": "0d6f76cc45a9479654d678c8d20e5dc027c7a9e04f358f05530a5357abdf542e",
+    "data/derived/scientific_expansion_v3/D19/model.npz": "104116cf656bd1da9342fa2ac1577d1ebd9c9979c98aa26865d9c6baf8896b2b",
+    "data/derived/scientific_expansion_v3/D19/prepared.npz": "890aa9a82c419998a7dc1e42d5f7fc477e91d03b8e14778bfbcdc89fb8a35b2d",
+    "data/derived/scientific_expansion_v3/D19/metadata.json": "30e5ffb2628b16b55078f12f63905f67f07e70cb405d94735fbffd0291be78df",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/calibration/r0/record.json": "071dbbe0fa040af55e71f8f92728d67ac0280512692ac9959a2a1427fd2bb125",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/calibration/r0/registry_entry.json": "ab5cc713cc3ac3d1c9c17300f03fed44ad35b75249bd0dd0305022354db2c752",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/calibration/r0/certificate.json": "333b8d996cad435f08057b0fededd1e47321b5b01d436b6e07cf1f884c6f3661",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/calibration/r0/inputs.npz": "378c150c46a157cbe0a5b04b9ee290d2b02dc20c5b52cee2afc065af09b35087",
+    "results/rp1_zero_expansion_v2/inputs/D19/calibration/n64/r0/record.json": "9d62c40088c6873f70e04cc8515fa17b3afe4d7911f1d62c73a640495d1edb7d",
+    "results/rp1_zero_expansion_v2/inputs/D19/calibration/n64/r0/arrays.npz": "f2cfebb0a1902bf473f9263b584c16adece12ef709ef874a11e9e1f7f3b86bc1",
+    "results/rp1_zero_expansion_v2/inputs/D19/calibration/n512/r0/record.json": "95b037672dcae401d6067115dae890f85d83a9cd1b87629e1293b571ce9722c5",
+    "results/rp1_zero_expansion_v2/inputs/D19/calibration/n512/r0/arrays.npz": "7c9e1ab1985a956b690f822d4ed350e751801f03e23b33df90e5c0ecc9d54fa1",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/calibration/r1/record.json": "0fd8ba53a5b7523624113b8dce8fd66d716a50a4b6907a1b977759f525b85aa5",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/calibration/r1/registry_entry.json": "1f77ccbade5d6cbe793105d1b9cbf27ac241844883a9a86f781d01c931b96580",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/calibration/r1/certificate.json": "0ddfefa86d2ea67197df783bf98d10f286e1ecb5148c4e4cbb8db9c4bdf3cf03",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/calibration/r1/inputs.npz": "8ac16a0be5d1990e6dd703746de682c1222ae712ec0985fce1c59a2d281616a0",
+    "results/rp1_zero_expansion_v2/inputs/D19/calibration/n64/r1/record.json": "f377013cd7173ae5303e98d8db4b5c718d0d59f06787476cd02fa1e75b5e2b5d",
+    "results/rp1_zero_expansion_v2/inputs/D19/calibration/n64/r1/arrays.npz": "3a215396dc647863a5a7ebffb7b6d28aa4424d6af1a6fbcd2b75d74a3a5f8008",
+    "results/rp1_zero_expansion_v2/inputs/D19/calibration/n512/r1/record.json": "9ced6d29365952021c659d8901cf56a0ea02956263c5014ff73568846c5c0230",
+    "results/rp1_zero_expansion_v2/inputs/D19/calibration/n512/r1/arrays.npz": "7c9e1ab1985a956b690f822d4ed350e751801f03e23b33df90e5c0ecc9d54fa1",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/calibration/r2/record.json": "dfaa3b435ec822c9d98d3e63977411e5b5bc44f02db1df609d85e5147babdbe8",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/calibration/r2/registry_entry.json": "a4ed935d94c5f76de23b2f782de69397c9e6a36635d58a20f271a5dcb8316479",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/calibration/r2/certificate.json": "3e2f20a76d3f33fddf5fde864b08b730009ae4c3ea02fc241be308731926215b",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/calibration/r2/inputs.npz": "5732e6d02bdb94d4c8b5444089c2f50e52f06f9b92c0ffca37aefed9d6b60b0c",
+    "results/rp1_zero_expansion_v2/inputs/D19/calibration/n64/r2/record.json": "774bc643364dc2869e247161d60c7f7a2aa5d01a0bab3507e839d5c46eba7e8d",
+    "results/rp1_zero_expansion_v2/inputs/D19/calibration/n64/r2/arrays.npz": "0d77e336762e102a9fb1e7e0ed87ba5f276b9b06f5f406f22bd9716c31eb2086",
+    "results/rp1_zero_expansion_v2/inputs/D19/calibration/n512/r2/record.json": "c60e65d101a58124e4e553e126bc5290c44ce120b7f5f827db75a4c575da720b",
+    "results/rp1_zero_expansion_v2/inputs/D19/calibration/n512/r2/arrays.npz": "7c9e1ab1985a956b690f822d4ed350e751801f03e23b33df90e5c0ecc9d54fa1",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/validation/r0/record.json": "3915567ebab39d9f451682d253b6ad81882ff881ab93e367bed243d65d26b943",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/validation/r0/registry_entry.json": "b1e6db36839ad0210f54f06d7dd156519b67ab8deabbd395d5157c766f25c444",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/validation/r0/certificate.json": "5d1c5db86f995eeff8cc46541aa03b39ea10d2cb467061ad7ccc8c6ee04b14aa",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/validation/r0/inputs.npz": "2cc2d93cf0240799ee56d738a08fdfb37966dcecff6e402a5d95e977337d5c67",
+    "results/rp1_zero_expansion_v2/inputs/D19/validation/n64/r0/record.json": "fcfb30a606c0062643593e8af34232cb7e3d69bde814d4d034237dae5c173910",
+    "results/rp1_zero_expansion_v2/inputs/D19/validation/n64/r0/arrays.npz": "efcde9dec05cc383f20718b6ee9c92ba973b88181d797dd30297f8f5b7a590a4",
+    "results/rp1_zero_expansion_v2/inputs/D19/validation/n512/r0/record.json": "bf521fd5444ced4ffac1bc226123583dd11c773f2e7df4d73b0ae672697b1408",
+    "results/rp1_zero_expansion_v2/inputs/D19/validation/n512/r0/arrays.npz": "e31bbbb7e41f938beaf19733992cf02335f62ba255a5bbb8287aa82130f2266a",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/validation/r1/record.json": "1019be468f827f947b5c0a168a874a6abe79f44e009e67123fe1f1755cd0901e",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/validation/r1/registry_entry.json": "de6adb3764b6ead7dc34be437ead23ce60a1ed975f2fb3d2cb16521a3a8cf553",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/validation/r1/certificate.json": "f0b30a26cada12b9c2e09d553be2b15fbfe3d2ca9d1f3f42934aeed019babd5a",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/validation/r1/inputs.npz": "8d47a0ad66fa8eaa931e6b962411f5b08696138d77cdd2b25b13bb8d25d2b7dc",
+    "results/rp1_zero_expansion_v2/inputs/D19/validation/n64/r1/record.json": "6a1046dc61cfb97ce75f70bbeab03d9e05fc1974339c17bb3e83e32c603de340",
+    "results/rp1_zero_expansion_v2/inputs/D19/validation/n64/r1/arrays.npz": "b5d215b5c70755dfcd627c4a2fc9febdc5fcef75886aa38a1cf6375bb7aa0e9e",
+    "results/rp1_zero_expansion_v2/inputs/D19/validation/n512/r1/record.json": "0d3d391e297d7880ca77ef0945f4e8e347a90e6fa0b7d6fcd9e5707ad3456ac7",
+    "results/rp1_zero_expansion_v2/inputs/D19/validation/n512/r1/arrays.npz": "e31bbbb7e41f938beaf19733992cf02335f62ba255a5bbb8287aa82130f2266a",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/validation/r2/record.json": "258be5424fcf561861b47f5b266da2f7715b5b3b8a4644e8ca71b5abda5c4a3d",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/validation/r2/registry_entry.json": "8207adde3a32054ef0de7a87e7701027a3407b704bcde97755ef0ba1efeb244f",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/validation/r2/certificate.json": "d951de55826ec7950cc6cc57e04f3e28e6a9a3534add3443ed12e8b1103cef8a",
+    "results/rp1_literature_adaptation_v8/zero/D19/Camara2014-adapted/validation/r2/inputs.npz": "32527cdf618c57d24fcd911a41c7414021b0a42c1143d7c9685200b85c8b920e",
+    "results/rp1_zero_expansion_v2/inputs/D19/validation/n64/r2/record.json": "bcead30b757af1efa7c6acc5ecaa5ad5eddef09a590be0d7b04b8387b901afb7",
+    "results/rp1_zero_expansion_v2/inputs/D19/validation/n64/r2/arrays.npz": "8e3f0c3f1b51b1a6c5ace6ad84e46bf079078abbc9d13d50ff2691f223efc68f",
+    "results/rp1_zero_expansion_v2/inputs/D19/validation/n512/r2/record.json": "19ad7c7fc63e293241b7b71785a78dff7d94d3baa20e3b4a1d51b12714620758",
+    "results/rp1_zero_expansion_v2/inputs/D19/validation/n512/r2/arrays.npz": "e31bbbb7e41f938beaf19733992cf02335f62ba255a5bbb8287aa82130f2266a"
+  },
+  "execution_revision": 1,
+  "revision_reason": "Fix duplicate original_unchanged keyword during record serialization. No outcome records or thresholds written before fix. Algorithm/parameters/data unchanged; prior registrations preserved with their original protocol hashes.",
+  "previous_protocol_sha256": "65c04d49ba45cc92fac5712f13cc0a1c95151983100f640c37f3cd50515a17ca"
+}

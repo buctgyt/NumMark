@@ -1,0 +1,46 @@
+version: 1
+
+inputs:
+  early_sst: data/sst.wkmean.1981-1989.nc
+  main_sst: data/sst.wkmean.1990-present.nc
+  land_sea_mask: data/lsmask.nc
+  sst_variable: sst
+  mask_variable: mask
+  ocean_mask_value: 1
+
+time:
+  train_start: "1989-12-31"
+  train_end: "2021-12-26"
+  test_start: "2022-01-02"
+  test_end: "2023-01-29"
+  expected_step_days: 7
+  block_weeks: 52
+  partial_block_min_weeks: 26
+
+payload:
+  dataset_id_hex: "4f49535354563231"  # ASCII: OISSTV21, exactly 64 bits
+  crc: crc16_ccitt_false
+  repetition: 3
+  coded_bits: 240
+
+carrier:
+  algorithm: hmac_sha256_pcg64_v1
+  pn_values: [-1, 1]
+  balanced: true
+
+strength:
+  lambda: 0.001
+  max_abs_delta: 0.01
+  sweep: [0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005]
+
+outputs:
+  train_original: data/processed/oisst_train_original.nc
+  test_original: data/processed/oisst_test_original.nc
+  train_watermarked: data/watermarked/oisst_train_watermarked_v1.nc
+  metrics: results/watermark_v1_metrics.json
+
+processing:
+  time_chunk: 16
+  compression_level: 4
+  random_access_dtype: float32
+

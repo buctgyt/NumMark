@@ -1,0 +1,35 @@
+root_sweep_config: /home/gaoyutao/OISSTv2/configs/lambda_sweep.yaml
+watermark_screening_csv: /home/gaoyutao/OISSTv2/results/lambda_sweep/watermark_screening.csv
+test: /home/gaoyutao/OISSTv2/data/processed/oisst_test_original.nc
+mask: /home/gaoyutao/OISSTv2/data/lsmask.nc
+sst_variable: sst
+mask_variable: mask
+ocean_value: 1
+model:
+  modes: 300
+  sensors: 100
+  burn_in: 50
+lstm:
+  hidden_size: 300
+  epochs: 300
+  learning_rate: 0.01
+  drop_period: 50
+  drop_factor: 0.1
+  weight_decay: 1.0e-4
+  std_ddof: 1
+  torch_threads: 32
+screening_seeds: [30, 31, 32, 33, 34]
+fixed_sensor_overlap_trigger: 90
+paths:
+  frozen_original: /home/gaoyutao/OISSTv2/downstream/sdeim_python/artifacts/original
+  reused_lambda_1e3: /home/gaoyutao/OISSTv2/downstream/sdeim_python/artifacts/watermarked
+  sweep_artifacts: /home/gaoyutao/OISSTv2/downstream/sdeim_python/artifacts/lambda_sweep
+  results: /home/gaoyutao/OISSTv2/results/lambda_sweep
+  figures: /home/gaoyutao/OISSTv2/figures/lambda_sweep
+reuse_lambda_1e3_sha256:
+  deterministic_json: 3ebe177c133affb8de25bbdab4c8c3e3800c5fbb68834490fba1997f748ac038
+  Phi_300: b0514dfeb715bbff36f770b130b24e8e044df9c9b767f6570db2fe796a1478f8
+  train_mean: e70223e1144c7c1250deca587796a944b6a3babe6e419c5b804e4b3f96c1c1f6
+  cpqr_sensor_indices: cd0a9fb44c600799d98b49caa9ca5eaa35c903a13e0c48e815a9c8b5b8c3412a
+  tost_results: 5ac4d5365dd13b02415c45212daefce8d3e106ee3e7c6f0266626cc24dd21413
+  confirmatory_results: 0cedf6c3c3c7efab7f5f5d8cd99622258babf571135c916b815b1aa22a526045

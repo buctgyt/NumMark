@@ -1,0 +1,16 @@
+{
+  "id": "rp2_events_detection_high_stress_v1",
+  "candidate_experiment": "rp2_events_high_stress_v1",
+  "reason": "Validate unchanged 2014-calibrated detector on Original-selected high-stress 2020 hosts",
+  "statistic": "mean absolute 240 coded-bit scores from final saved data",
+  "threshold": "Frozen 2014 negative-calibrated threshold; no 2020 threshold fitting",
+  "acceptance": "CRC passes AND statistic >= calibrated threshold; no expected payload input",
+  "calibration_families": 0,
+  "validation_families": 300,
+  "family_scope": "union of Original and all 9 fixed pilot hosts",
+  "conditional_upper95_target": 0.01,
+  "key_domain": "RP2-events-detection-high-stress-v1/{stage}/{index}",
+  "pilot_30_families_reused": false,
+  "claims": "Conditional wrong-key result for fixed 2020 hosts using frozen 2014 threshold; not independent scientific confirmation or all-year/all-key guarantee.",
+  "frozen_threshold_path": "results/rp2_events_pilot_v1/calibrated_detection_v1/threshold.json"
+}

@@ -1,0 +1,10 @@
+{
+  "purpose": "Supplementary fixed Ridge task on the same full Energy input. Retain Extra Trees baseline failure. Evaluate the already saved watermarked tables without new embedding or attacks.",
+  "scope": "Exploratory task-admission comparison after the Extra Trees failure; not an unbiased model ranking or claim of model optimality.",
+  "model": "ridge",
+  "alpha": 1,
+  "train_fraction": 0.7,
+  "split": "row_order",
+  "features_and_target": "unchanged from the full Energy preregistration",
+  "rule": "Only if the fixed model beats the training-mean baseline may this task support utility conclusions; no further model search in this delivery."
+}

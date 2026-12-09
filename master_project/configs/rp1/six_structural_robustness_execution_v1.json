@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "execution_authorized": true,
+  "authorization": "用户要求本批结束核验汇总后接着完成第二批全部删除和截取攻击",
+  "workers": 6,
+  "per_condition_timeout_seconds": 3600,
+  "single_execution": true,
+  "automatic_retry": false,
+  "output": "reports/rp1_six_structural_robustness_20261122_v1",
+  "predecessor": "reports/rp1_six_numeric_robustness_20261122_v1",
+  "gate": "batch_completed and verification passed and numeric handoff summary verified; errors retained, not retried",
+  "rules": "六数据全部登记条件审查；历史结果复用；不增加原值、删前ID集合或填充值帮助提取；缺乏原生紧凑接口明确列出，不能充作已完成BER；不新增嵌入、注册、训练、预测",
+  "receiver_profile": "structural-public-coordinate-v1",
+  "numeric_errors": "14个SCPW主键类型异常保留，不自动修复补测"
+}

@@ -1,0 +1,288 @@
+{
+  "id": "rp1_presence_validation_v4",
+  "created_utc": "2026-10-17T03:55:46.897281+00:00",
+  "identity": "Prospective execution of v3 P1; not independent untouched cross-year holdout",
+  "baseline_policy": "Existing declared AK and TabularMark implementation/adaptation, no full-paper numerical reproduction requirement",
+  "selection": "All six historical presence configurations preserving both DHW>=4 and >=8 in both v1 periods. No selection on 2022 outcomes.",
+  "configurations": [
+    {
+      "gamma": 10001,
+      "id": "ak_gamma10001",
+      "method": "AK",
+      "xi": 1,
+      "detection_threshold": 4.0
+    },
+    {
+      "gamma": 1001,
+      "id": "ak_gamma1001",
+      "method": "AK",
+      "xi": 1,
+      "detection_threshold": 4.0
+    },
+    {
+      "id": "ntm_p0.01_k2_n300",
+      "method": "TabularMark",
+      "p": 0.01,
+      "k": 2,
+      "nw": 300,
+      "detection_threshold": 4.0
+    },
+    {
+      "id": "ntm_p0.02_k2_n100",
+      "method": "TabularMark",
+      "p": 0.02,
+      "k": 2,
+      "nw": 100,
+      "detection_threshold": 4.0
+    },
+    {
+      "id": "ntm_p0.02_k2_n300",
+      "method": "TabularMark",
+      "p": 0.02,
+      "k": 2,
+      "nw": 300,
+      "detection_threshold": 4.0
+    },
+    {
+      "id": "ntm_p0.02_k4_n100",
+      "method": "TabularMark",
+      "p": 0.02,
+      "k": 4,
+      "nw": 100,
+      "detection_threshold": 4.0
+    }
+  ],
+  "requirements": [
+    {
+      "id": "MHW_MEMBERS",
+      "domain": "MHW",
+      "branch": "daily",
+      "label": "逐日MHW成员严格保持",
+      "operator": "all_zero",
+      "fields": [
+        "MHW_changes"
+      ],
+      "scope_limit": "Only membership, not event intensity or full catalogue"
+    },
+    {
+      "id": "MHW_STRUCTURE",
+      "domain": "MHW",
+      "branch": "daily",
+      "label": "完整事件对应结构保持",
+      "operator": "all_zero",
+      "fields": [
+        "new",
+        "disappeared",
+        "original_split",
+        "candidate_merged"
+      ],
+      "scope_limit": "No addition/loss/split/merge among uncensored overlapping events; timing/intensity may differ"
+    },
+    {
+      "id": "MHW_TIMING",
+      "domain": "MHW",
+      "branch": "daily",
+      "label": "完整事件结构及起止保持",
+      "operator": "all_zero",
+      "fields": [
+        "new",
+        "disappeared",
+        "original_split",
+        "candidate_merged",
+        "one_to_one_boundary_changed"
+      ],
+      "scope_limit": "Timing includes full boundaries of events overlapping period; not all intensity values"
+    },
+    {
+      "id": "MHW_CATEGORY",
+      "domain": "MHW",
+      "branch": "daily",
+      "label": "完整事件对应结构及类别保持",
+      "operator": "all_zero",
+      "fields": [
+        "new",
+        "disappeared",
+        "original_split",
+        "candidate_merged",
+        "one_to_one_category_changed"
+      ],
+      "scope_limit": "Event-level category, not daily category; timing/intensity may differ"
+    },
+    {
+      "id": "DHW_LEVELS",
+      "domain": "DHW",
+      "branch": "daily",
+      "label": "日及七日热应激等级保持",
+      "operator": "all_zero",
+      "fields": [
+        "DHW_changes",
+        "DHW7_changes"
+      ],
+      "scope_limit": "Named level outputs only; continuous DHW can change"
+    },
+    {
+      "id": "DHW_GE4",
+      "domain": "DHW",
+      "branch": "daily",
+      "label": "DHW≥4格点日集合保持",
+      "operator": "all_zero",
+      "fields": [
+        "DHW_ge4_changes"
+      ],
+      "scope_limit": "Only this binary threshold decision; not all heat-stress levels or ecology"
+    },
+    {
+      "id": "DHW_GE8",
+      "domain": "DHW",
+      "branch": "daily",
+      "label": "DHW≥8格点日集合保持",
+      "operator": "all_zero",
+      "fields": [
+        "DHW_ge8_changes"
+      ],
+      "scope_limit": "Only this binary threshold decision; no implication for DHW≥4 or general usability"
+    },
+    {
+      "id": "DHW_JOINT",
+      "domain": "DHW",
+      "branch": "daily",
+      "label": "DHW≥4与≥8两类集合同时保持",
+      "operator": "all_zero",
+      "fields": [
+        "DHW_ge4_changes",
+        "DHW_ge8_changes"
+      ],
+      "scope_limit": "Prespecified union; not daily/seven-day alert levels or ecological effects"
+    }
+  ],
+  "repeats": 59,
+  "null_families": 59,
+  "score_dates": [
+    "2022-01-01",
+    "2022-12-31"
+  ],
+  "context_dates": [
+    "2021-01-01",
+    "2023-12-31"
+  ],
+  "watermarked_dates": [
+    "2022-01-01",
+    "2022-12-31"
+  ],
+  "reference": "Frozen Original MHW seasonal/q90 and DHW MMM from v1; no refitting.",
+  "regions": "Same 932 native daily cells/four research boxes; DHW only 422 cells in GBR-nearby and Caribbean; not reef mask or CoralTemp.",
+  "packing": "int16 with exact inherited scale; TabularMark nearest integer ties-to-even; no clipping, repair, rejection, threshold tuning or key replacement",
+  "input_requirements": "Finite native roundtrip, valid -300..4500 ticks, strictly abs(delta_ticks)<err_ticks at each changed cell; err is estimated analysis standard deviation, not scientific usability tolerance.",
+  "access": {
+    "AK": "key + public grid/time/configuration; no Original",
+    "TabularMark": "key + public grid/time/configuration + aligned Original"
+  },
+  "information_bits": 0,
+  "coded_bits": 0,
+  "message_recovery": false,
+  "key_schedule": "New domain-separated HMAC keys; same repeat key paired across six configurations, 59 independent pseudorandom draws conditional on root/host; domains embed, paired_wrong, fixed_null disjoint.",
+  "detection": "Frozen v9 z>=4; correct-key marked and Original each repeat; paired new wrong key per repeat on Original/marked; 59 further fixed-host wrong-key families on r000 and Original, union across six configurations.",
+  "primary": "DHW_JOINT plus observed input/detection gate per configuration. Scientific-only and gated failures both reported. Gate does not assert a population FPR.",
+  "secondary": [
+    "DHW_GE4",
+    "DHW_GE8",
+    "MHW_MEMBERS",
+    "MHW_STRUCTURE",
+    "MHW_TIMING",
+    "MHW_CATEGORY",
+    "DHW_LEVELS"
+  ],
+  "uncertainty": "Exact one-sided 95% lower and upper binomial bounds, separately (not a two-sided 95% interval). 59 zero failures gives upper<5% on this fixed host. Research precision only, not scientific tolerance. Shared config keys paired; pointwise bounds not simultaneous across purposes/configurations.",
+  "joint_families": [
+    "Any Original/marked_r000 false acceptance across all six configurations per fixed-null family",
+    "Any DHW_JOINT gated failure across the six configurations for the same embedding repeat"
+  ],
+  "stop": "Exactly 59 planned attempts per configuration, retain all scientific/detection failures. No sampling until pass. Infrastructure failure recorded and repaired without silently discarding attempts.",
+  "censoring": "Retain daily labels; for event attributes exclude complete connected overlap components touching Jan2021/Dec2023 host edge; count exclusions overlapping score period. Report changes outside marked year separately.",
+  "uncertainty_not_pooled_with": [
+    "selected historical trials",
+    "v2 2021 repeats",
+    "historical 60/300 wrong-key families",
+    "years",
+    "grid days"
+  ],
+  "actual_use_requirements": "MHW/DHW operational tolerances and source remain unconfirmed; no external contact authorized",
+  "not_performed": [
+    "new baselines",
+    "message methods P2",
+    "weekly reconstruction P3",
+    "neural model training",
+    "attacks/crops",
+    "cross-domain validation"
+  ],
+  "source_sha256": {
+    "SciWaterBench/baselines_v07/__init__.py": "fff7d6c82edc1c65d0adfbdeee1d050ab9de83093bba4dfec4a5b3c71cd91b99",
+    "SciWaterBench/baselines_v07/methods.py": "bcdd8a1f7f3b9fb1f9ba947b93d105abfbf32bb6586b3f061d52ba7a6d053fc9",
+    "SciWaterBench/baselines_v07/native.so": "2549bff4d86bb62e52221c80912406c6283988340427ab440d93092570e7d077",
+    "SciWaterBench/owb/__init__.py": "5c1f8af2d3187e9c4ae3ede1bfee31d9c5995aa788d5d5fdbc47b804629cb806",
+    "SciWaterBench/owb/common.py": "c8e7a09177cfe1fa4dd3295e80d83432048117f61de28fb997417bcb261aad3e",
+    "SciWaterBench/owb/data.py": "bab7826d87ce4a6c7aca250c9e93fac748591a50df95b4f39930cf2ead59d9ed",
+    "SciWaterBench/owb/keys.py": "f6ad3b52a344bee9882220fc2c6d0c8132e4a32bf3cea9e405fa3a7823429215",
+    "SciWaterBench/owb/methods.py": "1496a850a0a276c7c61d18155a244fff562dd0f8508e5775619f292f26d8613d",
+    "SciWaterBench/owb/payload.py": "c20c8e92f625d507b3e06c522d9b085ec540f6f421b4f425ac280271b0f51b8a",
+    "SciWaterBench/reproduction_phase1/stmark_phase1.py": "9727c2a6a5c7f3b7f7ac84e5892729eeeab16c00aaa4e28f7e4ca7ce3f8a30f8",
+    "SciWaterBench/shehab_v083/__init__.py": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72",
+    "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+    "configs/rp1/core_evaluation_v1/methods.json": "d546bdea9de08ba7bf96d7a72370f8932e305ff410baee77ca1e20e5d347dbe6",
+    "configs/rp1/presence_validation_v4/prior_use_audit.json": "757c74ba012743e6e2820398f10e17579e426741e211cdbe68d9b45b6f1ded6d",
+    "configs/rp1/rp1_daily_mhw_dhw_v1.json": "087b55f2dd1b7ac35562268dc423bcf7162327176dfe3f1073a3a7ef3dc6130c",
+    "configs/rp1/use_case_evaluation_v3/requirements.json": "377f25c6e7848b68a857a8cbcda8e18edbe04b71b974be1f5e52fc80014d314a",
+    "configs/rp2_events/block_confirmation_v1.json": "600e9388644e32892087ce1be903e1ca5b305cdc4bbb77f9c0aa316918b0b381",
+    "docs/OISST_v2.1_Daily_Import_Check_v1.0.md": "5b31edb7be99f29571425395d303e3192714e02fb2acfc8f661bcfa1521ea444",
+    "downstream/sdeim_python/src/sdeim/__init__.py": "efef5ba4663c75f697be4bdff710195289b4eca926f2b3e021e13cf18b31d836",
+    "downstream/sdeim_python/src/sdeim/data.py": "b16863fd9061269fef5065c5603f5859e791669af70951c88033d6145ed48f8c",
+    "downstream/sdeim_python/src/sdeim/kernel.py": "f77964a7b8ccaf3c6b49e2538c1f184d0eef50da2f7353fb07b2bed761caf636",
+    "downstream/sdeim_python/src/sdeim/lstm.py": "0eac1137a272e72f068ae39a4b8ac229ad58d4b33384f95a9953204beea5d3cc",
+    "downstream/sdeim_python/src/sdeim/metrics.py": "83e3715a698dee8f84ed27d8587fb35efec42063ffb03c84b941d7b0c96b2d60",
+    "downstream/sdeim_python/src/sdeim/reconstruct.py": "75e21fb989a8c1b07dee2986716bf68261c4e55733b6bcfc47675a83399ab288",
+    "downstream/sdeim_python/src/sdeim/sensors.py": "d5a54219bd97dd4d614bd4591cd6d0e9ba0522ca78a55a0122eff299dcaae0e5",
+    "downstream/sdeim_python/src/sdeim/utils.py": "04b417ea44432951c15e092cbef66d4892449fa5a555ddd9b47460c997c42930",
+    "results/oisst_v21_import_v1/sst_use_review/files_copied.jsonl": "22c8e028ade95d9d4c83dd5dae6c46272cbe029129de8e7e7bf588a704ddb775",
+    "results/oisst_v21_import_v1/sst_use_review/publisher_comparison.json": "8eccec00fd3420e24852ab6ca41c7d8801efdb60c988060b726dc2cbcd461630",
+    "results/preflight/preflight_summary.json": "8d752f2641a2ce39a9371ff4fa54070181d99d955beed91b29714be4911ff959",
+    "results/preflight_v1.25/preflight_summary.json": "fe6905df6ee9c3ceb32ca35e30474e6a6ffb1522fc2def6b40f22a7d887a59c3",
+    "results/rp1_core_evaluation_v1/detection/daily_imported.csv": "5dbd09af8a54f22ba1c98925dee74b956803d8280b58d479685a948331b4ef42",
+    "results/rp1_daily_mhw_dhw_v1/coordinates.npz": "6d48cdf3c25de924063c75a688602699804d499582797c87c029e600f31d5858",
+    "results/rp1_daily_mhw_dhw_v1/dates.npy": "00f8781b27eafae4fafca249623bafe286646eab7469e97a96365e94ddf473c6",
+    "results/rp1_daily_mhw_dhw_v1/dhw_climatology.npz": "01804fdd9bd13d73bbe835d1d3f0a6ffa37584f11963c25cd31d68668438ae7e",
+    "results/rp1_daily_mhw_dhw_v1/extraction.json": "2d25035e21a5f14d7f266b2c38943bd089be89b6ac5e4598d355cd0c4499e64b",
+    "results/rp1_daily_mhw_dhw_v1/mhw_climatology.npz": "a371ac4cefab268b633d021446a74378c0d56976c00455ee3d1dd1f1fba64411",
+    "results/rp1_daily_mhw_dhw_v1/original_packed.npy": "d46426fd35054552c91db318a7592a2c07ffe8358cb7f69a8553ddb490753e5d",
+    "results/rp1_multitask_v2/RP1_SUPPLEMENT_20261009/per_artifact_results.json": "30ac15246e3d70d6f60fa93211134eb388c403ddaa65015a53a8924594eeef9a",
+    "results/rp1_multitask_v2/RP1_SUPPLEMENT_20261009/seasonal_correction.json": "bd9e9b33496f0fd5269f7104cf4178f0533dc9f4fc147635e5318300ec881cf9",
+    "results/rp1_native_precision_v9/detection/thresholds.json": "d1e0094959bd023d0daf42474a57b2d60b5374a5706b8b2f29d4e6b6b425776a",
+    "results/rp1_use_case_evaluation_v3/validation_plan.json": "4bc602624458754e0abbabd06062b131b8124949739b534af492251077b5192f",
+    "scripts/rp1/calibrate_detection_v3.py": "bdd485cacc9121552c77ea9cf59194514c1cd2feeeef46158d44ae735a11a3b7",
+    "scripts/rp1/comparable_best_v8.py": "6b9e8a4066bc2be8c2b6dcaf99e24736871d7c976bd66df7adad3a1a3fae988f",
+    "scripts/rp1/daily_mhw_dhw_v1.py": "242cf5b937edefb1343310077d881e2809caf7886e828206ef4a76596a151eaf",
+    "scripts/rp1/daily_remaining_v2.py": "d907acbead789fa21898c737c46249d8702f832a8102aeb72b660ab9eb9aea68",
+    "scripts/rp1/evaluate_independent_sdeim_v1.py": "a2e5aebaa2b62f651bd6bd18e9c636d9042663dedfadf16cf185e1b26dbd199e",
+    "scripts/rp1/evaluate_use_cases_v3.py": "d121b38869351a8c3c303ff10d8a96b118f3655cda06a4fc67ebca2c81e22cc5",
+    "scripts/rp1/expanded_methods_v4.py": "4526074381ea56c6cf755b84854598e1c910831caf5b1e8ff663a8a84e5faa2f",
+    "scripts/rp1/expanded_methods_v5.py": "971a41b830984eb86fc275dcd40ae049b1aa6f74dcf7a7c9fcc07567747d1aa0",
+    "scripts/rp1/prepare_daily_mhw_dhw_v1.py": "666dcaa1ef01efa1f23955b557a1086a3ef3671973f6d217e0babf9622bce396",
+    "scripts/rp1/run_core_evaluation_v1.py": "e16a74a0a8b258bb02535cc6eaa4a8dc05117f8adb97baca27813a6b49b2854f",
+    "scripts/rp1/run_daily_watermarks_v1.py": "2a23c675ed33904d27b28a44908391d14dac4ec87c361af05522cf1e5239be19",
+    "scripts/rp1/run_presence_validation_v4.py": "61dd790ee918a115692a9ac51c04b6c2e530d028face65ba7fb41cfa0ff59d35",
+    "scripts/rp1/run_targeted_validation_v2.py": "e4d583158a5c20e6de2425e96974f0ea2870dfe3ea7f1f71ddbb953ac7d777cb",
+    "scripts/rp1/scan_baseline_parameters_v3.py": "ca032bcaaafac2a37948519ce51eb0b49dc0c6188dc4ceccc0205f298f4cbf6e",
+    "scripts/rp1/tabularmark_v3.py": "809626daa32e1a28c868a81b254a62d16136f95b1203ab8d78f411d21120622c",
+    "src/watermark/__init__.py": "93294b4c309fcc2cdd6fa9e92eef8fa57bce9a5d97f82bfcaefc768122ae912d",
+    "src/watermark/benchmark_contract/__init__.py": "b3acb11e2fe2ae6abf94c34b8005114f9d49a874226c3a649a9aa1a407be8639",
+    "src/watermark/benchmark_contract/keys.py": "5f77a19b5e88e21509ee646ec64ed35f9a309c2280f0ad14d8067c8c1681024b",
+    "src/watermark/carrier.py": "f671c2e8a2c890e2153c25c5995eac01db856b3fe6b7ac1420c22e173904e253",
+    "src/watermark/data.py": "29633f7abc8a78f60f42beef8839e15d31292d821ff51c9d1ab584985584f0a8",
+    "src/watermark/detect.py": "cf86105b8e5a245c98497c209cabcc17473ab29cffb2e8df65ddfc70b4ea0443",
+    "src/watermark/hgw_adapter/__init__.py": "d6647c8168657aed23b3feef83851ceec015c9233068afab2e7fd78f427a5717",
+    "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+    "src/watermark/payload.py": "bc3245e48cf6129cd9f213e1ec361ae8282d1cfaad48539dfd6ef4d3f48e8ccd",
+    "tests/test_presence_validation_v4.py": "a98f528e8379d233c31d0acc88cd8a855dbfc3d12b9f5e38385af36d1b355745",
+    "v2_srp_watermark/src/srpwm/__init__.py": "c93b7aa39f53b290d282979e6e3935f1161344e225ccfed023ad016d42ef23db",
+    "v2_srp_watermark/src/srpwm/core.py": "ec0b3dca3b78766b22aeb09587b8a54f9969b82632cadae589c516034c1b1765"
+  }
+}

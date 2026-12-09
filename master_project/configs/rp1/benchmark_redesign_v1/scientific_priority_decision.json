@@ -1,0 +1,23 @@
+{
+  "decision_id": "D2",
+  "recorded_utc": "2026-10-22T02:07:07Z",
+  "source": "direct_user_reply_in_current_conversation",
+  "question": "First additional scientific dataset after both real-sample prechecks?",
+  "user_reply": "本轮继续保留两者，暂不决定接入顺序",
+  "status": "resolved_defer_priority",
+  "selected": "retain_both_defer",
+  "retained_candidates": [
+    "D06",
+    "D07"
+  ],
+  "candidate_order": null,
+  "scope": "current_round",
+  "blocks": [],
+  "does_not_block": [
+    "common_protocol_for_12_connected_methods",
+    "evaluation_on_D01_D03_D04",
+    "remaining_method_adapters"
+  ],
+  "historical_precheck_report": "results/rp1_scientific_precheck_v1/report.md",
+  "historical_evidence_unchanged": true
+}

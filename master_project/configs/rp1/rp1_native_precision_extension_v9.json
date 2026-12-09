@@ -1,0 +1,140 @@
+{
+  "points": [
+    {
+      "id": "nqim_0.004",
+      "method": "QIM",
+      "strength": 0.004
+    },
+    {
+      "id": "nqim_0.006",
+      "method": "QIM",
+      "strength": 0.006
+    },
+    {
+      "id": "nqim_0.008",
+      "method": "QIM",
+      "strength": 0.008
+    },
+    {
+      "id": "nqim_0.012",
+      "method": "QIM",
+      "strength": 0.012
+    },
+    {
+      "id": "nqim_0.02",
+      "method": "QIM",
+      "strength": 0.02
+    },
+    {
+      "id": "nqim_0.03",
+      "method": "QIM",
+      "strength": 0.03
+    },
+    {
+      "id": "ntm_0.02",
+      "method": "TabularMark",
+      "p": 0.02,
+      "nw": 300,
+      "k": 500
+    },
+    {
+      "id": "ntm_0.03",
+      "method": "TabularMark",
+      "p": 0.03,
+      "nw": 300,
+      "k": 500
+    },
+    {
+      "id": "ntm_0.05",
+      "method": "TabularMark",
+      "p": 0.05,
+      "nw": 300,
+      "k": 500
+    },
+    {
+      "id": "nwgtd_20",
+      "method": "WGTD-float-adapted",
+      "m": 20
+    },
+    {
+      "id": "nwgtd_100",
+      "method": "WGTD-float-adapted",
+      "m": 100
+    },
+    {
+      "id": "nst16_0.02",
+      "method": "ST-Mark",
+      "payload_bits": 16,
+      "delta": 0.02
+    },
+    {
+      "id": "nst16_0.04",
+      "method": "ST-Mark",
+      "payload_bits": 16,
+      "delta": 0.04
+    },
+    {
+      "id": "nscpw_0.01",
+      "method": "SCPW-OISST-adapted",
+      "payload_bits": 48,
+      "residual_fraction": 0.01
+    },
+    {
+      "id": "nscpw_0.03",
+      "method": "SCPW-OISST-adapted",
+      "payload_bits": 48,
+      "residual_fraction": 0.03
+    },
+    {
+      "id": "nshehab_0.03",
+      "method": "Shehab-sparse-adapted",
+      "bound_C": 0.03,
+      "n_selected": 8192
+    },
+    {
+      "id": "nshehab_0.1",
+      "method": "Shehab-sparse-adapted",
+      "bound_C": 0.1,
+      "n_selected": 8192
+    },
+    {
+      "id": "nrcv_13",
+      "method": "RCV-adapted",
+      "group_days": 13,
+      "n_pairs": 16
+    },
+    {
+      "id": "nrcv_26",
+      "method": "RCV-adapted",
+      "group_days": 26,
+      "n_pairs": 16
+    },
+    {
+      "id": "nfarfoura_101",
+      "method": "Farfoura-PEE-OISST-adapted",
+      "payload_bits": 48,
+      "gamma": 101
+    },
+    {
+      "id": "nfarfoura_1001",
+      "method": "Farfoura-PEE-OISST-adapted",
+      "payload_bits": 48,
+      "gamma": 1001
+    },
+    {
+      "id": "npkf_0.03",
+      "method": "PKF-adapted",
+      "amplitude": 0.03,
+      "width": 0.05
+    },
+    {
+      "id": "npkf_0.05",
+      "method": "PKF-adapted",
+      "amplitude": 0.05,
+      "width": 0.05
+    }
+  ],
+  "reason": "Fill sub-centidegree transition and weaker/sparser native parameter gaps before scientific outputs; fixed list, no event-based masking or clipping",
+  "criteria": "Same float embeddings and native detectors followed by mandatory int16 packing; same key schedule and payload as historical counterpart",
+  "RP2": false
+}

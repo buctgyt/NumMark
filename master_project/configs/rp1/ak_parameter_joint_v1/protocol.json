@@ -1,0 +1,128 @@
+{
+  "status": "frozen_before_new_parameter_runs",
+  "parent_config_id": "D21-AK-b015e35866",
+  "jobs": [
+    {
+      "config_id": "D21-AK-g2-xi1-joint-v1",
+      "gamma": 2,
+      "xi": 1
+    },
+    {
+      "config_id": "D21-AK-g4-xi1-joint-v1",
+      "gamma": 4,
+      "xi": 1
+    },
+    {
+      "config_id": "D21-AK-g8-xi1-joint-v1",
+      "gamma": 8,
+      "xi": 1
+    },
+    {
+      "config_id": "D21-AK-g1-xi2-joint-v1",
+      "gamma": 1,
+      "xi": 2
+    },
+    {
+      "config_id": "D21-AK-g1-xi3-joint-v1",
+      "gamma": 1,
+      "xi": 3
+    },
+    {
+      "config_id": "D21-AK-g1-xi4-joint-v1",
+      "gamma": 1,
+      "xi": 4
+    }
+  ],
+  "series": {
+    "gamma": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "xi": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "control": "Vary gamma with xi=1; vary xi with gamma=1. Shared baseline (1,1) reused after exact output replay.",
+  "input": "Existing RNA-Seq 64x512 input and public IDs, same three saved credentials, existing quantization and export projection budget10.",
+  "threshold": 2.7500000000000004,
+  "threshold_rule": "Reuse AK baseline calibration-frozen standardized-score threshold for every point; no validation/attack tuning. This is a fixed-operating-threshold comparison, not separate per-point calibration or guaranteed equal FPR.",
+  "attacks": [
+    "delete",
+    "update",
+    "replace",
+    "zero",
+    "multifaceted"
+  ],
+  "levels": [
+    10,
+    30,
+    50,
+    70,
+    90
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "negatives": "One wrong key per original common-attack seed, reused across parameter values and credentials. Also clean unmarked and same 30 wrong keys. Report failures and denominators; do not claim population FPR.",
+  "utilities": "Original raw to final saved watermarked data; training-SD NRMSE; original frozen classifier; same 120-record validation science Top20 and rank.",
+  "clean_failure": "Retain every predeclared point and its attacked results for diagnosis; exclude clean failures from eligible candidates.",
+  "expected_new_embeddings": 18,
+  "expected_attack_observations": 13500,
+  "expected_utility_evaluations": 18,
+  "new_training": 0,
+  "sources": {
+    "scripts/rp1/ak_parameter_joint_v1.py": "690b5b070ac5eeb99e7f3ce5fd917c62cac9640356ecadabaedcad56e19c9657",
+    "scripts/rp1/nonqim_utility_completion_v1.py": "698d81c3ed1cf9224cf8ecdbf8d37b2dbc8df23a3d48ee4562a82032528338b5",
+    "scripts/rp1/common_attacks_v1.py": "12c84ed16e08a8596f988c5154b1bc1311cdffa053544071f5d2f2296bf6d5a6",
+    "src/watermark/benchmark/methods.py": "7dfa5d3ba40613648357aa580808bf553935739647576a1cb4e908a1e5dd158a",
+    "src/watermark/benchmark/numerical_adapters_v2.py": "7dd52ff11b69c1245ff10a80d38e1bd82aaee3859dbd059974d88421e6a70665",
+    "results/rp1_domain_expansion_v5/execution/D21/AK/validation/r0/record.json": "80d8569e1e5d054fa29c9e9c005cfea45ab2a06a5570493748c9825fd7b05d50",
+    "results/rp1_domain_expansion_v5/execution/D21/AK/validation/r0/candidate.npz": "924994643d534da00a0002e97e1c5909e18ff49f3092030c00a36484d41813b3",
+    "results/rp1_domain_expansion_v5/execution/D21/AK/validation/r0/side.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "results/rp1_domain_expansion_v5/execution/D21/AK/calibration/r0/record.json": "0031ed1b48c4a0e9bd3e682fe5d5665b7a302524636c9cf7699d0c4f3764cb1e",
+    "results/rp1_domain_expansion_v5/execution/D21/AK/calibration/r1/record.json": "f29b99cd9973244901880a8d4aff40380fbfa7adb012c2d0c680e3a79634f7df",
+    "results/rp1_domain_expansion_v5/execution/D21/AK/calibration/r2/record.json": "1a0712ec325167a6b7dd263092c58f641619fdcab2a5202ac06dfb2cfdab1c71",
+    "results/rp1_domain_expansion_v5/execution/D21/AK/validation/r1/record.json": "d98778248da7de88966744ad62dcfa12f17c6a9e9a3a980c52daaf3340040be9",
+    "results/rp1_domain_expansion_v5/execution/D21/AK/validation/r1/candidate.npz": "0927147b3a01b96b176ee01ea795b50f7923e315727439185196c9acea9dcd73",
+    "results/rp1_domain_expansion_v5/execution/D21/AK/validation/r1/side.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "results/rp1_domain_expansion_v5/execution/D21/AK/validation/r2/record.json": "139aff1e0d3bdc4bdc696410e59920876c29dd758044daacaf470cb530dcbfb5",
+    "results/rp1_domain_expansion_v5/execution/D21/AK/validation/r2/candidate.npz": "52efc6eb002fb7cb81fc69bc4421c51662fd41dd3344101bd9f2214c211003c1",
+    "results/rp1_domain_expansion_v5/execution/D21/AK/validation/r2/side.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "results/rp1_common_attacks_v1/execution/presence/D21-AK-b015e35866/complete.json": "5d2abdef9a1dc9afc7c33530a04db73505fa568900ce8cdad6ad5df2c93b6337",
+    "results/rp1_nonqim_utility_completion_v1/complete.json": "513288b8e85608aa9b8b091eb7e0a07faf321bc9f664366caf97f822b1fb0711"
+  }
+}

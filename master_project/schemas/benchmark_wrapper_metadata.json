@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "owb://schemas/benchmark_wrapper_metadata/v1.37",
+  "title": "OceanWaterBench benchmark wrapper metadata",
+  "type": "object",
+  "required": ["wrapper_version", "method_name", "detection_class", "key_identifier", "host_block", "pk_fields", "mask_sha256", "native_side_information_ref"],
+  "properties": {
+    "wrapper_version": {"type": "string", "const": "1.37"},
+    "method_name": {"type": "string"},
+    "detection_class": {"enum": ["blind_ownership", "semi_blind_reference", "calibrated_statistical"]},
+    "key_identifier": {"type": "string"},
+    "host_block": {"type": "string"},
+    "pk_fields": {"type": "array", "const": ["time_index", "lat_index", "lon_index"]},
+    "mask_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "native_side_information_ref": {"type": "string"},
+    "artifact_format": {"type": "string"},
+    "artifact_path": {"type": "string"},
+    "coordinate_mapping": {"type": "string"},
+    "carrier_count": {"type": "integer"},
+    "reference_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "ocean_flat_indices": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+    "time_indices": {"type": "array", "items": {"type": "integer", "minimum": 0}}
+  },
+  "additionalProperties": false
+}

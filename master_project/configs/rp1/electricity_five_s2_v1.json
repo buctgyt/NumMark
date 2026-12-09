@@ -1,0 +1,222 @@
+{
+  "version": "five-methods-v1",
+  "status": "authorized",
+  "execution_authorized": true,
+  "task": "Electricity training-input purpose",
+  "stage": "S2",
+  "question": "水印只改变训练时读取的历史负荷，使用原始真实负荷监督；重新训练后，在干净历史输入上预测原始未来168小时。",
+  "baseline_config": "configs/rp1/k2_deepar_v4_gpu.json",
+  "baseline_estimator": "reports/rp1_k2_deepar_20261115_v4_gpu/condition/observed/resolved_estimator.json",
+  "estimator_sha256": "39f18d9f5f8e1f4920c3d373e536c80317f494352b42faf6da3e0bfed806d44f",
+  "training_parameters": {
+    "__kind__": "instance",
+    "args": [],
+    "class": "gluonts.model.deepar._estimator.DeepAREstimator",
+    "kwargs": {
+      "alpha": 0.0,
+      "batch_size": 32,
+      "beta": 0.0,
+      "cardinality": null,
+      "cell_type": "lstm",
+      "context_length": 30,
+      "default_scale": null,
+      "distr_output": {
+        "__kind__": "instance",
+        "args": [],
+        "class": "gluonts.mx.distribution.student_t.StudentTOutput",
+        "kwargs": {}
+      },
+      "dropout_rate": 0.1,
+      "dropoutcell_type": "ZoneoutCell",
+      "embedding_dimension": null,
+      "freq": "1H",
+      "imputation_method": null,
+      "impute_missing_values": false,
+      "lags_seq": null,
+      "minimum_scale": 1e-10,
+      "num_cells": 40,
+      "num_imputation_samples": 1,
+      "num_layers": 2,
+      "num_parallel_samples": 100,
+      "prediction_length": 168,
+      "scaling": true,
+      "time_features": null,
+      "train_sampler": null,
+      "trainer": {
+        "__kind__": "instance",
+        "args": [],
+        "class": "gluonts.mx.trainer._base.Trainer",
+        "kwargs": {
+          "add_default_callbacks": true,
+          "batch_size": null,
+          "callbacks": null,
+          "clip_gradient": 10.0,
+          "ctx": {
+            "__kind__": "instance",
+            "args": [
+              "gpu",
+              0
+            ],
+            "class": "mxnet.context.Context"
+          },
+          "epochs": 100,
+          "hybridize": true,
+          "init": "xavier",
+          "learning_rate": 0.001,
+          "learning_rate_decay_factor": 0.5,
+          "minimum_learning_rate": 5e-05,
+          "num_batches_per_epoch": 50,
+          "patience": 10,
+          "weight_decay": 1e-08
+        }
+      },
+      "use_feat_dynamic_real": false,
+      "use_feat_static_cat": false,
+      "use_feat_static_real": false,
+      "validation_sampler": null
+    }
+  },
+  "source_config": "configs/rp1/task_supplement_v1.json",
+  "methods": [
+    {
+      "id": "Farfoura-electricity-S2-five-v1",
+      "parent": "Farfoura-rowwise64-v2",
+      "label": "Farfoura",
+      "native_field": "bits"
+    },
+    {
+      "id": "Sion-electricity-S2-five-v1",
+      "parent": "Sion-k1-v7",
+      "label": "Sion",
+      "native_field": "bits"
+    },
+    {
+      "id": "Shehab-electricity-S2-five-v1",
+      "parent": "Shehab-k1-v7",
+      "label": "Shehab",
+      "native_field": "bits"
+    },
+    {
+      "id": "HGW-electricity-S2-five-v1",
+      "parent": "HGW-k1-v7",
+      "label": "HGW",
+      "native_field": "bits"
+    },
+    {
+      "id": "SDHSW-electricity-S2-five-v1",
+      "parent": "SDHSW-k1-v7",
+      "label": "SDHSW",
+      "native_field": "bits"
+    }
+  ],
+  "method_identity_rule": "S2-specific IDs; admit and freeze only after execution authorization.",
+  "alphas": [
+    0.01
+  ],
+  "max_watermark_conditions": 5,
+  "max_watermark_fits": 5,
+  "carrier": {
+    "shape": [
+      321,
+      26136
+    ],
+    "scope": "full training prefix; never final168 test values",
+    "scale": "original training per-customer population SD ddof=0",
+    "candidate_rule": "SD>0 and original history load>0.05*SD; same candidates for every method and strength. Protect zero/near-zero loads and constant series.",
+    "working_value": "load / original customer training SD; no centering; invert scale when saving delivered load",
+    "protected": "timestamps,customer IDs,noncandidate values,all clean supervision targets and evaluation history/targets",
+    "embedding_unit": "whole training carrier once per condition, not separately per sampled window"
+  },
+  "message": "SHA256(K1-utility-20261114/message) first 8 bytes; 64 raw information bits",
+  "key": "SHA256(K1-utility-20261114/key) all 32 bytes; fixed public experiment key",
+  "constraints": {
+    "nonnegative": true,
+    "finite": true,
+    "per_cell": "abs(watermarked-original)<=alpha*training_SD with floating arithmetic tolerance",
+    "nrmse": "sqrt(mean((delta/customer_training_SD)^2)) over full 26136-hour varying-customer training carrier; B=alpha",
+    "repair": "no clipping, projection, change of candidates or parameter retry after observing results"
+  },
+  "training_data_contract": {
+    "input_series": "watermarked float64 saved/reloaded; convert to native float32 only for model",
+    "label_series": "original immutable float64 values; convert to native float32 for likelihood",
+    "splitter": "one sampled window origin for both streams; identical padding,mask and time index; record sampler seed and start indexes",
+    "network_distribution": "past_target and future teacher-forcing lags read watermarked stream; causal lags exclude own/future label",
+    "loss_target": "concat(clean past context30, clean future168), matching native context+future loss support",
+    "scaling": "compute native scale from watermarked past inputs; evaluate clean targets under that same distribution scale; never use future clean labels for scale",
+    "teacher_forcing": "within training windows, previously observed teacher-forced values are watermarked; do not accidentally restore clean inputs via future_target",
+    "evaluation": "full clean26136 history, original final168 targets; native autoregressive rollout, no ground-truth future feedback"
+  },
+  "training_policy": {
+    "initialization": "new model from same fixed seed and native initialization; do not fine-tune original trained model",
+    "seed": 20261114,
+    "epochs": 100,
+    "batches_per_epoch": 50,
+    "batch_size": 32,
+    "GPU_workers": 3,
+    "repeats": 1,
+    "automatic_retry": false,
+    "reuse_original_model": true,
+    "reuse_original_model_means": "retain original model as control, not as S2 starting weights",
+    "conversion_controls": "after gate; deduplicate by full model-input float32 hash; identical clean input reuse original. Extra fits recorded separately from24 watermark fits."
+  },
+  "utility_gate": "no-attack BER=0, complete native output, carrier constraints and budgets pass; otherwise no model prediction or conversion control for that condition",
+  "evaluation": {
+    "samples": 100,
+    "point_forecast": "median then numpy round, matching Electricity author code",
+    "randomness": "reuse saved S1 clean-control predictions and its fixed inference seed/order/batch contract; each new predictor evaluated once",
+    "primary": "100*(mean_series_RMSE_S2/mean_series_RMSE_clean_control-1)",
+    "secondary": "prediction-output RMSE; per-series changes",
+    "acceptance_threshold": null
+  },
+  "readiness": "用户明确授权下一轮20个条件；本配置包含该数据集的5个S2条件",
+  "cost_note": "共享GPU2三个训练槽；转换按float32输入去重。",
+  "no_attacks": true,
+  "adapter": "scripts/rp1/forecast_five_adapter_v1.py",
+  "synthetic_checks": "reports/rp1_forecast_adapters_20261115_v1/dual_stream_checks.json",
+  "full_profile_check": "reports/rp1_forecast_adapters_20261115_v1/full_profile_check.json",
+  "required_adapter_checks": [
+    "clean==watermarked tensors: native and dual-stream forward loss and gradients agree using fixed tiny synthetic batch",
+    "changing watermark input leaves every clean supervision tensor unchanged",
+    "changing held-out168 values cannot affect training tensors/scales/embedding",
+    "causal lag mapping and shared split padding/masks checked",
+    "save-reload native BER and full-carrier budget gate precede any fit",
+    "copy trained parameters to unchanged native prediction network; do not export training-only labels"
+  ],
+  "check_scope": {
+    "passed": [
+      "input/label alignment and padding",
+      "native loss and gradients equal",
+      "causal future teacher forcing",
+      "clean labels excluded from model distribution",
+      "held-out values excluded from training records",
+      "native predictor serialization",
+      "one synthetic training batch",
+      "full Electricity profile loss equivalence"
+    ],
+    "outside_this_adapter": [
+      "real-carrier BER and budget gating",
+      "real-watermark S2 orchestration and admission",
+      "GPU training execution"
+    ],
+    "window_audit": "future S2 runner must persist splitter forecast_start and series identity; adapter uses one shared splitter for both streams"
+  },
+  "dataset": "electricity_hourly_v3",
+  "output": "reports/rp1_forecast_five_20261116_v1/electricity_S2",
+  "train_file": "data/rp1_k2_electricity_v1/train.npy",
+  "targets_file": "data/rp1_k2_electricity_v1/targets.npy",
+  "series_file": "reports/rp1_k2_deepar_20261115_v4_gpu/condition/observed/series.json",
+  "clean_prediction": "reports/rp1_k2_watermark_s1_20261115_v2_gpu/clean_control/predictions.npy",
+  "environment": ".env-rp1-k2-deepar-gpu",
+  "gpu_uuid": "GPU-87082df0-9e5e-cc2a-7d35-25eaf80f4265",
+  "seed": 20261114,
+  "job_timeout_seconds": 28800,
+  "batch_entrypoint": "scripts/rp1/run_electricity_five_s2_v1.py",
+  "training_worker": "scripts/rp1/train_electricity_five_s2_v1.py",
+  "preflight": "reports/rp1_k2_s2_preflight_20261116_v1/verification.json",
+  "adapter_rules": {
+    "key_context": "electricity_hourly_v3/S2/forecast-five-v1",
+    "alpha": 0.01,
+    "limits": "Sion at most512 same-entity16-point groups; Shehab keyed at most8192 cells,128 partitions64 sweeps; Farfoura full eligible records; HGW full eligible cells; SDHSW all eligible2-point real windows",
+    "representation": "converted eligible cells retained in distortion and conversion controls; no output clipping"
+  }
+}

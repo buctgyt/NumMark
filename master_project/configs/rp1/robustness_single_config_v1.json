@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "authorization": "用户确认攻击强度梯度并要求开启鲁棒性实验，2026-11-15",
+  "output": "reports/rp1_robustness_20261115_v1",
+  "alpha": 0.01,
+  "seed": 20261112,
+  "deleted_fractions": [0.1, 0.3, 0.5, 0.7, 0.9, 0.95, 0.98, 0.99],
+  "retained_fractions": [0.9, 0.7, 0.5, 0.3, 0.1, 0.05, 0.02, 0.01],
+  "normalized_noise_sd": [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1],
+  "normalized_rounding_step": [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1],
+  "workers": 8,
+  "condition_timeout_seconds": 1800,
+  "rules": {
+    "source": "复用各批已完成的 S1 载体；海洋热浪使用 S3。零水印复用注册载体及凭据。",
+    "gate": "固定 alpha=0.01；无攻击 BER=0、载体约束通过、原生嵌入完成。未通过不换参数。",
+    "once": "每条件仅执行一次；固定消息、密钥、攻击随机源。禁止重试、重复种子或重跑无攻击条件。",
+    "delete": "按固定哈希顺序保留前 floor((1-d)*N) 个单元，至少一个；各强度嵌套，恢复原始坐标顺序。表格删除记录，电力删除时间点，海温删除空间位置。",
+    "crop": "时间取居中连续窗口；空间按真实网格的居中矩形截取，边长为 ceil(sqrt(q)*边长)。保留实际坐标，记录实际保留比例。相同子集只执行一次。",
+    "noise": "同一数据集、所有算法和强度共用一次标准正态数组；乘以 beta 和冻结参照标准差。只作用于公共候选字段或掩码，不裁剪、不修补。",
+    "quantization": "以零为原点，delta=beta*冻结参照标准差，delta*rint(x/delta)，半整数取偶数。",
+    "BER": "对应位置不一致的比特数/原始信息位数，原生擦除计误码；提取异常不伪造 BER。",
+    "receiver": "只传攻击后载体、保留的原始 ID、固定密钥和原生辅助信息；不向提取器提供原始数值或真实消息。",
+    "unavailable": "WATERMILL、Farfoura-PEE、GAHSW、SDHSW 当前辅助信息依赖原始数组位置或形状，删除条件列为接口不支持。其噪声和量化正常执行。",
+    "retention": "每个删除或截取规则分别报告已测点中 BER=0 的最小实际保留比例，含复用的 100% 基线；不假设单调性。",
+    "scope": "只提取和评分，不重新嵌入、注册、训练或运行下游用途。32/64 位与零水印/修改型分别展示。"
+  },
+  "literature": [
+    {"url": "https://www.ifs.tuwien.ac.at/~mayer/publications/pdf/sar_cdmake2019_fingerprinting.pdf", "basis": "Tables 4–5 包括 30%、60%、80%、90%、95%、99% 删除；本研究保留 95%—99% 高删除区间。"},
+    {"url": "https://www.scitepress.org/Papers/2025/135563/135563.pdf", "basis": "区分随机删除和连续删除；其数值修改比例不等于高斯噪声标准差比例。"},
+    {"url": "https://www.mdpi.com/2076-3417/16/16/8009", "basis": "时间、空间删除分别评价；其原文噪声单位和小数位舍入不直接移植为本项目标准差比例。"},
+    {"url": "https://people.seas.harvard.edu/~chong/pubs/ipsn10-self-id-data.pdf", "basis": "舍入作为数值处理攻击。1–2–5 标准差归一化梯度是本项目的跨数据尺度安排。"}
+  ]
+}

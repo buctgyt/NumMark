@@ -1,0 +1,20 @@
+{
+  "id": "oisst_v21_daily_local_1982_20260618",
+  "path": "data/raw/oisst_v2_1_daily",
+  "source_directory": "/home/gaoyutao/NetCDF2/data/raw",
+  "product": "NOAA/NCEI daily OISST v02r01 Final",
+  "frequency": "daily",
+  "resolution_degrees": 0.25,
+  "first_date": "1982-01-01",
+  "last_date": "2026-06-18",
+  "files": 16240,
+  "bytes": 27024514577,
+  "copy_status": "PASS_SHA256_IDENTICAL",
+  "use_status": "SST_PASSED_WITH_AUXILIARY_LIMITATIONS",
+  "ice_entirely_missing_days": 171,
+  "anom_policy": "recompute from SST using explicitly selected study baseline",
+  "weekly_existing_source_replaced": false,
+  "check_report": "docs/OISST_v2.1_Daily_Import_Check_v1.0.md",
+  "file_manifest": "results/oisst_v21_import_v1/sst_use_review/files_copied.jsonl",
+  "file_manifest_sha256": "22c8e028ade95d9d4c83dd5dae6c46272cbe029129de8e7e7bf588a704ddb775"
+}

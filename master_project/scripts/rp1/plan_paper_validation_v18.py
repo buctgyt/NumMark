@@ -1,0 +1,96 @@
+"""Claim-linked follow-up planning; proposals only, no experiments executed."""
+from pathlib import Path
+import json,csv
+import numpy as np
+import grouped_budget_v13 as g
+OUT=g.ROOT/'reports/rp1_paper_evidence_v18';SRC=g.ROOT/'results/rp1_generation_controls_v17'
+def write(name,rows):g.write_csv(OUT/name,rows)
+def main():
+    masks_path=g.core.POD/'missing_masks.npz';m=np.load(masks_path);names=['random_20pct_seed11','random_20pct_seed23','block_nino34']
+    preflight=dict(mask_source=str(masks_path.relative_to(g.ROOT)),mask_sha256=g.sha(masks_path),
+        grid_points=len(m[names[0]]),individual={n:int(m[n].sum()) for n in names},
+        triple_intersection=int(np.logical_and.reduce([m[n] for n in names]).sum()),
+        pairwise={a+' & '+b:int((m[a]&m[b]).sum()) for i,a in enumerate(names) for b in names[i+1:]},
+        outcome='Input feasibility check only;no common-support outcome computed')
+    g.dump(OUT/'supplement_preflight.json',preflight)
+    plans=[
+      dict(id='G1',priority='P1',claims='C5',trigger='若要解释生成器时间质量缺口，而非只报告现有分布变化',
+        question='偏差主要体现在哪些时间尺度/事件属性，且是否已存在于未标记输出？',
+        design='固定v14生成模型与v15检测；分开真实年度背景、U/C未标记输出、M标记输出；完整逐日序列与固定季节项/残差分别诊断，不据测试结果选最优模型',
+        primary='逐序列日变化RMS、lag1相关、完整事件持续时间与年度MHW天数；按地点/配置分别报告',
+        controls='U-C自然波动和M-C额外差异并列；实际2012-2020九年及2025仅作不同气候时期背景',
+        sample_rule='覆盖现有4712对与C；40真实年度记录不与生成表当作iid同一总体；无需再加重复来替代年份或训练种子',
+        inputs='results/rp1_generation_usefulness_v16/quality_context.csv;results/rp1_generation_usefulness_v16/runs;results/rp1_generation_controls_v17/runs',
+        outputs='时间尺度/事件属性诊断表、偏差来源解释、仍无法验证的质量要求',
+        stopping='预定配置全覆盖且原生哈希/指标复算通过即结束；不以得到可用结论为停止条件',
+        resource='先复用指标；完整原生生成重放需CUDA用于TabWak/TimeWak，另计运行成本',
+        requirement_source='诊断设计；无授权的业务质量阈值，不进行等价判定',
+        status='planned_not_run',user_confirmation='现有范围内分析无需确认；若改生成器或扩训练/年份，先形成独立开发协议'),
+      dict(id='G2',priority='P1',claims='C4',trigger='若要把重建差异归因于观测掩膜，而非仅描述不同条件结果',
+        question='固定评分位置/权重后，不同观测条件的输出变化是否仍不同？',
+        design='先限定三种固定POD，用既有121份周成品对应363条POD结果；同一成品、固定模型参数和实际日期；重新评价共同评分支持，原模型原评分结果并列',
+        primary='共同位置上的面积加权输出RMS与相对Original参照的RMSE变化；输入被观测修改数另列',
+        controls='三个共同隐藏集合交集仅27格点，只能作局部诊断；成对交集分别登记；独立指定共同区域的全场结果不能冒称全部为隐藏格点评分',
+        sample_rule='2022的81份和2019的40份分开；一成品是配对单位；不把363模型行当独立样本',
+        inputs='results/rp1_grouped_budget_v13/reconstruction/weekly_2022;results/rp1_boundary_validation_v14/reconstruction/weekly_2019;'+str(g.core.POD.relative_to(g.ROOT)),
+        outputs='共同支持集登记、逐成品配对结果、原评分与共同评分敏感性',
+        stopping='支持集/面积权重先冻结，再全量报告；支持过小时保留局部解释，不通过事后换区域寻找期望排序',
+        resource='已存POD系数与线性代数，第一轮不涉及新神经训练/推理',
+        requirement_source='比较条件控制；不是新增科学接受标准',
+        status='input_preflight_complete_analysis_not_run',user_confirmation='无须确认现有POD分析；扩大模型/任务时再界定范围'),
+      dict(id='G3',priority='P1 documentation_or_source',claims='C1;C4',trigger='若要给2022相关配置作完整输入约束判断',
+        question='能否找到与原2022输入逐日期/坐标对应的公开误差资料？',
+        design='核查233个未获有效依据的误差值及其实际被修改位置；对应12份2022测试成品，28份2020开发记录分开；保留原始判定和新增证据版本',
+        primary='有效误差覆盖及来源一致性；不得用插补误差或2019资料代替2022依据',
+        controls='已知约束违反和检测失败不因补齐其他位置而自动转为满足',
+        sample_rule='按12份成品的实际缺失位置核查，无新增嵌入样本量',
+        inputs='results/rp1_boundary_validation_v14/all_trials.csv;results/rp1_grouped_budget_v13/uncertainty_recovery.log',
+        outputs='缺失位置—来源—日期—坐标核查表；有依据才另列重判，不追改冻结结果',
+        stopping='穷尽已登记公开候选来源后，仍缺则明确insufficient并结束本项，不阻塞其他主张',
+        resource='元数据/资料核查；若需下载先核对公开来源与体积',
+        requirement_source='沿用原产品约束；不自行创造容差',
+        status='planned_not_run',user_confirmation='公共来源核查无需确认；任何非公开访问需具体授权'),
+      dict(id='G4',priority='P2 conditional',claims='C2;C5',trigger='仅当论文要主张跨训练种子或真实年份稳定性',
+        question='当前条件结论能否在新的模型训练随机性或预先保留年份复现？',
+        design='现有测试保持冻结；先确定拟保留结论、方法/配置和训练日程。新增训练随机性与新增生成表随机性分层；若改检测分数分布，独立开发校准后再验证',
+        primary='逐训练种子/年份的检测与用途联合结果、配对效应及区间，不择最好种子',
+        controls='原失败配置与原质量缺口保留；新真实年份先做数据使用史和参考窗口检查',
+        sample_rule='先设效应精度或失败率上界目标，再定重复数。仅零失败时，单配置95%上界<5%需至少59独立族，<1%需299；非零失败按精确区间判断。这个数量不适用于把表数当训练种子数',
+        inputs='现有冻结协议/模型/分层统计；新数据与训练种子列表待独立协议确定',
+        outputs='预先登记验证协议、CUDA预算、完整分层结果和失败记录',
+        stopping='执行前固定总量，不边看结果边追加直到通过；当前无来源的等价界限不作等价试验',
+        resource='新增CUDA训练/推理和可能的数据准备；本轮未启动',
+        requirement_source='待支持的限定主张；非普遍可用认证',
+        status='conditional_not_scheduled',user_confirmation='需先确认要增加哪种稳定性主张与资源范围；不影响当前材料完成'),
+      dict(id='G5',priority='P2 source_gated',claims='C6',trigger='5项待查方法具备可核查核心机制后再扩展',
+        question='缺失信息是否是核心嵌入/检测定义，而非无关的论文复现细节？',
+        design='逐项列最少必需公式、可获得实现/版本、允许的OISST映射和改变的假设；允许明确披露的适配，不追求逐细节完美复现',
+        primary='核心机制可核查、保存后可运行、正负例检测可验证、适配边界明确',
+        controls='不得用任意代理算法替代后仍使用原方法名称；失败适配单列',
+        sample_rule='先开发正例与未标记/错误密钥/身份负例，再冻结后续测试；数量由目标检测主张确定',
+        inputs='results/rp1_generation_controls_v17/benchmark/literature33_status.csv;results/rp1_adaptation_audit_v10/adaptation_matrix.csv',
+        outputs='5项逐机制证据/适配决定，达到条件者另开实现版本',
+        stopping='已查来源仍无法定义核心机制时保留待查，不为凑齐33项制造占位实现',
+        resource='来源核查与开发；无本轮新baseline',
+        requirement_source='学术可核查机制与用户允许的合理适配',
+        status='planned_not_run',user_confirmation='已授权范围内查证无需确认；改变原方法核心假设时需明确命名与范围'),
+      dict(id='G6',priority='P3 optional_scope_extension',claims='C1;C2;C4;C5',trigger='仅当要主张跨领域通用性或发布后攻击鲁棒性',
+        question='新增领域/处理操作是否改变检测和科学用途结论？',
+        design='选择有独立领域任务定义的数据，或来源明确的发布后处理；先定检测威胁模型、任务、比较条件和输入限制',
+        primary='新领域/处理后的同成品检测与用途结果',
+        controls='海温展平为表格不算独立领域；未定义操作不算攻击验证',
+        sample_rule='依据新主张另立协议，当前不凭已有方法数量设样本数',
+        inputs='当前已测范围与用户确认的具体新增用途/处理场景',
+        outputs='独立范围、协议与实验；与当前论文结论区分',
+        stopping='尚无新增主张时不启动，不阻塞当前限定海温论文',
+        resource='新增数据/领域依据/计算，尚未估算',
+        requirement_source='新领域公开定义或真实用途；当前无此结论',
+        status='not_scheduled',user_confirmation='需确认新增领域、任务或处理范围')
+    ]
+    write('supplement_plan.csv',plans)
+    g.dump(OUT/'supplement_plan.json',dict(version=18,created_utc=g.base.now(),status='planning_only_no_supplementary_experiment_run',
+        current_paper_claims_do_not_require_universal_usable_standard=True,preflight=preflight,plans=plans,
+        zero_failure_bound=dict(formula='upper95=1-0.05**(1/n);n=ceil(log(0.05)/log(1-p))',n_for_5pct=59,n_for_1pct=299),
+        caution='These n are conditional binomial-family calculations,not neural-training-seed sample sizes or multiple-comparison guarantees.'))
+    print('PLANNED',len(plans),'gaps; common support',preflight,flush=True)
+if __name__=='__main__':main()

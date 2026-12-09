@@ -1,0 +1,247 @@
+{
+  "method": "PhiMark-task-expansion-v1",
+  "source_commit": "b007f0b761ff2d54cafe9ae1985677dcde915c5c",
+  "implementation_basis": "固定公开源码适配；沿用已核验原生GA、哈希、消息绑定和提取流程",
+  "authorization": "用户明确要求适配并开始其余四数据集零水印实验",
+  "repeats": 1,
+  "attack": "none",
+  "extra_ecc_crc": false,
+  "information_bits": 32,
+  "distortion_budget": 0,
+  "workers": 4,
+  "automatic_retry": false,
+  "ga": {
+    "library": "Jenetics 4.3.0",
+    "seed": 20261114,
+    "column_seed": "seed + fixed candidate-column index",
+    "executor": "serial Runnable::run",
+    "population_size": 50,
+    "max_generations": 100000,
+    "m_bounds": [
+      1,
+      1000
+    ],
+    "e_bounds": [
+      1,
+      100
+    ],
+    "upper_bounds_exclusive": true,
+    "objective": "abs(unique_value_count - m*e*L*ln(2))",
+    "stop": "original Limits.byFitnessThreshold(unique_value_count*0.025), then 100000-generation cap",
+    "admissible_column": "best objective <= unique_value_count*0.025",
+    "selection": "TournamentSelector(3) for survivors and offspring",
+    "alterers": "SinglePointCrossover(0.2), Mutator(0.15)",
+    "offspring_fraction": 0.6,
+    "maximum_phenotype_age": 70,
+    "source_corrections": [
+      "fixed seed and serial executor",
+      "independent per-column search with explicit names; avoid stale indices in native list deletion"
+    ],
+    "no_BER_driven_reselection": true,
+    "no_retry": true
+  },
+  "seed": 20261114,
+  "conditions": [
+    {
+      "id": "electricity_S1",
+      "dataset": "electricity_hourly_v3",
+      "name": "Electricity（电力负荷）",
+      "stage": "S1",
+      "input": "reports/rp1_k2_watermark_s1_20261115_v2_gpu/inputs.npz",
+      "array": "history",
+      "utility_references": [
+        "reports/rp1_k2_watermark_s1_20261115_v2_gpu/clean_control/predictions.npy",
+        "data/rp1_k2_electricity_v1/targets.npy",
+        "reports/rp1_k2_deepar_20261115_v4_gpu/condition/observed/resolved_estimator.json",
+        "reports/rp1_k2_deepar_20261115_v4_gpu/condition/observed/series.json",
+        "configs/rp1/electricity_four_s2_v1.json"
+      ],
+      "purpose": "固定原模型及预测",
+      "shape": [
+        321,
+        751
+      ],
+      "candidate_cells": 241071,
+      "padding_cells": 0
+    },
+    {
+      "id": "electricity_S2",
+      "dataset": "electricity_hourly_v3",
+      "name": "Electricity（电力负荷）",
+      "stage": "S2",
+      "input": "data/rp1_k2_electricity_v1/train.npy",
+      "array": null,
+      "utility_references": [
+        "reports/rp1_k2_watermark_s1_20261115_v2_gpu/clean_control/predictions.npy",
+        "data/rp1_k2_electricity_v1/targets.npy",
+        "reports/rp1_k2_deepar_20261115_v4_gpu/condition/observed/resolved_estimator.json",
+        "reports/rp1_k2_deepar_20261115_v4_gpu/condition/observed/series.json",
+        "configs/rp1/electricity_four_s2_v1.json"
+      ],
+      "purpose": "训练数据不变，复用原模型及干净评价结果",
+      "shape": [
+        321,
+        26136
+      ],
+      "candidate_cells": 8389656,
+      "padding_cells": 0
+    },
+    {
+      "id": "tourism_S1",
+      "dataset": "tourism_monthly_v3",
+      "name": "Tourism（月度旅游需求）",
+      "stage": "S1",
+      "input": "reports/rp1_tourism_watermark_20261116_v1/inputs.npz",
+      "array": "history",
+      "utility_references": [
+        "reports/rp1_tourism_watermark_20261116_v1/clean_control_v2/predictions.npy",
+        "reports/rp1_tourism_watermark_20261116_v1/targets.npy",
+        "reports/rp1_tourism_baseline_20261115_v1/observed/resolved_estimator_run.json",
+        "reports/rp1_tourism_training_20261116_v1/series.json",
+        "configs/rp1/tourism_four_s2_v1.json"
+      ],
+      "purpose": "固定原模型及预测",
+      "shape": [
+        366,
+        52
+      ],
+      "candidate_cells": 19032,
+      "padding_cells": 0
+    },
+    {
+      "id": "tourism_S2",
+      "dataset": "tourism_monthly_v3",
+      "name": "Tourism（月度旅游需求）",
+      "stage": "S2",
+      "input": "reports/rp1_tourism_training_20261116_v1/train.npy",
+      "array": null,
+      "utility_references": [
+        "reports/rp1_tourism_watermark_20261116_v1/clean_control_v2/predictions.npy",
+        "reports/rp1_tourism_watermark_20261116_v1/targets.npy",
+        "reports/rp1_tourism_baseline_20261115_v1/observed/resolved_estimator_run.json",
+        "reports/rp1_tourism_training_20261116_v1/series.json",
+        "configs/rp1/tourism_four_s2_v1.json"
+      ],
+      "purpose": "训练数据不变，复用原模型及干净评价结果",
+      "lengths": "reports/rp1_tourism_training_20261116_v1/lengths.npy",
+      "shape": [
+        366,
+        309
+      ],
+      "candidate_cells": 100496,
+      "padding_cells": 12598
+    },
+    {
+      "id": "weekly_S1",
+      "dataset": "oisst_v2_weekly_global_1990_2016",
+      "name": "NOAA OI SST V2（周海温）",
+      "stage": "S1",
+      "input": "reports/rp1_k3_reconstruction_20261115_v1/baseline/observations.npy",
+      "array": null,
+      "utility_references": [
+        "reports/rp1_k3_reconstruction_20261115_v1/baseline/result.json",
+        "reports/rp1_k3_reconstruction_20261115_v1/baseline/model.npz",
+        "reports/rp1_k3_reconstruction_20261115_v1/baseline/receiver_metadata.npz",
+        "reports/rp1_k3_reconstruction_20261115_v1/baseline/coefficients.npy"
+      ],
+      "purpose": "固定100观测位置、576周，复用原POD重建结果",
+      "shape": [
+        576,
+        100
+      ],
+      "candidate_cells": 57600,
+      "padding_cells": 0
+    },
+    {
+      "id": "daily_NE_Pacific",
+      "dataset": "oisst_v21_daily_NE_Pacific",
+      "name": "NOAA OISST v2.1（日海温）/东北太平洋",
+      "stage": "S3",
+      "input": "reports/rp1_k4_mhw_20261115_v1/inputs/NE_Pacific/arrays.npz",
+      "array": "original",
+      "utility_references": [
+        "reports/rp1_k4_mhw_20261115_v1/baseline/NE_Pacific/result.json",
+        "reports/rp1_k4_mhw_20261115_v1/baseline/NE_Pacific/arrays.npz",
+        "reports/rp1_k4_mhw_20261115_v1/baseline/NE_Pacific/events.json",
+        "configs/rp1/k4_mhw_domain_v1.json"
+      ],
+      "purpose": "2012—2021区域海温注册；气候参照不变，复用原热浪事件与成员日结果",
+      "shape": [
+        3653,
+        256
+      ],
+      "candidate_cells": 935168,
+      "padding_cells": 0
+    },
+    {
+      "id": "daily_West_Mediterranean",
+      "dataset": "oisst_v21_daily_West_Mediterranean",
+      "name": "NOAA OISST v2.1（日海温）/西地中海",
+      "stage": "S3",
+      "input": "reports/rp1_k4_mhw_20261115_v1/inputs/West_Mediterranean/arrays.npz",
+      "array": "original",
+      "utility_references": [
+        "reports/rp1_k4_mhw_20261115_v1/baseline/West_Mediterranean/result.json",
+        "reports/rp1_k4_mhw_20261115_v1/baseline/West_Mediterranean/arrays.npz",
+        "reports/rp1_k4_mhw_20261115_v1/baseline/West_Mediterranean/events.json",
+        "configs/rp1/k4_mhw_domain_v1.json"
+      ],
+      "purpose": "2012—2021区域海温注册；气候参照不变，复用原热浪事件与成员日结果",
+      "shape": [
+        3653,
+        254
+      ],
+      "candidate_cells": 927862,
+      "padding_cells": 0
+    },
+    {
+      "id": "daily_GBR_nearby",
+      "dataset": "oisst_v21_daily_GBR_nearby",
+      "name": "NOAA OISST v2.1（日海温）/大堡礁邻近海域",
+      "stage": "S3",
+      "input": "reports/rp1_k4_mhw_20261115_v1/inputs/GBR_nearby/arrays.npz",
+      "array": "original",
+      "utility_references": [
+        "reports/rp1_k4_mhw_20261115_v1/baseline/GBR_nearby/result.json",
+        "reports/rp1_k4_mhw_20261115_v1/baseline/GBR_nearby/arrays.npz",
+        "reports/rp1_k4_mhw_20261115_v1/baseline/GBR_nearby/events.json",
+        "configs/rp1/k4_mhw_domain_v1.json"
+      ],
+      "purpose": "2012—2021区域海温注册；气候参照不变，复用原热浪事件与成员日结果",
+      "shape": [
+        3653,
+        177
+      ],
+      "candidate_cells": 646581,
+      "padding_cells": 0
+    },
+    {
+      "id": "daily_Caribbean",
+      "dataset": "oisst_v21_daily_Caribbean",
+      "name": "NOAA OISST v2.1（日海温）/加勒比海",
+      "stage": "S3",
+      "input": "reports/rp1_k4_mhw_20261115_v1/inputs/Caribbean/arrays.npz",
+      "array": "original",
+      "utility_references": [
+        "reports/rp1_k4_mhw_20261115_v1/baseline/Caribbean/result.json",
+        "reports/rp1_k4_mhw_20261115_v1/baseline/Caribbean/arrays.npz",
+        "reports/rp1_k4_mhw_20261115_v1/baseline/Caribbean/events.json",
+        "configs/rp1/k4_mhw_domain_v1.json"
+      ],
+      "purpose": "2012—2021区域海温注册；气候参照不变，复用原热浪事件与成员日结果",
+      "shape": [
+        3653,
+        245
+      ],
+      "candidate_cells": 894985,
+      "padding_cells": 0
+    }
+  ],
+  "input_rule": "每个真实标量观测作为一条记录，按原数组C顺序组织为单一value数值属性；保留原单位、零值、负值；不归一化，不重排原载体，不用标签、时间或坐标计算掩码。仅排除已登记填充位置。",
+  "scope": "注册完整既定任务输入，不注册未用于当前任务的全球海温场。分区机制使用数值特征，不检验时间与空间顺序。",
+  "message_hex": "0755705c",
+  "key_derivation": "沿用K1根密钥及PhiMark SK1/SK2派生",
+  "new_model_fits": 0,
+  "new_predictions": 0,
+  "output": "reports/rp1_phimark_task_expansion_20261117_v1"
+}

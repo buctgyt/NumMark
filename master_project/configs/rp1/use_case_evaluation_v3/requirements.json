@@ -1,0 +1,68 @@
+{
+  "id": "rp1_use_case_requirements_v3",
+  "analysis_identity": "Retrospective use-case analysis of already observed v1/v2 results; not preregistered confirmation",
+  "baseline_policy": {
+    "complete_original_paper_reproduction_required": false,
+    "accepted_implementations": ["author implementation", "local reimplementation", "explicit scientific-data adaptation"],
+    "required_disclosures": ["original source", "core mechanism", "local changes", "actual detection function", "payload", "Original and auxiliary access", "implementation limitations"],
+    "scientific_thresholds_relaxed": false,
+    "claims_apply_to": "actual local implementation, configuration, saved artifact and tested scope"
+  },
+  "domain_definitions": [
+    {
+      "id": "MHW", "source": "https://www.marineheatwaves.org/mhw-overview.html",
+      "local_definition": "fixed 1982-2011 seasonal q90; at least five consecutive days; merge gaps at most two days; local OISST adaptation",
+      "outputs_to_preserve": ["daily membership", "event identity and split/merge structure", "start/end/duration", "severity category", "intensity and cumulative intensity"],
+      "support": "932 cells in four boxes; daily scores on named period; complete-event comparisons include complete events overlapping that period, excluding host-censored overlap components",
+      "strict_definition_is_not": "all ecological uses require exact labels"
+    },
+    {
+      "id": "DHW", "source": "https://coralreefwatch.noaa.gov/product/5km/methodology.php",
+      "local_definition": "OISST-derived fixed MMM; accumulate HotSpot >= 1 C for trailing 84 days / 7; daily and trailing-seven-day levels; not official CoralTemp products",
+      "outputs_to_preserve": ["continuous DHW", "daily and seven-day levels", "DHW >= 4 set", "DHW >= 8 set", "crossing direction and timing when required"],
+      "support": "422 tropical-box cells and complete historical windows; no reef mask or observed bleaching outcomes",
+      "strict_definition_is_not": "risk-indicator changes prove actual ecological harm"
+    },
+    {
+      "id": "RECON", "source": "configs/rp1/core_evaluation_v1/tasks.json",
+      "local_definition": "frozen LSTM-SDEIM and gappy-POD; watermark only evaluation input; common unmodified Original target",
+      "outputs_to_preserve": ["reconstructed field", "task RMSE", "regional and local performance"],
+      "support": "364 weeks; LSTM 100 fixed sensors and 10 model seeds; POD nine masks; distinct scoring weights; not embedding repeats",
+      "strict_definition_is_not": "all output differences imply unusability or source-paper model replication is required"
+    }
+  ],
+  "research_requirements": [
+    {"id":"MHW_MEMBERS","domain":"MHW","branch":"daily","label":"逐日MHW成员严格保持","operator":"all_zero","fields":["MHW_changes"],"scope_limit":"Only membership, not event intensity or full catalogue"},
+    {"id":"MHW_STRUCTURE","domain":"MHW","branch":"daily","label":"完整事件对应结构保持","operator":"all_zero","fields":["new","disappeared","original_split","candidate_merged"],"scope_limit":"No addition/loss/split/merge among uncensored overlapping events; timing/intensity may differ"},
+    {"id":"MHW_TIMING","domain":"MHW","branch":"daily","label":"完整事件结构及起止保持","operator":"all_zero","fields":["new","disappeared","original_split","candidate_merged","one_to_one_boundary_changed"],"scope_limit":"Timing includes full boundaries of events overlapping period; not all intensity values"},
+    {"id":"MHW_CATEGORY","domain":"MHW","branch":"daily","label":"完整事件对应结构及类别保持","operator":"all_zero","fields":["new","disappeared","original_split","candidate_merged","one_to_one_category_changed"],"scope_limit":"Event-level category, not daily category; timing/intensity may differ"},
+    {"id":"DHW_LEVELS","domain":"DHW","branch":"daily","label":"日及七日热应激等级保持","operator":"all_zero","fields":["DHW_changes","DHW7_changes"],"scope_limit":"Named level outputs only; continuous DHW can change"},
+    {"id":"DHW_GE4","domain":"DHW","branch":"daily","label":"DHW≥4格点日集合保持","operator":"all_zero","fields":["DHW_ge4_changes"],"scope_limit":"Only this binary threshold decision; not all heat-stress levels or ecology"},
+    {"id":"DHW_GE8","domain":"DHW","branch":"daily","label":"DHW≥8格点日集合保持","operator":"all_zero","fields":["DHW_ge8_changes"],"scope_limit":"Only this binary threshold decision; no implication for DHW≥4 or general usability"},
+    {"id":"RECON_OUTPUT","domain":"RECON","branch":"weekly","label":"固定模型输出严格保持","operator":"all_zero","fields":["output_RMS_C"],"scope_limit":"Recorded scoring support only; not all models or observation systems"},
+    {"id":"RECON_NO_INCREASE","domain":"RECON","branch":"weekly","label":"观测任务RMSE未增加","operator":"nonpositive","fields":["task_RMSE_change_C"],"scope_limit":"Descriptive sign in saved numerical results, not an equivalence test, local-error guarantee or scientific tolerance"}
+  ],
+  "research_requirement_origin": "Explicit benchmark research scenarios; neither official usability standards nor confirmed operational requirements",
+  "actual_use_requirements": [
+    {"id":"MHW_ACTUAL","domain":"MHW","intended_use":"event catalogue and scientific statistics","status":"unconfirmed","owner":null,"tolerance":null,"missing":["required catalogue attributes", "allowable misses/additions or timing/intensity changes", "region/event priorities", "requirement source"]},
+    {"id":"DHW_ACTUAL","domain":"DHW","intended_use":"heat-stress monitoring","status":"unconfirmed","owner":null,"tolerance":null,"missing":["required risk level", "false-negative and false-positive allowances", "decision timing", "local adaptation acceptability", "requirement source"]},
+    {"id":"RECON_ACTUAL","domain":"RECON","intended_use":"fixed sparse-observation reconstruction","status":"unconfirmed","owner":null,"tolerance":null,"missing":["acceptable task degradation", "local or regional requirements", "observation policy", "requirement source"]}
+  ],
+  "judgement": {
+    "met": "named research output requirement and observed input/detection checks pass on this saved evidence",
+    "not_met": "at least one named mandatory condition has a measured failure; retain other missing evidence",
+    "insufficient": "no measured mandatory failure but necessary measurement or actual requirement is missing",
+    "detection_reliability_target": null,
+    "detection_boundary": "Observed detections/false accepts and conditional intervals reported; no unspecified low-FPR guarantee",
+    "do_not_pool": ["historical selection and temporal check", "v1 all-year watermarked context and v2 Original context", "different products", "model seeds and embedding keys", "different null scopes"]
+  },
+  "validation_planning": {
+    "status":"planning_only_no_new_embedding_or_inference",
+    "first_new_host_candidate":"2022, first complete annual daily host after existing 2021 evaluation",
+    "additional_temporal_candidates":[2023,2024,2025],
+    "host_selection_rule":"chronological availability and prior-use audit, before new scientific outcomes; do not cherry-pick event response",
+    "zero_failure_designs":[{"target_upper":0.05,"confidence":0.95},{"target_upper":0.01,"confidence":0.95}],
+    "design_status":"candidate research precision targets, not user-approved operational error tolerances",
+    "rule":"Fixed planned n per hypothesis and host; retain all failures, report exact intervals; no keep-sampling-until-pass. Fresh confirmation does not pool selected historical trials. Multi-year results stratified; few years do not certify all years."
+  }
+}

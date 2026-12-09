@@ -1,0 +1,23 @@
+{
+  "version": "all-method-use-impact-v2",
+  "frozen_files": {
+    "reports/rp1_image_payload_v4/current_formal_index.csv": "aae987ba7ec041b71fb8b142fb783979bff60ee0687c90e8ae230a22f4bb6408",
+    "results/rp1_use_impact_v1/details.json": "cf1d27a7c4bfb5de2138ab43243be6a12f6322b3334afca79d3a23948b97cdef",
+    "results/rp1_use_impact_v1/verification.json": "8ad6feace3e56e5bf635d4b7ac42d702be45c4b1ce44e1e21f45a6c290b27a47",
+    "scripts/rp1/unify_use_impact_v2.py": "023708df7ddc03ecc901f5ed296bdc40e8ffa1809fe42ded228ba58c73be8135",
+    "scripts/rp1/use_impact_v1.py": "248a1f61e142d8c8fb5b626c292ec9a7ede196803b058fca7b68a1b7c8a17630",
+    "scripts/rp1/review_use_impact_v1.py": "da26478e6461dd65a4b7f5d372ed311b250188faf1ed3c0148f7b1626960dbea",
+    "reports/rp1_task_quality_audit_v1/task_baseline_quality.csv": "b36f9c5197590f0d45ddf317b89e45f1d505ce0b7d99471b7c5c229f694102fb",
+    "reports/rp1_image_payload_v4/grouped_comparison.json": "38d302dd30617f3b72a6cbe5c22bdeda67d0006f816a52852dc99d86cf32e20f",
+    "configs/rp1/numerical_scope_v8/method_scope.json": "5029843803b90dd9060bb7ae637e2510283aec6073fc3afd64b3213e7f4eeefb"
+  },
+  "original_pairs_reused": 422,
+  "new_pairs_normalized": 168,
+  "expected_validation_records": 1770,
+  "scope": "Posthoc saved-prediction harmonization; no embedding, detection, training, model inference or attacks",
+  "semantics": "same prior metric/units and input-dependency scopes; raw->represented->marked; optional output/no-degradation/sensitivity scenarios",
+  "provenance": "old819 source index retained; old1266 normalized records reused; latest task-model/independent-input/training fields retained",
+  "comparison": "preserve historical detection conditions, distinguish presence/message/fingerprint, encoded bits, source-value auxiliary and input support",
+  "application": "no new actual-use tolerance; condition failure is not universal unusability",
+  "controls": "D08/D17/D24 support predictions reconstructed into original full phase without rerunning models"
+}

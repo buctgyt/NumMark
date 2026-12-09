@@ -1,0 +1,4 @@
+method: SCPW-OISST-adapted
+profile: structurally_adapted_not_faithful
+implementation_contract: watermark.s_cpw_adapter.core
+semantic_status: adaptation_defined_not_faithful

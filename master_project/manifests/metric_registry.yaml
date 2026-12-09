@@ -1,0 +1,38 @@
+version: "1.24.1"
+status: "REPAIRED_CONTRACT_PENDING_PREFLIGHT"
+groups:
+  Level1:
+    implementation_path: "SciWaterBench.owb.metrics:level1"
+    version: "owb-metrics-v0.7"
+    input_schema: "configs/schemas/metric_level1_input.json"
+    output_schema: "configs/schemas/metric_level1_output.json"
+    N/A_rule: "N/A only when valid ocean denominator is zero; retain denominator and reason"
+    metrics: [RMSE, MAE, bias, max]
+  Level2:
+    implementation_path: "SciWaterBench.owb.metrics:representation"
+    version: "owb-metrics-v0.7"
+    input_schema: "configs/schemas/metric_level2_input.json"
+    output_schema: "configs/schemas/metric_level2_output.json"
+    N/A_rule: "N/A for insufficient rank, degenerate singular cutoff, or missing regular weekly support; report reason"
+    metrics: [POD, EOF, CEV, principal_angle, projection_distance, spectrum, CPQR]
+  Level3:
+    implementation_path: "downstream.sdeim_python.src.sdeim.metrics:reconstruction_metrics"
+    version: "sdeim-metrics-locked"
+    input_schema: "configs/schemas/metric_level3_input.json"
+    output_schema: "configs/schemas/metric_level3_output.json"
+    N/A_rule: "N/A when complete paired Original/Watermarked model seed or untouched Test denominator is unavailable"
+    metrics: [RMSE, MAE, mean_relative_error, weekly_relative_error, within_1C_ratio]
+  Detection:
+    implementation_path: "src.watermark.detect:detect_file"
+    version: "watermark-detect-v1"
+    input_schema: "configs/schemas/metric_detection_input.json"
+    output_schema: "configs/schemas/metric_detection_output.json"
+    N/A_rule: "N/A only when detector declares invalid schema/erasure; count invalid candidate separately"
+    metrics: [TPR, Original_FPR, wrong_key_FPR, wrong_claim_FPR, payload_recovery, payload_BER, coded_BER]
+  Side-information:
+    implementation_path: "src.watermark.data:load_config"
+    version: "watermark-data-v1"
+    input_schema: "configs/schemas/metric_side_information_input.json"
+    output_schema: "configs/schemas/metric_side_information_output.json"
+    N/A_rule: "N/A only when method has no side information by locked contract; zero is not interchangeable with missing"
+    metrics: [sidecar_bytes_per_valid_cell, sidecar_bytes_per_payload, coverage, exact_restoration_rate]

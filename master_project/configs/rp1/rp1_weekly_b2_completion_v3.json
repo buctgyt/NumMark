@@ -1,0 +1,76 @@
+{
+  "points": [
+    {
+      "point_id": "b2_100",
+      "method": "B2Mark-numeric-presence-adapted",
+      "parameters": {
+        "k": 100,
+        "g": 10,
+        "bounds": [
+          -3.0,
+          45.0
+        ]
+      }
+    },
+    {
+      "point_id": "b2_1000",
+      "method": "B2Mark-numeric-presence-adapted",
+      "parameters": {
+        "k": 1000,
+        "g": 10,
+        "bounds": [
+          -3.0,
+          45.0
+        ]
+      }
+    },
+    {
+      "point_id": "b2_10000",
+      "method": "B2Mark-numeric-presence-adapted",
+      "parameters": {
+        "k": 10000,
+        "g": 10,
+        "bounds": [
+          -3.0,
+          45.0
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    [
+      1253,
+      1305
+    ],
+    [
+      1305,
+      1357
+    ],
+    [
+      1357,
+      1409
+    ],
+    [
+      1409,
+      1461
+    ],
+    [
+      1461,
+      1513
+    ],
+    [
+      1513,
+      1565
+    ],
+    [
+      1565,
+      1617
+    ]
+  ],
+  "reference": "Frozen v1 event definitions; all original weeks/regions, no task expansion",
+  "script_sha256": "c4b559914b0f8dd0def63e4d42ece49aa039c48416290bc80f8499319c1a2f09",
+  "implementation_sha256": "971a41b830984eb86fc275dcd40ae049b1aa6f74dcf7a7c9fcc07567747d1aa0",
+  "first_block": "Reuse existing v5 candidates after hash verification; no regenerated replacement",
+  "detector": "Same B2 numeric presence detector, >=.95 minimum,20 calibration/60 validation key families over all seven Original/marked hosts",
+  "RP2": false
+}

@@ -1,0 +1,1654 @@
+{
+  "version": "v4.3",
+  "scope": "首轮任务准入审查；只整理已有证据，不运行实验",
+  "selection_basis": "本轮按用途、输入结构、输出形式和划分方式压缩主比较任务；这是对既有任务的事后设计整理，不声称是实验前预注册或最优任务集合。角色与准入状态分开，核心任务也须补齐证据才能进入主比较。",
+  "datasets": {
+    "D01": {
+      "metadata": "data/derived/legacy_uniform_v4/D01/metadata.json",
+      "prepared": "data/derived/legacy_uniform_v4/D01/prepared.npz",
+      "input_fields": [
+        "LIMIT_BAL",
+        "BILL_AMT1",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6",
+        "PAY_AMT1",
+        "PAY_AMT2",
+        "PAY_AMT3",
+        "PAY_AMT4",
+        "PAY_AMT5",
+        "PAY_AMT6"
+      ],
+      "index_arrays": {
+        "split": [
+          30000
+        ],
+        "eligible": [
+          30000
+        ],
+        "row_ids": [
+          30000
+        ],
+        "group_ids": [
+          30000
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/prepare_legacy_tables_v4.py",
+      "target": "default.payment.next.month，0/1"
+    },
+    "D03": {
+      "metadata": "data/derived/legacy_uniform_v4/D03/metadata.json",
+      "prepared": "data/derived/legacy_uniform_v4/D03/prepared.npz",
+      "input_fields": [
+        "cnt_lag_1h",
+        "cnt_lag_2h",
+        "cnt_lag_3h",
+        "cnt_lag_24h",
+        "cnt_lag_48h",
+        "cnt_lag_168h"
+      ],
+      "index_arrays": {
+        "split": [
+          16166
+        ],
+        "eligible": [
+          16166
+        ],
+        "row_ids": [
+          16166
+        ],
+        "group_ids": [
+          16166
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/prepare_legacy_tables_v4.py",
+      "target": "目标小时租借量cnt，人数"
+    },
+    "D04": {
+      "metadata": "data/derived/legacy_uniform_v4/D04/metadata.json",
+      "prepared": "data/derived/legacy_uniform_v4/D04/prepared.npz",
+      "input_fields": [
+        "sst"
+      ],
+      "index_arrays": {
+        "split": [
+          3728
+        ],
+        "eligible": [
+          3728
+        ],
+        "row_ids": [
+          3728
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/prepare_legacy_grids_v4.py",
+      "target": "由原始高程计算的坡度或坡向，不设独立真值标签"
+    },
+    "D07": {
+      "metadata": "data/derived/legacy_uniform_v4/D07/metadata.json",
+      "prepared": "data/derived/legacy_uniform_v4/D07/prepared.npz",
+      "input_fields": [
+        "velocity_x",
+        "velocity_y"
+      ],
+      "index_arrays": {
+        "split": [
+          16
+        ],
+        "eligible": [
+          16
+        ],
+        "row_ids": [
+          16
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/prepare_legacy_grids_v4.py",
+      "target": "未观测空间位置的原始速度分量"
+    },
+    "D08": {
+      "metadata": "data/derived/legacy_uniform_v4/D08/metadata.json",
+      "prepared": "data/derived/legacy_uniform_v4/D08/prepared.npz",
+      "input_fields": [
+        "fixed acidity",
+        "volatile acidity",
+        "citric acid",
+        "residual sugar",
+        "chlorides",
+        "free sulfur dioxide",
+        "total sulfur dioxide",
+        "density",
+        "pH",
+        "sulphates",
+        "alcohol"
+      ],
+      "index_arrays": {
+        "split": [
+          6497
+        ],
+        "eligible": [
+          6497
+        ],
+        "row_ids": [
+          6497
+        ],
+        "group_ids": [
+          6497
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/prepare_legacy_tables_v4.py",
+      "target": "原始quality评分"
+    },
+    "D09": {
+      "metadata": "data/derived/legacy_uniform_v4/D09/metadata.json",
+      "prepared": "data/derived/legacy_uniform_v4/D09/prepared.npz",
+      "input_fields": [
+        "Global_active_power",
+        "Global_reactive_power",
+        "Voltage",
+        "Global_intensity",
+        "Sub_metering_1",
+        "Sub_metering_2",
+        "Sub_metering_3"
+      ],
+      "index_arrays": {
+        "split": [
+          34152
+        ],
+        "eligible": [
+          34152
+        ],
+        "row_ids": [
+          34152
+        ],
+        "task_target_indices": [
+          32684
+        ],
+        "task_input_indices": [
+          32684,
+          6
+        ],
+        "task_lags_hours": [
+          6
+        ]
+      },
+      "lags_hours": [
+        1,
+        2,
+        3,
+        24,
+        48,
+        168
+      ],
+      "program_source": "scripts/rp1/prepare_legacy_series_v4.py",
+      "target": "目标小时Global_active_power，kW"
+    },
+    "D10": {
+      "metadata": "data/derived/legacy_uniform_v4/D10/metadata.json",
+      "prepared": "data/derived/legacy_uniform_v4/D10/prepared.npz",
+      "input_fields": [
+        "PM2.5",
+        "PM10",
+        "SO2",
+        "NO2",
+        "CO",
+        "O3",
+        "TEMP",
+        "PRES",
+        "DEWP",
+        "RAIN",
+        "WSPM"
+      ],
+      "index_arrays": {
+        "split": [
+          99896
+        ],
+        "eligible": [
+          99896
+        ],
+        "row_ids": [
+          99896
+        ],
+        "task_target_indices": [
+          77963
+        ],
+        "task_input_indices": [
+          77963,
+          6
+        ],
+        "task_lags_hours": [
+          6
+        ]
+      },
+      "lags_hours": [
+        1,
+        2,
+        3,
+        24,
+        48,
+        168
+      ],
+      "program_source": "scripts/rp1/prepare_legacy_series_v4.py",
+      "target": "目标站点下一小时PM2.5，μg/m³"
+    },
+    "D11": {
+      "metadata": "data/derived/numerical_expansion_v1/online_shoppers/metadata.json",
+      "prepared": "data/derived/numerical_expansion_v1/online_shoppers/prepared.npz",
+      "input_fields": [
+        "Administrative",
+        "Administrative_Duration",
+        "Informational",
+        "Informational_Duration",
+        "ProductRelated",
+        "ProductRelated_Duration",
+        "BounceRates",
+        "ExitRates",
+        "PageValues"
+      ],
+      "index_arrays": {
+        "split": [
+          12330
+        ],
+        "row_ids": [
+          12330
+        ],
+        "group_ids": [
+          12330
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/prepare_numerical_tabular_v1.py",
+      "target": "Revenue，0/1"
+    },
+    "D12": {
+      "metadata": "data/derived/numerical_expansion_v1/shuttle/metadata.json",
+      "prepared": "data/derived/numerical_expansion_v1/shuttle/prepared.npz",
+      "input_fields": [
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5",
+        "feature_6",
+        "feature_7",
+        "feature_8",
+        "feature_9"
+      ],
+      "index_arrays": {
+        "split": [
+          58000
+        ],
+        "row_ids": [
+          58000
+        ],
+        "group_ids": [
+          58000
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/task_model_validation_v1.py",
+      "target": "原始航天器状态类别1—7"
+    },
+    "D13": {
+      "metadata": "data/derived/numerical_expansion_v1/concrete/metadata.json",
+      "prepared": "data/derived/numerical_expansion_v1/concrete/prepared.npz",
+      "input_fields": [
+        "Cement",
+        "Blast Furnace Slag",
+        "Fly Ash",
+        "Water",
+        "Superplasticizer",
+        "Coarse Aggregate",
+        "Fine Aggregate",
+        "Age"
+      ],
+      "index_arrays": {
+        "split": [
+          1030
+        ],
+        "row_ids": [
+          1030
+        ],
+        "group_ids": [
+          1030
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/prepare_numerical_tabular_v1.py",
+      "target": "原始混凝土抗压强度，MPa"
+    },
+    "D14": {
+      "metadata": "data/derived/numerical_expansion_v1/har/metadata.json",
+      "prepared": "data/derived/numerical_expansion_v1/har/prepared.npz",
+      "input_fields": [
+        "total_acc_x",
+        "total_acc_y",
+        "total_acc_z",
+        "body_gyro_x",
+        "body_gyro_y",
+        "body_gyro_z"
+      ],
+      "index_arrays": {
+        "split": [
+          10299
+        ],
+        "eligible": [
+          10299
+        ],
+        "row_ids": [
+          10299
+        ],
+        "subject_id": [
+          10299
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/prepare_numerical_timeseries_v1.py",
+      "target": "原始活动类别，固定6类"
+    },
+    "D15": {
+      "metadata": "data/derived/numerical_expansion_v1/hydraulic/metadata.json",
+      "prepared": "data/derived/numerical_expansion_v1/hydraulic/prepared.npz",
+      "input_fields": [
+        "TS1",
+        "TS2",
+        "TS3",
+        "TS4"
+      ],
+      "index_arrays": {
+        "split": [
+          2205
+        ],
+        "eligible": [
+          2205
+        ],
+        "row_ids": [
+          2205
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/prepare_numerical_timeseries_v1.py",
+      "target": "原始冷却器状态类别"
+    },
+    "D16": {
+      "metadata": "data/derived/numerical_expansion_v1/appliances/metadata.json",
+      "prepared": "data/derived/numerical_expansion_v1/appliances/prepared.npz",
+      "input_fields": [
+        "Appliances",
+        "lights",
+        "T1",
+        "RH_1",
+        "T2",
+        "RH_2",
+        "T3",
+        "RH_3",
+        "T4",
+        "RH_4",
+        "T5",
+        "RH_5",
+        "T6",
+        "RH_6",
+        "T7",
+        "RH_7",
+        "T8",
+        "RH_8",
+        "T9",
+        "RH_9",
+        "T_out",
+        "Press_mm_hg",
+        "RH_out",
+        "Windspeed",
+        "Visibility",
+        "Tdewpoint"
+      ],
+      "index_arrays": {
+        "split": [
+          19735
+        ],
+        "eligible": [
+          19735
+        ],
+        "row_ids": [
+          19735
+        ],
+        "target_index": [
+          19735
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/prepare_numerical_timeseries_v1.py",
+      "target": "下一10分钟Appliances，Wh"
+    },
+    "D17": {
+      "metadata": "data/derived/numerical_expansion_v1/D17/metadata.json",
+      "prepared": "data/derived/numerical_expansion_v1/D17/prepared.npz",
+      "input_fields": [
+        "mean_atomic_mass",
+        "wtd_mean_atomic_mass",
+        "gmean_atomic_mass",
+        "wtd_gmean_atomic_mass",
+        "entropy_atomic_mass",
+        "wtd_entropy_atomic_mass",
+        "range_atomic_mass",
+        "wtd_range_atomic_mass",
+        "std_atomic_mass",
+        "wtd_std_atomic_mass",
+        "mean_fie",
+        "wtd_mean_fie",
+        "gmean_fie",
+        "wtd_gmean_fie",
+        "entropy_fie",
+        "wtd_entropy_fie",
+        "range_fie",
+        "wtd_range_fie",
+        "std_fie",
+        "wtd_std_fie",
+        "mean_atomic_radius",
+        "wtd_mean_atomic_radius",
+        "gmean_atomic_radius",
+        "wtd_gmean_atomic_radius",
+        "entropy_atomic_radius",
+        "wtd_entropy_atomic_radius",
+        "range_atomic_radius",
+        "wtd_range_atomic_radius",
+        "std_atomic_radius",
+        "wtd_std_atomic_radius",
+        "mean_Density",
+        "wtd_mean_Density",
+        "gmean_Density",
+        "wtd_gmean_Density",
+        "entropy_Density",
+        "wtd_entropy_Density",
+        "range_Density",
+        "wtd_range_Density",
+        "std_Density",
+        "wtd_std_Density",
+        "mean_ElectronAffinity",
+        "wtd_mean_ElectronAffinity",
+        "gmean_ElectronAffinity",
+        "wtd_gmean_ElectronAffinity",
+        "entropy_ElectronAffinity",
+        "wtd_entropy_ElectronAffinity",
+        "range_ElectronAffinity",
+        "wtd_range_ElectronAffinity",
+        "std_ElectronAffinity",
+        "wtd_std_ElectronAffinity",
+        "mean_FusionHeat",
+        "wtd_mean_FusionHeat",
+        "gmean_FusionHeat",
+        "wtd_gmean_FusionHeat",
+        "entropy_FusionHeat",
+        "wtd_entropy_FusionHeat",
+        "range_FusionHeat",
+        "wtd_range_FusionHeat",
+        "std_FusionHeat",
+        "wtd_std_FusionHeat",
+        "mean_ThermalConductivity",
+        "wtd_mean_ThermalConductivity",
+        "gmean_ThermalConductivity",
+        "wtd_gmean_ThermalConductivity",
+        "entropy_ThermalConductivity",
+        "wtd_entropy_ThermalConductivity",
+        "range_ThermalConductivity",
+        "wtd_range_ThermalConductivity",
+        "std_ThermalConductivity",
+        "wtd_std_ThermalConductivity",
+        "mean_Valence",
+        "wtd_mean_Valence",
+        "gmean_Valence",
+        "wtd_gmean_Valence",
+        "entropy_Valence",
+        "wtd_entropy_Valence",
+        "range_Valence",
+        "wtd_range_Valence",
+        "std_Valence",
+        "wtd_std_Valence"
+      ],
+      "index_arrays": {
+        "split": [
+          21263
+        ],
+        "row_ids": [
+          21263
+        ],
+        "group_ids": [
+          21263
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/prepare_numerical_materials_v1.py",
+      "target": "原始临界温度，K"
+    },
+    "D18": {
+      "metadata": "data/derived/scientific_expansion_v3/D18/metadata.json",
+      "prepared": "data/derived/scientific_expansion_v3/D18/prepared.npz",
+      "input_fields": [
+        "2m_temperature",
+        "surface_pressure",
+        "10m_u_component_of_wind",
+        "10m_v_component_of_wind",
+        "mean_sea_level_pressure"
+      ],
+      "index_arrays": {
+        "split": [
+          810
+        ],
+        "eligible": [
+          810
+        ],
+        "row_ids": [
+          810
+        ],
+        "point_ids": [
+          810,
+          16
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/prepare_era5_v3.py",
+      "target": "下一6小时16位置的2米温度，K"
+    },
+    "D19": {
+      "metadata": "data/derived/scientific_expansion_v3/D19/metadata.json",
+      "prepared": "data/derived/scientific_expansion_v3/D19/prepared.npz",
+      "input_fields": [
+        "prcp_mm_day",
+        "srad_W_m2",
+        "tmax_degC",
+        "tmin_degC",
+        "vp_Pa",
+        "streamflow_mm_day"
+      ],
+      "index_arrays": {
+        "split": [
+          6706
+        ],
+        "eligible": [
+          6706
+        ],
+        "row_ids": [
+          6706
+        ],
+        "basin_id": [
+          6706
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/prepare_camels_v3.py",
+      "target": "下一日原始streamflow_mm_day"
+    },
+    "D20": {
+      "metadata": "data/derived/scientific_expansion_v3/D20/metadata.json",
+      "prepared": "data/derived/scientific_expansion_v3/D20/prepared.npz",
+      "input_fields": [
+        "I",
+        "II",
+        "III",
+        "AVR",
+        "AVL",
+        "AVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "index_arrays": {
+        "split": [
+          21799
+        ],
+        "eligible": [
+          21799
+        ],
+        "row_ids": [
+          21799
+        ],
+        "patient_ids": [
+          21799
+        ],
+        "official_fold": [
+          21799
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/prepare_ptbxl_v3.py",
+      "target": "NORM、MI、STTC、CD、HYP，固定五标签"
+    },
+    "D21": {
+      "metadata": "data/derived/domain_expansion_v5/D21/metadata.json",
+      "prepared": "data/derived/domain_expansion_v5/D21/prepared.npz",
+      "input_fields": [
+        "gene_18",
+        "gene_30",
+        "gene_61",
+        "gene_83",
+        "gene_94",
+        "gene_134",
+        "gene_148",
+        "gene_172",
+        "gene_180",
+        "gene_203",
+        "gene_219",
+        "gene_220",
+        "gene_263",
+        "gene_348",
+        "gene_357",
+        "gene_439",
+        "gene_440",
+        "gene_450",
+        "gene_510",
+        "gene_539",
+        "gene_545",
+        "gene_553",
+        "gene_585",
+        "gene_628",
+        "gene_638",
+        "gene_661",
+        "gene_706",
+        "gene_707",
+        "gene_742",
+        "gene_768",
+        "gene_781",
+        "gene_888",
+        "gene_889",
+        "gene_1058",
+        "gene_1073",
+        "gene_1104",
+        "gene_1189",
+        "gene_1243",
+        "gene_1317",
+        "gene_1339",
+        "gene_1410",
+        "gene_1427",
+        "gene_1482",
+        "gene_1509",
+        "gene_1510",
+        "gene_1554",
+        "gene_1579",
+        "gene_1726",
+        "gene_1735",
+        "gene_1800",
+        "gene_1858",
+        "gene_1992",
+        "gene_2054",
+        "gene_2129",
+        "gene_2167",
+        "gene_2248",
+        "gene_2277",
+        "gene_2318",
+        "gene_2388",
+        "gene_2488",
+        "gene_2506",
+        "gene_2544",
+        "gene_2639",
+        "gene_2709",
+        "gene_2747",
+        "gene_2774",
+        "gene_2844",
+        "gene_2879",
+        "gene_2895",
+        "gene_2910",
+        "gene_2952",
+        "gene_2954",
+        "gene_3217",
+        "gene_3219",
+        "gene_3225",
+        "gene_3307",
+        "gene_3439",
+        "gene_3440",
+        "gene_3457",
+        "gene_3458",
+        "gene_3461",
+        "gene_3523",
+        "gene_3524",
+        "gene_3540",
+        "gene_3541",
+        "gene_3542",
+        "gene_3620",
+        "gene_3645",
+        "gene_3691",
+        "gene_3692",
+        "gene_3699",
+        "gene_3726",
+        "gene_3730",
+        "gene_3737",
+        "gene_3765",
+        "gene_3785",
+        "gene_3805",
+        "gene_3806",
+        "gene_3814",
+        "gene_3829",
+        "gene_3836",
+        "gene_3843",
+        "gene_3849",
+        "gene_3860",
+        "gene_3861",
+        "gene_3862",
+        "gene_3869",
+        "gene_3884",
+        "gene_3921",
+        "gene_3924",
+        "gene_4011",
+        "gene_4030",
+        "gene_4031",
+        "gene_4038",
+        "gene_4046",
+        "gene_4052",
+        "gene_4089",
+        "gene_4160",
+        "gene_4178",
+        "gene_4205",
+        "gene_4209",
+        "gene_4210",
+        "gene_4223",
+        "gene_4247",
+        "gene_4289",
+        "gene_4345",
+        "gene_4409",
+        "gene_4422",
+        "gene_4442",
+        "gene_4456",
+        "gene_4464",
+        "gene_4476",
+        "gene_4477",
+        "gene_4480",
+        "gene_4556",
+        "gene_4564",
+        "gene_4567",
+        "gene_4584",
+        "gene_4587",
+        "gene_4589",
+        "gene_4595",
+        "gene_4598",
+        "gene_4599",
+        "gene_4617",
+        "gene_4618",
+        "gene_4629",
+        "gene_4737",
+        "gene_4773",
+        "gene_4837",
+        "gene_4866",
+        "gene_4911",
+        "gene_4954",
+        "gene_5017",
+        "gene_5040",
+        "gene_5199",
+        "gene_5216",
+        "gene_5230",
+        "gene_5381",
+        "gene_5442",
+        "gene_5453",
+        "gene_5521",
+        "gene_5576",
+        "gene_5577",
+        "gene_5600",
+        "gene_5642",
+        "gene_5657",
+        "gene_5667",
+        "gene_5680",
+        "gene_5691",
+        "gene_5709",
+        "gene_5727",
+        "gene_5729",
+        "gene_5752",
+        "gene_5829",
+        "gene_5832",
+        "gene_5835",
+        "gene_5836",
+        "gene_6070",
+        "gene_6072",
+        "gene_6111",
+        "gene_6160",
+        "gene_6164",
+        "gene_6355",
+        "gene_6369",
+        "gene_6370",
+        "gene_6410",
+        "gene_6411",
+        "gene_6530",
+        "gene_6584",
+        "gene_6585",
+        "gene_6593",
+        "gene_6594",
+        "gene_6595",
+        "gene_6615",
+        "gene_6618",
+        "gene_6720",
+        "gene_6723",
+        "gene_6733",
+        "gene_6734",
+        "gene_6784",
+        "gene_6790",
+        "gene_6816",
+        "gene_6830",
+        "gene_6876",
+        "gene_6890",
+        "gene_6926",
+        "gene_6935",
+        "gene_6976",
+        "gene_7040",
+        "gene_7062",
+        "gene_7113",
+        "gene_7116",
+        "gene_7167",
+        "gene_7234",
+        "gene_7238",
+        "gene_7279",
+        "gene_7395",
+        "gene_7421",
+        "gene_7489",
+        "gene_7490",
+        "gene_7496",
+        "gene_7505",
+        "gene_7611",
+        "gene_7625",
+        "gene_7649",
+        "gene_7652",
+        "gene_7792",
+        "gene_7896",
+        "gene_7943",
+        "gene_7964",
+        "gene_7965",
+        "gene_8003",
+        "gene_8005",
+        "gene_8014",
+        "gene_8024",
+        "gene_8027",
+        "gene_8063",
+        "gene_8349",
+        "gene_8408",
+        "gene_8595",
+        "gene_8597",
+        "gene_8616",
+        "gene_8767",
+        "gene_8801",
+        "gene_8804",
+        "gene_8819",
+        "gene_8891",
+        "gene_8988",
+        "gene_9051",
+        "gene_9168",
+        "gene_9169",
+        "gene_9170",
+        "gene_9175",
+        "gene_9176",
+        "gene_9177",
+        "gene_9178",
+        "gene_9179",
+        "gene_9225",
+        "gene_9226",
+        "gene_9227",
+        "gene_9228",
+        "gene_9232",
+        "gene_9234",
+        "gene_9254",
+        "gene_9255",
+        "gene_9256",
+        "gene_9267",
+        "gene_9433",
+        "gene_9467",
+        "gene_9529",
+        "gene_9544",
+        "gene_9626",
+        "gene_9643",
+        "gene_9652",
+        "gene_9711",
+        "gene_9751",
+        "gene_9952",
+        "gene_9988",
+        "gene_10068",
+        "gene_10141",
+        "gene_10176",
+        "gene_10266",
+        "gene_10279",
+        "gene_10284",
+        "gene_10290",
+        "gene_10394",
+        "gene_10620",
+        "gene_10634",
+        "gene_10646",
+        "gene_10841",
+        "gene_10876",
+        "gene_10950",
+        "gene_11012",
+        "gene_11013",
+        "gene_11019",
+        "gene_11030",
+        "gene_11234",
+        "gene_11249",
+        "gene_11250",
+        "gene_11345",
+        "gene_11346",
+        "gene_11347",
+        "gene_11348",
+        "gene_11352",
+        "gene_11353",
+        "gene_11354",
+        "gene_11355",
+        "gene_11356",
+        "gene_11358",
+        "gene_11388",
+        "gene_11405",
+        "gene_11464",
+        "gene_11474",
+        "gene_11550",
+        "gene_11566",
+        "gene_11713",
+        "gene_11762",
+        "gene_11763",
+        "gene_11888",
+        "gene_11903",
+        "gene_11910",
+        "gene_11916",
+        "gene_11920",
+        "gene_11932",
+        "gene_12013",
+        "gene_12065",
+        "gene_12069",
+        "gene_12078",
+        "gene_12245",
+        "gene_12299",
+        "gene_12304",
+        "gene_12320",
+        "gene_12568",
+        "gene_12745",
+        "gene_12746",
+        "gene_12848",
+        "gene_12870",
+        "gene_12883",
+        "gene_12962",
+        "gene_12977",
+        "gene_12995",
+        "gene_13004",
+        "gene_13084",
+        "gene_13103",
+        "gene_13111",
+        "gene_13217",
+        "gene_13223",
+        "gene_13228",
+        "gene_13298",
+        "gene_13355",
+        "gene_13382",
+        "gene_13384",
+        "gene_13413",
+        "gene_13462",
+        "gene_13474",
+        "gene_13493",
+        "gene_13497",
+        "gene_13505",
+        "gene_13507",
+        "gene_13517",
+        "gene_13527",
+        "gene_13639",
+        "gene_13678",
+        "gene_13717",
+        "gene_13792",
+        "gene_13818",
+        "gene_13831",
+        "gene_13910",
+        "gene_13916",
+        "gene_13939",
+        "gene_13976",
+        "gene_13997",
+        "gene_13998",
+        "gene_14089",
+        "gene_14114",
+        "gene_14121",
+        "gene_14199",
+        "gene_14220",
+        "gene_14396",
+        "gene_14467",
+        "gene_14503",
+        "gene_14818",
+        "gene_14823",
+        "gene_14848",
+        "gene_14986",
+        "gene_15089",
+        "gene_15161",
+        "gene_15301",
+        "gene_15437",
+        "gene_15447",
+        "gene_15453",
+        "gene_15460",
+        "gene_15461",
+        "gene_15473",
+        "gene_15577",
+        "gene_15583",
+        "gene_15586",
+        "gene_15589",
+        "gene_15590",
+        "gene_15591",
+        "gene_15593",
+        "gene_15620",
+        "gene_15636",
+        "gene_15668",
+        "gene_15726",
+        "gene_15789",
+        "gene_15793",
+        "gene_15795",
+        "gene_15796",
+        "gene_15807",
+        "gene_15865",
+        "gene_15866",
+        "gene_15894",
+        "gene_15895",
+        "gene_15896",
+        "gene_15897",
+        "gene_15898",
+        "gene_15899",
+        "gene_15900",
+        "gene_15994",
+        "gene_16088",
+        "gene_16105",
+        "gene_16106",
+        "gene_16118",
+        "gene_16130",
+        "gene_16132",
+        "gene_16133",
+        "gene_16155",
+        "gene_16156",
+        "gene_16169",
+        "gene_16233",
+        "gene_16239",
+        "gene_16246",
+        "gene_16259",
+        "gene_16283",
+        "gene_16337",
+        "gene_16342",
+        "gene_16358",
+        "gene_16372",
+        "gene_16377",
+        "gene_16379",
+        "gene_16380",
+        "gene_16387",
+        "gene_16392",
+        "gene_16393",
+        "gene_16398",
+        "gene_16402",
+        "gene_16431",
+        "gene_16449",
+        "gene_16468",
+        "gene_16474",
+        "gene_17017",
+        "gene_17028",
+        "gene_17109",
+        "gene_17145",
+        "gene_17168",
+        "gene_17316",
+        "gene_17336",
+        "gene_17477",
+        "gene_17573",
+        "gene_17587",
+        "gene_17664",
+        "gene_17699",
+        "gene_17801",
+        "gene_17817",
+        "gene_17905",
+        "gene_17906",
+        "gene_17920",
+        "gene_17922",
+        "gene_17949",
+        "gene_18042",
+        "gene_18091",
+        "gene_18108",
+        "gene_18135",
+        "gene_18381",
+        "gene_18383",
+        "gene_18462",
+        "gene_18478",
+        "gene_18636",
+        "gene_18648",
+        "gene_18650",
+        "gene_18676",
+        "gene_18745",
+        "gene_18753",
+        "gene_18781",
+        "gene_18810",
+        "gene_18906",
+        "gene_19148",
+        "gene_19151",
+        "gene_19153",
+        "gene_19155",
+        "gene_19159",
+        "gene_19160",
+        "gene_19162",
+        "gene_19210",
+        "gene_19236",
+        "gene_19296",
+        "gene_19313",
+        "gene_19373",
+        "gene_19435",
+        "gene_19440",
+        "gene_19442",
+        "gene_19446",
+        "gene_19545",
+        "gene_19593",
+        "gene_19606",
+        "gene_19608",
+        "gene_19623",
+        "gene_19648",
+        "gene_19661",
+        "gene_19913",
+        "gene_19914"
+      ],
+      "index_arrays": {
+        "split": [
+          801
+        ],
+        "eligible": [
+          801
+        ],
+        "row_ids": [
+          801
+        ],
+        "group_ids": [
+          801
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/prepare_domain_expansion_v5.py",
+      "target": "原始五类癌症标签"
+    },
+    "D22": {
+      "metadata": "data/derived/domain_expansion_v5/D22/metadata.json",
+      "prepared": "data/derived/domain_expansion_v5/D22/prepared.npz",
+      "input_fields": [
+        "sensor1_feature1",
+        "sensor1_feature2",
+        "sensor1_feature3",
+        "sensor1_feature4",
+        "sensor1_feature5",
+        "sensor1_feature6",
+        "sensor1_feature7",
+        "sensor1_feature8",
+        "sensor2_feature1",
+        "sensor2_feature2",
+        "sensor2_feature3",
+        "sensor2_feature4",
+        "sensor2_feature5",
+        "sensor2_feature6",
+        "sensor2_feature7",
+        "sensor2_feature8",
+        "sensor3_feature1",
+        "sensor3_feature2",
+        "sensor3_feature3",
+        "sensor3_feature4",
+        "sensor3_feature5",
+        "sensor3_feature6",
+        "sensor3_feature7",
+        "sensor3_feature8",
+        "sensor4_feature1",
+        "sensor4_feature2",
+        "sensor4_feature3",
+        "sensor4_feature4",
+        "sensor4_feature5",
+        "sensor4_feature6",
+        "sensor4_feature7",
+        "sensor4_feature8",
+        "sensor5_feature1",
+        "sensor5_feature2",
+        "sensor5_feature3",
+        "sensor5_feature4",
+        "sensor5_feature5",
+        "sensor5_feature6",
+        "sensor5_feature7",
+        "sensor5_feature8",
+        "sensor6_feature1",
+        "sensor6_feature2",
+        "sensor6_feature3",
+        "sensor6_feature4",
+        "sensor6_feature5",
+        "sensor6_feature6",
+        "sensor6_feature7",
+        "sensor6_feature8",
+        "sensor7_feature1",
+        "sensor7_feature2",
+        "sensor7_feature3",
+        "sensor7_feature4",
+        "sensor7_feature5",
+        "sensor7_feature6",
+        "sensor7_feature7",
+        "sensor7_feature8",
+        "sensor8_feature1",
+        "sensor8_feature2",
+        "sensor8_feature3",
+        "sensor8_feature4",
+        "sensor8_feature5",
+        "sensor8_feature6",
+        "sensor8_feature7",
+        "sensor8_feature8",
+        "sensor9_feature1",
+        "sensor9_feature2",
+        "sensor9_feature3",
+        "sensor9_feature4",
+        "sensor9_feature5",
+        "sensor9_feature6",
+        "sensor9_feature7",
+        "sensor9_feature8",
+        "sensor10_feature1",
+        "sensor10_feature2",
+        "sensor10_feature3",
+        "sensor10_feature4",
+        "sensor10_feature5",
+        "sensor10_feature6",
+        "sensor10_feature7",
+        "sensor10_feature8",
+        "sensor11_feature1",
+        "sensor11_feature2",
+        "sensor11_feature3",
+        "sensor11_feature4",
+        "sensor11_feature5",
+        "sensor11_feature6",
+        "sensor11_feature7",
+        "sensor11_feature8",
+        "sensor12_feature1",
+        "sensor12_feature2",
+        "sensor12_feature3",
+        "sensor12_feature4",
+        "sensor12_feature5",
+        "sensor12_feature6",
+        "sensor12_feature7",
+        "sensor12_feature8",
+        "sensor13_feature1",
+        "sensor13_feature2",
+        "sensor13_feature3",
+        "sensor13_feature4",
+        "sensor13_feature5",
+        "sensor13_feature6",
+        "sensor13_feature7",
+        "sensor13_feature8",
+        "sensor14_feature1",
+        "sensor14_feature2",
+        "sensor14_feature3",
+        "sensor14_feature4",
+        "sensor14_feature5",
+        "sensor14_feature6",
+        "sensor14_feature7",
+        "sensor14_feature8",
+        "sensor15_feature1",
+        "sensor15_feature2",
+        "sensor15_feature3",
+        "sensor15_feature4",
+        "sensor15_feature5",
+        "sensor15_feature6",
+        "sensor15_feature7",
+        "sensor15_feature8",
+        "sensor16_feature1",
+        "sensor16_feature2",
+        "sensor16_feature3",
+        "sensor16_feature4",
+        "sensor16_feature5",
+        "sensor16_feature6",
+        "sensor16_feature7",
+        "sensor16_feature8"
+      ],
+      "index_arrays": {
+        "split": [
+          13910
+        ],
+        "eligible": [
+          13910
+        ],
+        "row_ids": [
+          13910
+        ],
+        "group_ids": [
+          13910
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/task_model_validation_v1.py",
+      "target": "原始气体类别0—5"
+    },
+    "D23": {
+      "metadata": "data/derived/domain_expansion_v5/D23/metadata.json",
+      "prepared": "data/derived/domain_expansion_v5/D23/prepared.npz",
+      "input_fields": [
+        "low_level_0",
+        "low_level_1",
+        "low_level_2",
+        "low_level_3",
+        "low_level_4",
+        "low_level_5",
+        "low_level_6",
+        "low_level_7",
+        "low_level_9",
+        "low_level_10",
+        "low_level_11",
+        "low_level_13",
+        "low_level_14",
+        "low_level_15",
+        "low_level_17",
+        "low_level_18",
+        "low_level_19"
+      ],
+      "index_arrays": {
+        "split": [
+          100000
+        ],
+        "eligible": [
+          100000
+        ],
+        "row_ids": [
+          100000
+        ],
+        "group_ids": [
+          100000
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/prepare_domain_expansion_v5.py",
+      "target": "原始粒子事件标签0/1"
+    },
+    "D24": {
+      "metadata": "data/derived/covertype_v1/D24/metadata.json",
+      "prepared": "data/derived/covertype_v1/D24/prepared.npz",
+      "input_fields": [
+        "Elevation",
+        "Aspect",
+        "Slope",
+        "Horizontal_Distance_To_Hydrology",
+        "Vertical_Distance_To_Hydrology",
+        "Horizontal_Distance_To_Roadways",
+        "Hillshade_9am",
+        "Hillshade_Noon",
+        "Hillshade_3pm",
+        "Horizontal_Distance_To_Fire_Points"
+      ],
+      "index_arrays": {
+        "split": [
+          581012
+        ],
+        "eligible": [
+          581012
+        ],
+        "row_ids": [
+          581012
+        ],
+        "group_ids": [
+          581012
+        ]
+      },
+      "lags_hours": null,
+      "program_source": "scripts/rp1/prepare_covertype_v1.py",
+      "target": "原始森林覆盖7类（模型编码0—6）"
+    },
+    "D25": {
+      "metadata": "data/derived/dem_v1/D25/metadata.json",
+      "prepared": "data/derived/dem_v1/D25/prepared.npz",
+      "input_fields": [
+        "elevation_m"
+      ],
+      "index_arrays": {},
+      "lags_hours": null,
+      "program_source": "scripts/rp1/dem_benchmark_v1.py",
+      "target": "由原始高程计算的坡度或坡向，不设独立真值标签"
+    }
+  },
+  "tasks": {
+    "D01-T01": {
+      "role": "核心任务",
+      "purpose": "依据客户账单与还款信息区分违约风险",
+      "coverage": "整数金额表、受保护类别字段、二分类",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D03-T01": {
+      "role": "补充任务",
+      "purpose": "小时租借量预测",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "缺少同一评分范围的持久性参照。现有对象是预先生成的滞后特征表，未强制水印后的跨行滞后一致性。"
+    },
+    "D07-T01": {
+      "role": "核心任务",
+      "purpose": "用部分观测恢复未观测的速度场",
+      "coverage": "固定物理场降维重建、观测位置与评分位置分离",
+      "specific_note": "仅4条验证轨迹；结论限于固定观测掩码和未观测位置，不能把大量空间点当成独立轨迹。"
+    },
+    "D08-T01": {
+      "role": "核心任务",
+      "purpose": "根据理化测量估计葡萄酒质量评分",
+      "coverage": "连续多字段表到标量回归，与金额分类形成对照",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D09-T01": {
+      "role": "补充任务",
+      "purpose": "下一小时功率预测",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D10-T01": {
+      "role": "补充任务",
+      "purpose": "下一小时PM2.5预测",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D11-T01": {
+      "role": "补充任务",
+      "purpose": "购买分类",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D12-T01": {
+      "role": "补充任务",
+      "purpose": "航天器状态分类",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "使用开发集选择的ExtraTrees；验证集中类别6和7分别只有4条、2条，保留逐类支持数。"
+    },
+    "D13-T01": {
+      "role": "补充任务",
+      "purpose": "混凝土抗压强度回归",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D14-T01": {
+      "role": "核心任务",
+      "purpose": "根据惯性传感窗口识别人类活动",
+      "coverage": "受试者隔离、六通道序列、多类别识别",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D15-T01": {
+      "role": "补充任务",
+      "purpose": "冷却器状态分类",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D16-T01": {
+      "role": "补充任务",
+      "purpose": "下一10分钟能耗预测",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D17-T01": {
+      "role": "补充任务",
+      "purpose": "超导临界温度回归",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D18-T01": {
+      "role": "核心任务",
+      "purpose": "根据多变量时空块预测下一时刻近地面温度",
+      "coverage": "多位置、多变量输入与多位置输出；区别单站预测",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D19-T01": {
+      "role": "核心任务",
+      "purpose": "根据历史气象与流量预测下一日流量",
+      "coverage": "已知流域的跨时期预测、非负输出、持久性参照",
+      "specific_note": "已有合并RMSE优于持久性参照；同一原始模型MAE反而高于持久性，不能写成全面优于参照。只覆盖已知流域后续日期。"
+    },
+    "D20-T01": {
+      "role": "核心任务",
+      "purpose": "根据完整心电记录识别五个诊断超类",
+      "coverage": "患者隔离、12导联、多标签；补足单标签分类覆盖",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D21-T01": {
+      "role": "补充任务",
+      "purpose": "癌症类别分类",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D22-T01": {
+      "role": "补充任务",
+      "purpose": "气体分类",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "ExtraTrees仍有类别5召回为0；继续暂停性能主比较。"
+    },
+    "D23-T01": {
+      "role": "补充任务",
+      "purpose": "粒子事件分类",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D24-T01": {
+      "role": "核心任务",
+      "purpose": "根据地形与环境特征识别森林覆盖类型",
+      "coverage": "大规模整数与类别混合输入、多分类和完整特征分组",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D04-T01": {
+      "role": "核心任务",
+      "purpose": "依据固定气候阈值识别海洋热浪成员日",
+      "coverage": "连续场转离散事件；连续天数与阈值边界敏感性",
+      "specific_note": "固定气候参考的原始派生事件，不是独立观测标签，不评价事件识别准确率。"
+    },
+    "D04-T02": {
+      "role": "核心任务",
+      "purpose": "计算固定历史气候参考下的累计热应激",
+      "coverage": "带阈值的时间累计输出；区别事件成员与无阈值求和",
+      "specific_note": "OISST适配的DHW计算；输出保持不能直接等同于珊瑚预警有效。"
+    },
+    "D07-T02": {
+      "role": "结构诊断",
+      "purpose": "速度模长计算",
+      "coverage": "辅助解释幅值、导数、频率或排序的变化；不增加实际用途覆盖。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D07-T03": {
+      "role": "结构诊断",
+      "purpose": "离散散度计算",
+      "coverage": "辅助解释幅值、导数、频率或排序的变化；不增加实际用途覆盖。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D09-T02": {
+      "role": "补充任务",
+      "purpose": "采样分钟分表外电量计算",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D10-T02": {
+      "role": "补充任务",
+      "purpose": "站点完整日PM2.5均值计算",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D10-T03": {
+      "role": "补充任务",
+      "purpose": "站点日PM2.5峰时识别",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D13-T02": {
+      "role": "补充任务",
+      "purpose": "水胶比计算",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D14-T02": {
+      "role": "结构诊断",
+      "purpose": "合加速度计算",
+      "coverage": "辅助解释幅值、导数、频率或排序的变化；不增加实际用途覆盖。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D14-T03": {
+      "role": "结构诊断",
+      "purpose": "合加速度主峰频率提取",
+      "coverage": "辅助解释幅值、导数、频率或排序的变化；不增加实际用途覆盖。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D18-T02": {
+      "role": "结构诊断",
+      "purpose": "温度相邻时刻增量计算",
+      "coverage": "辅助解释幅值、导数、频率或排序的变化；不增加实际用途覆盖。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D19-T02": {
+      "role": "核心任务",
+      "purpose": "汇总32日窗口的径流深",
+      "coverage": "有物理单位的线性累计；不再另列等价的32日均值",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D20-T02": {
+      "role": "结构诊断",
+      "purpose": "心电波形时间差分",
+      "coverage": "辅助解释幅值、导数、频率或排序的变化；不增加实际用途覆盖。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D21-T02": {
+      "role": "结构诊断",
+      "purpose": "选定表达字段Top20集合提取",
+      "coverage": "辅助解释幅值、导数、频率或排序的变化；不增加实际用途覆盖。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D21-T03": {
+      "role": "结构诊断",
+      "purpose": "选定表达字段排序",
+      "coverage": "辅助解释幅值、导数、频率或排序的变化；不增加实际用途覆盖。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D22-T02": {
+      "role": "结构诊断",
+      "purpose": "传感器响应排序",
+      "coverage": "辅助解释幅值、导数、频率或排序的变化；不增加实际用途覆盖。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D25-T01": {
+      "role": "核心任务",
+      "purpose": "由高程格网计算局地地形坡度",
+      "coverage": "空间邻域差分、实际网格距离、整数高程",
+      "specific_note": "限N40W106单瓦片；1m扰动预算是实验情景，不是地形用途容差。"
+    },
+    "D25-T02": {
+      "role": "核心任务",
+      "purpose": "由高程格网计算下坡方向",
+      "coverage": "角度环绕误差及平坦点无定义；坡度不能覆盖这两类问题",
+      "specific_note": "原始内部3844点，其中5个平坦点坡向无定义；候选新增无定义点必须单列，不能靠删除难点改善结果。"
+    },
+    "D19-S01": {
+      "role": "补充任务",
+      "purpose": "含水印训练数据的流量预测",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D23-S01": {
+      "role": "补充任务",
+      "purpose": "含水印训练数据的分类",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D24-S01": {
+      "role": "补充任务",
+      "purpose": "含水印训练数据的分类",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D21-S01": {
+      "role": "补充任务",
+      "purpose": "固定聚类的外部质量与输出一致性",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    },
+    "D15-S01": {
+      "role": "补充任务",
+      "purpose": "冷却器异常检测",
+      "coverage": "保留对应领域的已有任务；与核心任务同类能力重复，单列补充。",
+      "specific_note": "按本行固定参照、评分范围和版本解释结果。"
+    }
+  }
+}

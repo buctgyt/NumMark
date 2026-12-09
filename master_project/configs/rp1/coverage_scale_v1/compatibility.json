@@ -1,0 +1,434 @@
+[
+  {
+    "dataset": "D01",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D01",
+    "method": "BC2009-int64-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D01",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D03",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D03",
+    "method": "BC2009-int64-adapted",
+    "decision": "known_encoding_degeneracy",
+    "reason": "all selected positive/negative phases have nonnegative int64 ticks; MSB features identically zero; reuse prior content-collision evidence",
+    "evidence": "reports/rp1_covertype_expansion_v1/report.md",
+    "counts_as_new_experiment": false
+  },
+  {
+    "dataset": "D03",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D04",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D04",
+    "method": "BC2009-int64-adapted",
+    "decision": "known_encoding_degeneracy",
+    "reason": "all selected positive/negative phases have nonnegative int64 ticks; MSB features identically zero; reuse prior content-collision evidence",
+    "evidence": "reports/rp1_covertype_expansion_v1/report.md",
+    "counts_as_new_experiment": false
+  },
+  {
+    "dataset": "D04",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D07",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D07",
+    "method": "BC2009-int64-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D07",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D09",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D09",
+    "method": "BC2009-int64-adapted",
+    "decision": "known_encoding_degeneracy",
+    "reason": "all selected positive/negative phases have nonnegative int64 ticks; MSB features identically zero; reuse prior content-collision evidence",
+    "evidence": "reports/rp1_covertype_expansion_v1/report.md",
+    "counts_as_new_experiment": false
+  },
+  {
+    "dataset": "D09",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D10",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D10",
+    "method": "BC2009-int64-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D10",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D11",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D11",
+    "method": "BC2009-int64-adapted",
+    "decision": "known_encoding_degeneracy",
+    "reason": "all selected positive/negative phases have nonnegative int64 ticks; MSB features identically zero; reuse prior content-collision evidence",
+    "evidence": "reports/rp1_covertype_expansion_v1/report.md",
+    "counts_as_new_experiment": false
+  },
+  {
+    "dataset": "D11",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D12",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D12",
+    "method": "BC2009-int64-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D12",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D13",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D13",
+    "method": "BC2009-int64-adapted",
+    "decision": "known_encoding_degeneracy",
+    "reason": "all selected positive/negative phases have nonnegative int64 ticks; MSB features identically zero; reuse prior content-collision evidence",
+    "evidence": "reports/rp1_covertype_expansion_v1/report.md",
+    "counts_as_new_experiment": false
+  },
+  {
+    "dataset": "D13",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D14",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D14",
+    "method": "BC2009-int64-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D14",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D15",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D15",
+    "method": "BC2009-int64-adapted",
+    "decision": "known_encoding_degeneracy",
+    "reason": "all selected positive/negative phases have nonnegative int64 ticks; MSB features identically zero; reuse prior content-collision evidence",
+    "evidence": "reports/rp1_covertype_expansion_v1/report.md",
+    "counts_as_new_experiment": false
+  },
+  {
+    "dataset": "D15",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D16",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D16",
+    "method": "BC2009-int64-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D16",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D18",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D18",
+    "method": "BC2009-int64-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D18",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D19",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D19",
+    "method": "BC2009-int64-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D19",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D20",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D20",
+    "method": "BC2009-int64-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D20",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D21",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D21",
+    "method": "BC2009-int64-adapted",
+    "decision": "known_encoding_degeneracy",
+    "reason": "all selected positive/negative phases have nonnegative int64 ticks; MSB features identically zero; reuse prior content-collision evidence",
+    "evidence": "reports/rp1_covertype_expansion_v1/report.md",
+    "counts_as_new_experiment": false
+  },
+  {
+    "dataset": "D21",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D22",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D22",
+    "method": "BC2009-int64-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D22",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D23",
+    "method": "Li2005-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D23",
+    "method": "BC2009-int64-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  },
+  {
+    "dataset": "D23",
+    "method": "DCT2018-adapted",
+    "decision": "run",
+    "reason": "finite numerical fields and reversible stable-ID mapping; same frozen task and disjoint content controls",
+    "evidence": "configs/rp1/coverage_scale_v1/mapping.json",
+    "counts_as_new_experiment": null
+  }
+]

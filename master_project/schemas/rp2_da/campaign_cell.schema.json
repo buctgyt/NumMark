@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rp2_da/campaign_cell.schema.json",
+  "title": "RP2 campaign_cell metadata schema",
+  "$comment": "Phase 1 declarative metadata only; no data, arrays, solver or model execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "rp2_da.campaign_cell"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "lock_id": {
+      "const": "RP2_PreImplementation_Lock_v1.81"
+    },
+    "semantic_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "const": "phase1"
+    },
+    "precision": {
+      "const": "float64"
+    },
+    "public_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "private_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lock_id": {
+          "const": "RP2_PreImplementation_Lock_v1.81"
+        },
+        "lock_sha256": {
+          "const": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "const": "phase1"
+        }
+      },
+      "required": [
+        "lock_id",
+        "lock_sha256",
+        "authority",
+        "phase"
+      ]
+    },
+    "method_id": {
+      "const": "RP2-DA-OISST-CANONICAL-v1.81"
+    },
+    "workflow_id": {
+      "const": "OISST_LSTM_SDEIM_LOCKED"
+    },
+    "profile": {
+      "enum": [
+        "V1_HISTORICAL_REFERENCE",
+        "V2_ONLY",
+        "TASK_OFF",
+        "SENSOR_NULL",
+        "FULL_RP2_DA"
+      ]
+    },
+    "support_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "key_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seed_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "host_block_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "budget_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluation_protocol_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "execution_enabled": {
+      "const": false
+    },
+    "candidate_generation": {
+      "const": false
+    },
+    "solver_execution": {
+      "const": false
+    },
+    "test_access": {
+      "const": "forbidden"
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lock_id",
+    "semantic_owner",
+    "phase",
+    "precision",
+    "public_permission",
+    "private_permission",
+    "lock",
+    "method_id",
+    "workflow_id",
+    "profile",
+    "support_id",
+    "key_id",
+    "payload_id",
+    "seed_id",
+    "host_block_id",
+    "budget_id",
+    "evaluation_protocol_id",
+    "execution_enabled",
+    "candidate_generation",
+    "solver_execution",
+    "test_access"
+  ]
+}

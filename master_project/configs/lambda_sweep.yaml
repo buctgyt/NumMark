@@ -1,0 +1,17 @@
+lambdas: [0.00005, 0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005]
+wrong_key_count: 50
+wrong_key_workers: 8
+master_config: /home/gaoyutao/OISSTv2/configs/watermark_v1.yaml
+master_key: /home/gaoyutao/OISSTv2/keys/watermark_v1.key
+original_train: /home/gaoyutao/OISSTv2/data/processed/oisst_train_original.nc
+original_test: /home/gaoyutao/OISSTv2/data/processed/oisst_test_original.nc
+output_dir: /home/gaoyutao/OISSTv2/data/watermarked/lambda_sweep
+results_dir: /home/gaoyutao/OISSTv2/results/lambda_sweep
+reports_dir: /home/gaoyutao/OISSTv2/reports/lambda_sweep
+figures_dir: /home/gaoyutao/OISSTv2/figures/lambda_sweep
+reuse_lambda_1e3:
+  config_sha256: ea80470b3baa67f9e87e45d1bc57509c3d62fe78e65e7fc9ba28ab8434f1c74f
+  key_sha256: 60c3909a235e250417931d7e07dcfec48bac04a111cdf2c6fe91210d279e64c0
+  watermarked_sha256: 809b2fa839e4a440c9ccf232c7a5e88abec1f5ce22e12bbe2ff32dc9103b5b72
+  metrics_sha256: 2f071802ea436728cbd40b1633f2c1092595c48f518d1795add94466402f90f5
+  detection_sha256: ac8cfc8c374a300a8228455c98851c18b61fc693472a5429bf0c791d9c9c8f54

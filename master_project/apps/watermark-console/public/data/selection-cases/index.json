@@ -1,0 +1,17 @@
+[
+  {
+    "id": "wine",
+    "title": "Wine · 酒质预测",
+    "description": "固定历史训练／验证划分；3906 行，仅允许修改 alcohol；64 bit 消息。"
+  },
+  {
+    "id": "energy",
+    "title": "Energy · 用电量预测",
+    "description": "19735 行，仅允许修改 T1；共同单值预算 1°C；64 bit 消息。"
+  },
+  {
+    "id": "bike",
+    "title": "Bike · 租赁量预测",
+    "description": "4096 行，仅允许修改 temp；64 bit 消息；固定 Extra Trees 回归模型。"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "configuration": "configs/rp1/tourism_training_execution_v1.json",
+  "entrypoint": "scripts/rp1/run_tourism_training_parallel_v1.py",
+  "report": "reports/rp1_tourism_training_20261116_v1/Tourism_训练用途结果.html",
+  "preflight": "reports/rp1_tourism_s2_preflight_20261116_v1/verification.json",
+  "real_experiments_started": true,
+  "service": "rp1-tourism-training-20261116-v1.service",
+  "gpu_workers": 3,
+  "gpu_uuid": "GPU-0d6ebb7c-6ea4-27f9-92b3-989e74d2f91c",
+  "verification": "reports/rp1_tourism_training_20261116_v1/verification.json",
+  "protection_completed": 24,
+  "utility_completed": 22,
+  "new_fits": 30
+}

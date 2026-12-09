@@ -1,0 +1,66 @@
+{
+  "ATBaM-lattice64-v1": {
+    "id": "ATBaM-lattice64-v1",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "原文流程、数值适配与合成输入核验通过；新条件按固定配置执行，实测BER和字段/预算结果单独判定",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "paper_bits",
+      "reviewed": true,
+      "meaning": "PDF第4—5页ATBaM-Em/Ex，固定非主键数值字段，散列分组、低位覆盖、>=平票判1及逆Arnold"
+    },
+    "source": "scripts/rp1/k1_message_extensions_v1.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "src/watermark/benchmark/image_payload_v1.py": "3d684ec02d51e41fe5ea99fef35b300b9fe2402564365a1e473c9dfb254b789b",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/li2005_numeric_v1.py": "07f8389d2b48ea1d2ba5b612d5909b5575a1077d8b5d6be1d62f2580643d8de8",
+      "src/watermark/benchmark/classic_numeric_v1.py": "7c3d158b085b831802c86dda34cbf6d27a091e2854f6f1e916f1398bc322ae7d",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "baselines_paper/ATBam An Arnold Transform Based Method on Watermarking Relational Data.pdf": "1e7ef79dbab09df059272c0fc6c38af5dbda11876c06488e624ce29aea773b6c"
+    },
+    "approval_scope": "本批指定任务和固定配置；通过准入不预告实际BER或用途结果",
+    "runner": "scripts/rp1/run_k1_extensions_v4.py"
+  },
+  "Li2005-lattice64-v1": {
+    "id": "Li2005-lattice64-v1",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "原文流程、数值适配与合成输入核验通过；新条件按固定配置执行，实测BER和字段/预算结果单独判定",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "PDF第2—3页§2.1允许任意等长二进制指纹；§2.2采用S1—S5选位、掩码、严格多数判决。HMAC序列与公开稳定ID为已声明适配。"
+    },
+    "source": "scripts/rp1/k1_message_extensions_v1.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "src/watermark/benchmark/image_payload_v1.py": "3d684ec02d51e41fe5ea99fef35b300b9fe2402564365a1e473c9dfb254b789b",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/li2005_numeric_v1.py": "07f8389d2b48ea1d2ba5b612d5909b5575a1077d8b5d6be1d62f2580643d8de8",
+      "src/watermark/benchmark/classic_numeric_v1.py": "7c3d158b085b831802c86dda34cbf6d27a091e2854f6f1e916f1398bc322ae7d",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "baselines_paper/Fingerprinting Relational Databases Schemes and Specialties.pdf": "76f30a754fe19b4ee5c5ff2526e0299fd4f1499cb41a572b81b686ca9394ab0c"
+    },
+    "approval_scope": "本批指定任务和固定配置；通过准入不预告实际BER或用途结果",
+    "runner": "scripts/rp1/run_k1_extensions_v4.py"
+  }
+}

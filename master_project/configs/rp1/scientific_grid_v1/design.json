@@ -1,0 +1,22 @@
+{
+  "version": "scientific-grid-v1",
+  "seed": 2026102207,
+  "datasets": ["D06", "D07"],
+  "eurosat_samples_per_class": 60,
+  "pde_files": [0, 1, 2, 3],
+  "pde_frame_indices": [100, 101, 102, 103, 104, 105, 106, 107],
+  "methods": ["QIM", "NearLossless-DWT"],
+  "levels": [1, 2, 4, 8],
+  "eurosat_base_budget_DN": 1,
+  "pde_base_budget_training_rms_fraction": 0.001,
+  "tiles_per_sample": 64,
+  "tile_size": 8,
+  "repeats": {"development": 1, "calibration": 3, "validation": 3},
+  "calibration_families": 99,
+  "validation_families": 199,
+  "target": 0.05,
+  "confidence": 0.95,
+  "pod_rank": 8,
+  "parameter_policy": "All four multipliers predeclared before any marked run; base scale from integer storage or training RMS only; retain all levels; no validation selection.",
+  "scope": "First two-dataset spatial-grid comparison, not all-method expansion on either dataset. QIM repeats one 64-bit message using a shared keyed local schedule on public sample-specific supports; DWT is a presence-only companion-based adaptation."
+}

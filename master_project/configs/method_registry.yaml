@@ -1,0 +1,90 @@
+version: "1.24.1"
+status: "REPAIRED_CONTRACT_PENDING_PREFLIGHT"
+methods:
+  SS:
+    method_name: "SS"
+    family: "spread_spectrum"
+    status: "core_candidate"
+    adaptation_level: "benchmark_reference"
+    implementation: {embed_entry: "SciWaterBench.owb.methods:ScalarMethod", detect_entry: "SciWaterBench.owb.methods:ScalarMethod", config_path: "configs/watermark_v1.yaml"}
+    detector: {detector_class: "SciWaterBench.owb.methods:ScalarMethod"}
+    side_information: {schema_path: "configs/schemas/ss_side_information.json"}
+  QIM:
+    method_name: "QIM"
+    family: "quantization_index_modulation"
+    status: "core_candidate"
+    adaptation_level: "benchmark_reference"
+    implementation: {embed_entry: "SciWaterBench.owb.methods:ScalarMethod", detect_entry: "SciWaterBench.owb.methods:ScalarMethod", config_path: "configs/watermark_v1.yaml"}
+    detector: {detector_class: "SciWaterBench.owb.methods:ScalarMethod"}
+    side_information: {schema_path: "configs/schemas/qim_side_information.json"}
+  TemporalDWT-QIM:
+    method_name: "TemporalDWT-QIM"
+    family: "temporal_transform_qim"
+    status: "core_candidate"
+    adaptation_level: "benchmark_reference"
+    implementation: {embed_entry: "SciWaterBench.baselines_v07.methods:TemporalDWT", detect_entry: "SciWaterBench.baselines_v07.methods:TemporalDWT", config_path: "configs/temporal_dwt_qim_v1.24.1.yaml"}
+    detector: {detector_class: "SciWaterBench.baselines_v07.methods:TemporalDWT"}
+    side_information: {schema_path: "configs/schemas/temporal_dwt_qim_side_information.json"}
+  AK:
+    method_name: "AK"
+    family: "keyed_low_bit_ownership"
+    status: "core_candidate"
+    adaptation_level: "OISST_packed_mapping"
+    implementation: {embed_entry: "SciWaterBench.baselines_v07.methods:AK", detect_entry: "SciWaterBench.baselines_v07.methods:AK", config_path: "configs/ak_v1.24.1.yaml"}
+    detector: {detector_class: "SciWaterBench.baselines_v07.methods:AK"}
+    side_information: {schema_path: "schemas/ak_native_side_information.json", native_schema_path: "schemas/ak_native_side_information.json", wrapper_schema_path: "schemas/benchmark_wrapper_metadata.json"}
+  ST-Mark:
+    method_name: "ST-Mark"
+    family: "relational_statistical_mark"
+    status: "core_candidate_limited_operating_point"
+    adaptation_level: "OISST_schema_mapping"
+    implementation: {embed_entry: "watermark.stmark_adapter.embed:embed", detect_entry: "watermark.stmark_adapter.detect:detect", config_path: "configs/stmark.yaml"}
+    detector: {detector_class: "watermark.stmark_adapter.detector:STMarkDetector"}
+    side_information: {schema_path: "schemas/stmark_side_information.json", native_schema_path: "schemas/stmark_side_information.json", wrapper_schema_path: "schemas/benchmark_wrapper_metadata.json"}
+  SRP-WM:
+    method_name: "SRP-WM"
+    family: "representation_projection"
+    status: "core_candidate"
+    adaptation_level: "OISST_representation_mapping"
+    implementation: {embed_entry: "SciWaterBench.owb.methods:Legacy", detect_entry: "watermark.srpwm_adapter.detect:detect", config_path: "configs/srpwm_detector.yaml"}
+    detector: {detector_class: "watermark.srpwm_adapter.detector:SRPWMDetector"}
+    side_information: {schema_path: "schemas/srpwm_side_information.json", native_schema_path: "schemas/srpwm_side_information.json", wrapper_schema_path: "schemas/benchmark_wrapper_metadata.json"}
+  HGW-OISST-adapted:
+    method_name: "HGW-OISST-adapted"
+    family: "histogram_shifting_reversible"
+    status: "adapted_baseline_ready_for_full_evaluation"
+    adaptation_level: "restricted_reversible_profile_B"
+    adaptation_profile_path: "configs/adaptations/hgw_profile_b.yaml"
+    implementation: {embed_entry: "watermark.hgw_adapter.core:embed", detect_entry: "watermark.hgw_adapter.core:extract", config_path: "configs/adaptations/hgw_profile_b.yaml"}
+    detector: {detector_class: "watermark.hgw_adapter.core:extract"}
+    side_information: {schema_path: "configs/schemas/hgw_profile_b_side_information.json", native_schema_path: "configs/schemas/hgw_profile_b_side_information.json", wrapper_schema_path: "schemas/benchmark_wrapper_metadata.json"}
+  SCPW-OISST-adapted:
+    method_name: "SCPW-OISST-adapted"
+    family: "grouped_statistical_watermark_prototype"
+    status: "structurally_adapted_full_evaluation_not_ready"
+    adaptation_level: "OISST_adaptation_defined_not_faithful"
+    adaptation_profile_path: "configs/adaptations/scpw_oisst_profile.yaml"
+    implementation: {embed_entry: "watermark.s_cpw_adapter.core:embed", detect_entry: "watermark.s_cpw_adapter.core:extract", config_path: "configs/adaptations/scpw_oisst_profile.yaml"}
+    detector: {detector_class: "watermark.s_cpw_adapter.core:extract"}
+    side_information: {schema_path: "configs/schemas/scpw_side_information.json"}
+  Shehab:
+    method_name: "Shehab"
+    family: "relational_optimization_watermark"
+    status: "failure_study"
+    adaptation_level: "OISST_adaptation_failure_endpoint"
+    implementation: {embed_entry: "shehab_v083.method:embed", detect_entry: "shehab_v083.method:detect", config_path: "configs/shehab_v0.8.3_replay.json"}
+    detector: {detector_class: "shehab_v083.method:detect"}
+    side_information: {schema_path: "configs/schemas/shehab_side_information.json"}
+    threshold_source: "MISSING_CALIBRATION_RULE_DEVELOPMENT_NULL_SCORES_ONLY"
+    threshold_hash: null
+    calibration_artifact: "results/shehab_calibration_v1.29/calibration_manifest.json"
+    failure_replay: {enabled: true, upgrade_allowed: false, replay_entry: "shehab_v083.replay:isolated"}
+  WGTD:
+    method_name: "WGTD"
+    family: "green_membership_statistic"
+    status: "failure_study"
+    adaptation_level: "OISST_calibrated_candidate_failure"
+    implementation: {embed_entry: "SciWaterBench.owb.wgtd_synthetic:embed", detect_entry: "SciWaterBench.owb.wgtd_synthetic:detect", config_path: "SciWaterBench/configs/wgtd_synthetic_v1.8.json"}
+    detector: {detector_class: "SciWaterBench.owb.wgtd_synthetic:detect"}
+    side_information: {schema_path: "configs/schemas/wgtd_side_information.json"}
+    failure_replay: {enabled: true, upgrade_allowed: false, replay_entry: "SciWaterBench.scripts.run_wgtd_oisst_smoke_v19:main"}

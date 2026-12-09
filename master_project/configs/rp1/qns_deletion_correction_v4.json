@@ -1,0 +1,40 @@
+{
+  "version": "4.0-preparation",
+  "methods": [
+    "QIM-grouped64-v2",
+    "NSHGW-k1-v7"
+  ],
+  "scope": "HTRU2 S1; existing alpha=0.01 carriers; deletion only",
+  "deleted_fractions": [
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    0.9
+  ],
+  "operation": "receiver correction and synthetic validation",
+  "receiver": "scripts/rp1/qns_deletion_receivers_v4.py",
+  "preparer": "scripts/rp1/prepare_qns_deletion_correction_v4.py",
+  "conditions": "reports/rp1_qns_deletion_correction_20261115_v4/conditions_prepared.json",
+  "identity_information": [
+    {
+      "method": "QIM-grouped64-v2",
+      "identity_bytes": 66110,
+      "identity": "reports/rp1_qns_deletion_correction_20261115_v4/receivers/QIM-grouped64-v2/identity.json",
+      "content": "original public IDs, ordered fields, original context and method/revision; no original values or message"
+    },
+    {
+      "method": "NSHGW-k1-v7",
+      "identity_bytes": 66105,
+      "identity": "reports/rp1_qns_deletion_correction_20261115_v4/receivers/NSHGW-k1-v7/identity.json",
+      "content": "original public IDs, ordered fields, original context and method/revision; no original values or message"
+    }
+  ],
+  "actual_data_execution_authorized": false,
+  "automatic_retry": false,
+  "authorization_reason": "The ten identical experimental conditions already completed; AGENTS.md requires one execution per condition and forbids reruns under a new version.",
+  "proposed_exception": "Only re-extract the ten saved attacked arrays once with the corrected receiver; preserve previous results; no embedding, attack generation, new seeds, training or predictions.",
+  "scoring": "native final 64 information bits; missing/tied bits count as errors; original denominator64",
+  "implementation_scope": "repair deletion localization of registered numerical profiles; no claim of original-paper reproduction",
+  "report": "reports/rp1_qns_deletion_correction_20261115_v4/QIM_NSHGW_删除定位修正.html"
+}

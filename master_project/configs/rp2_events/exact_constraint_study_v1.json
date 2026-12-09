@@ -1,0 +1,17 @@
+{
+  "id": "rp2_events_exact_constraint_study_v1",
+  "years": [2014, 2020],
+  "annual_study": "Same six cases, parity groups, decoder and local masks as feasibility_diagnosis_v1. Compare exact 240-bit codeword with existing majority decoder's exact 64-bit recovery objective. No robustness equivalence claim.",
+  "block_days": 8,
+  "cells_per_stratum_year": 8,
+  "block_selection": "Original-only, separate strata: coupled (at least one point-allowed but individually window-unsafe direction), conservative (single-window-safe but local-rejected), ordinary (all eight days have both local directions). For each tropical cell choose earliest valid 8-day block starting at a qualifying day, entirely within year. Sort by start day then cell; take first eight distinct cells per stratum/year. Overlap across strata is allowed and reported, not independent replication.",
+  "block_scope": "Restricted-coordinate mechanism diagnosis, NOT a new eight-day payload requirement or independent confirmation. Outside eight coordinates frozen for exact enumeration. All 3^8 integer assignments; all 256 identity syndromes and all 16 syndromes of public chronological pair groups [0,0,1,1,2,2,3,3].",
+  "block_constraints": "Same pointwise MHW/category/HotSpot sufficient conditions; exact Original 84-day DHW bins including all later windows. This is not exact equivalence to final scientific labels.",
+  "controls": ["independent_local", "single_pass_forward_minus_first", "retry_forward_minus_first", "retry_four_order_sign_portfolio", "exhaustive_joint_optimum"],
+  "wrong_key_families": 300,
+  "null_domain": "RP2-exact-constraint-v1/validation/{index}",
+  "no_new_detection_threshold": true,
+  "no_robustness_or_neural_tasks": true,
+  "independent_confirmation": false,
+  "no_change_to_scientific_tolerances": true
+}

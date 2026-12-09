@@ -1,0 +1,326 @@
+{
+  "status": "design_only_not_executed",
+  "profiles": [
+    {
+      "dataset": "D15",
+      "method": "QIM",
+      "axis": "common_budget_and_derived_strength",
+      "value": 2,
+      "status": "reuse_existing",
+      "support_records": 169,
+      "input_rows_fixed": true,
+      "information_bits": 64,
+      "message_shape": null,
+      "validation_source_records": [
+        "results/rp1_budget_processing_v6/budget/D15/QIM/cap2/validation/r0/record.json",
+        "results/rp1_budget_processing_v6/budget/D15/QIM/cap2/validation/r1/record.json",
+        "results/rp1_budget_processing_v6/budget/D15/QIM/cap2/validation/r2/record.json"
+      ],
+      "anchor_records": [
+        "results/rp1_scientific_expansion_v3/execution/D15/QIM/validation/r0/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D15/QIM/validation/r1/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D15/QIM/validation/r2/record.json"
+      ],
+      "new_embedding_count": 0,
+      "new_validation_artifacts": 0,
+      "repeats": "development1/calibration3/validation3; same key/message seeds within each method",
+      "comparison": "within-method curves; do not rank169-cycle and64-cycle supports as equal conditions",
+      "coupled_factor": "budget cap also sets QIM strength; a joint configuration response, not isolated native strength"
+    },
+    {
+      "dataset": "D15",
+      "method": "QIM",
+      "axis": "common_budget_and_derived_strength",
+      "value": 5,
+      "status": "reuse_existing",
+      "support_records": 169,
+      "input_rows_fixed": true,
+      "information_bits": 64,
+      "message_shape": null,
+      "validation_source_records": [
+        "results/rp1_budget_processing_v6/budget/D15/QIM/cap5/validation/r0/record.json",
+        "results/rp1_budget_processing_v6/budget/D15/QIM/cap5/validation/r1/record.json",
+        "results/rp1_budget_processing_v6/budget/D15/QIM/cap5/validation/r2/record.json"
+      ],
+      "anchor_records": [
+        "results/rp1_scientific_expansion_v3/execution/D15/QIM/validation/r0/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D15/QIM/validation/r1/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D15/QIM/validation/r2/record.json"
+      ],
+      "new_embedding_count": 0,
+      "new_validation_artifacts": 0,
+      "repeats": "development1/calibration3/validation3; same key/message seeds within each method",
+      "comparison": "within-method curves; do not rank169-cycle and64-cycle supports as equal conditions",
+      "coupled_factor": "budget cap also sets QIM strength; a joint configuration response, not isolated native strength"
+    },
+    {
+      "dataset": "D15",
+      "method": "QIM",
+      "axis": "common_budget_and_derived_strength",
+      "value": 10,
+      "status": "reuse_existing",
+      "support_records": 169,
+      "input_rows_fixed": true,
+      "information_bits": 64,
+      "message_shape": null,
+      "validation_source_records": [
+        "results/rp1_scientific_expansion_v3/execution/D15/QIM/validation/r0/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D15/QIM/validation/r1/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D15/QIM/validation/r2/record.json"
+      ],
+      "anchor_records": [
+        "results/rp1_scientific_expansion_v3/execution/D15/QIM/validation/r0/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D15/QIM/validation/r1/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D15/QIM/validation/r2/record.json"
+      ],
+      "new_embedding_count": 0,
+      "new_validation_artifacts": 0,
+      "repeats": "development1/calibration3/validation3; same key/message seeds within each method",
+      "comparison": "within-method curves; do not rank169-cycle and64-cycle supports as equal conditions",
+      "coupled_factor": "budget cap also sets QIM strength; a joint configuration response, not isolated native strength"
+    },
+    {
+      "dataset": "D15",
+      "method": "AK",
+      "axis": "gamma",
+      "value": 1,
+      "status": "reuse_existing",
+      "support_records": 169,
+      "input_rows_fixed": true,
+      "information_bits": 0,
+      "message_shape": null,
+      "validation_source_records": [
+        "results/rp1_scientific_expansion_v3/execution/D15/AK/validation/r0/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D15/AK/validation/r1/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D15/AK/validation/r2/record.json"
+      ],
+      "anchor_records": [
+        "results/rp1_scientific_expansion_v3/execution/D15/AK/validation/r0/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D15/AK/validation/r1/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D15/AK/validation/r2/record.json"
+      ],
+      "new_embedding_count": 0,
+      "new_validation_artifacts": 0,
+      "repeats": "development1/calibration3/validation3; same key/message seeds within each method",
+      "comparison": "within-method curves; do not rank169-cycle and64-cycle supports as equal conditions",
+      "coupled_factor": null
+    },
+    {
+      "dataset": "D15",
+      "method": "AK",
+      "axis": "gamma",
+      "value": 2,
+      "status": "planned_not_executed",
+      "support_records": 169,
+      "input_rows_fixed": true,
+      "information_bits": 0,
+      "message_shape": null,
+      "validation_source_records": [],
+      "anchor_records": [
+        "results/rp1_scientific_expansion_v3/execution/D15/AK/validation/r0/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D15/AK/validation/r1/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D15/AK/validation/r2/record.json"
+      ],
+      "new_embedding_count": 7,
+      "new_validation_artifacts": 3,
+      "repeats": "development1/calibration3/validation3; same key/message seeds within each method",
+      "comparison": "within-method curves; do not rank169-cycle and64-cycle supports as equal conditions",
+      "coupled_factor": null
+    },
+    {
+      "dataset": "D15",
+      "method": "AK",
+      "axis": "gamma",
+      "value": 4,
+      "status": "planned_not_executed",
+      "support_records": 169,
+      "input_rows_fixed": true,
+      "information_bits": 0,
+      "message_shape": null,
+      "validation_source_records": [],
+      "anchor_records": [
+        "results/rp1_scientific_expansion_v3/execution/D15/AK/validation/r0/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D15/AK/validation/r1/record.json",
+        "results/rp1_scientific_expansion_v3/execution/D15/AK/validation/r2/record.json"
+      ],
+      "new_embedding_count": 7,
+      "new_validation_artifacts": 3,
+      "repeats": "development1/calibration3/validation3; same key/message seeds within each method",
+      "comparison": "within-method curves; do not rank169-cycle and64-cycle supports as equal conditions",
+      "coupled_factor": null
+    },
+    {
+      "dataset": "D15",
+      "method": "ATBaM-adapted",
+      "axis": "gamma",
+      "value": 1,
+      "status": "reuse_existing",
+      "support_records": 64,
+      "input_rows_fixed": true,
+      "information_bits": 64,
+      "message_shape": "8x8",
+      "validation_source_records": [
+        "results/rp1_image_payload_v2/execution/D15/ATBaM-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v2/execution/D15/ATBaM-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v2/execution/D15/ATBaM-adapted/validation/r2/record.json"
+      ],
+      "anchor_records": [
+        "results/rp1_image_payload_v2/execution/D15/ATBaM-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v2/execution/D15/ATBaM-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v2/execution/D15/ATBaM-adapted/validation/r2/record.json"
+      ],
+      "new_embedding_count": 0,
+      "new_validation_artifacts": 0,
+      "repeats": "development1/calibration3/validation3; same key/message seeds within each method",
+      "comparison": "within-method curves; do not rank169-cycle and64-cycle supports as equal conditions",
+      "coupled_factor": null
+    },
+    {
+      "dataset": "D15",
+      "method": "ATBaM-adapted",
+      "axis": "gamma",
+      "value": 2,
+      "status": "planned_not_executed",
+      "support_records": 64,
+      "input_rows_fixed": true,
+      "information_bits": 64,
+      "message_shape": "8x8",
+      "validation_source_records": [],
+      "anchor_records": [
+        "results/rp1_image_payload_v2/execution/D15/ATBaM-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v2/execution/D15/ATBaM-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v2/execution/D15/ATBaM-adapted/validation/r2/record.json"
+      ],
+      "new_embedding_count": 7,
+      "new_validation_artifacts": 3,
+      "repeats": "development1/calibration3/validation3; same key/message seeds within each method",
+      "comparison": "within-method curves; do not rank169-cycle and64-cycle supports as equal conditions",
+      "coupled_factor": null
+    },
+    {
+      "dataset": "D15",
+      "method": "ATBaM-adapted",
+      "axis": "gamma",
+      "value": 4,
+      "status": "planned_not_executed",
+      "support_records": 64,
+      "input_rows_fixed": true,
+      "information_bits": 64,
+      "message_shape": "8x8",
+      "validation_source_records": [],
+      "anchor_records": [
+        "results/rp1_image_payload_v2/execution/D15/ATBaM-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v2/execution/D15/ATBaM-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v2/execution/D15/ATBaM-adapted/validation/r2/record.json"
+      ],
+      "new_embedding_count": 7,
+      "new_validation_artifacts": 3,
+      "repeats": "development1/calibration3/validation3; same key/message seeds within each method",
+      "comparison": "within-method curves; do not rank169-cycle and64-cycle supports as equal conditions",
+      "coupled_factor": null
+    },
+    {
+      "dataset": "D15",
+      "method": "DCT2010-relational-adapted",
+      "axis": "average_group_size",
+      "value": 8,
+      "status": "planned_not_executed",
+      "support_records": 64,
+      "input_rows_fixed": true,
+      "information_bits": 64,
+      "message_shape": "8x8",
+      "validation_source_records": [],
+      "anchor_records": [
+        "results/rp1_image_payload_v4/execution/D15/DCT2010-relational-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D15/DCT2010-relational-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D15/DCT2010-relational-adapted/validation/r2/record.json"
+      ],
+      "new_embedding_count": 7,
+      "new_validation_artifacts": 3,
+      "repeats": "development1/calibration3/validation3; same key/message seeds within each method",
+      "comparison": "within-method curves; do not rank169-cycle and64-cycle supports as equal conditions",
+      "coupled_factor": null
+    },
+    {
+      "dataset": "D15",
+      "method": "DCT2010-relational-adapted",
+      "axis": "average_group_size",
+      "value": 16,
+      "status": "reuse_existing",
+      "support_records": 64,
+      "input_rows_fixed": true,
+      "information_bits": 64,
+      "message_shape": "8x8",
+      "validation_source_records": [
+        "results/rp1_image_payload_v4/execution/D15/DCT2010-relational-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D15/DCT2010-relational-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D15/DCT2010-relational-adapted/validation/r2/record.json"
+      ],
+      "anchor_records": [
+        "results/rp1_image_payload_v4/execution/D15/DCT2010-relational-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D15/DCT2010-relational-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D15/DCT2010-relational-adapted/validation/r2/record.json"
+      ],
+      "new_embedding_count": 0,
+      "new_validation_artifacts": 0,
+      "repeats": "development1/calibration3/validation3; same key/message seeds within each method",
+      "comparison": "within-method curves; do not rank169-cycle and64-cycle supports as equal conditions",
+      "coupled_factor": null
+    },
+    {
+      "dataset": "D15",
+      "method": "DCT2010-relational-adapted",
+      "axis": "average_group_size",
+      "value": 32,
+      "status": "planned_not_executed",
+      "support_records": 64,
+      "input_rows_fixed": true,
+      "information_bits": 64,
+      "message_shape": "8x8",
+      "validation_source_records": [],
+      "anchor_records": [
+        "results/rp1_image_payload_v4/execution/D15/DCT2010-relational-adapted/validation/r0/record.json",
+        "results/rp1_image_payload_v4/execution/D15/DCT2010-relational-adapted/validation/r1/record.json",
+        "results/rp1_image_payload_v4/execution/D15/DCT2010-relational-adapted/validation/r2/record.json"
+      ],
+      "new_embedding_count": 7,
+      "new_validation_artifacts": 3,
+      "repeats": "development1/calibration3/validation3; same key/message seeds within each method",
+      "comparison": "within-method curves; do not rank169-cycle and64-cycle supports as equal conditions",
+      "coupled_factor": null
+    }
+  ],
+  "profiles_total": 12,
+  "reused_profiles": 6,
+  "new_profiles": 6,
+  "new_embeddings_upper": 42,
+  "new_validation_artifacts": 18,
+  "inference_and_domain": "reuse each saved artifact for every metric; no task-specific embedding repeats",
+  "robustness": {
+    "dataset": "D15",
+    "methods": [
+      "QIM",
+      "ATBaM-adapted"
+    ],
+    "levels_percent": [
+      30,
+      70
+    ],
+    "attacks": [
+      "delete",
+      "update",
+      "replace",
+      "zero"
+    ],
+    "maximum_scoring_records_before_dedup": 144,
+    "new_embeddings_for_attacks": 0,
+    "reuse": "match candidate hash, controls, row IDs, masks, donors and detector threshold; unsupported receiver remains a result",
+    "controls": "process represented-unmarked and marked inputs identically; complete60-second cycles for deletion/replacement; inherit existing hydraulic operation semantics"
+  },
+  "message_length": "64-bit interfaces remain fixed; AK is presence-only0bits. No claimed message-length curve. Vary native density/grouping first.",
+  "image_quality": "reuse existing random/structured message experiment and decodings; BER/erasure/full recovery plus native postprocessing view",
+  "implementation_gate": "add explicit parameter overrides and verify gamma/group size actually changes selections; adapter defaults are currently fixed",
+  "calibration": "preserve each anchor negative model and count; refreeze changed-config thresholds with its calibration split only; never use validation scores",
+  "stopping": "reuse existing points; skip byte-identical candidates; retain failures; no full Cartesian sweep",
+  "application_tolerance": null
+}

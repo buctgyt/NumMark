@@ -1,0 +1,137 @@
+{
+  "created_utc": "2026-10-19T12:41:45.267509+00:00",
+  "version": 15,
+  "methods": [
+    "MUSE",
+    "TableMark",
+    "TabWak",
+    "TimeWak"
+  ],
+  "scope": "Detection-only confirmation on fresh generated data and fresh keys, conditional on frozen v14 models; not new real years, model seeds, attacks, or observational main23.",
+  "unchanged": "v14 generators, embedding rules, native int16 precision, 480 days, 2025 score year, four locations,512 rows per single-site table /128 joint sequences forTimeWak.",
+  "calibration": {
+    "tables_per_stratum": 99,
+    "wrong_keys_per_table": 4,
+    "alpha": 0.01,
+    "rule": "Order rank ceil((n+1)*(1-alpha)) of per-table max(unmarked under correct key,marked under each of4 independent wrong keys);strict greater via nextafter. No positive scores used.",
+    "interpretation": "1% marginal research screening target for this five-query negative family under exchangeability;not conditional guarantee,security standard,or simultaneous14-stratum guarantee."
+  },
+  "validation": {
+    "tables_per_score_stratum": 300,
+    "strata": {
+      "MUSE": [
+        [
+          0,
+          "m2"
+        ],
+        [
+          0,
+          "m4"
+        ],
+        [
+          1,
+          "m2"
+        ],
+        [
+          1,
+          "m4"
+        ],
+        [
+          2,
+          "m2"
+        ],
+        [
+          2,
+          "m4"
+        ],
+        [
+          3,
+          "m2"
+        ],
+        [
+          3,
+          "m4"
+        ]
+      ],
+      "TabWak": [
+        [
+          0,
+          "clone2"
+        ],
+        [
+          1,
+          "clone2"
+        ],
+        [
+          2,
+          "clone2"
+        ],
+        [
+          3,
+          "clone2"
+        ]
+      ],
+      "TimeWak": [
+        [
+          -1,
+          "h8"
+        ],
+        [
+          -1,
+          "h16"
+        ]
+      ]
+    },
+    "wrong_keys_per_table": 4,
+    "rules": "Freeze per-stratum calibration file before fresh test generation. Same fresh tables scored with old and new thresholds. Four wrong keys form one family outcome;not four independent observations.",
+    "uncertainty": "Clopper-Pearson two-sided95% and one-sided95% upper;300zero errors gives0.994%upper perstratum,not simultaneous assurance. No optional stopping or post-test changes."
+  },
+  "tablemark": {
+    "tables_per_stratum": 64,
+    "identities": "0..15 each4times;fresh template key per table;all4sites and gaps1/2.",
+    "variants": [
+      "original16 identity registry",
+      "restricted registry: reserve identity0,issue only1..15;identity0 positive is ineligible"
+    ],
+    "controls": "Fixed-histogram unmarked;additional free-mixture unmarked;all other identities;four independently keyed wrong templates with their OWN matching codebooks,not just the true codebook.",
+    "limits": "Restricted registry is a new local capability restriction,not paper reproduction or guaranteed remedy. Both variants and every failure retained. No formal attack optimizer."
+  },
+  "diagnostic": "Compare oracle signs vs native-data inversion;derive shared clone pairs/chain-origin collisions analytically. Floating output inverse audited on retained test0..2 only. Oracle never feeds detector.",
+  "retention": "All per-table statistics,independent seed/key domains,hashes,and replay recipes saved;native paired arrays retained for calibration0,test0,1,2,last;TableMark first16identities. Every table written/read int16 before detection. Other native arrays regenerated from frozen code/models/domain;no redundant full pools.",
+  "science": "No new science-acceptance claim. v14 scientific distributions remain conditional evidence for unchanged embedding;new detection outcomes are not falsely joined to old artifacts. Restricted TableMark changes allowable identity set.",
+  "random_domain": "HMAC(root,RP1-v15/detection/{method}/site{site}/{setting}/{cal|test}/{index}/{key|wrong/j});rng domain separate;no v14 seeds reused.",
+  "environment": {
+    "python": "3.13.2",
+    "numpy": "2.5.3",
+    "cuda_required": true,
+    "neural_model_training": "none"
+  },
+  "source_sha256": {
+    "scripts/rp1/detection_audit_v15.py": "d1c79b34841fe6c439b5c51169fd695586943b67bc9f8125269d98a239bb8a6b",
+    "scripts/rp1/generation_adapters_v14.py": "2592bdd6562b4daea88008e234a112719c989a3e05a0ca2b260cb2b887fc0556",
+    "scripts/rp1/latent_diffusion_v14.py": "a4931c926dfd742a915d67834323e5d0fbc85eac8e4352c78186b473410864cf",
+    "scripts/rp1/timewak_adapter_v14.py": "36770519040a70bed8886d50eda2115d2e694e96ad2a2ec37c8422dc5bfaa90d",
+    "results/rp1_boundary_validation_v14/generation/protocol.json": "7dd226b04c743e2708c3fcb8ee0f28237b5f1799b5951812f239888d76456785",
+    "results/rp1_boundary_validation_v14/generation/timewak/protocol.json": "aa6c0e6fa807a27bdd9b170e80bbee3bf2f5cfcba5837f0119c03bca3bc8922a",
+    "results/rp1_boundary_validation_v14/generation/diffusion/checkpoint.pt": "032320fa2f66b8ffddb8af75aabe2a52d08c4e08260c4895f5eac5893cdc1218",
+    "results/rp1_boundary_validation_v14/generation/timewak/checkpoint.pt": "f48c8558434db8df4c3891d0d3938da71330607127ffc606318511e375bf4d28",
+    "results/rp1_boundary_validation_v14/generation/timewak/normalization.npz": "3a1c514379cc81e8e82aa0e9d4d1e67f1b0a1cb8b0843aa18990ddcde67e5442",
+    "results/rp1_boundary_validation_v14/generation/models/site2/model.npz": "cb6a7dbdb3e2dd898eeaab3e161bc7b7668e26b5792476f1041f3f357e90a465",
+    "results/rp1_boundary_validation_v14/generation/models/site3/model.npz": "3faad4976d1683fb1506aecd0a63eaaa39fbfbe91bda52e3cc6ed26bd68aa4dd",
+    "results/rp1_boundary_validation_v14/generation/models/site1/model.npz": "8b0fa190cfb6f8b8a854dbf8f125f527a404a67b9ea8d2939475cf14c455a7ed",
+    "results/rp1_boundary_validation_v14/generation/models/site0/model.npz": "c1e25f7027610f3604d04feadddc1603e3cc9310d0602d1abc9215c6cc002949",
+    "results/rp1_boundary_validation_v14/generation/calibration/MUSE/site2.json": "164af57bc18d551a89af2597ee49768326844cd3e703689b8bf8ae2899981da7",
+    "results/rp1_boundary_validation_v14/generation/calibration/MUSE/site0.json": "1d1e02ca2e97a8e1ad8ab729fa75873560c1a115fd664359c17bd3405f5931f0",
+    "results/rp1_boundary_validation_v14/generation/calibration/MUSE/site1.json": "367ed02c014e1883def06942f4b8e93817bdea6319b57d5ea156d348e09a33fe",
+    "results/rp1_boundary_validation_v14/generation/calibration/MUSE/site3.json": "09b52855948629e57ea8340a8848a2ebe7e4a0b434d54429a5ce2d5382dacbb5",
+    "results/rp1_boundary_validation_v14/generation/calibration/TableMark/site2.json": "79e0d710821b655c3fae2f211f8668c410839d038aba94277e1d2f18b3517f50",
+    "results/rp1_boundary_validation_v14/generation/calibration/TableMark/site0.json": "70c39f6d4c11d3348bab432fe96645c939b8d3ccf894c9495b18067f81d29837",
+    "results/rp1_boundary_validation_v14/generation/calibration/TableMark/site1.json": "22093262ac247a4768f9939b411adea762f1015e659fb362cac6f5b3b7cbec73",
+    "results/rp1_boundary_validation_v14/generation/calibration/TableMark/site3.json": "57e3fdea5f4fb5d7b350bbe05a4869244528bfc83ef4d46d48f9af888708e8a7",
+    "results/rp1_boundary_validation_v14/generation/calibration/TabWak/site2.json": "68d9bda8ab586f926e9026c4a88032598e19ee27f3b35e22db1533e66a46352c",
+    "results/rp1_boundary_validation_v14/generation/calibration/TabWak/site0.json": "c1a589bfa06ba04e9e53152e7157e5cbb0383a0efa98515f22f2d816ddc8148c",
+    "results/rp1_boundary_validation_v14/generation/calibration/TabWak/site1.json": "241b5bd17adb518209287e1efa61a2e16fe32a6bfd5c370378feb9c9af7f2e9f",
+    "results/rp1_boundary_validation_v14/generation/calibration/TabWak/site3.json": "2fbb65433da268e2f2be6a6e45b4e718560f445c5205e3b669e4f38a7db3b065",
+    "results/rp1_boundary_validation_v14/generation/timewak/calibration.json": "ae70595b3b0382caef0efd04eddc1197f30b91bde1cc3776ea012a91a48b9dbd"
+  }
+}

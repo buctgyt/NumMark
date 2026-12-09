@@ -1,0 +1,1 @@
+{"stage":"before new challenge results saved", "error":"numpy r_ interprets string as directive", "fix":"use explicit concatenate for inserted string ID"}

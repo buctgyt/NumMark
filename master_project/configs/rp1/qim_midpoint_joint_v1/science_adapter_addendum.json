@@ -1,0 +1,85 @@
+{
+  "status": "passed",
+  "parent_protocol_sha256": "f118d2a326604a41693c180fe4635f54f5718a0fc78d7df2cf833684cfcc3c63",
+  "sources": {
+    "scripts/rp1/qim_midpoint_science_resume_v1.py": "4de6053687d915cb131dcec383e884e81335ee20090d08a0d79ae5bf9296ec56"
+  },
+  "checks": [
+    {
+      "config_id": "D14-QIM-1ddc0d295d",
+      "repeat": 0,
+      "all_metrics_equal": true,
+      "identical_validity_mask": true
+    },
+    {
+      "config_id": "D14-QIM-1ddc0d295d",
+      "repeat": 1,
+      "all_metrics_equal": true,
+      "identical_validity_mask": true
+    },
+    {
+      "config_id": "D14-QIM-1ddc0d295d",
+      "repeat": 2,
+      "all_metrics_equal": true,
+      "identical_validity_mask": true
+    },
+    {
+      "config_id": "D14-QIM-2317841a06",
+      "repeat": 0,
+      "all_metrics_equal": true,
+      "identical_validity_mask": true
+    },
+    {
+      "config_id": "D14-QIM-2317841a06",
+      "repeat": 1,
+      "all_metrics_equal": true,
+      "identical_validity_mask": true
+    },
+    {
+      "config_id": "D14-QIM-2317841a06",
+      "repeat": 2,
+      "all_metrics_equal": true,
+      "identical_validity_mask": true
+    },
+    {
+      "config_id": "D21-QIM-d2b914375d",
+      "repeat": 0,
+      "all_metrics_equal": true,
+      "identical_validity_mask": true
+    },
+    {
+      "config_id": "D21-QIM-d2b914375d",
+      "repeat": 1,
+      "all_metrics_equal": true,
+      "identical_validity_mask": true
+    },
+    {
+      "config_id": "D21-QIM-d2b914375d",
+      "repeat": 2,
+      "all_metrics_equal": true,
+      "identical_validity_mask": true
+    },
+    {
+      "config_id": "D21-QIM-b96fc2009e",
+      "repeat": 0,
+      "all_metrics_equal": true,
+      "identical_validity_mask": true
+    },
+    {
+      "config_id": "D21-QIM-b96fc2009e",
+      "repeat": 1,
+      "all_metrics_equal": true,
+      "identical_validity_mask": true
+    },
+    {
+      "config_id": "D21-QIM-b96fc2009e",
+      "repeat": 2,
+      "all_metrics_equal": true,
+      "identical_validity_mask": true
+    }
+  ],
+  "reason": "Nested scientific_existing_v1.metrics had a separate three-view PAIRS list. Select total original/final only. No scientific formula or fixed scoring scope changed.",
+  "no_attack_rerun": true,
+  "no_parameter_change": true,
+  "no_model_change": true
+}

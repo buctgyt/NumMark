@@ -1,0 +1,121 @@
+{
+  "created_at_utc": "2026-10-12T02:14:42.772164+00:00",
+  "method": "TabularMark-OISST-aligned",
+  "points": [
+    {
+      "point_id": "tm001",
+      "p_C": 0.0001,
+      "n_w": 300,
+      "k": 500
+    },
+    {
+      "point_id": "tm002",
+      "p_C": 0.0003,
+      "n_w": 300,
+      "k": 500
+    },
+    {
+      "point_id": "tm003",
+      "p_C": 0.001,
+      "n_w": 300,
+      "k": 500
+    },
+    {
+      "point_id": "tm004",
+      "p_C": 0.003,
+      "n_w": 300,
+      "k": 500
+    },
+    {
+      "point_id": "tm005",
+      "p_C": 0.01,
+      "n_w": 300,
+      "k": 500
+    },
+    {
+      "point_id": "tm006",
+      "p_C": 0.03,
+      "n_w": 300,
+      "k": 500
+    },
+    {
+      "point_id": "tm007",
+      "p_C": 0.1,
+      "n_w": 300,
+      "k": 500
+    },
+    {
+      "point_id": "tm008",
+      "p_C": 0.01,
+      "n_w": 100,
+      "k": 500
+    },
+    {
+      "point_id": "tm009",
+      "p_C": 0.01,
+      "n_w": 200,
+      "k": 500
+    },
+    {
+      "point_id": "tm010",
+      "p_C": 0.01,
+      "n_w": 400,
+      "k": 500
+    },
+    {
+      "point_id": "tm011",
+      "p_C": 0.01,
+      "n_w": 500,
+      "k": 500
+    }
+  ],
+  "paper": "https://haochengxia.com/publication/ccs24-TabularMark.pdf",
+  "author_commit": "474c73ade66949e392d4407ea229da3d09ead24f",
+  "author_script_sha256": "25d3e503756a767fd9439687904cb11f5ab3cec342b6c9d515235b31ed6a86eb",
+  "method_source_sha256": "809626daa32e1a28c868a81b254a62d16136f95b1203ab8d78f411d21120622c",
+  "runner_sha256": "8b37dbe7b27c1a030ecf9ad51cf791e24e0054ebb9408021af6c70594f9d261d",
+  "author_difference": "copy Original once before key-cell loop; RandomState sampling retained; coordinate alignment replaces multi-attribute MSB matching",
+  "host": "52 consecutive weeks x 44219 ocean cells; C-order ocean-cell then time",
+  "hosts": [
+    [
+      1253,
+      1305
+    ],
+    [
+      1305,
+      1357
+    ],
+    [
+      1357,
+      1409
+    ],
+    [
+      1409,
+      1461
+    ],
+    [
+      1461,
+      1513
+    ],
+    [
+      1513,
+      1565
+    ],
+    [
+      1565,
+      1617
+    ]
+  ],
+  "normal_storage": "float64 NetCDF, no quantization",
+  "detection": "Original required, native presence test; no message capacity or BER",
+  "key_schedule": "embed_001/wrong_001 from existing manifest; negative keys HMAC-SHA256(root, tabularmark_phase_draw); schedule HMAC first32bits(key, method and absolute block context); RandomState",
+  "initial_z_threshold": 4.0,
+  "native_paper_threshold": 1.96,
+  "calibration": "pilot host; 20 disjoint wrong keys; max(4,nextafter(max Original/wrong z,+inf)); no key reselection",
+  "validation": "60 fresh wrong keys on pilot; family outcome=any false acceptance across 11 points and Original/watermarked hosts; conditional on fixed marked data",
+  "scientific_reference_sha256": "0c978b7d98d4fa54910532dd5491ec7c5249325398e9c6cb699d66ad9d77b628",
+  "regional_registry_sha256": "7b3d465044bad093d347ffb16afc952ffa09ea5d170df35308bd1bbe0c54048f",
+  "evaluation": "same 364 weeks, seven regions, all complete events, all non-events, 27 complete seasons; same fixed tolerances",
+  "downstream": "not run in this extension",
+  "RP2": false
+}

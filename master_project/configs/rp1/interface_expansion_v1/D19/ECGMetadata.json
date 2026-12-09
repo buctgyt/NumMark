@@ -1,0 +1,191 @@
+{
+  "dataset": "D19",
+  "method": "ECGMetadata",
+  "budget_ticks": 10,
+  "physical_sd_fraction": 0.01,
+  "length": 32,
+  "information_bits": 4,
+  "power": 0.5,
+  "coded_bits": 7,
+  "selection": "one structure-based profile fixed from development input, not validation outcomes",
+  "phases": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "null_families": {
+    "calibration": 39,
+    "validation": 59
+  },
+  "threshold": "nextafter(maximum of all calibration wrong-key, unmarked, other-data scores)",
+  "representation": {
+    "columns": [
+      "prcp_mm_day",
+      "srad_W_m2",
+      "tmax_degC",
+      "tmin_degC",
+      "vp_Pa",
+      "streamflow_mm_day"
+    ],
+    "quantum": [
+      0.006851405996151278,
+      0.14233694450867276,
+      0.011817223879550875,
+      0.011054844052428198,
+      0.6178463556544274,
+      0.0024394985645932415
+    ],
+    "training_std": [
+      6.8514059961512785,
+      142.33694450867276,
+      11.817223879550875,
+      11.054844052428198,
+      617.8463556544274,
+      2.4394985645932414
+    ],
+    "integer_fields": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "nonnegative_fields": [
+      true,
+      true,
+      false,
+      false,
+      true,
+      true
+    ],
+    "physical_budget": [
+      0.06851405996151279,
+      1.4233694450867276,
+      0.11817223879550875,
+      0.11054844052428198,
+      6.178463556544274,
+      0.024394985645932416
+    ],
+    "budget_ticks": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+    "fit_source": "training numeric inputs only"
+  },
+  "source_prepared": "data/derived/scientific_expansion_v3/D19/prepared.npz",
+  "source_prepared_sha256": "890aa9a82c419998a7dc1e42d5f7fc477e91d03b8e14778bfbcdc89fb8a35b2d",
+  "metadata_sha256": "30e5ffb2628b16b55078f12f63905f67f07e70cb405d94735fbffd0291be78df",
+  "model_sources": {},
+  "code_sha256": {
+    "scripts/rp1/interface_expansion_v1.py": "6cdbb2168a0c65de471f2f6ed00f3ddbc5671170a182187bdab9d9de195b148d",
+    "src/watermark/benchmark/interface_expansion_v1.py": "fdd33f9a3481cf37912ac7fe8e4b14ff22f94c0454f3c9737d7570f4e3278562",
+    "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+    "scripts/rp1/domain_expansion_v5.py": "8b52182af3969a991b8a0c3a984bbf98dfca9c3f951538248e016dd3cafe2c03"
+  },
+  "score_scope": "correct credential detection; incomplete messages allowed; negatives retained separately",
+  "task_scope": "existing fixed model/definition; validation only; no task retraining",
+  "development_revisions": [
+    {
+      "configuration_sha256": "76079fb012e52a25bf2ccc69337d7fed6434cc718dd97f46c079901c3d6e0cbd",
+      "code_sha256": {
+        "scripts/rp1/interface_expansion_v1.py": "82e01b35f77282fcb55b53edd612e4d777af7bdcb73723d7d99c5da5bab24b95",
+        "src/watermark/benchmark/interface_expansion_v1.py": "3fc67a85ab5ed0ef45163c9ec38e72eaf7a72ca363445a735783932e122549d6",
+        "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+        "scripts/rp1/domain_expansion_v5.py": "8b52182af3969a991b8a0c3a984bbf98dfca9c3f951538248e016dd3cafe2c03"
+      },
+      "parameters": {
+        "dataset": "D19",
+        "method": "ECGMetadata",
+        "budget_ticks": 10,
+        "physical_sd_fraction": 0.01,
+        "length": 32,
+        "information_bits": 4,
+        "power": 0.5,
+        "coded_bits": 7,
+        "selection": "one structure-based profile fixed from development input, not validation outcomes",
+        "phases": {
+          "development": 1,
+          "calibration": 3,
+          "validation": 3
+        },
+        "null_families": {
+          "calibration": 39,
+          "validation": 59
+        },
+        "threshold": "nextafter(maximum of all calibration wrong-key, unmarked, other-data scores)",
+        "representation": {
+          "columns": [
+            "prcp_mm_day",
+            "srad_W_m2",
+            "tmax_degC",
+            "tmin_degC",
+            "vp_Pa",
+            "streamflow_mm_day"
+          ],
+          "quantum": [
+            0.006851405996151278,
+            0.14233694450867276,
+            0.011817223879550875,
+            0.011054844052428198,
+            0.6178463556544274,
+            0.0024394985645932415
+          ],
+          "training_std": [
+            6.8514059961512785,
+            142.33694450867276,
+            11.817223879550875,
+            11.054844052428198,
+            617.8463556544274,
+            2.4394985645932414
+          ],
+          "integer_fields": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "nonnegative_fields": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            true
+          ],
+          "physical_budget": [
+            0.06851405996151279,
+            1.4233694450867276,
+            0.11817223879550875,
+            0.11054844052428198,
+            6.178463556544274,
+            0.024394985645932416
+          ],
+          "budget_ticks": [
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0
+          ],
+          "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+          "fit_source": "training numeric inputs only"
+        },
+        "source_prepared": "data/derived/scientific_expansion_v3/D19/prepared.npz",
+        "source_prepared_sha256": "890aa9a82c419998a7dc1e42d5f7fc477e91d03b8e14778bfbcdc89fb8a35b2d",
+        "metadata_sha256": "30e5ffb2628b16b55078f12f63905f67f07e70cb405d94735fbffd0291be78df",
+        "model_sources": {},
+        "score_scope": "correct credential detection; incomplete messages allowed; negatives retained separately",
+        "task_scope": "existing fixed model/definition; validation only; no task retraining"
+      }
+    }
+  ]
+}

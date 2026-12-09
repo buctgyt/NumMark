@@ -1,0 +1,303 @@
+{
+  "version": "domain-expansion-v5",
+  "dataset": "D04",
+  "methods": [
+    "HGW",
+    "Medical-CP",
+    "ST-Mark",
+    "DEM-DCT",
+    "Physics-aware",
+    "Energy-frequency-NN"
+  ],
+  "phases": {
+    "development": {
+      "dataset": "D04",
+      "phase": "development",
+      "shape": [
+        932,
+        464,
+        1
+      ],
+      "support_samples": 932,
+      "support_cells": 432448,
+      "phase_eligible_samples": 932,
+      "clean_task": {
+        "mhw_membership_changed_fraction": 0.0,
+        "mhw_category_changed_fraction": 0.0,
+        "dhw_change_rmse_C_weeks": 0.0,
+        "dhw_change_mae_C_weeks": 0.0,
+        "heat_stress_level_changed_fraction": 0.0,
+        "trailing7_level_changed_fraction": 0.0,
+        "original_mhw_cell_days": 95232,
+        "candidate_mhw_cell_days": 95232,
+        "original_mean_dhw_C_weeks": 1.2238265912583743,
+        "candidate_mean_dhw_C_weeks": 1.2238265912583743,
+        "original_max_dhw_C_weeks": 19.213866864686658,
+        "candidate_max_dhw_C_weeks": 19.213866864686658,
+        "original_events_overlapping_score": 3190,
+        "candidate_events_overlapping_score": 3190,
+        "catalog_disappeared": 0,
+        "catalog_new": 0,
+        "catalog_split": 0,
+        "catalog_merged": 0,
+        "catalog_one_to_one_boundary_changed": 0,
+        "catalog_one_to_one_category_changed": 0
+      },
+      "represented_task": {
+        "mhw_membership_changed_fraction": 0.0,
+        "mhw_category_changed_fraction": 0.0,
+        "dhw_change_rmse_C_weeks": 0.0,
+        "dhw_change_mae_C_weeks": 0.0,
+        "heat_stress_level_changed_fraction": 0.0,
+        "trailing7_level_changed_fraction": 0.0,
+        "original_mhw_cell_days": 95232,
+        "candidate_mhw_cell_days": 95232,
+        "original_mean_dhw_C_weeks": 1.2238265912583743,
+        "candidate_mean_dhw_C_weeks": 1.2238265912583743,
+        "original_max_dhw_C_weeks": 19.213866864686658,
+        "candidate_max_dhw_C_weeks": 19.213866864686658,
+        "original_events_overlapping_score": 3190,
+        "candidate_events_overlapping_score": 3190,
+        "catalog_disappeared": 0,
+        "catalog_new": 0,
+        "catalog_split": 0,
+        "catalog_merged": 0,
+        "catalog_one_to_one_boundary_changed": 0,
+        "catalog_one_to_one_category_changed": 0
+      },
+      "controls_sha256": "63fec74db3ab76e281c96f21d8ea8ee6892b674718a9ab2b74af56e46316d500",
+      "prepared_sha256": "c1a9c45700f6feaf28e77b69b532ffb3b74b9ea6d387b1504980fc9b1deedce0",
+      "representation": {
+        "columns": [
+          "sst"
+        ],
+        "quantum": [
+          0.009999999776482582
+        ],
+        "training_std": [
+          7.3208195398666875
+        ],
+        "integer_fields": [
+          false
+        ],
+        "nonnegative_fields": [
+          false
+        ],
+        "physical_budget": [
+          0.07320819539866688
+        ],
+        "budget_ticks": [
+          7.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only",
+        "boundary_policy": "clamp to feasible integer ticks, before clean control and after embedding",
+        "lower_ticks": [
+          null
+        ],
+        "upper_ticks": [
+          null
+        ]
+      }
+    },
+    "calibration": {
+      "dataset": "D04",
+      "phase": "calibration",
+      "shape": [
+        932,
+        464,
+        1
+      ],
+      "support_samples": 932,
+      "support_cells": 432448,
+      "phase_eligible_samples": 932,
+      "clean_task": {
+        "mhw_membership_changed_fraction": 0.0,
+        "mhw_category_changed_fraction": 0.0,
+        "dhw_change_rmse_C_weeks": 0.0,
+        "dhw_change_mae_C_weeks": 0.0,
+        "heat_stress_level_changed_fraction": 0.0,
+        "trailing7_level_changed_fraction": 0.0,
+        "original_mhw_cell_days": 79843,
+        "candidate_mhw_cell_days": 79843,
+        "original_mean_dhw_C_weeks": 0.9003960629283604,
+        "candidate_mean_dhw_C_weeks": 0.9003960629283604,
+        "original_max_dhw_C_weeks": 11.85643435571926,
+        "candidate_max_dhw_C_weeks": 11.85643435571926,
+        "original_events_overlapping_score": 4711,
+        "candidate_events_overlapping_score": 4711,
+        "catalog_disappeared": 0,
+        "catalog_new": 0,
+        "catalog_split": 0,
+        "catalog_merged": 0,
+        "catalog_one_to_one_boundary_changed": 0,
+        "catalog_one_to_one_category_changed": 0
+      },
+      "represented_task": {
+        "mhw_membership_changed_fraction": 0.0,
+        "mhw_category_changed_fraction": 0.0,
+        "dhw_change_rmse_C_weeks": 0.0,
+        "dhw_change_mae_C_weeks": 0.0,
+        "heat_stress_level_changed_fraction": 0.0,
+        "trailing7_level_changed_fraction": 0.0,
+        "original_mhw_cell_days": 79843,
+        "candidate_mhw_cell_days": 79843,
+        "original_mean_dhw_C_weeks": 0.9003960629283604,
+        "candidate_mean_dhw_C_weeks": 0.9003960629283604,
+        "original_max_dhw_C_weeks": 11.85643435571926,
+        "candidate_max_dhw_C_weeks": 11.85643435571926,
+        "original_events_overlapping_score": 4711,
+        "candidate_events_overlapping_score": 4711,
+        "catalog_disappeared": 0,
+        "catalog_new": 0,
+        "catalog_split": 0,
+        "catalog_merged": 0,
+        "catalog_one_to_one_boundary_changed": 0,
+        "catalog_one_to_one_category_changed": 0
+      },
+      "controls_sha256": "c5ab6c556838533cfadc01a2ff343a6a2bc53d4b1f96ec4a37d76ac02c877d91",
+      "prepared_sha256": "c1a9c45700f6feaf28e77b69b532ffb3b74b9ea6d387b1504980fc9b1deedce0",
+      "representation": {
+        "columns": [
+          "sst"
+        ],
+        "quantum": [
+          0.009999999776482582
+        ],
+        "training_std": [
+          7.3208195398666875
+        ],
+        "integer_fields": [
+          false
+        ],
+        "nonnegative_fields": [
+          false
+        ],
+        "physical_budget": [
+          0.07320819539866688
+        ],
+        "budget_ticks": [
+          7.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only",
+        "boundary_policy": "clamp to feasible integer ticks, before clean control and after embedding",
+        "lower_ticks": [
+          null
+        ],
+        "upper_ticks": [
+          null
+        ]
+      }
+    },
+    "validation": {
+      "dataset": "D04",
+      "phase": "validation",
+      "shape": [
+        932,
+        464,
+        1
+      ],
+      "support_samples": 932,
+      "support_cells": 432448,
+      "phase_eligible_samples": 932,
+      "clean_task": {
+        "mhw_membership_changed_fraction": 0.0,
+        "mhw_category_changed_fraction": 0.0,
+        "dhw_change_rmse_C_weeks": 0.0,
+        "dhw_change_mae_C_weeks": 0.0,
+        "heat_stress_level_changed_fraction": 0.0,
+        "trailing7_level_changed_fraction": 0.0,
+        "original_mhw_cell_days": 85502,
+        "candidate_mhw_cell_days": 85502,
+        "original_mean_dhw_C_weeks": 1.333078882620883,
+        "candidate_mean_dhw_C_weeks": 1.333078882620883,
+        "original_max_dhw_C_weeks": 16.188230297697356,
+        "candidate_max_dhw_C_weeks": 16.188230297697356,
+        "original_events_overlapping_score": 4144,
+        "candidate_events_overlapping_score": 4144,
+        "catalog_disappeared": 0,
+        "catalog_new": 0,
+        "catalog_split": 0,
+        "catalog_merged": 0,
+        "catalog_one_to_one_boundary_changed": 0,
+        "catalog_one_to_one_category_changed": 0
+      },
+      "represented_task": {
+        "mhw_membership_changed_fraction": 0.0,
+        "mhw_category_changed_fraction": 0.0,
+        "dhw_change_rmse_C_weeks": 0.0,
+        "dhw_change_mae_C_weeks": 0.0,
+        "heat_stress_level_changed_fraction": 0.0,
+        "trailing7_level_changed_fraction": 0.0,
+        "original_mhw_cell_days": 85502,
+        "candidate_mhw_cell_days": 85502,
+        "original_mean_dhw_C_weeks": 1.333078882620883,
+        "candidate_mean_dhw_C_weeks": 1.333078882620883,
+        "original_max_dhw_C_weeks": 16.188230297697356,
+        "candidate_max_dhw_C_weeks": 16.188230297697356,
+        "original_events_overlapping_score": 4144,
+        "candidate_events_overlapping_score": 4144,
+        "catalog_disappeared": 0,
+        "catalog_new": 0,
+        "catalog_split": 0,
+        "catalog_merged": 0,
+        "catalog_one_to_one_boundary_changed": 0,
+        "catalog_one_to_one_category_changed": 0
+      },
+      "controls_sha256": "160c26676ea37d8d7c10cf8874b31460bea126d369c2fffc233d09dac2c9bcd7",
+      "prepared_sha256": "c1a9c45700f6feaf28e77b69b532ffb3b74b9ea6d387b1504980fc9b1deedce0",
+      "representation": {
+        "columns": [
+          "sst"
+        ],
+        "quantum": [
+          0.009999999776482582
+        ],
+        "training_std": [
+          7.3208195398666875
+        ],
+        "integer_fields": [
+          false
+        ],
+        "nonnegative_fields": [
+          false
+        ],
+        "physical_budget": [
+          0.07320819539866688
+        ],
+        "budget_ticks": [
+          7.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only",
+        "boundary_policy": "clamp to feasible integer ticks, before clean control and after embedding",
+        "lower_ticks": [
+          null
+        ],
+        "upper_ticks": [
+          null
+        ]
+      }
+    }
+  },
+  "budget_ticks": 10,
+  "physical_budget_fraction": 0.01,
+  "repeats": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "negative_families": {
+    "calibration": 99,
+    "validation": 199
+  },
+  "false_rate_target": 0.05,
+  "seed": "rp1-domain-expansion-v5",
+  "scope": "Per-dataset engineering budget, frozen models and actual task definitions; prior306 rows keep protocol identity; no pooled universal ranking",
+  "files": {
+    "data/derived/legacy_uniform_v4/D04/model.npz": "2a44d19ff1fb5e1fee4ee4a36c7f420f1c8d32b2224be878135ac8713318ec8a",
+    "data/derived/legacy_uniform_v4/D04/prepared.npz": "c1a9c45700f6feaf28e77b69b532ffb3b74b9ea6d387b1504980fc9b1deedce0",
+    "data/derived/legacy_uniform_v4/D04/metadata.json": "9459b3276eebd2004ee4cefcca7bd39fe005fc15c93bee6ddfe04f225cf89fa4"
+  }
+}

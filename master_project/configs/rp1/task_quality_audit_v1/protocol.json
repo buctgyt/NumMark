@@ -1,0 +1,21 @@
+{
+  "version": "task-quality-audit-v1",
+  "sources": {
+    "results/rp1_use_impact_v1/verification.json": "8ad6feace3e56e5bf635d4b7ac42d702be45c4b1ce44e1e21f45a6c290b27a47",
+    "results/rp1_use_impact_v1/details.json": "cf1d27a7c4bfb5de2138ab43243be6a12f6322b3334afca79d3a23948b97cdef",
+    "reports/rp1_use_impact_v1/use_impact_main_table.csv": "0d4e539ed578e86cf222cd76e03eadaa5ad89ca03731a2af7769fd328c2cdd22",
+    "reports/rp1_use_impact_v1/direct_main_table.csv": "824b486e19270cd9fe67cabdaa73051c1f7c362dac9b32347082f52e11a7aa5a",
+    "reports/rp1_use_impact_v1/zero_main_table.csv": "ca02958a6b2f91677b45607b4371dd6e345bb6f439afb585db84c986cfa8fa28",
+    "scripts/rp1/use_impact_v1.py": "248a1f61e142d8c8fb5b626c292ec9a7ede196803b058fca7b68a1b7c8a17630",
+    "scripts/rp1/task_quality_audit_v1.py": "e2d1ec8e95d9f840bf0b07ac24c6f24dfe1e2393acb8d023c5cfc92049be38f2",
+    "configs/rp1/literature_adaptation_v8/method_contracts.json": "95cc8f4adfe0abf3b379d7f6ee2221898817bf4989cace5db2353f7d667abd38"
+  },
+  "task": "audit existing21dataset original baselines, saved1266 validations and comparison contracts",
+  "reference_policy": "Training-only majority/prior/per-output mean; PTB prior uses existing development-only threshold; predefined persistence for five forecasts; OISST is deterministic diagnostic.",
+  "decision_policy": "descriptive checks only; no universal quality cutoffs, statistical significance or application utility verdict",
+  "comparison": "same dataset/model/scoring/support/representation/budget/function/bits/access/null protocol; failures retained; side bytes and measured distortion remain outcomes",
+  "repairs": "append missing baseline and access metadata; no frozen historical model/embedding/threshold changes",
+  "authorized_new_model_runs": 0,
+  "robust_zero_runs": 0,
+  "implementation_revision": "Pre-publication correction: ECG uses secret key plus original-derived beta; recover capacity2048 inherited representation/budget; distinguish zero precheck status. Existing-protocol prepare now verifies and reuses its frozen source hashes. PTB-XL constant reference uses its existing own development-fitted threshold, independently rechecked."
+}

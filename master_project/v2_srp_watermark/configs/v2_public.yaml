@@ -1,0 +1,17 @@
+version: 2
+method: SRP-WM
+
+# This file contains only information available to a strict blind detector.
+inputs:
+  land_sea_mask: /home/gaoyutao/OISSTv2/data/lsmask.nc
+  sst_variable: sst
+  mask_variable: mask
+  ocean_mask_value: 1
+
+payload:
+  dataset_id_hex: "4f49535354563231"
+  coded_bits: 240
+
+time:
+  block_weeks: 52
+  partial_block_min_weeks: 26

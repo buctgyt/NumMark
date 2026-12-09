@@ -1,0 +1,36 @@
+{
+  "dataset": "D15",
+  "methods": [
+    "AK",
+    "QIM",
+    "TabularMark",
+    "Sion",
+    "WATERMILL",
+    "Shehab",
+    "NSHGW",
+    "SDHSW",
+    "B2Mark",
+    "Farfoura-PEE",
+    "GAHSW",
+    "SCPW",
+    "PKF",
+    "RCV",
+    "Dataset-DWT",
+    "Ontology-guided",
+    "HGW",
+    "Medical-CP",
+    "Energy-frequency-NN",
+    "SelfID",
+    "MomentCorr",
+    "SensorStream",
+    "Li2005-adapted"
+  ],
+  "repeats": 3,
+  "wrong_families": 59,
+  "purpose": "Separate attack effects from the historical 199-versus59 and different wrong-key cohort. Same unprocessed candidates, no threshold tuning.",
+  "source_files": {
+    "scripts/rp1/hydraulic_matched_reference_v3.py": "335f0bb13b8e7f21475a714c5b28677bd126a0a5cce2218a311d537e99184d4a",
+    "configs/rp1/hydraulic_joint_v3/protocol.json": "434376f8c4e81aac54e6114a6d42188e970c5c15d8135a2b827298245d27009b",
+    "results/rp1_hydraulic_attacks_v2/unprocessed_reference.json": "bab144caa860b69454596e825b6673fa549898b746dd640866f5e822312deff4"
+  }
+}

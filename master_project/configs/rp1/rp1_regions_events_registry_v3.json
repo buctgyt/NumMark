@@ -1,0 +1,635 @@
+{
+  "created_at_utc": "2026-10-12T01:42:18.459613+00:00",
+  "status": "FIXED_BEFORE_NEW_CANDIDATE_SCIENTIFIC_SCORING",
+  "regions": [
+    {
+      "id": "nino34",
+      "name": "赤道中东太平洋 Niño3.4",
+      "lat": [
+        -5,
+        5
+      ],
+      "lon": [
+        190,
+        240
+      ],
+      "source": "cpc",
+      "use": "ENSO 区域海温异常监测；本研究周指标不等于官方 ONI"
+    },
+    {
+      "id": "nino12",
+      "name": "赤道东太平洋 Niño1+2",
+      "lat": [
+        -10,
+        0
+      ],
+      "lon": [
+        270,
+        280
+      ],
+      "source": "cpc",
+      "use": "南美沿岸附近海温异常监测，与中部太平洋作空间对照"
+    },
+    {
+      "id": "nino4",
+      "name": "赤道中西太平洋 Niño4",
+      "lat": [
+        -5,
+        5
+      ],
+      "lon": [
+        160,
+        210
+      ],
+      "source": "cpc",
+      "use": "太平洋中西部海温异常监测；与 Niño3.4 有重叠，不能视为独立重复"
+    },
+    {
+      "id": "wtio",
+      "name": "热带西印度洋",
+      "lat": [
+        -10,
+        10
+      ],
+      "lon": [
+        50,
+        70
+      ],
+      "source": "jamstec",
+      "use": "印度洋东西海温异常差的西部区域"
+    },
+    {
+      "id": "setio",
+      "name": "赤道东南印度洋",
+      "lat": [
+        -10,
+        0
+      ],
+      "lon": [
+        90,
+        110
+      ],
+      "source": "jamstec",
+      "use": "印度洋东西海温异常差的东部区域"
+    },
+    {
+      "id": "tna",
+      "name": "热带北大西洋",
+      "lat": [
+        5,
+        25
+      ],
+      "lon": [
+        305,
+        345
+      ],
+      "source": "oopc_tna",
+      "use": "NOAA OOPC TNA 区域海温监测；采用 OOPC 55°W–15°W、5°N–25°N 定义"
+    },
+    {
+      "id": "tsa",
+      "name": "热带南大西洋",
+      "lat": [
+        -20,
+        0
+      ],
+      "lon": [
+        330,
+        10
+      ],
+      "source": "oopc_tsa",
+      "use": "几内亚湾及东部热带南大西洋海温监测；区域跨越 0° 经线"
+    }
+  ],
+  "sources": {
+    "cpc": "https://www.cpc.ncep.noaa.gov/products/CDB/Tropics/table2.shtml",
+    "jamstec": "https://www.jamstec.go.jp/aplinfo/sintexf/iod/dipole_mode_index.html",
+    "oopc_tna": "https://stateoftheocean.osmc.noaa.gov/sur/atl/tna.php",
+    "oopc_tsa": "https://stateoftheocean.osmc.noaa.gov/sur/atl/tsa.php"
+  },
+  "points": [
+    {
+      "point_id": "p001",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 1,
+        "xi": 1
+      }
+    },
+    {
+      "point_id": "p002",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 1,
+        "xi": 2
+      }
+    },
+    {
+      "point_id": "p003",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 1,
+        "xi": 4
+      }
+    },
+    {
+      "point_id": "p004",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 11,
+        "xi": 1
+      }
+    },
+    {
+      "point_id": "p005",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 11,
+        "xi": 2
+      }
+    },
+    {
+      "point_id": "p006",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 11,
+        "xi": 4
+      }
+    },
+    {
+      "point_id": "p007",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 51,
+        "xi": 1
+      }
+    },
+    {
+      "point_id": "p008",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 51,
+        "xi": 2
+      }
+    },
+    {
+      "point_id": "p009",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 51,
+        "xi": 4
+      }
+    },
+    {
+      "point_id": "p010",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 101,
+        "xi": 1
+      }
+    },
+    {
+      "point_id": "p011",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 101,
+        "xi": 2
+      }
+    },
+    {
+      "point_id": "p012",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 101,
+        "xi": 4
+      }
+    },
+    {
+      "point_id": "p013",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 1001,
+        "xi": 1
+      }
+    },
+    {
+      "point_id": "p014",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 1001,
+        "xi": 2
+      }
+    },
+    {
+      "point_id": "p015",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 1001,
+        "xi": 4
+      }
+    },
+    {
+      "point_id": "p016",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 10001,
+        "xi": 1
+      }
+    },
+    {
+      "point_id": "p017",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 10001,
+        "xi": 2
+      }
+    },
+    {
+      "point_id": "p018",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 10001,
+        "xi": 4
+      }
+    },
+    {
+      "point_id": "p019",
+      "method": "AK",
+      "parameters": {
+        "alpha": 0.01,
+        "gamma": 50,
+        "xi": 1
+      }
+    },
+    {
+      "point_id": "p020",
+      "method": "ST-Mark",
+      "parameters": {
+        "delta": 0.0001,
+        "grid_resolution_degree": 1.0,
+        "payload_bits": 216
+      }
+    },
+    {
+      "point_id": "p021",
+      "method": "ST-Mark",
+      "parameters": {
+        "delta": 0.0003,
+        "grid_resolution_degree": 1.0,
+        "payload_bits": 216
+      }
+    },
+    {
+      "point_id": "p022",
+      "method": "ST-Mark",
+      "parameters": {
+        "delta": 0.001,
+        "grid_resolution_degree": 1.0,
+        "payload_bits": 216
+      }
+    },
+    {
+      "point_id": "p023",
+      "method": "ST-Mark",
+      "parameters": {
+        "delta": 0.003,
+        "grid_resolution_degree": 1.0,
+        "payload_bits": 216
+      }
+    },
+    {
+      "point_id": "p024",
+      "method": "ST-Mark",
+      "parameters": {
+        "delta": 0.0040839627,
+        "grid_resolution_degree": 1.0,
+        "payload_bits": 216
+      }
+    },
+    {
+      "point_id": "p025",
+      "method": "ST-Mark",
+      "parameters": {
+        "delta": 0.01,
+        "grid_resolution_degree": 1.0,
+        "payload_bits": 216
+      }
+    },
+    {
+      "point_id": "p026",
+      "method": "ST-Mark",
+      "parameters": {
+        "delta": 0.03,
+        "grid_resolution_degree": 1.0,
+        "payload_bits": 216
+      }
+    },
+    {
+      "point_id": "p027",
+      "method": "ST-Mark",
+      "parameters": {
+        "delta": 0.1,
+        "grid_resolution_degree": 1.0,
+        "payload_bits": 216
+      }
+    },
+    {
+      "point_id": "p028",
+      "method": "HGW-OISST-adapted",
+      "parameters": {
+        "payload_bits": 8,
+        "profile": "B"
+      }
+    },
+    {
+      "point_id": "p029",
+      "method": "HGW-OISST-adapted",
+      "parameters": {
+        "payload_bits": 16,
+        "profile": "B"
+      }
+    },
+    {
+      "point_id": "p030",
+      "method": "HGW-OISST-adapted",
+      "parameters": {
+        "payload_bits": 32,
+        "profile": "B"
+      }
+    },
+    {
+      "point_id": "p031",
+      "method": "HGW-OISST-adapted",
+      "parameters": {
+        "payload_bits": 64,
+        "profile": "B"
+      }
+    },
+    {
+      "point_id": "p032",
+      "method": "HGW-OISST-adapted",
+      "parameters": {
+        "payload_bits": 128,
+        "profile": "B"
+      }
+    },
+    {
+      "point_id": "p033",
+      "method": "HGW-OISST-adapted",
+      "parameters": {
+        "payload_bits": 256,
+        "profile": "B"
+      }
+    },
+    {
+      "point_id": "p039",
+      "method": "SRP-WM",
+      "parameters": {
+        "basis_rank": 300,
+        "coded_bits": 240,
+        "strength": 0.01
+      }
+    },
+    {
+      "point_id": "p040",
+      "method": "SRP-WM",
+      "parameters": {
+        "basis_rank": 300,
+        "coded_bits": 240,
+        "strength": 0.03
+      }
+    },
+    {
+      "point_id": "p041",
+      "method": "SRP-WM",
+      "parameters": {
+        "basis_rank": 300,
+        "coded_bits": 240,
+        "strength": 0.1
+      }
+    },
+    {
+      "point_id": "p049",
+      "method": "QIM",
+      "parameters": {
+        "coded_bits": 240,
+        "strength": 0.0001
+      }
+    },
+    {
+      "point_id": "p050",
+      "method": "QIM",
+      "parameters": {
+        "coded_bits": 240,
+        "strength": 0.0003
+      }
+    },
+    {
+      "point_id": "p051",
+      "method": "QIM",
+      "parameters": {
+        "coded_bits": 240,
+        "strength": 0.001
+      }
+    },
+    {
+      "point_id": "p052",
+      "method": "QIM",
+      "parameters": {
+        "coded_bits": 240,
+        "strength": 0.0017320508075688772
+      }
+    },
+    {
+      "point_id": "p053",
+      "method": "QIM",
+      "parameters": {
+        "coded_bits": 240,
+        "strength": 0.003
+      }
+    },
+    {
+      "point_id": "p054",
+      "method": "QIM",
+      "parameters": {
+        "coded_bits": 240,
+        "strength": 0.01
+      }
+    },
+    {
+      "point_id": "p055",
+      "method": "QIM",
+      "parameters": {
+        "coded_bits": 240,
+        "strength": 0.03
+      }
+    },
+    {
+      "point_id": "p056",
+      "method": "QIM",
+      "parameters": {
+        "coded_bits": 240,
+        "strength": 0.1
+      }
+    },
+    {
+      "point_id": "p057",
+      "method": "TemporalDWT-QIM",
+      "parameters": {
+        "coded_bits": 240,
+        "delta": 0.0001,
+        "haar_level": 2
+      }
+    },
+    {
+      "point_id": "p058",
+      "method": "TemporalDWT-QIM",
+      "parameters": {
+        "coded_bits": 240,
+        "delta": 0.0003,
+        "haar_level": 2
+      }
+    },
+    {
+      "point_id": "p059",
+      "method": "TemporalDWT-QIM",
+      "parameters": {
+        "coded_bits": 240,
+        "delta": 0.001,
+        "haar_level": 2
+      }
+    },
+    {
+      "point_id": "p060",
+      "method": "TemporalDWT-QIM",
+      "parameters": {
+        "coded_bits": 240,
+        "delta": 0.003,
+        "haar_level": 2
+      }
+    },
+    {
+      "point_id": "p061",
+      "method": "TemporalDWT-QIM",
+      "parameters": {
+        "coded_bits": 240,
+        "delta": 0.0034641016151377543,
+        "haar_level": 2
+      }
+    },
+    {
+      "point_id": "p062",
+      "method": "TemporalDWT-QIM",
+      "parameters": {
+        "coded_bits": 240,
+        "delta": 0.01,
+        "haar_level": 2
+      }
+    },
+    {
+      "point_id": "p063",
+      "method": "TemporalDWT-QIM",
+      "parameters": {
+        "coded_bits": 240,
+        "delta": 0.03,
+        "haar_level": 2
+      }
+    },
+    {
+      "point_id": "p064",
+      "method": "TemporalDWT-QIM",
+      "parameters": {
+        "coded_bits": 240,
+        "delta": 0.1,
+        "haar_level": 2
+      }
+    }
+  ],
+  "source": "data/processed/oisst_train_original.nc",
+  "source_sha256": "e7fb6850e2e8ca4d71b6be289636eef2f3aed4af1dc6797b055ca133837e3ea5",
+  "eval_indices": [
+    1253,
+    1617
+  ],
+  "new_blocks": [
+    [
+      1409,
+      1461
+    ],
+    [
+      1461,
+      1513
+    ],
+    [
+      1513,
+      1565
+    ],
+    [
+      1565,
+      1617
+    ]
+  ],
+  "inclusion": "all 364 consecutive weeks of the existing 2014-2020 evaluation interval, all seven regions, all complete Original runs and all non-event weeks; no result-based selection",
+  "reference": "Original-only 1991-2020 ISO-week climatology; rolling4 above Original seasonal q90; retrospective, includes evaluation years",
+  "event_definition": "maximal contiguous positive runs, including one-week runs; complete only if observed non-event before and after within scored interval; duration >=4 reported separately, not a new admission rule",
+  "event_uncertainty": "region/event pairs can overlap in time and share climate forcing; no iid week/event population confidence claim",
+  "regional_tolerance": {
+    "mae_C": 0.05,
+    "abs_bias_C": 0.05,
+    "correlation_min": 0.99
+  },
+  "seasonal_tolerance": {
+    "mae_C": 0.05,
+    "abs_bias_C": 0.05
+  },
+  "regional_state": "retain +/-0.5 C weekly state only for old nino34 proxy; do not transfer that ENSO-related threshold to other regions",
+  "event_tolerance": {
+    "state_disagreement_max": 0.0,
+    "jaccard_min": 0.95,
+    "f1_min": 0.95,
+    "duration_difference_max_weeks": 1,
+    "intensity_mae_max_degree_C": 0.05
+  },
+  "tolerance_scope": "same study-specific 0.05 C comparison tolerance extended to added regional means; not a NOAA/JAMSTEC approved safety bound; regional and seasonal max errors also reported",
+  "dmi": "secondary continuous west-minus-east anomaly comparison, same 0.05 C study tolerance; no official IOD event declaration",
+  "threshold_source_sha256": "43f225e711246e99e8df98064c877b34d2568716d4184ea1fa16c9edb10d06f2",
+  "detection_thresholds": {
+    "AK_alpha": 0.0001,
+    "calibration_min_AK_p": 0.000630473065504579,
+    "ST_rule": "all 216 bits match",
+    "other_message_rule": "native decoder exact payload and CRC where present",
+    "calibration_draws": 20,
+    "validation_not_read": true,
+    "created_at_utc": "2026-10-12T01:04:51.381713+00:00"
+  },
+  "detection_thresholds_sha256": "adb660de92ae6071e449bf3e032bbd0c4063a987cb483236050b179c0e15d99b",
+  "detection_scope": "reuse fixed pilot calibration; native positive and Original/wrong spot checks on new hosts; not a fresh 60-draw FPR bound for new years",
+  "SRP_rule": "generate one 676-week candidate ending at 1617, evaluate its last 364 weeks coherently; frozen rank-300 basis; no stitched overlapping SRP versions",
+  "other_series": "seven independently marked and verified 52-week files; reuse first three files; same method parameters and embed_001",
+  "context": "first 3 rolling windows use unchanged Original before index 1253",
+  "new_LSTM": false,
+  "new_embedding_keys": false,
+  "RP2": false,
+  "test_access": false,
+  "old_spatial_gate": false,
+  "implementation_sha256": "a57e5f4384940c049ac05c0783de067cdd48837f35d277bd4fff0f382ab28819",
+  "prior_detection_sha256": "2afb0ac9fa58c713ee1205c2efdbda7980180ec5ed0e3644654670192ba568a5"
+}

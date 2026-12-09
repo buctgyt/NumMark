@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rp2_da/teacher.schema.json",
+  "title": "RP2 teacher metadata schema",
+  "$comment": "Phase 1 declarative metadata only; no data, arrays, solver or model execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "rp2_da.teacher"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "lock_id": {
+      "const": "RP2_PreImplementation_Lock_v1.81"
+    },
+    "semantic_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "const": "phase1"
+    },
+    "precision": {
+      "const": "float64"
+    },
+    "public_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "private_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lock_id": {
+          "const": "RP2_PreImplementation_Lock_v1.81"
+        },
+        "lock_sha256": {
+          "const": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "const": "phase1"
+        }
+      },
+      "required": [
+        "lock_id",
+        "lock_sha256",
+        "authority",
+        "phase"
+      ]
+    },
+    "teacher_ids": {
+      "const": [
+        "teacher_90",
+        "teacher_91",
+        "teacher_92",
+        "teacher_93",
+        "teacher_94"
+      ]
+    },
+    "seed_ids": {
+      "const": [
+        90,
+        91,
+        92,
+        93,
+        94
+      ]
+    },
+    "fit_scope": {
+      "const": "Original Train full scope"
+    },
+    "architecture_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "normalization_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_identity_references": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "teacher_precision": {
+      "const": "float32"
+    },
+    "fixed_before_construction": {
+      "const": true
+    },
+    "retraining_allowed": {
+      "const": false
+    },
+    "test_access": {
+      "const": "forbidden"
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lock_id",
+    "semantic_owner",
+    "phase",
+    "precision",
+    "public_permission",
+    "private_permission",
+    "lock",
+    "teacher_ids",
+    "seed_ids",
+    "fit_scope",
+    "architecture_id",
+    "normalization_id",
+    "model_identity_references",
+    "teacher_precision",
+    "fixed_before_construction",
+    "retraining_allowed",
+    "test_access"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "dataset": "D19",
+  "block": "development_2000_2004",
+  "function": "message_recovery",
+  "message_bits": 64,
+  "protected_fields": [
+    "streamflow_mm_day"
+  ],
+  "protection_reference": "raw",
+  "objectives": [
+    "task_harm_percent"
+  ]
+}

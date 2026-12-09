@@ -1,0 +1,219 @@
+{
+  "dataset": "D13",
+  "method": "Shehab",
+  "budget_ticks": 10,
+  "physical_sd_fraction": 0.01,
+  "partitions": 2,
+  "information_bits": 2,
+  "minimum": 10,
+  "payload_distribution": "uniform random bit strings conditioned on containing both 0 and 1",
+  "selection": "one structure-based profile fixed from development input, not validation outcomes",
+  "phases": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "null_families": {
+    "calibration": 39,
+    "validation": 59
+  },
+  "threshold": "nextafter(maximum of all calibration wrong-key, unmarked, other-data scores)",
+  "representation": {
+    "columns": [
+      "Cement",
+      "Blast Furnace Slag",
+      "Fly Ash",
+      "Water",
+      "Superplasticizer",
+      "Coarse Aggregate",
+      "Fine Aggregate",
+      "Age"
+    ],
+    "quantum": [
+      0.10494473094179937,
+      0.08769511154398657,
+      0.06558720437848756,
+      0.022610612102877122,
+      0.005936500921434123,
+      0.07676869882805429,
+      0.0820519256543064,
+      1.0
+    ],
+    "training_std": [
+      104.94473094179938,
+      87.69511154398657,
+      65.58720437848756,
+      22.610612102877123,
+      5.936500921434123,
+      76.76869882805428,
+      82.0519256543064,
+      64.88618024100408
+    ],
+    "integer_fields": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "nonnegative_fields": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "physical_budget": [
+      1.0494473094179937,
+      0.8769511154398657,
+      0.6558720437848756,
+      0.22610612102877123,
+      0.059365009214341236,
+      0.7676869882805428,
+      0.820519256543064,
+      0.6488618024100409
+    ],
+    "budget_ticks": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      0.0
+    ],
+    "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+    "fit_source": "training numeric inputs only"
+  },
+  "source_prepared": "data/derived/numerical_expansion_v1/concrete/prepared.npz",
+  "source_prepared_sha256": "947f3338f9ad07ad1bc01cb4b050904ba80749ecd00d4734e627d92b3e69df1f",
+  "metadata_sha256": "dce8bc03ecfb8cf9fb7b725e9a29cd68ddec5ac0a8ee59d2569094d8c9e4b7a3",
+  "model_sources": {},
+  "code_sha256": {
+    "scripts/rp1/interface_expansion_v1.py": "6cdbb2168a0c65de471f2f6ed00f3ddbc5671170a182187bdab9d9de195b148d",
+    "src/watermark/benchmark/interface_expansion_v1.py": "fdd33f9a3481cf37912ac7fe8e4b14ff22f94c0454f3c9737d7570f4e3278562",
+    "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+    "scripts/rp1/domain_expansion_v5.py": "8b52182af3969a991b8a0c3a984bbf98dfca9c3f951538248e016dd3cafe2c03"
+  },
+  "score_scope": "correct credential detection; incomplete messages allowed; negatives retained separately",
+  "task_scope": "existing fixed model/definition; validation only; no task retraining",
+  "development_revisions": [
+    {
+      "configuration_sha256": "ffba7b4a9f4284afcc9c5615babfd1149025bb7d5d02fdfafa0ee05a33127acb",
+      "code_sha256": {
+        "scripts/rp1/interface_expansion_v1.py": "82e01b35f77282fcb55b53edd612e4d777af7bdcb73723d7d99c5da5bab24b95",
+        "src/watermark/benchmark/interface_expansion_v1.py": "3fc67a85ab5ed0ef45163c9ec38e72eaf7a72ca363445a735783932e122549d6",
+        "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+        "scripts/rp1/domain_expansion_v5.py": "8b52182af3969a991b8a0c3a984bbf98dfca9c3f951538248e016dd3cafe2c03"
+      },
+      "parameters": {
+        "dataset": "D13",
+        "method": "Shehab",
+        "budget_ticks": 10,
+        "physical_sd_fraction": 0.01,
+        "partitions": 2,
+        "information_bits": 2,
+        "minimum": 10,
+        "payload_distribution": "uniform random bit strings conditioned on containing both 0 and 1",
+        "selection": "one structure-based profile fixed from development input, not validation outcomes",
+        "phases": {
+          "development": 1,
+          "calibration": 3,
+          "validation": 3
+        },
+        "null_families": {
+          "calibration": 39,
+          "validation": 59
+        },
+        "threshold": "nextafter(maximum of all calibration wrong-key, unmarked, other-data scores)",
+        "representation": {
+          "columns": [
+            "Cement",
+            "Blast Furnace Slag",
+            "Fly Ash",
+            "Water",
+            "Superplasticizer",
+            "Coarse Aggregate",
+            "Fine Aggregate",
+            "Age"
+          ],
+          "quantum": [
+            0.10494473094179937,
+            0.08769511154398657,
+            0.06558720437848756,
+            0.022610612102877122,
+            0.005936500921434123,
+            0.07676869882805429,
+            0.0820519256543064,
+            1.0
+          ],
+          "training_std": [
+            104.94473094179938,
+            87.69511154398657,
+            65.58720437848756,
+            22.610612102877123,
+            5.936500921434123,
+            76.76869882805428,
+            82.0519256543064,
+            64.88618024100408
+          ],
+          "integer_fields": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "nonnegative_fields": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "physical_budget": [
+            1.0494473094179937,
+            0.8769511154398657,
+            0.6558720437848756,
+            0.22610612102877123,
+            0.059365009214341236,
+            0.7676869882805428,
+            0.820519256543064,
+            0.6488618024100409
+          ],
+          "budget_ticks": [
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            0.0
+          ],
+          "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+          "fit_source": "training numeric inputs only"
+        },
+        "source_prepared": "data/derived/numerical_expansion_v1/concrete/prepared.npz",
+        "source_prepared_sha256": "947f3338f9ad07ad1bc01cb4b050904ba80749ecd00d4734e627d92b3e69df1f",
+        "metadata_sha256": "dce8bc03ecfb8cf9fb7b725e9a29cd68ddec5ac0a8ee59d2569094d8c9e4b7a3",
+        "model_sources": {},
+        "score_scope": "correct credential detection; incomplete messages allowed; negatives retained separately",
+        "task_scope": "existing fixed model/definition; validation only; no task retraining"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "status": "EVENT_STATE_PRIORITY",
+  "active_scientific_rows": [
+    "区域周暖异常",
+    "Niño3.4 单周冷暖状态",
+    "相对 Niño3.4 / RONI 类指数及持续状态",
+    "DMI / IOD 持续状态",
+    "格点周极端暖异常面积",
+    "日尺度海洋热浪 MHW",
+    "珊瑚热应激 HotSpot / DHW"
+  ],
+  "continuous_expansion": "paused_by_user; existing results retained",
+  "front_extraction": "deferred as spatial structure task",
+  "RP2": false,
+  "scope_marker_policy": "Retain √ for included but paused items; pause is not exclusion.",
+  "completion_policy": "All seven event/state definitions have implementation and initial comparisons; method coverage incomplete, do not claim full RP1 completion.",
+  "report": "docs/RP1_Event_State_Focus_and_Results_v1.0.md"
+}

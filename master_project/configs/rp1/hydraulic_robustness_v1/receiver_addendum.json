@@ -1,0 +1,11 @@
+{
+  "base_protocol_sha256": "f49e99ddefa94fb25009a8cf098e39b22d5f9bf434ff603ac1c729af1a0f699b",
+  "code_path": "scripts/rp1/hydraulic_receiver_addendum_v1.py",
+  "code_sha256": "e267b005737c62c134606bd843da9d722f7f80fa81f186b5e4521d4dc811f7ae",
+  "reason": "copy.copy(NumericalMethod) recurses through __getattr__; construct same wrapper around copied AK core instead",
+  "algorithm_changed": false,
+  "parameters_changed": false,
+  "threshold_changed": false,
+  "affected": "AK keep75/keep50 only; precision results reused",
+  "no_result_selection": true
+}

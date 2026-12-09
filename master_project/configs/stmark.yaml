@@ -1,0 +1,10 @@
+method_name: ST-Mark
+version: v1.24.2
+adaptation_profile: pinned_published_code_variant_oisst_schema_mapping
+payload_mode: native_binary_mark_216_bits
+blindness_level: semi-blind
+threshold_source: registered_phase_side_information; published_NC_threshold_not_ownership_threshold
+side_information_schema: schemas/stmark_side_information.json
+phase_source: SciWaterBench/reproduction_phase1/stmark_phase1.py
+phase_commit: 18c628fe8771a3ade7e4381a25a607b3136679d8
+adapter_semantics: delegate_only_no_watermark_logic_copy

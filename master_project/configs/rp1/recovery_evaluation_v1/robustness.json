@@ -1,0 +1,53 @@
+{
+  "attacks": [
+    "delete",
+    "update",
+    "replace",
+    "zero",
+    "multifaceted"
+  ],
+  "levels": [
+    10,
+    30,
+    50,
+    70,
+    90
+  ],
+  "mix": {
+    "10": [
+      3,
+      3,
+      4
+    ],
+    "30": [
+      10,
+      10,
+      10
+    ],
+    "50": [
+      16,
+      16,
+      18
+    ],
+    "70": [
+      20,
+      20,
+      30
+    ],
+    "90": [
+      30,
+      30,
+      30
+    ]
+  },
+  "randomizations": 30,
+  "unit": "fraction of original rows",
+  "update": "all ten numeric fields copied from development donor; original ID/label/protected fields retained",
+  "replacement": "development donor entire record including public ID/label/protected fields",
+  "zero": "all ten numeric fields set to zero, no repair",
+  "deletion": "compact rows only for verified native ID receivers; others explicit NA",
+  "grouping": "input index/hash, number of rows and message bits; no pooling across different supports",
+  "fixed": "keys/messages/side info/parameter/output precision; native group counts in side preserved; no post-attack embedding",
+  "task": "seed0 paired attack controls",
+  "new_embeddings": 0
+}

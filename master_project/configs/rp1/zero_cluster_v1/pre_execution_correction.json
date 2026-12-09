@@ -1,0 +1,8 @@
+{
+  "before_sha256": "207b5316639753b756c2ef666bd24f232149db59f905920fe8dfa92df19ab7cc",
+  "after_sha256": "bc25449717a7395660d13998b0ecc2e158a31b6e7f17221b8b137cd5be13c596",
+  "test_before": "1b73b92769a6ae15c0b3b48725bab6b30b45102eb04be3ee4343cc1917b6bb79",
+  "test_after": "236d5f483acb50f39f23c34b289a8303cdcdbc959786b7aea89e2a13a0324468",
+  "change": "Floating-point ARI test uses1e-14 tolerance; source arrays D14 added to hash inventory; before any model fit/decoder result",
+  "method_or_parameter_changes": false
+}

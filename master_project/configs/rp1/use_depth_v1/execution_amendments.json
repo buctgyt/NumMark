@@ -1,0 +1,9 @@
+[
+  {
+    "path": "scripts/rp1/use_depth_v1.py",
+    "original_sha256": "d6e0338ac9fa36733c3fa3d277400590524c968dce204787c5b2635b9148caf8",
+    "amended_sha256": "3932b467c96150efb0d45a055f92c26d54b77027e85abde3b4937148aee6b625",
+    "reason": "JSON serialization of adapter capability set failed after first CAMELS candidate was saved. Use existing sci.clean serializer; resume saved candidate without embedding. No data, algorithm, parameter, seed, threshold or metric change.",
+    "affected_record": "camels/02046000/AK/calibration/r0"
+  }
+]

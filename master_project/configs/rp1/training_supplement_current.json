@@ -1,0 +1,17 @@
+{
+  "status": "completed",
+  "output": "reports/rp1_training_supplement_20261116_v1",
+  "entrypoint": "scripts/rp1/run_training_supplement_v1.py",
+  "configs": [
+    "configs/rp1/electricity_training_supp_v1.json",
+    "configs/rp1/tourism_training_supp_v1.json"
+  ],
+  "conditions": 6,
+  "alphas": [
+    0.01
+  ],
+  "service": "rp1-training-supplement-20261116-v1.service",
+  "automatic_retry": false,
+  "report": "reports/rp1_training_supplement_20261116_v1/预测训练用途补充结果.html",
+  "verification": "reports/rp1_training_supplement_20261116_v1/delivery_verification.json"
+}

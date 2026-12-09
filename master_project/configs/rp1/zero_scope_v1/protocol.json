@@ -1,0 +1,859 @@
+{
+  "method": "Zhao2024-RSD-adapted",
+  "jobs": [
+    {
+      "dataset": "D01",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D01",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D01",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D01",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D01",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D01",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D03",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D03",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D03",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D03",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D03",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D03",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D04",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D04",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D04",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D04",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D04",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D04",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D07",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D07",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D07",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D07",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D07",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D07",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D08",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D08",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D09",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D09",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D09",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D09",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D09",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D09",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D10",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D10",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D11",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D11",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D11",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D11",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D11",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D11",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D12",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D12",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D12",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D12",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D12",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D12",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D13",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D13",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D13",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D13",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D13",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D13",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D14",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D14",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D14",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D14",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D14",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D14",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D15",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D15",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D15",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D15",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D15",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D15",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D16",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D16",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D16",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D16",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D16",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D16",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D17",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D17",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D18",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D18",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D18",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D18",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D18",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D18",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D19",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D19",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D20",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D20",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D20",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D20",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D20",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D20",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D21",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D21",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D21",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D21",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D21",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D21",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D22",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D22",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D22",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D22",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D22",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D22",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D23",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D23",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D23",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D23",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D23",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D23",
+      "phase": "validation",
+      "repeat": 2
+    },
+    {
+      "dataset": "D24",
+      "phase": "calibration",
+      "repeat": 0
+    },
+    {
+      "dataset": "D24",
+      "phase": "calibration",
+      "repeat": 1
+    },
+    {
+      "dataset": "D24",
+      "phase": "calibration",
+      "repeat": 2
+    },
+    {
+      "dataset": "D24",
+      "phase": "validation",
+      "repeat": 0
+    },
+    {
+      "dataset": "D24",
+      "phase": "validation",
+      "repeat": 1
+    },
+    {
+      "dataset": "D24",
+      "phase": "validation",
+      "repeat": 2
+    }
+  ],
+  "source_table": "reports/rp1_scientific_coverage_v1/use_impact_main_table.csv",
+  "sources": {
+    "reports/rp1_scientific_coverage_v1/use_impact_main_table.csv": "c03f6920ffca459f260892555428fa24dc6dc379469a406505af1cb1b3279066",
+    "reports/rp1_task_quality_audit_v1/task_baseline_quality.csv": "b36f9c5197590f0d45ddf317b89e45f1d505ce0b7d99471b7c5c229f694102fb",
+    "data/derived/legacy_uniform_v4/D01/prepared.npz": "a558e4cfe367001bcde800b5040e967cd0fa074790b38ead1c3621881f15d2ab",
+    "results/rp1_literature_comparison_v9/controls/D01/calibration/record.json": "617a0cb95bfe69fc9fa2aa19732b714323a544996e91d939934870de2a03d1e9",
+    "results/rp1_literature_comparison_v9/controls/D01/calibration/arrays.npz": "b58e55aefdc17dd594b205c20cc410c9086aa1eca04149e97da5ded96318891d",
+    "results/rp1_zero_scope_v1/inputs/D01/calibration/record.json": "0ff96be408abb2425dbc8cc3ac3dd59edf136a0391c16d0f6f52b8538b43404c",
+    "results/rp1_zero_scope_v1/inputs/D01/calibration/arrays.npz": "9e166dd4874dd017204b70f7f0e217edfb91fba173038ee26c52bb3d07084d9e",
+    "results/rp1_literature_comparison_v9/controls/D01/validation/record.json": "1a6a919914cbfd7577e87a3c393290a9c0d9cc9fc8217276be960a4791ab93cf",
+    "results/rp1_literature_comparison_v9/controls/D01/validation/arrays.npz": "795b02a87244d89ee2bbda08ce613f05c32a631c25353931de21aae9020c46a9",
+    "results/rp1_zero_scope_v1/inputs/D01/validation/record.json": "c2d4c1bea24382105d93cc2e579574459a9df82c8f45df8c3bee04bc00360bcd",
+    "results/rp1_zero_scope_v1/inputs/D01/validation/arrays.npz": "b3d3c6a788d602f4f652cce8d7b4c41f914afd229305bb283f7c646a1aa3186b",
+    "data/derived/legacy_uniform_v4/D03/prepared.npz": "bf1f1b85bbc878f7ee513b0fe4644939f0f659b3c9119b317109f5b7e28bf29a",
+    "results/rp1_literature_comparison_v9/controls/D03/calibration/record.json": "15d3e4883449ed9dc1463398fe9c9ee7d61883ecb5de6715141ba421c3577dcf",
+    "results/rp1_literature_comparison_v9/controls/D03/calibration/arrays.npz": "6b012e725f1bea0afd5c64e6b5cbaa8f89f4bc5ca23747155df33cead33190a0",
+    "results/rp1_zero_scope_v1/inputs/D03/calibration/record.json": "8290f26fa4ea1f19c9e89f6205644ffc28969a4339b403951720053ce439cd53",
+    "results/rp1_zero_scope_v1/inputs/D03/calibration/arrays.npz": "b27bb2d84fc1d6d3b57bb0238d919e9742d703acaf9df932cc2182dec125047d",
+    "results/rp1_literature_comparison_v9/controls/D03/validation/record.json": "5ed667a49c1f03a776c0f3409a99e990396de87981fcf0d5e9562b82c19d3868",
+    "results/rp1_literature_comparison_v9/controls/D03/validation/arrays.npz": "c4842dd0195b38d33d694e8efcd23ce4eed25557a52cd986a10372d159841557",
+    "results/rp1_zero_scope_v1/inputs/D03/validation/record.json": "880492e1a85210f111b5ab10fea1409bd38806f9a20b6137843351e554e75a3b",
+    "results/rp1_zero_scope_v1/inputs/D03/validation/arrays.npz": "295d8e229fa48cbbf65213e96052393afd5310155f343f8414533fa3f4ad6335",
+    "data/derived/legacy_uniform_v4/D04/prepared.npz": "c1a9c45700f6feaf28e77b69b532ffb3b74b9ea6d387b1504980fc9b1deedce0",
+    "results/rp1_literature_adaptation_v8/controls/D04/calibration/record.json": "6e296104f0cce129e4dd94a8684e70b114501b68c5c8e279a8f4ef8a996e7383",
+    "results/rp1_literature_adaptation_v8/controls/D04/calibration/arrays.npz": "5224add2c4f57be03f54c16e9b96a2ed81845246fb081fc9d386ffab1581e133",
+    "results/rp1_zero_scope_v1/inputs/D04/calibration/record.json": "2986bbb0e42df62ff4401be0cee571ea34a440abaae0cbcf67cde562b218193a",
+    "results/rp1_zero_scope_v1/inputs/D04/calibration/arrays.npz": "25c85b20349b548c533a7f696e5b3ef80a8391b28742fbca3f53cab90fa0d27c",
+    "results/rp1_literature_adaptation_v8/controls/D04/validation/record.json": "0ad3454f04eef6f370c8457480ea7a0cc40f2b2a7d3a81b72579340f3dc3f957",
+    "results/rp1_literature_adaptation_v8/controls/D04/validation/arrays.npz": "f0740b95a5ed1bd7f3379f7352c8d22adc874216e7ada304110b0a9d1fa6f567",
+    "results/rp1_zero_scope_v1/inputs/D04/validation/record.json": "774d206d874e38ec3384cea3d7e99d954f6c4db68938d526ce03ee767dd688fe",
+    "results/rp1_zero_scope_v1/inputs/D04/validation/arrays.npz": "a07595c4dfa092c54aaa234cd06827f39b9425b2b5811afb6ddd695e4690d71d",
+    "data/derived/legacy_uniform_v4/D07/prepared.npz": "224a53cff61d480d31248e4e20fa15444818b6ffc9d566014d572e3a0984bb26",
+    "results/rp1_literature_comparison_v9/controls/D07/calibration/record.json": "f76c7586d757e08f63ac04bdd70a6fe6212f77776dc8f97105f99cd7e4313034",
+    "results/rp1_literature_comparison_v9/controls/D07/calibration/arrays.npz": "6d342761f66270bdeb991dd73626df7d7de6354f37bdbce559f94d26a101bf1e",
+    "results/rp1_zero_scope_v1/inputs/D07/calibration/record.json": "93ec9b484f3b5440ac62f9107e83a3b8699377d6b029e10809b048ed10f8c9b1",
+    "results/rp1_zero_scope_v1/inputs/D07/calibration/arrays.npz": "6d85c9bada79fbe7c46dbdb35329281ffb821487c000722cd21ef4d3107fab03",
+    "results/rp1_literature_comparison_v9/controls/D07/validation/record.json": "2059fadc5f245a7bbe73fe170f718e970b0a835a4c7016096fa14ccb1942d0cb",
+    "results/rp1_literature_comparison_v9/controls/D07/validation/arrays.npz": "31272a12baa3904cfc73b92f8ac6892b2b8aabb8b1092393a9b741cdd1fe325f",
+    "results/rp1_zero_scope_v1/inputs/D07/validation/record.json": "cdc3586b78c0e41e8fe3e941b9cf74c2d498a5ff3229843cc12fbca8549007d4",
+    "results/rp1_zero_scope_v1/inputs/D07/validation/arrays.npz": "6e2f7e235496708ac2be36ab552a9b6c928631cad90112c22007419f8931cda8",
+    "data/derived/legacy_uniform_v4/D08/prepared.npz": "de1d2aa4db0c77870b6eb509eca6cdc6ffda4bca2abf1c920b695daa360e100d",
+    "results/rp1_literature_adaptation_v8/controls/D08/calibration/record.json": "4b1e77fa0f719eb3f8cc9b41bc413a34d67e728d6f9c770c93e8613c874c249f",
+    "results/rp1_literature_adaptation_v8/controls/D08/calibration/arrays.npz": "31d2f139aed6598ec1382e21401c7ce0015a7c80fa5a499c4b93bae2927f850c",
+    "results/rp1_zero_scope_v1/inputs/D08/calibration/record.json": "95455558a5fbe980b92d49d1bf918efc4108bf69de943f89342144e17c41a5ad",
+    "results/rp1_zero_scope_v1/inputs/D08/calibration/arrays.npz": "4d12f4f813a6cfb6819fa6192a16c89bccb214e93cc7bebb80b5bd7c13c365e1",
+    "results/rp1_literature_adaptation_v8/controls/D08/validation/record.json": "bcf98292c8cf623a814bd965d0a1a86feff1d7cabc8796e2a32382360a7ff33d",
+    "results/rp1_literature_adaptation_v8/controls/D08/validation/arrays.npz": "607bc8123c436b89cf5b9343d934dd86dea474e1368ff1f554e4708ad679ecc6",
+    "results/rp1_zero_scope_v1/inputs/D08/validation/record.json": "58ed854c532e3b6863f5a644eded6794ff571d88bbdccb2bb0a48f5ccbc4bb54",
+    "results/rp1_zero_scope_v1/inputs/D08/validation/arrays.npz": "61d64d1ea70f0bb3c770d85fb58989a88225ad91ea13db684a7e9b6a18510191",
+    "data/derived/legacy_uniform_v4/D09/prepared.npz": "03392ba0b7c38acaaacb95e62d6e1c5bc9fb80d3d6e55b64cb3580e5cb19d01f",
+    "results/rp1_literature_adaptation_v8/controls/D09/calibration/record.json": "274205e51db55f7ddf7923b78a3fc7d9c7b3f54b7ea09d2564f2d77f7628a469",
+    "results/rp1_literature_adaptation_v8/controls/D09/calibration/arrays.npz": "147b110a3b979e32577fa81bf27c281c2836023d4bca1ed1ae40e543781d0048",
+    "results/rp1_zero_scope_v1/inputs/D09/calibration/record.json": "9165bef37670152fe3bec783cb48a3fd58b00dce7ca1903f7aabf4bd71a1ce6f",
+    "results/rp1_zero_scope_v1/inputs/D09/calibration/arrays.npz": "e02025c658117406fa0373fc785c5f952f49f47eb8bb6aacb23d12fda40aa8fc",
+    "results/rp1_literature_adaptation_v8/controls/D09/validation/record.json": "ca78b1a4b442b27e1a93d9122363feb5fa278862f79dadc5d7261c595d7d163a",
+    "results/rp1_literature_adaptation_v8/controls/D09/validation/arrays.npz": "d0c7f5ecec4451388d604ae252d05fa4362164e9bd18879672f558e2631a92f5",
+    "results/rp1_zero_scope_v1/inputs/D09/validation/record.json": "954303a5d944ebae0c0edbc1bc138f9247ac02717569572ebeab375f5a96e4f2",
+    "results/rp1_zero_scope_v1/inputs/D09/validation/arrays.npz": "bafedbcf6e979c5b15906ff5085e0338451ba4f2e44085333c760d23cce5a6c2",
+    "data/derived/legacy_uniform_v4/D10/prepared.npz": "c8491f4e4ff75178c3207e0399ccb10e05052d927c2f4cad5d9f57772b12a1e3",
+    "results/rp1_literature_adaptation_v8/controls/D10/calibration/record.json": "89482e0ef134517240acdc33df4fc3453bd460e6322ec241568b7516a721ec46",
+    "results/rp1_literature_adaptation_v8/controls/D10/calibration/arrays.npz": "15de68ffd0f1603a751a7c519d9012946936281e94699fbf330768ce8e8773d5",
+    "results/rp1_zero_scope_v1/inputs/D10/calibration/record.json": "115329ae90c99956dc8602d265c517e36ca5fccbe3b284c9d79e966c1af97091",
+    "results/rp1_zero_scope_v1/inputs/D10/calibration/arrays.npz": "a4764333a8136f638de0a9a8c6260990cd5f90da8e47b69ed418a06734d786dd",
+    "results/rp1_literature_adaptation_v8/controls/D10/validation/record.json": "7cdefeb72be16445fe0788bc7f9ca6360ebb2a0c223a4a9d64aa2e58da1ea8bb",
+    "results/rp1_literature_adaptation_v8/controls/D10/validation/arrays.npz": "d4ea63975c0e6e9ea4840299be145cd1de6e63528c2385e00af3bc6cabf4872a",
+    "results/rp1_zero_scope_v1/inputs/D10/validation/record.json": "4b4b21c8adf30bbbbf1e04b199f748375ab2759699c585145ddbba37810ffcdc",
+    "results/rp1_zero_scope_v1/inputs/D10/validation/arrays.npz": "3f5094e8b119080ef71f5d4c5b5fabe2efd04d8c8f81c8ba72de86db32533c82",
+    "data/derived/numerical_expansion_v1/online_shoppers/prepared.npz": "20bd34e9264cf6b324180e0bd3a0d6c8ef22ea295e36af8f32901d3576d01160",
+    "results/rp1_literature_comparison_v9/controls/D11/calibration/record.json": "4f7a0a422c53571e2ddd8b60f745eedc081c6d463adedbb8433f7b51c0377c11",
+    "results/rp1_literature_comparison_v9/controls/D11/calibration/arrays.npz": "46a778e96c304efd9d447dd1e12200a7ec42544a1ed80254dc4e2641ef5f643d",
+    "results/rp1_zero_scope_v1/inputs/D11/calibration/record.json": "9a1648eb54f48f1a61e9d7e75f58c3557758b8086571cdc4ff0b59784db7c844",
+    "results/rp1_zero_scope_v1/inputs/D11/calibration/arrays.npz": "11439282bb3bc9aa7cb70e67e8531a559fea1b4f02a925003e7dba66e2804eaa",
+    "results/rp1_literature_comparison_v9/controls/D11/validation/record.json": "6a55c2a957e7cb6bef66206190af760bad28d05d8bf23556b3861391e3afbffd",
+    "results/rp1_literature_comparison_v9/controls/D11/validation/arrays.npz": "dcb033c0d9c96c32e129ce9a3d7f4582962b264baacaa4fc623fc26f94bce7db",
+    "results/rp1_zero_scope_v1/inputs/D11/validation/record.json": "59664f5f85236e794d61f055ae6f29d5766f534d4396f67bacc963ba766bbd82",
+    "results/rp1_zero_scope_v1/inputs/D11/validation/arrays.npz": "aafdfafa1c4da774f935071f764026d3df91556be3e44b6bcc025aa0267589d9",
+    "data/derived/numerical_expansion_v1/shuttle/prepared.npz": "d5263e86b794afc828d699d274b4ba12b89c470fb1cc4a3c0d95745faa6dc2ef",
+    "results/rp1_literature_comparison_v9/controls/D12/calibration/record.json": "d196c8b7bf15df407e73a0d7c742f53b0fcce4eb1c6a454e7a683c9838d9e54c",
+    "results/rp1_literature_comparison_v9/controls/D12/calibration/arrays.npz": "35602269a1440f9aff60cc4157219aec8fbabd85a9f3032ff637eb62ef9a9eb1",
+    "results/rp1_zero_scope_v1/inputs/D12/calibration/record.json": "35495fcb07c09a5e0284ac1d15a8c91ac89a474bdc99309314112742cea4dfe9",
+    "results/rp1_zero_scope_v1/inputs/D12/calibration/arrays.npz": "03d2d7770de0255f6d872ef82921930d7d446bcf8840bb1c4cbcb1050ada45d6",
+    "results/rp1_literature_comparison_v9/controls/D12/validation/record.json": "5c11959a0ad2962e70540338f3638d3052fa760f091baa7ec9e44ad97b7aded4",
+    "results/rp1_literature_comparison_v9/controls/D12/validation/arrays.npz": "8c54ab843d695a888521e88f57e62877ea7d0a31d325f20bfd23dd25ee2eedab",
+    "results/rp1_zero_scope_v1/inputs/D12/validation/record.json": "ced1920982269aa5e853c25fb2dc51aa12616d6f63147b66171688f919b90533",
+    "results/rp1_zero_scope_v1/inputs/D12/validation/arrays.npz": "cb9a0760eea337b8094f10e5cc4c5bdcba4202dd15f8db4acc075c337355ff8a",
+    "data/derived/numerical_expansion_v1/concrete/prepared.npz": "947f3338f9ad07ad1bc01cb4b050904ba80749ecd00d4734e627d92b3e69df1f",
+    "results/rp1_literature_comparison_v9/controls/D13/calibration/record.json": "7bc295cbacf87289f6ddb784c797c35a7c931560f54d824842d0e6e08feca87a",
+    "results/rp1_literature_comparison_v9/controls/D13/calibration/arrays.npz": "8979d898c742a80dd6f11d75253c5d0aba57b281f7096b03c241b3f7abcfae2c",
+    "results/rp1_zero_scope_v1/inputs/D13/calibration/record.json": "6dc590d5ae0bee3b9f54dbb8f8013b53c42fa9df6a0bc5c5e89e311fc0b384d8",
+    "results/rp1_zero_scope_v1/inputs/D13/calibration/arrays.npz": "495148c733fceefc4f14f3ad8cf6a2f889c8e337a5378ea4122d801e86234c19",
+    "results/rp1_literature_comparison_v9/controls/D13/validation/record.json": "033f16b81c1b186a4d5fa57e846113c8ad8216592c02065684feb052f4c37b90",
+    "results/rp1_literature_comparison_v9/controls/D13/validation/arrays.npz": "646ace4d88f114494a19d152d5e8518ab91f9f0059dc2d138bdf03f54cfa494a",
+    "results/rp1_zero_scope_v1/inputs/D13/validation/record.json": "557a01239d4290a6a265817ed3d0e5164ced78f71356f9e575b68efbecd14660",
+    "results/rp1_zero_scope_v1/inputs/D13/validation/arrays.npz": "1931ea80a1ee79683fdfc087ecb7916d16ea62e0c8e6d7cbd0a6a1700dc63fd2",
+    "data/derived/numerical_expansion_v1/har/prepared.npz": "f3f433f5d1227cd48f263b31222f21165b6921ce67a802c49219fad6709e4b94",
+    "results/rp1_literature_comparison_v9/controls/D14/calibration/record.json": "52200c79dc45c64f51a50f8e32f0d764c0c3654c9183b2a080f22a9a30da6f66",
+    "results/rp1_literature_comparison_v9/controls/D14/calibration/arrays.npz": "8dd34bc29cc09de73acf1a07d1fb75fc83db0ef798dcfac6d57048743ed4e05d",
+    "results/rp1_zero_scope_v1/inputs/D14/calibration/record.json": "9b883f2daf223ef9e965cd5bee8f6f666b1ecc13797ce8491513f3c8d5cffdb6",
+    "results/rp1_zero_scope_v1/inputs/D14/calibration/arrays.npz": "346d661eba4cc421ff120336932c53141e0b517cddfa4f1b2aa21f25e590a565",
+    "results/rp1_literature_comparison_v9/controls/D14/validation/record.json": "676dee3d5c07b326179146cc5441f94bacc9b296191eed2b743463855fa2e4dd",
+    "results/rp1_literature_comparison_v9/controls/D14/validation/arrays.npz": "243dcd44b5d14a2639e494c2ae00bcab5b56b16b0de887df3a3dee30e0e94dcb",
+    "results/rp1_zero_scope_v1/inputs/D14/validation/record.json": "6b0b7c76ce40fc5be2b32dca48ec0256236d39b587f7b8a7b1986816478b4808",
+    "results/rp1_zero_scope_v1/inputs/D14/validation/arrays.npz": "9cbc4aa2aa48a3c3c79f366b0f064959d30bee6785093a353e389da9b6c449d3",
+    "data/derived/numerical_expansion_v1/hydraulic/prepared.npz": "2ef74be4f41e6d8cb0cafaa37ad34962b9ac06e79902025bc173ff9338bc3eed",
+    "results/rp1_literature_comparison_v9/controls/D15/calibration/record.json": "33a680535bf13474629b1c4eebe9a228e80e574ec2d1f1b54f3d7561440a459f",
+    "results/rp1_literature_comparison_v9/controls/D15/calibration/arrays.npz": "baebf3b27bc7193fb780bb47470795350bc59670c56d74e0e701309d98313eb1",
+    "results/rp1_zero_scope_v1/inputs/D15/calibration/record.json": "b61ec05f08542d1cb7582279c2dc5ed4c4444c4a771b816e81476a577339d40e",
+    "results/rp1_zero_scope_v1/inputs/D15/calibration/arrays.npz": "be7a00aa86bdbc968a0d8f5986607e00622dd36b0c55e73aa829a6c773671741",
+    "results/rp1_literature_comparison_v9/controls/D15/validation/record.json": "29c933802527b8bf001853cfdd84ea1dca79936cab48099300699492dd3b0ebc",
+    "results/rp1_literature_comparison_v9/controls/D15/validation/arrays.npz": "cbe07d56db6d9edc7069bf8ff5763a4acd1b58a06fb89160d9d309d4d1bc3e5c",
+    "results/rp1_zero_scope_v1/inputs/D15/validation/record.json": "73629c588a1084fe0e876338449ee918f7e7dea4f340525a99e73f3e39ada01f",
+    "results/rp1_zero_scope_v1/inputs/D15/validation/arrays.npz": "76ad13f0cab9c447cd34f74dd5d77abc59ce09087d77dd69c4bfcd64c210305d",
+    "data/derived/numerical_expansion_v1/appliances/prepared.npz": "9aa9b45075e97180850b0d1b2247693bd1a560e0fd52b0ff86a65b997ef53f82",
+    "results/rp1_literature_comparison_v9/controls/D16/calibration/record.json": "d90187e6768994f152d88041353438bafd21c762cc9e138652e33193ea1da0e7",
+    "results/rp1_literature_comparison_v9/controls/D16/calibration/arrays.npz": "25c8ff48f241e3e82c1a7cb3e32ce51906e1e7e8ca17a402690fe164606a0d22",
+    "results/rp1_zero_scope_v1/inputs/D16/calibration/record.json": "3c73e9fa0370ecaad77213d6a0488dddb21e17d212c38b2941a886b74bbbbf0f",
+    "results/rp1_zero_scope_v1/inputs/D16/calibration/arrays.npz": "014fc8fa2e6a245381d4453d6f059e71595cb66635e5e960151997609755f475",
+    "results/rp1_literature_comparison_v9/controls/D16/validation/record.json": "42a4fedd69d72fbb3e5896d509abcd959872397bdf590eadbe9d3a5274121323",
+    "results/rp1_literature_comparison_v9/controls/D16/validation/arrays.npz": "e21e99244d0853d11f7337ed2ee9b4fd084da253ee06cacc4db07b80f2cfaf20",
+    "results/rp1_zero_scope_v1/inputs/D16/validation/record.json": "e23c8e1daf33cb6feca7ce389dc3fb8e19206be6e4e1a6d445904a3ef94412b7",
+    "results/rp1_zero_scope_v1/inputs/D16/validation/arrays.npz": "4ce7f7db2dadad1dff5dd1ef78ed635e3aa0e0e0813451f7f61fd18576e0bf62",
+    "data/derived/numerical_expansion_v1/D17/prepared.npz": "05d12cc46c3c44c739f2d0b9cca4bf5ede7298706114dbe88a80c76553cadc24",
+    "results/rp1_literature_comparison_v9/controls/D17/calibration/record.json": "714843b7252ae48275a6e57bbd22c9ac0c029355c033eb2aebafa6dfa04d4bc8",
+    "results/rp1_literature_comparison_v9/controls/D17/calibration/arrays.npz": "d00a4d82aa6da2890cd368c5728b783b5d3f38e9fcbc5fcb7891e4474a7d9d61",
+    "results/rp1_zero_scope_v1/inputs/D17/calibration/record.json": "0369dee1cb00fc79b25d606032541846427820a2d641271eb9b34faad4d45e7c",
+    "results/rp1_zero_scope_v1/inputs/D17/calibration/arrays.npz": "2a88aedac471089b68cc38bcaa912127d7f23f8a92a9aa3ecf4076085b082246",
+    "results/rp1_literature_comparison_v9/controls/D17/validation/record.json": "40aac4d985d76f343984e52ea3f324edbbc6421e8ad7960c53e1600e3ada4eb0",
+    "results/rp1_literature_comparison_v9/controls/D17/validation/arrays.npz": "041523419741edbd47212241730f252c19f6bfb2bbec4847b55a9d1db490d6e9",
+    "results/rp1_zero_scope_v1/inputs/D17/validation/record.json": "adc4dd5595bf71ca7553894ea03a4125fa6c3861053f53733eee164f2af2f95f",
+    "results/rp1_zero_scope_v1/inputs/D17/validation/arrays.npz": "cff89fb186a87fc1397af87ad48392fe7f1232704e25163efb219ca37847a9d4",
+    "data/derived/scientific_expansion_v3/D18/prepared.npz": "cbe5b0132e77bea347952e1adcc0f0a669487e10043f0f43a8cc0ad60a24d649",
+    "results/rp1_literature_comparison_v9/controls/D18/calibration/record.json": "3a54eec9b67f009bf6ddfe4d1f5db152aab793a3ea3593e502d0622df405550c",
+    "results/rp1_literature_comparison_v9/controls/D18/calibration/arrays.npz": "4c3582f3fe4cdfd57b7aca96b97487b09521a99a46e668cea623d5ce9aa1f9c1",
+    "results/rp1_zero_scope_v1/inputs/D18/calibration/record.json": "a3774306dd2f51c798c3915ae534f8c75f9336362d1bab5b65e872a566e41681",
+    "results/rp1_zero_scope_v1/inputs/D18/calibration/arrays.npz": "9315bae02a65d2e867b5fca608768afe10984c51d6b24d46b4d527b3aa400e9b",
+    "results/rp1_literature_comparison_v9/controls/D18/validation/record.json": "f6ad32357dd535b559abbcb2fcffa387ba03c557e134e4bdee70ea16ca29e701",
+    "results/rp1_literature_comparison_v9/controls/D18/validation/arrays.npz": "7543485f781d815833ed0f0a571ab1fb3ed82864a0655f3512b6773e25c6c8e4",
+    "results/rp1_zero_scope_v1/inputs/D18/validation/record.json": "8c03997b76b3e3432cc1adc2f7847c44f8f4a4cef4512ece8403d996d33c799b",
+    "results/rp1_zero_scope_v1/inputs/D18/validation/arrays.npz": "4264ad39d742a72bbb98a4f7ae421ce9f011e02cc1a55fe4ebd8763e4498b62f",
+    "data/derived/scientific_expansion_v3/D19/prepared.npz": "890aa9a82c419998a7dc1e42d5f7fc477e91d03b8e14778bfbcdc89fb8a35b2d",
+    "results/rp1_literature_adaptation_v8/controls/D19/calibration/record.json": "a184429ff5d07c7cf80b4e2bef690fd85c42f1af921aa5caf4775a33c9e70650",
+    "results/rp1_literature_adaptation_v8/controls/D19/calibration/arrays.npz": "bfc612801873593088b8829c6024baf94e32e40c1161a5ff8c750035f92d51e6",
+    "results/rp1_zero_scope_v1/inputs/D19/calibration/record.json": "4a859467addb46acc0f243cb5f04928d0115e418b1c607d7903fa16c597ed0a4",
+    "results/rp1_zero_scope_v1/inputs/D19/calibration/arrays.npz": "982fff307034c74337fd1822afd0b4680b904c5d17831c7cc35d341ecb75a674",
+    "results/rp1_literature_adaptation_v8/controls/D19/validation/record.json": "8e572cc7074595e43e6a9795c3c8452e6c3a62e7c745353170a98c5050d8232a",
+    "results/rp1_literature_adaptation_v8/controls/D19/validation/arrays.npz": "ccd63b16346e66c570be366953a076673f6afba54bc06c0dac0786acf1234c42",
+    "results/rp1_zero_scope_v1/inputs/D19/validation/record.json": "738c823f0070a57afd9045c92d5cb0e46effbbcbca746169c607ecdb51c678a1",
+    "results/rp1_zero_scope_v1/inputs/D19/validation/arrays.npz": "53e9b62abe47a7fe751447de1d5939010b74fa79705219a6ff2453d8429524ce",
+    "data/derived/scientific_expansion_v3/D20/prepared.npz": "85cf453300db3ca5655bc020caac7dda0f01fb57a616c13bbdadc934d301d5ea",
+    "results/rp1_literature_adaptation_v8/controls/D20/calibration/record.json": "a577f0457960bd8b880324e0323eb2ff1ad48dc224f5459d633d73ff0e6d17a6",
+    "results/rp1_literature_adaptation_v8/controls/D20/calibration/arrays.npz": "ea3fad58cce5f7cc10c56f2c8b1b452ada75741a6455d15c886f45744c89e7c6",
+    "results/rp1_zero_scope_v1/inputs/D20/calibration/record.json": "adb0ca3f242eaf919fe9efa8d6bf95f7c54dd041c5402f18b5538dcd35d4096b",
+    "results/rp1_zero_scope_v1/inputs/D20/calibration/arrays.npz": "905f30f4ea498e144783c4ccfcc4d8c5bb562ecdeabf8ff3acceee051db150f5",
+    "results/rp1_literature_adaptation_v8/controls/D20/validation/record.json": "fb89abf009744f2e6671af3055f50bf57f433c3e9fdaae6462093568425e6fb2",
+    "results/rp1_literature_adaptation_v8/controls/D20/validation/arrays.npz": "07260cdeb50ae92d825e9a41764128426291164bd82ac07f5953e697f078da22",
+    "results/rp1_zero_scope_v1/inputs/D20/validation/record.json": "086573187bc8c385080511779eea65f74ded3f2843d9377d51fbc182a7b050b0",
+    "results/rp1_zero_scope_v1/inputs/D20/validation/arrays.npz": "49d9c27a44beccf0a5a0798a939af0e859d1870e1afc1f94f3b7a6c2bfcf5427",
+    "data/derived/domain_expansion_v5/D21/prepared.npz": "881b33c975ecd36d7735862f1859c3dc00898c8b44f192d50020f4dcd0ad19c5",
+    "results/rp1_literature_comparison_v9/controls/D21/calibration/record.json": "aefa7f979a6c8a30b0391e55c2d713643f3702f43e38e004d0e930837a8e1b3a",
+    "results/rp1_literature_comparison_v9/controls/D21/calibration/arrays.npz": "94c9e86ebb523ded7c5100e4c8c97ba6526b67dd4d9b9c807b055aa9deea7840",
+    "results/rp1_zero_scope_v1/inputs/D21/calibration/record.json": "9e59524d972afc1fb10a5f701cdb7d7131b9a1e6e3223f242a437f4b9ff51834",
+    "results/rp1_zero_scope_v1/inputs/D21/calibration/arrays.npz": "db37fa2ed1507e5ee02a5bebc37714c296694487068f0ac7b9362df5ee9b431c",
+    "results/rp1_literature_comparison_v9/controls/D21/validation/record.json": "7552bc57fb1cd67a237fee38554331b01f30eab9588defe881b4d0f386c94721",
+    "results/rp1_literature_comparison_v9/controls/D21/validation/arrays.npz": "61c6f8e3c7cb381933dba7eadefc981c8131f17afc08bcc8674d1668c6f1006a",
+    "results/rp1_zero_scope_v1/inputs/D21/validation/record.json": "5df5c02ea728b1ed48572c207a6e268fa12bf8d0fb25b71a9ec6bc5cf39be43d",
+    "results/rp1_zero_scope_v1/inputs/D21/validation/arrays.npz": "bf1539bcf279aa6ae26912d6af1d184505335dec419765c50b57846c503d91b1",
+    "data/derived/domain_expansion_v5/D22/prepared.npz": "30453465ad2d2ce46360cea7e41b418cdf7040055af7b7387bb0c6291f930710",
+    "results/rp1_literature_comparison_v9/controls/D22/calibration/record.json": "dc5425911a7cf3ec0a9468471e2a52a4ace153a9119febf85c53ba65b689c2ee",
+    "results/rp1_literature_comparison_v9/controls/D22/calibration/arrays.npz": "e8e08a788d64ccbbd36072d7701d3a1528303778d0411dd1bcd0c33f576f9616",
+    "results/rp1_zero_scope_v1/inputs/D22/calibration/record.json": "fda2e95adc325d1ac1dec21219d21ddb0d31d99e2f5798e45b8994f88f239f71",
+    "results/rp1_zero_scope_v1/inputs/D22/calibration/arrays.npz": "6249f8ad4eabbe58b0053883cbfac81501f8b789c2abfd5e482cf01c7f70cec7",
+    "results/rp1_literature_comparison_v9/controls/D22/validation/record.json": "a60ec5fd756a5360b8832c368a6cd907ee4a4493b5ed83974ea65bdb621c0e1a",
+    "results/rp1_literature_comparison_v9/controls/D22/validation/arrays.npz": "74cf64480a0986f9061afbadd9bb3f0f99f4df1954fb8989ac1a1a0a016996d3",
+    "results/rp1_zero_scope_v1/inputs/D22/validation/record.json": "e89f5d3f37b261bc4c86e2522fcbdd63a5defb3ca03defd834e3e4f5b87b674b",
+    "results/rp1_zero_scope_v1/inputs/D22/validation/arrays.npz": "804e93f009cb92fa59bdb715c42bcde33a06bc7b7273d1c3a7872910bd6863be",
+    "data/derived/domain_expansion_v5/D23/prepared.npz": "1641a36a054eb9743a616152ca10f2c2a2b3989cce5dab7d99a4e744d0be3ced",
+    "results/rp1_literature_comparison_v9/controls/D23/calibration/record.json": "d15ef4f77516220e506c3fa56c80edd17a8660159dc06d530a8720028a7642bd",
+    "results/rp1_literature_comparison_v9/controls/D23/calibration/arrays.npz": "43febb02f8005dcc7cda8f6b18692f00e425bb7ab3231352f335b093dd8287cb",
+    "results/rp1_zero_scope_v1/inputs/D23/calibration/record.json": "7c39728b54fb0c57daa6c0e8f57819458f27515aa123d98047540a2b33190181",
+    "results/rp1_zero_scope_v1/inputs/D23/calibration/arrays.npz": "8f96eb889a8a62bdb4889275a7c0f5ef29289e060930c63d54c39a390cdd3478",
+    "results/rp1_literature_comparison_v9/controls/D23/validation/record.json": "8c025c7adbb0ffcbcb98887e72c5404a30708edd536611a6c397fc96d2e5311b",
+    "results/rp1_literature_comparison_v9/controls/D23/validation/arrays.npz": "0af42b3a79c38fb24228b4adeaad63f28810c53e7dbcdb605e985e8e89782762",
+    "results/rp1_zero_scope_v1/inputs/D23/validation/record.json": "83637d17309b631d2a0fd01ff9890bf0fd4a390e599d600c8589dc9379b96945",
+    "results/rp1_zero_scope_v1/inputs/D23/validation/arrays.npz": "f5f1c0678145d9f819039d1b415be30e7267a487dd3ab1d776236a6eee836f14",
+    "data/derived/covertype_v1/D24/prepared.npz": "58d972fbb86009d60a5bb5a214ace9aa3b4134a48368ee0d9cd594c4290e23de",
+    "results/rp1_covertype_expansion_v1/controls/D24/calibration/record.json": "7dd17270f1b786f1e5c2a1843d6f564e31a15139a0fcc81ca7bffd1ded80d176",
+    "results/rp1_covertype_expansion_v1/controls/D24/calibration/arrays.npz": "d058a901d7a0d88324ed62c4e4762630511dd53bbb573e55be99b954dc8d6eef",
+    "results/rp1_zero_scope_v1/inputs/D24/calibration/record.json": "64545a1c33b1e4b4971e6854033f66bc75988e2591dad84f0612483ad50d6782",
+    "results/rp1_zero_scope_v1/inputs/D24/calibration/arrays.npz": "9e5e58d78ae1d1a8f6398c47345727b51f0f3f091a5367bce68484f2554332c7",
+    "results/rp1_covertype_expansion_v1/controls/D24/validation/record.json": "9b08e6f91ad687a3ea88535153545104d46adf4d8be279ae11dd2d7b9a909111",
+    "results/rp1_covertype_expansion_v1/controls/D24/validation/arrays.npz": "033986131318d16d0e2e23b14b9420d60a2632b7d949fe2a70bb45d2de5e36a3",
+    "results/rp1_zero_scope_v1/inputs/D24/validation/record.json": "566ff926bd66766749a791fa58841ecf145ab853c5f76e3f27fe33339192c019",
+    "results/rp1_zero_scope_v1/inputs/D24/validation/arrays.npz": "c6ab20dd7136de521bb4f868bde00f02990c715c581247e8a7021ce6adb796f0",
+    "scripts/rp1/zero_scope_evaluate_v1.py": "6d227bc766464fa47287dc8659b4a2211a5aed538c22be1da6c4d954abe802a1",
+    "src/watermark/benchmark/zero_rsd_v1.py": "3ca70dbfe384b2bca68a54471a82d8a8b9f5b267f5992ad82b83122bffbc916f",
+    "tests/test_zero_rsd_v1.py": "05b4b64eae592ae94e253a63eb72e39bb10188cc953a515d03aa40d05418de2c",
+    "reports/rp1_zero_scope_v1/sources/Zhao2024.pdf": "7645baef63f7ca4e45c7094b25fce69d5afecba1cca4ed50ea7c9fc7103be2f7",
+    "reports/rp1_zero_scope_v1/sources/Zhao2024.preflight.json": "5e4379b7e29b76cc4ea6f311eb8708b599455a96e5ec2ae8d6a453efa42635cb"
+  },
+  "origin": "https://doi.org/10.3390/electronics13030655",
+  "new_embeddings": 0,
+  "new_models": 0,
+  "new_inference": 0,
+  "zero_robustness": false,
+  "input_scope": "First min(64,n) numerical rows of existing selected raw arrays, all selected numerical fields; public source IDs plus coordinates. Not entire source dataset.",
+  "parameters": {
+    "information_bits": 32,
+    "block_bits": 4,
+    "packet_bits": 7,
+    "max_packets": 128,
+    "c": 0.1,
+    "delta": 0.5
+  },
+  "adaptations": [
+    "Canonical .17g float64 serialization; JSON-encoded path ordering to avoid underscore collisions.",
+    "Packet count min(128,floor(feature_characters/8)), at least8; balanced segmentation, all characters retained.",
+    "Use standard normalized robust soliton degree distribution; paper Eq3 bounds/indices overlap and Eq4 matrix indices are ambiguous.",
+    "SHA256 keyed counter stream for neighbor choice and offsets; cyclic(7,4) generator1011; reject invalid packets; BP peeling only, no Gaussian fallback.",
+    "Extraction XORs certificate and candidate character LSBs, as Fig5 indicates; literal Eq8 omits candidate XOR and cannot invert described registration.",
+    "External immutable certificate digest simulates registration trust; no CA/network deployment or confidentiality claim."
+  ],
+  "criteria": "Threshold nextafter(max39 paired wrong-key/wrong-message calibration families and other-content score over3 registrations). Validation59 paired families; upper95<=.05 plus self accepted and other rejected. Full message recovery separate.",
+  "inputs": "Unchanged numerical values; existing frozen task metrics reused, no inference.",
+  "runtime": "Sequential datasets; candidate feature parsing cached for key trials; messages affect scoring only, never decoding."
+}

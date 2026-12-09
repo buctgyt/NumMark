@@ -1,0 +1,20 @@
+{
+  "version": "1.0",
+  "execution_authorized": true,
+  "authorization": "用户2026-11-22明确要求核对其余接口与历史结果并尽量一次性启动六数据噪声、量化实验",
+  "workers": 6,
+  "per_condition_timeout_seconds": 3600,
+  "single_execution": true,
+  "automatic_retry": false,
+  "levels": [
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+  ],
+  "rules": "固定消息密钥与既有接收端；不重新嵌入注册拟合预测；各条件一次；失败保留不自动重试；只攻击公共候选数值；原生最终位评分，擦除计错；接口缺口单列",
+  "output": "reports/rp1_six_numeric_robustness_20261122_v1"
+}

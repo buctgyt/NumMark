@@ -1,0 +1,4 @@
+method: ST-Mark
+version: v0.4.4
+status: pinned_runner_only_embed_detect_entry_missing
+implementation_contract: SciWaterBench.reproduction_phase1.stmark_phase1

@@ -1,0 +1,664 @@
+{
+  "id": "console_joint_v8_bike_plan",
+  "status": "planned_not_executed",
+  "created_date": "2026-11-14",
+  "objective": "在共同字段、预算和保护任务下比较QIM与Shehab；检验Shehab尺度相关求解设置，再观察参数的保护与用途取舍。",
+  "study_type": "既有Bike场景的探索性后续验证；不是独立确认性测试集",
+  "execution_authorized_this_turn": false,
+  "dataset": {
+    "id": "d_7d62f97704844ea79ecfdf45b83a6ed7",
+    "name": "bike_system_case.csv",
+    "sha256": "43ecce8d4f720f3100fb1cc7706af55d6e1dd48690e0110467ac3723951acaee",
+    "version": "sha256:43ecce8d4f720f3100fb1cc7706af55d6e1dd48690e0110467ac3723951acaee"
+  },
+  "source": {
+    "path": "data/raw/uci_bike_sharing_275/hour.csv",
+    "sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f",
+    "row_selection": "前4096行；原始顺序；无数值变换"
+  },
+  "task": {
+    "id": "u_dc1d41d3b5394369aa90f9984c0ce98a",
+    "condition": {
+      "dataset": {
+        "id": "d_7d62f97704844ea79ecfdf45b83a6ed7",
+        "name": "bike_system_case.csv",
+        "sha256": "43ecce8d4f720f3100fb1cc7706af55d6e1dd48690e0110467ac3723951acaee",
+        "version": "sha256:43ecce8d4f720f3100fb1cc7706af55d6e1dd48690e0110467ac3723951acaee"
+      },
+      "features": [
+        "season",
+        "yr",
+        "mnth",
+        "hr",
+        "holiday",
+        "weekday",
+        "workingday",
+        "weathersit",
+        "temp",
+        "atemp",
+        "hum",
+        "windspeed"
+      ],
+      "model": "extra_trees",
+      "numpy": "2.2.6",
+      "parameters": {
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "n_estimators": 100,
+        "n_jobs": 1
+      },
+      "protocol": "clean-trained-fixed-regression-v1",
+      "scope": "模型仅在原始训练集拟合；同一评价集比较原始与水印输入；不评价水印训练用途",
+      "seed": 20261114,
+      "sklearn": "1.6.1",
+      "sources": {
+        "utility.py": "cef45cd1fc6c9798bdf4af24515f9c520845432e87207b50f8218e6b0531ee51",
+        "utility_schemas.py": "61df867c192b5aa5d8d02945c46f2605424a317dfeaca59ee6c1cde5d18fa0f0",
+        "utility_storage.py": "433afa03b472a696736b9408733e68ca8de40fea7da6ab8611d9dc4e688a79e4"
+      },
+      "split": "row_order",
+      "target": "cnt",
+      "time_column": null,
+      "train_fraction": 0.7
+    },
+    "metrics": {
+      "baseline_qualified": true,
+      "constant_baseline": {
+        "mae": 137.07638107439018,
+        "r2": -0.4459638794143794,
+        "rmse": 179.9457737205822
+      },
+      "evaluation_rows": 1229,
+      "original": {
+        "mae": 45.41489492939065,
+        "r2": 0.8168240493354826,
+        "rmse": 64.04675874574833
+      },
+      "qualification": "评价集 RMSE 优于仅用训练集目标均值预测；必要的基线检查，不代表任务已达到实际部署要求",
+      "train_rows": 2867
+    },
+    "model_sha256": "31df06bff11afd0c9f31bb81ecb50ca42058b305f433072acbc445d11edd4b22",
+    "action": "reuse_saved_model_no_training",
+    "train_rows": 2867,
+    "evaluation_rows": 1229
+  },
+  "requirements": {
+    "carrier": "temp",
+    "protected_fields": [
+      "instant",
+      "dteday",
+      "season",
+      "yr",
+      "mnth",
+      "hr",
+      "holiday",
+      "weekday",
+      "workingday",
+      "weathersit",
+      "atemp",
+      "hum",
+      "windspeed",
+      "casual",
+      "registered",
+      "cnt"
+    ],
+    "max_abs_change": 0.05,
+    "output_range": [
+      0,
+      1
+    ],
+    "range_basis": "本次拟采用的明确示例需求；旧实验未登记，不追溯改判旧结果，不推断摄氏度范围",
+    "clean_ber_max": 0.0,
+    "task_rmse_increase_max": 0.1,
+    "task_threshold_basis": "沿用v5示例需求；不是领域通用标准",
+    "payload_bits": 64,
+    "message_sha256": "6960734f5db504807e85873550f8335c6f04ecf99735d26ae9fb8c1124081ea3",
+    "key_sha256": "05f84c1080573f2f0b37e305a3127dcc9e31998b08bc829ee15335271e85ea3c",
+    "private_reference": "沿用已保存Bike执行记录的private_json；不生成新消息或密钥"
+  },
+  "solver_change": {
+    "training_sd": 0.14639338075185843,
+    "sd_ddof": 0,
+    "sd_rows": "固定模型training_rows，原始temp",
+    "alpha_formula": "8 / training_sd",
+    "alpha": 54.64727953486,
+    "c": 0.75,
+    "partitions": 128,
+    "minimum_partition_rows": 10,
+    "mesh_initial": 0.5,
+    "mesh_expand": 2.0,
+    "mesh_contract": 0.5,
+    "mesh_cap": 1.0,
+    "max_sweeps": 60,
+    "mesh_tolerance": 0.0001,
+    "improvement_tolerance": 1e-12,
+    "box_lower": "max(-strength, -x)",
+    "box_upper": "min(strength, 1-x)",
+    "data_scaling": false,
+    "alpha_grid_search": false,
+    "note": "新求解设置，尚未实现或验证；不保证改善BER；逐分组优化日志和写出前后差异必须保存"
+  },
+  "configurations": [
+    {
+      "id": "QIM-main-0.005",
+      "method": "QIM",
+      "profile": "scalar-raw-bits-v1",
+      "strength": 0.005,
+      "role": "main_comparison",
+      "embed_action": "reuse",
+      "source_execution_id": "r_defc4a89c5f644989998af83b7f7dbd0",
+      "alpha": null,
+      "domain": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "QIM-main-0.02",
+      "method": "QIM",
+      "profile": "scalar-raw-bits-v1",
+      "strength": 0.02,
+      "role": "main_comparison",
+      "embed_action": "reuse",
+      "source_execution_id": "r_f322603f19054edf98282de9ae71918d",
+      "alpha": null,
+      "domain": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "QIM-main-0.05",
+      "method": "QIM",
+      "profile": "scalar-raw-bits-v1",
+      "strength": 0.05,
+      "role": "main_comparison",
+      "embed_action": "reuse",
+      "source_execution_id": "r_2c9c0a13728441dbb46fb726c42a66a4",
+      "alpha": null,
+      "domain": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Shehab-main-0.005",
+      "method": "Shehab",
+      "profile": "planned-shehab-training-sd-alpha-v1",
+      "strength": 0.005,
+      "role": "main_comparison",
+      "embed_action": "new_after_implementation_gate",
+      "source_execution_id": null,
+      "alpha": 54.64727953486,
+      "domain": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Shehab-main-0.02",
+      "method": "Shehab",
+      "profile": "planned-shehab-training-sd-alpha-v1",
+      "strength": 0.02,
+      "role": "main_comparison",
+      "embed_action": "new_after_implementation_gate",
+      "source_execution_id": null,
+      "alpha": 54.64727953486,
+      "domain": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Shehab-main-0.05",
+      "method": "Shehab",
+      "profile": "planned-shehab-training-sd-alpha-v1",
+      "strength": 0.05,
+      "role": "main_comparison",
+      "embed_action": "new_after_implementation_gate",
+      "source_execution_id": null,
+      "alpha": 54.64727953486,
+      "domain": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Shehab-control-0.005",
+      "method": "Shehab",
+      "profile": "raw-alpha-8-with-domain-bounds",
+      "strength": 0.005,
+      "role": "solver_diagnostic_only",
+      "embed_action": "reuse_equal_feasible_box",
+      "source_execution_id": "r_b2378b7085934984a2f6517bdf79498b",
+      "alpha": 8.0,
+      "domain": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Shehab-control-0.02",
+      "method": "Shehab",
+      "profile": "raw-alpha-8-with-domain-bounds",
+      "strength": 0.02,
+      "role": "solver_diagnostic_only",
+      "embed_action": "reuse_equal_feasible_box",
+      "source_execution_id": "r_f0572b89063c49d19bb452399be30aa7",
+      "alpha": 8.0,
+      "domain": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "Shehab-control-0.05",
+      "method": "Shehab",
+      "profile": "raw-alpha-8-with-domain-bounds",
+      "strength": 0.05,
+      "role": "solver_diagnostic_only",
+      "embed_action": "new_after_implementation_gate",
+      "source_execution_id": null,
+      "alpha": 8.0,
+      "domain": [
+        0,
+        1
+      ]
+    }
+  ],
+  "controls": {
+    "preflight_only": [
+      {
+        "method": "QIM",
+        "strength": 0.1,
+        "reason": "超过0.05共同预算"
+      },
+      {
+        "method": "Shehab",
+        "strength": 0.1,
+        "reason": "超过0.05共同预算"
+      },
+      {
+        "method": "LSB",
+        "strength": 1,
+        "reason": "载体非整数；预算也不足以允许1个整数刻度"
+      }
+    ],
+    "historical_unbounded_shehab_strength_0_05": "单独保留原0.05记录，不能与新增范围约束混为同一条件"
+  },
+  "attacks": {
+    "protocol": "csv-record-attacks-v1",
+    "seed": 20261112,
+    "fields": [
+      "temp"
+    ],
+    "levels_percent": [
+      10,
+      50
+    ],
+    "affected_rows": [
+      409,
+      2048
+    ],
+    "ber_caps": [
+      0.1,
+      0.3
+    ],
+    "types": [
+      "zero",
+      "update",
+      "delete"
+    ],
+    "each_condition_once": true,
+    "from_unattacked_watermarked_data": true,
+    "common_positions": true,
+    "eligibility": "仅主比较配置且无攻击BER=0、字段/预算/范围检查全部通过；失败标为未进入攻击阶段",
+    "qim_delete": "unsupported; no BER",
+    "donor": {
+      "source": "data/raw/uci_bike_sharing_275/hour.csv",
+      "source_sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f",
+      "rows": 13283,
+      "row_selection": "第4097行至末尾；原始顺序；不参与训练和阈值选择",
+      "serialization": "csv.writer; UTF-8 without BOM; LF; all original value strings",
+      "expected_sha256": "e1d75bcf69b7695c84c35212a8566dc61786b6a057567386b98b0ca18b0e55f2",
+      "id_field": "instant",
+      "ids_disjoint": true,
+      "semantics": "同一数据源不重叠记录；不声称来自独立数据分布"
+    },
+    "reuse": "既有QIM6个置零条件逐项核对原始/水印哈希、变换、采样器、提取器、消息和密钥；一致才复用；拒绝因全局源码哈希变动自动重跑"
+  },
+  "outputs": {
+    "main_rows": 6,
+    "diagnostic_rows": 3,
+    "metrics": [
+      "clean_BER",
+      "attack_BER_by_condition",
+      "error_bits",
+      "erasure_bits",
+      "MSE_temp",
+      "max_abs_change",
+      "changed_rows_total",
+      "changed_rows_eval",
+      "rmse_original",
+      "rmse_watermarked",
+      "delta_rmse",
+      "prediction_difference_rmse",
+      "domain_check",
+      "exclusion_reason",
+      "execution_status"
+    ],
+    "utility_input": "未攻击水印数据；同一1229条评价记录；不重新训练",
+    "ranking": "无综合排名；先按要求筛选，再并列展示保护与用途指标",
+    "new_work_upper_bound": {
+      "embedding": 4,
+      "clean_ber": 4,
+      "utility_inference": 4,
+      "attack_ber": 24,
+      "new_model_training": 0
+    },
+    "reuse": {
+      "watermarked_datasets": 5,
+      "clean_ber": 5,
+      "utility_results": 5,
+      "qim_zero_attack_conditions": 6
+    },
+    "count_explanation": "新嵌入=尺度设置3+原设置有界控制1；新攻击最多=QIM更新6+尺度设置Shehab三类攻击18。控制组不新增攻击。"
+  },
+  "implementation_gate": [
+    "实现字段范围登记、可行域限制及输出检查；不得事后裁剪制造恢复效果",
+    "版本化Shehab求解设置，保留旧上下文和旧提取器可追溯性",
+    "保存每组求解日志、实际分组规模、写出前后统计差异",
+    "绑定原消息/密钥、固定模型、供体哈希和冻结后的方法相关源码；仅修改Shehab代码不使QIM既有条件失效",
+    "核查旧结果复用兼容性并冻结执行清单；未实现代码的哈希不得伪造"
+  ],
+  "stopping_rules": [
+    "任何源码、输入、模型或消息哈希不一致则停止相应条件，不自动换版本或重跑",
+    "单配置无攻击BER不为0或约束不通过：保留结果，跳过新增攻击；用途推理只要输入有效仍保留诊断",
+    "尺度设置3个Shehab配置均未通过时停止该批扩展，不加预算、不换密钥/消息、不追加alpha或分组网格",
+    "中断/失败不自动重试；不支持、未测和BER失败分别记录",
+    "结果即使没有两个方法同时满足要求，也作为完整结果报告；不能预先承诺用途筛选会减少候选"
+  ],
+  "frozen_future_execution_source_hashes": null,
+  "current_audited_source_hashes": {
+    "src/watermark/system/console_api/codec.py": "45447609c41396c1fcaaf24374f5bc68c7452b351d78fa6ce9722113763437f8",
+    "src/watermark/system/console_api/shehab_codec.py": "14b1f9bba92713faa7806aa98e6ff803b118b34771cfc5d6afc70c343857c248",
+    "src/watermark/system/console_api/planning.py": "941a862b595dc56439bea8bb194a2dee7a73bee1aacba401b814d4e03ebd61f1",
+    "src/watermark/system/console_api/execution.py": "d7beaa86e1a86cb97f3fbefd7fb4b99a8110c06bc86d137a76ead6877b7f7bf0",
+    "src/watermark/system/console_api/measurement.py": "5c26e9951a52f46ea8694246065c07cd151f9714e9de78b0d34b833fe5e78034",
+    "src/watermark/system/console_api/schemas.py": "104d9bd2ac91059b191032d5a11306fe8683448fb0e6677f37939a25fcd39a7f",
+    "src/watermark/system/console_api/attacks.py": "4eaf9840a535e916a65fb4b3541bc3221028f3537c832964151205fd4c115b81",
+    "src/watermark/system/console_api/robustness.py": "4fecf3505a5d807e97b29c971fc5c34a3519a580b6664d939d7158364145300d",
+    "src/watermark/system/console_api/utility.py": "cef45cd1fc6c9798bdf4af24515f9c520845432e87207b50f8218e6b0531ee51",
+    "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+    "src/watermark/benchmark/recovery_foundations_v1.py": "0d38f240e2e5aa2aa56b89f6b082ddaf6fd669e551e5f7f4ed24befa5fd503b5"
+  },
+  "existing_execution_bindings": [
+    {
+      "execution_id": "r_defc4a89c5f644989998af83b7f7dbd0",
+      "method": "QIM",
+      "strength": 0.005,
+      "record_sha256": "e318fe8e0794301d9d843e119a2dc24d8672f1ca784e490d8b7bb7fc7deff693",
+      "condition": {
+        "data_sha256": "43ecce8d4f720f3100fb1cc7706af55d6e1dd48690e0110467ac3723951acaee",
+        "executor_sources": {
+          "codec.py": "45447609c41396c1fcaaf24374f5bc68c7452b351d78fa6ce9722113763437f8",
+          "execution.py": "d7beaa86e1a86cb97f3fbefd7fb4b99a8110c06bc86d137a76ead6877b7f7bf0",
+          "measurement.py": "5c26e9951a52f46ea8694246065c07cd151f9714e9de78b0d34b833fe5e78034",
+          "planning.py": "941a862b595dc56439bea8bb194a2dee7a73bee1aacba401b814d4e03ebd61f1",
+          "schemas.py": "104d9bd2ac91059b191032d5a11306fe8683448fb0e6677f37939a25fcd39a7f",
+          "shehab_codec.py": "14b1f9bba92713faa7806aa98e6ff803b118b34771cfc5d6afc70c343857c248",
+          "shehab_core.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764"
+        },
+        "field": "temp",
+        "key_sha256": "05f84c1080573f2f0b37e305a3127dcc9e31998b08bc829ee15335271e85ea3c",
+        "message_bits": 64,
+        "message_sha256": "6960734f5db504807e85873550f8335c6f04ecf99735d26ae9fb8c1124081ea3",
+        "method": "QIM",
+        "parameters": {
+          "strength": 0.005
+        },
+        "protocol": "scalar-raw-bits-v1"
+      },
+      "artifacts": [
+        {
+          "name": "watermarked.csv",
+          "sha256": "48792a7adbc5ef852267db8958d6866031d68da441a6a51d8911f6b08bc56997",
+          "size_bytes": 263138
+        },
+        {
+          "name": "extraction_context.json",
+          "sha256": "dfe8aabe12450d70c82c90e93b1b8e896599bdac7a96f4497789791be66e5bd8",
+          "size_bytes": 756
+        },
+        {
+          "name": "extracted_bits.json",
+          "sha256": "524aeb94ce93a3cde340c8970133da2e5e1dd5a51e8898cdb600df583b1c373f",
+          "size_bytes": 225
+        }
+      ]
+    },
+    {
+      "execution_id": "r_f322603f19054edf98282de9ae71918d",
+      "method": "QIM",
+      "strength": 0.02,
+      "record_sha256": "f12d8f669a10952c770c1499b56072318edad2d3924264779619aa9aa2a19626",
+      "condition": {
+        "data_sha256": "43ecce8d4f720f3100fb1cc7706af55d6e1dd48690e0110467ac3723951acaee",
+        "executor_sources": {
+          "codec.py": "45447609c41396c1fcaaf24374f5bc68c7452b351d78fa6ce9722113763437f8",
+          "execution.py": "d7beaa86e1a86cb97f3fbefd7fb4b99a8110c06bc86d137a76ead6877b7f7bf0",
+          "measurement.py": "5c26e9951a52f46ea8694246065c07cd151f9714e9de78b0d34b833fe5e78034",
+          "planning.py": "941a862b595dc56439bea8bb194a2dee7a73bee1aacba401b814d4e03ebd61f1",
+          "schemas.py": "104d9bd2ac91059b191032d5a11306fe8683448fb0e6677f37939a25fcd39a7f",
+          "shehab_codec.py": "14b1f9bba92713faa7806aa98e6ff803b118b34771cfc5d6afc70c343857c248",
+          "shehab_core.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764"
+        },
+        "field": "temp",
+        "key_sha256": "05f84c1080573f2f0b37e305a3127dcc9e31998b08bc829ee15335271e85ea3c",
+        "message_bits": 64,
+        "message_sha256": "6960734f5db504807e85873550f8335c6f04ecf99735d26ae9fb8c1124081ea3",
+        "method": "QIM",
+        "parameters": {
+          "strength": 0.02
+        },
+        "protocol": "scalar-raw-bits-v1"
+      },
+      "artifacts": [
+        {
+          "name": "watermarked.csv",
+          "sha256": "32299385c7664a5f306bd87602327c944dbacb7e96cd780f667d2e2054f55934",
+          "size_bytes": 263102
+        },
+        {
+          "name": "extraction_context.json",
+          "sha256": "d04829c843393d537f12790e2819026da907c4ec554a3d1c465a87754227bf8c",
+          "size_bytes": 755
+        },
+        {
+          "name": "extracted_bits.json",
+          "sha256": "524aeb94ce93a3cde340c8970133da2e5e1dd5a51e8898cdb600df583b1c373f",
+          "size_bytes": 225
+        }
+      ]
+    },
+    {
+      "execution_id": "r_2c9c0a13728441dbb46fb726c42a66a4",
+      "method": "QIM",
+      "strength": 0.05,
+      "record_sha256": "785509b6e4e18673c3b60f4b8b61bac410bf3243de5a7384ddceb21dcd6c3524",
+      "condition": {
+        "data_sha256": "43ecce8d4f720f3100fb1cc7706af55d6e1dd48690e0110467ac3723951acaee",
+        "executor_sources": {
+          "codec.py": "45447609c41396c1fcaaf24374f5bc68c7452b351d78fa6ce9722113763437f8",
+          "execution.py": "d7beaa86e1a86cb97f3fbefd7fb4b99a8110c06bc86d137a76ead6877b7f7bf0",
+          "measurement.py": "5c26e9951a52f46ea8694246065c07cd151f9714e9de78b0d34b833fe5e78034",
+          "planning.py": "941a862b595dc56439bea8bb194a2dee7a73bee1aacba401b814d4e03ebd61f1",
+          "schemas.py": "104d9bd2ac91059b191032d5a11306fe8683448fb0e6677f37939a25fcd39a7f",
+          "shehab_codec.py": "14b1f9bba92713faa7806aa98e6ff803b118b34771cfc5d6afc70c343857c248",
+          "shehab_core.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764"
+        },
+        "field": "temp",
+        "key_sha256": "05f84c1080573f2f0b37e305a3127dcc9e31998b08bc829ee15335271e85ea3c",
+        "message_bits": 64,
+        "message_sha256": "6960734f5db504807e85873550f8335c6f04ecf99735d26ae9fb8c1124081ea3",
+        "method": "QIM",
+        "parameters": {
+          "strength": 0.05
+        },
+        "protocol": "scalar-raw-bits-v1"
+      },
+      "artifacts": [
+        {
+          "name": "watermarked.csv",
+          "sha256": "282c82ca7e847e71a9c3d452707468c0d09c4e615e07d049dfb33177a1c25769",
+          "size_bytes": 263106
+        },
+        {
+          "name": "extraction_context.json",
+          "sha256": "1a31c80e75356030896b8340e65eca8311aa6b9423c0e6bc32b6972b317d26af",
+          "size_bytes": 755
+        },
+        {
+          "name": "extracted_bits.json",
+          "sha256": "524aeb94ce93a3cde340c8970133da2e5e1dd5a51e8898cdb600df583b1c373f",
+          "size_bytes": 225
+        }
+      ]
+    },
+    {
+      "execution_id": "r_b2378b7085934984a2f6517bdf79498b",
+      "method": "Shehab",
+      "strength": 0.005,
+      "record_sha256": "68fdae0be75fbcfb6e1f568ab48548e32903dcb2da0635c5fae634995e825916",
+      "condition": {
+        "data_sha256": "43ecce8d4f720f3100fb1cc7706af55d6e1dd48690e0110467ac3723951acaee",
+        "executor_sources": {
+          "codec.py": "45447609c41396c1fcaaf24374f5bc68c7452b351d78fa6ce9722113763437f8",
+          "execution.py": "d7beaa86e1a86cb97f3fbefd7fb4b99a8110c06bc86d137a76ead6877b7f7bf0",
+          "measurement.py": "5c26e9951a52f46ea8694246065c07cd151f9714e9de78b0d34b833fe5e78034",
+          "planning.py": "941a862b595dc56439bea8bb194a2dee7a73bee1aacba401b814d4e03ebd61f1",
+          "schemas.py": "104d9bd2ac91059b191032d5a11306fe8683448fb0e6677f37939a25fcd39a7f",
+          "shehab_codec.py": "14b1f9bba92713faa7806aa98e6ff803b118b34771cfc5d6afc70c343857c248",
+          "shehab_core.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764"
+        },
+        "field": "temp",
+        "key_sha256": "05f84c1080573f2f0b37e305a3127dcc9e31998b08bc829ee15335271e85ea3c",
+        "message_bits": 64,
+        "message_sha256": "6960734f5db504807e85873550f8335c6f04ecf99735d26ae9fb8c1124081ea3",
+        "method": "Shehab",
+        "parameters": {
+          "id_field": "instant",
+          "strength": 0.005
+        },
+        "protocol": "shehab-csv-v1"
+      },
+      "artifacts": [
+        {
+          "name": "watermarked.csv",
+          "sha256": "7ee3786dd97d5b6976fcc5bfccdf717ab11ce803288a48b81f9d20f18eb6075b",
+          "size_bytes": 268404
+        },
+        {
+          "name": "extraction_context.json",
+          "sha256": "af25849f0b09d9c08ca5f6a648a24a5dc3d31d5854f0bbb9babe0bc1a10c28a6",
+          "size_bytes": 1601
+        },
+        {
+          "name": "extracted_bits.json",
+          "sha256": "602d044e7f84333fc0f35842b281b795e7eb5019f462c8a42af82ade894415fd",
+          "size_bytes": 297
+        }
+      ]
+    },
+    {
+      "execution_id": "r_f0572b89063c49d19bb452399be30aa7",
+      "method": "Shehab",
+      "strength": 0.02,
+      "record_sha256": "cbe3c42a64fd32fb67e9ac1c465d608a53fa2a28295b2db08989cd95f7a24be1",
+      "condition": {
+        "data_sha256": "43ecce8d4f720f3100fb1cc7706af55d6e1dd48690e0110467ac3723951acaee",
+        "executor_sources": {
+          "codec.py": "45447609c41396c1fcaaf24374f5bc68c7452b351d78fa6ce9722113763437f8",
+          "execution.py": "d7beaa86e1a86cb97f3fbefd7fb4b99a8110c06bc86d137a76ead6877b7f7bf0",
+          "measurement.py": "5c26e9951a52f46ea8694246065c07cd151f9714e9de78b0d34b833fe5e78034",
+          "planning.py": "941a862b595dc56439bea8bb194a2dee7a73bee1aacba401b814d4e03ebd61f1",
+          "schemas.py": "104d9bd2ac91059b191032d5a11306fe8683448fb0e6677f37939a25fcd39a7f",
+          "shehab_codec.py": "14b1f9bba92713faa7806aa98e6ff803b118b34771cfc5d6afc70c343857c248",
+          "shehab_core.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764"
+        },
+        "field": "temp",
+        "key_sha256": "05f84c1080573f2f0b37e305a3127dcc9e31998b08bc829ee15335271e85ea3c",
+        "message_bits": 64,
+        "message_sha256": "6960734f5db504807e85873550f8335c6f04ecf99735d26ae9fb8c1124081ea3",
+        "method": "Shehab",
+        "parameters": {
+          "id_field": "instant",
+          "strength": 0.02
+        },
+        "protocol": "shehab-csv-v1"
+      },
+      "artifacts": [
+        {
+          "name": "watermarked.csv",
+          "sha256": "04eb36d3148cdd039dd6d134613377e20942729b239650dae5d1fe4cb587afd5",
+          "size_bytes": 269463
+        },
+        {
+          "name": "extraction_context.json",
+          "sha256": "5fafd0071ace46f8b07adbd01a98c028c21852e33bed3d5f8f66655e7e0c608d",
+          "size_bytes": 1602
+        },
+        {
+          "name": "extracted_bits.json",
+          "sha256": "7ccaf4ea7a8b1992e606dded60210b140b23c2d87f779c0c12d8a8cc9baf72f5",
+          "size_bytes": 297
+        }
+      ]
+    },
+    {
+      "execution_id": "r_ee6a5b5e3ff345f2b2fe79c46cc35ca3",
+      "method": "Shehab",
+      "strength": 0.05,
+      "record_sha256": "398db3ccc28967c1d7c95c2d47460f0b42be6e5dfea2a0daee130fae26a299f5",
+      "condition": {
+        "data_sha256": "43ecce8d4f720f3100fb1cc7706af55d6e1dd48690e0110467ac3723951acaee",
+        "executor_sources": {
+          "codec.py": "45447609c41396c1fcaaf24374f5bc68c7452b351d78fa6ce9722113763437f8",
+          "execution.py": "d7beaa86e1a86cb97f3fbefd7fb4b99a8110c06bc86d137a76ead6877b7f7bf0",
+          "measurement.py": "5c26e9951a52f46ea8694246065c07cd151f9714e9de78b0d34b833fe5e78034",
+          "planning.py": "941a862b595dc56439bea8bb194a2dee7a73bee1aacba401b814d4e03ebd61f1",
+          "schemas.py": "104d9bd2ac91059b191032d5a11306fe8683448fb0e6677f37939a25fcd39a7f",
+          "shehab_codec.py": "14b1f9bba92713faa7806aa98e6ff803b118b34771cfc5d6afc70c343857c248",
+          "shehab_core.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764"
+        },
+        "field": "temp",
+        "key_sha256": "05f84c1080573f2f0b37e305a3127dcc9e31998b08bc829ee15335271e85ea3c",
+        "message_bits": 64,
+        "message_sha256": "6960734f5db504807e85873550f8335c6f04ecf99735d26ae9fb8c1124081ea3",
+        "method": "Shehab",
+        "parameters": {
+          "id_field": "instant",
+          "strength": 0.05
+        },
+        "protocol": "shehab-csv-v1"
+      },
+      "artifacts": [
+        {
+          "name": "watermarked.csv",
+          "sha256": "25a2fa1eeb874e5a0b0073bde349c8c901c63d27117f43f65872085769d8ccba",
+          "size_bytes": 278209
+        },
+        {
+          "name": "extraction_context.json",
+          "sha256": "e6ddd876d53ed0c814f93191001a80f9efd0c26e7b32f8a80f3081bc3f037332",
+          "size_bytes": 1602
+        },
+        {
+          "name": "extracted_bits.json",
+          "sha256": "8aa53527ddf64341e6dbbc8fea87dca8bf6292973883527de66a2e92f4bb1dda",
+          "size_bytes": 273
+        }
+      ]
+    }
+  ]
+}

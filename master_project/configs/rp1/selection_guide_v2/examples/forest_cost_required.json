@@ -1,0 +1,7 @@
+{
+  "dataset": "D24",
+  "goal": "native_verification",
+  "task_metric": "macro_f1",
+  "max_task_loss": 0.1,
+  "max_embed_ms": 100
+}

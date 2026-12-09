@@ -1,0 +1,273 @@
+{
+  "version": "domain-expansion-v5",
+  "dataset": "D18",
+  "methods": [
+    "HGW",
+    "Medical-CP",
+    "ST-Mark",
+    "DEM-DCT",
+    "Physics-aware",
+    "Energy-frequency-NN"
+  ],
+  "phases": {
+    "development": {
+      "dataset": "D18",
+      "phase": "development",
+      "shape": [
+        162,
+        16,
+        8,
+        5
+      ],
+      "support_samples": 162,
+      "support_cells": 103680,
+      "phase_eligible_samples": 162,
+      "clean_task": {
+        "rmse_K": 1.0127180048719306,
+        "mae_K": 0.7182713477949606,
+        "area_weighted_rmse_K": 0.9940243822898936,
+        "r2": 0.9806941068801444
+      },
+      "represented_task": {
+        "rmse_K": 1.0126344529022715,
+        "mae_K": 0.7182136014340998,
+        "area_weighted_rmse_K": 0.9939407931736692,
+        "r2": 0.9806972923253485
+      },
+      "controls_sha256": "f01be75703372c3a1533d1911cd09792aad3aecad16889b4f5d59a1bf5e515a3",
+      "prepared_sha256": "cbe5b0132e77bea347952e1adcc0f0a669487e10043f0f43a8cc0ad60a24d649",
+      "representation": {
+        "columns": [
+          "2m_temperature",
+          "surface_pressure",
+          "10m_u_component_of_wind",
+          "10m_v_component_of_wind",
+          "mean_sea_level_pressure"
+        ],
+        "quantum": [
+          0.007086873391126233,
+          2.3517261300882732,
+          0.002890413228524588,
+          0.002798594819621632,
+          0.7751690378734669
+        ],
+        "training_std": [
+          7.0868733911262325,
+          2351.7261300882733,
+          2.890413228524588,
+          2.798594819621632,
+          775.1690378734669
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nonnegative_fields": [
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "physical_budget": [
+          0.07086873391126233,
+          23.517261300882733,
+          0.028904132285245878,
+          0.02798594819621632,
+          7.751690378734669
+        ],
+        "budget_ticks": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    },
+    "calibration": {
+      "dataset": "D18",
+      "phase": "calibration",
+      "shape": [
+        162,
+        16,
+        8,
+        5
+      ],
+      "support_samples": 162,
+      "support_cells": 103680,
+      "phase_eligible_samples": 162,
+      "clean_task": {
+        "rmse_K": 0.9991676671488233,
+        "mae_K": 0.7137532571155282,
+        "area_weighted_rmse_K": 0.9800400716427096,
+        "r2": 0.9826964498669498
+      },
+      "represented_task": {
+        "rmse_K": 0.9990863584032946,
+        "mae_K": 0.7137016952719771,
+        "area_weighted_rmse_K": 0.9799562191839961,
+        "r2": 0.9826992659562915
+      },
+      "controls_sha256": "76d941786842ff105746e6aae36b6c9229cc6ec7d67afe6b644b2092d810f307",
+      "prepared_sha256": "cbe5b0132e77bea347952e1adcc0f0a669487e10043f0f43a8cc0ad60a24d649",
+      "representation": {
+        "columns": [
+          "2m_temperature",
+          "surface_pressure",
+          "10m_u_component_of_wind",
+          "10m_v_component_of_wind",
+          "mean_sea_level_pressure"
+        ],
+        "quantum": [
+          0.007086873391126233,
+          2.3517261300882732,
+          0.002890413228524588,
+          0.002798594819621632,
+          0.7751690378734669
+        ],
+        "training_std": [
+          7.0868733911262325,
+          2351.7261300882733,
+          2.890413228524588,
+          2.798594819621632,
+          775.1690378734669
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nonnegative_fields": [
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "physical_budget": [
+          0.07086873391126233,
+          23.517261300882733,
+          0.028904132285245878,
+          0.02798594819621632,
+          7.751690378734669
+        ],
+        "budget_ticks": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    },
+    "validation": {
+      "dataset": "D18",
+      "phase": "validation",
+      "shape": [
+        162,
+        16,
+        8,
+        5
+      ],
+      "support_samples": 162,
+      "support_cells": 103680,
+      "phase_eligible_samples": 162,
+      "clean_task": {
+        "rmse_K": 0.9759776889476746,
+        "mae_K": 0.7011757903236742,
+        "area_weighted_rmse_K": 0.9586729570593477,
+        "r2": 0.9839645018097839
+      },
+      "represented_task": {
+        "rmse_K": 0.9760813790549963,
+        "mae_K": 0.7012474838326948,
+        "area_weighted_rmse_K": 0.9587783098847561,
+        "r2": 0.9839610943325989
+      },
+      "controls_sha256": "3225d6c0abdb373c14bab1d0b1215bb59618cf41eca45dd023139d5d25ab6fe2",
+      "prepared_sha256": "cbe5b0132e77bea347952e1adcc0f0a669487e10043f0f43a8cc0ad60a24d649",
+      "representation": {
+        "columns": [
+          "2m_temperature",
+          "surface_pressure",
+          "10m_u_component_of_wind",
+          "10m_v_component_of_wind",
+          "mean_sea_level_pressure"
+        ],
+        "quantum": [
+          0.007086873391126233,
+          2.3517261300882732,
+          0.002890413228524588,
+          0.002798594819621632,
+          0.7751690378734669
+        ],
+        "training_std": [
+          7.0868733911262325,
+          2351.7261300882733,
+          2.890413228524588,
+          2.798594819621632,
+          775.1690378734669
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nonnegative_fields": [
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "physical_budget": [
+          0.07086873391126233,
+          23.517261300882733,
+          0.028904132285245878,
+          0.02798594819621632,
+          7.751690378734669
+        ],
+        "budget_ticks": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    }
+  },
+  "budget_ticks": 10,
+  "physical_budget_fraction": 0.01,
+  "repeats": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "negative_families": {
+    "calibration": 99,
+    "validation": 199
+  },
+  "false_rate_target": 0.05,
+  "seed": "rp1-domain-expansion-v5",
+  "scope": "Per-dataset engineering budget, frozen models and actual task definitions; prior306 rows keep protocol identity; no pooled universal ranking",
+  "files": {
+    "data/derived/scientific_expansion_v3/D18/model.npz": "24de38914b6753bd373825eaab2e8e7296f317688dd81d40eb1ca8a355837e86",
+    "data/derived/scientific_expansion_v3/D18/prepared.npz": "cbe5b0132e77bea347952e1adcc0f0a669487e10043f0f43a8cc0ad60a24d649",
+    "data/derived/scientific_expansion_v3/D18/metadata.json": "53e1a34c45b776e9c53895fc7fdff2244f9a1c12817ad9fc5298d8e2c0e0cf9a"
+  }
+}

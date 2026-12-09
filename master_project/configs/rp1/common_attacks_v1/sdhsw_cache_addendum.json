@@ -1,0 +1,8 @@
+{
+  "base_protocol_sha256": "8f10111d0fee8af8ed8eacb42c60d7ca654a0e7e18b6462181601aca356e081a",
+  "implementation": "scripts/rp1/common_attacks_sdhsw_cached_v1.py",
+  "implementation_sha256": "6819a290075d7786b6c07d16b97eb36dff1732ce6f45388ba9383b5c3ec46902",
+  "change": "Cache native logistic order; batch independent non-overlapping peak/peak+1 bins within each unchanged-predictor SDHSW layer. Native fallback if bins overlap.",
+  "verification": "All9 existing dataset configurations: actual adapter input, decoded bits, full restored array and vote matrix equal native results; clean and10/50/90% update/replace/zero where supported.",
+  "invariant": "Same watermarked data, side information, key, message, decoder result, attack sampler and all30 attack seeds. Completed checkpoints preserved."
+}

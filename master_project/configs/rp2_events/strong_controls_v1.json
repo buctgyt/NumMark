@@ -1,0 +1,33 @@
+{
+  "id": "rp2_events_strong_controls_v1",
+  "stage": "development_comparison_not_independent_confirmation",
+  "years": [2014, 2020],
+  "case_source": "configs/rp2_events/pilot_v1.json",
+  "previous_comparison": "results/rp2_events_ablation_reduction_v1",
+  "methods": [
+    {"id": "HGW64", "coded_bits": 64, "filter": "none", "role": "external_OISST_adaptation"},
+    {"id": "HGW128", "coded_bits": 128, "filter": "none", "role": "external_OISST_adaptation_repeated_message"},
+    {"id": "HGW240", "coded_bits": 240, "filter": "none", "role": "common_framing_adaptation"},
+    {"id": "HGW240_local", "coded_bits": 240, "filter": "local", "role": "internal_task_informed_control_not_original_HGW"},
+    {"id": "HGW240_window", "coded_bits": 240, "filter": "window", "role": "internal_task_informed_control_not_original_HGW"}
+  ],
+  "payload_bits": 64,
+  "common_framing": "Same 240 bits from owb.payload.frame for HGW240 and QIM; HGW64/128 retained separately for native extraction and exact registered-message ownership checks.",
+  "hgw_profile": "A",
+  "tasks": ["mhw", "dhw"],
+  "data_conditions": "same annual 932 cells, 422 tropical cells, Original 2013-2021 context and references; saved int16; strict abs(delta)<Original err; max one tick per changed point",
+  "filter_conditions": "Reuse EventConstraints with no science tuning. Filtering HGW may invalidate reversible restoration; report restoration separately and never label filtered controls reversible without testing.",
+  "auxiliary_information": "HGW needs saved predictor and group peak/direction parameters; report canonical decoder-only bytes and full reversible metadata bytes; no Original or expected payload used for extraction.",
+  "calibration_families": 20,
+  "validation_families": 300,
+  "null_domain": "RP2-events-strong-controls-v1/{stage}/{index}",
+  "hgw240_threshold_rule": "One common score floor = max(mean abs normalized peak-vote contrast of all calibration null rows AND correct-key Original rows for HGW240 variants) + 1e-12; no positive candidate scores used.",
+  "unknown_message_acceptance": "HGW240 only: CRC passes, every coded group has nonzero votes, and mean absolute score >= frozen floor. QIM keeps prior frozen rule and prior independent null evidence; scores across methods not equated.",
+  "ownership_acceptance": "Exact registered 64-bit payload plus all native repeated bits for HGW64/128; HGW240 and QIM require their normal CRC/score acceptance and exact recovered payload. Known-message test is separate from unknown-message detection.",
+  "null_family_unit": "One wrong-key family jointly checks both years, all HGW candidates and Original under each candidate's auxiliary metadata; no row independence assumed.",
+  "qim_reuse": "Full ordinary QIM, integer_no_task, integer_local, integer_window from prior completed comparison, validate hashes; reuse prior 300 held-out wrong-key-family evidence, not pretend newly collected.",
+  "selection": "No universal winner across side-information cohorts. Within no-per-file-side-information QIM cohort select task-preserving, matched-per-bit-score candidate with smallest modified count; prefer simple local if tied with window. Retain HGW task-aware controls if successful. Do not claim algorithmic novelty when simple controls match.",
+  "independent_confirmation": false,
+  "machine_learning_tasks": false,
+  "robustness_attacks": false
+}

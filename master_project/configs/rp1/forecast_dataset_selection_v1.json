@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "status": "selected_not_executed",
+  "selected": "Tourism Monthly v3",
+  "source": "https://zenodo.org/records/4656096",
+  "purpose": "由各条旅游需求历史月度数值预测未来24个月需求，为需求规划提供预测。",
+  "unique_coverage": [
+    "月度低频",
+    "短历史：训练67–309个月",
+    "不同序列长度",
+    "预测跨度24个月"
+  ],
+  "data_checks": {
+    "series": 366,
+    "min_length": 91,
+    "max_length": 333,
+    "horizon": 24,
+    "training_min": 67,
+    "training_max": 309,
+    "total_values": 109280,
+    "negative_values": 0,
+    "zero_values": 574,
+    "zip_md5": "7b9a152b2736aff87bb5155f6a650693",
+    "zip_sha256": "6e434ad8a0ef6acb55ebee0e1d1ffe22707ea4e62c05e091326267f3a5b4a93c"
+  },
+  "author_source": "third_party/tsforecasting_author_v1/TSForecasting-d187b057af25a203f8b321ad52edf11bc3c8b619/experiments/deep_learning_experiments.py",
+  "author_commit": "d187b057af25a203f8b321ad52edf11bc3c8b619",
+  "source_call": "get_deep_nn_forecasts('tourism_monthly',15,'tourism_monthly_dataset.tsf','deepar')",
+  "split": "each series: prefix train, final24 test; no random split or test tuning",
+  "model": "DeepAR",
+  "selection_basis": "Monash NeurIPS2021 supplement Table13 Mean RMSE; smallest reported score among listed models",
+  "published_mean_rmse": {
+    "SES": 7039.35,
+    "Theta": 2701.96,
+    "TBATS": 3661.51,
+    "ETS": 2542.96,
+    "DHR_ARIMA": 3132.4,
+    "PR": 2739.43,
+    "CatBoost": 3102.76,
+    "FFNN": 2584.1,
+    "DeepAR": 2359.87,
+    "NBEATS": 2596.21,
+    "WaveNet": 2694.22,
+    "Transformer": 2660.06
+  },
+  "model_protocol": {
+    "context_length": 15,
+    "horizon": 24,
+    "frequency": "1M",
+    "prediction_samples": 100,
+    "point_forecast": "median, no rounding; author integer_conversion=False",
+    "device": "GPU",
+    "seed": 20261114,
+    "fits": 1
+  },
+  "utility_metrics": [
+    "mean of per-series RMSE",
+    "relative increase against same-task clean model",
+    "prediction-output RMSE with per-series and pooled views explicitly separated"
+  ],
+  "not_selected": [
+    {
+      "name": "NN5 Daily no missing",
+      "reason": "公开版本按整条序列同星期几中位数填补缺失，包含评价区间信息；另行重做训练期填补会改变作者输入与分数可比性。本轮暂不选。",
+      "source": "https://zenodo.org/records/4656117"
+    },
+    {
+      "name": "Traffic Hourly",
+      "reason": "有公开代码，但仍为小时级长序列；本轮优先补低频短历史与长度不齐。",
+      "source": "https://zenodo.org/records/4656132"
+    }
+  ],
+  "next_steps": [
+    "固定当前GPU环境与月度原生lags、padding及scaler解析值",
+    "执行原始DeepAR基线一次，另存12月季节参照",
+    "基线之后登记水印候选值、失真预算、完整原生输入历史范围和消息配置；不直接照搬Electricity末751点"
+  ],
+  "execution_authorized": false
+}

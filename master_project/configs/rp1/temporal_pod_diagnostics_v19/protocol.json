@@ -1,0 +1,162 @@
+{
+  "version": 19,
+  "created_utc": "2026-10-20T11:49:22.117126+00:00",
+  "source_manifest_sha256": "3af6a67ad8c8a32fa4c4273e60cb3bc4aeba341977ac1690bcce48712aee11d0",
+  "status": "analysis registered before v19 outcomes; v16-v18 results already known; not prospective independent validation",
+  "scope": "User-authorized G1 and G2; no new training, embedding trials, detector calibration, or scientific acceptance threshold.",
+  "G1": {
+    "pairs": 4712,
+    "site_triplets": 6512,
+    "raw_shape": "480 consecutive days;128 rows joint TimeWak or512 rows single-site",
+    "identity": "Read retained native arrays or regenerate exactly and match v15 U/M and v17 C hashes;no new samples.",
+    "days": "2025 scoring,84 prior+31 following;real2012-2020 and2025 separately",
+    "metrics": [
+      "daily_change_RMS_C",
+      "residual_daily_change_RMS_C",
+      "residual_lag1_corr",
+      "raw_lag1_corr",
+      "residual_lag7_corr",
+      "residual_lag30_corr",
+      "MHW_days",
+      "MHW_complete_mean_duration_days",
+      "complete_event_duration_days",
+      "MHW_starts",
+      "MHW_censored_event_count"
+    ],
+    "lags": [
+      1,
+      7,
+      30
+    ],
+    "season": "Frozen1982-2011 climatological mean;no per-generated-table seasonal fit",
+    "difference_energy": "raw daily increment MSE = residual increment MSE + fixed seasonal increment MSE + 2mean(residual_increment*seasonal_increment)",
+    "events": "Full-context5-day episodes,merge<=2-day gaps;include complete events overlapping scoreyear at full duration;retain censored/undefined;pooled event distribution is conditional on complete events",
+    "contrasts": "Signed M-U means and UM/UC/MC W1;MC-UC paired-table excess;historical/current real values are descriptive climate context,not iid target or tolerance",
+    "sample_unit": "table;TimeWak sites share table IDs;TableMark16/15 share samples;all failures retained",
+    "uncertainty": "1000 deterministic paired-table bootstrap;TableMark within identity;pointwise descriptive95%;no equivalence/multiplicity assurance",
+    "all_metrics": true
+  },
+  "G2": {
+    "products": {
+      "weekly_2022": 81,
+      "weekly_2019": 40
+    },
+    "model_rows": 363,
+    "models": [
+      "random_20pct_seed11",
+      "random_20pct_seed23",
+      "block_nino34"
+    ],
+    "fixed": "rank64,relative_penalty0.01;frozen basis,climate and observation masks;use saved candidate coefficients and exact original input",
+    "supports": [
+      {
+        "support": "original_random_20pct_seed11",
+        "cells": 8844,
+        "models": [
+          "random_20pct_seed11"
+        ],
+        "role": "original hidden score",
+        "area_weight_fraction": 0.2001599669456482,
+        "effective_cells": 7508.998516072796
+      },
+      {
+        "support": "original_random_20pct_seed23",
+        "cells": 8844,
+        "models": [
+          "random_20pct_seed23"
+        ],
+        "role": "original hidden score",
+        "area_weight_fraction": 0.20044156908988953,
+        "effective_cells": 7495.679007260072
+      },
+      {
+        "support": "original_block_nino34",
+        "cells": 500,
+        "models": [
+          "block_nino34"
+        ],
+        "role": "original hidden score",
+        "area_weight_fraction": 0.016582734882831573,
+        "effective_cells": 499.9993866622732
+      },
+      {
+        "support": "triple_hidden",
+        "cells": 27,
+        "models": [
+          "random_20pct_seed11",
+          "random_20pct_seed23",
+          "block_nino34"
+        ],
+        "role": "local shared hidden diagnostic",
+        "area_weight_fraction": 0.0008955990779213607,
+        "effective_cells": 26.99996982929928
+      },
+      {
+        "support": "pair_01_hidden",
+        "cells": 1720,
+        "models": [
+          "random_20pct_seed11",
+          "random_20pct_seed23"
+        ],
+        "role": "pairwise shared hidden diagnostic",
+        "area_weight_fraction": 0.03896843641996384,
+        "effective_cells": 1459.1063752573498
+      },
+      {
+        "support": "pair_02_hidden",
+        "cells": 108,
+        "models": [
+          "random_20pct_seed11",
+          "block_nino34"
+        ],
+        "role": "pairwise shared hidden diagnostic",
+        "area_weight_fraction": 0.003581607947126031,
+        "effective_cells": 107.99985912408494
+      },
+      {
+        "support": "pair_12_hidden",
+        "cells": 112,
+        "models": [
+          "random_20pct_seed23",
+          "block_nino34"
+        ],
+        "role": "pairwise shared hidden diagnostic",
+        "area_weight_fraction": 0.0037145831156522036,
+        "effective_cells": 111.99986183965152
+      },
+      {
+        "support": "full_ocean",
+        "cells": 44219,
+        "models": [
+          "random_20pct_seed11",
+          "random_20pct_seed23",
+          "block_nino34"
+        ],
+        "role": "fixed full-field sensitivity; includes observed cells",
+        "area_weight_fraction": 1.0,
+        "effective_cells": 37509.050470748065
+      }
+    ],
+    "weights": "Fixed existing area weights;normalize within each support in float64;exact historical float32 normalization retained separately for replication",
+    "main": "Triple27 is local only;pairwise1720/108/112;full ocean44219 includes observed cells,not hidden-only skill",
+    "metrics": [
+      "output_RMS_C",
+      "task_RMSE_change_C",
+      "original_RMSE_C",
+      "candidate_RMSE_C",
+      "observed_modified_values"
+    ],
+    "comparisons": "Same product,year,support,weights,time;model B minus A. Observation masks change inference operator and available inputs,not pure missing fraction.",
+    "decomposition": "delta_task_MSE = output_MSE + 2weighted_mean(original_error*output_delta)",
+    "unit": "one product,not model row/week/gridcell;2022 and2019 separate;all detection failures remain",
+    "statistics": "Descriptive paired census;no blanket ranking or unlicensed tolerance;three-repeat2022 andten-repeat2019 not pooled."
+  },
+  "execution": {
+    "timeout_seconds_per_command": 2400,
+    "neural_device": "cuda:1",
+    "neural_CPU_fallback": false,
+    "output_directory": "results/rp1_temporal_pod_diagnostics_v19",
+    "new_raw_products_retained": false
+  },
+  "frozen_scientific_sources_unchanged": true
+}

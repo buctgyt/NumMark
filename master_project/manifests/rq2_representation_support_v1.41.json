@@ -1,0 +1,241 @@
+{
+  "execution": {
+    "artifacts_modified": false,
+    "detection_executed": false,
+    "embedding_executed": false,
+    "rq1_modified": false,
+    "rq2_metrics_executed": false,
+    "test_read": false
+  },
+  "existing_artifact_boundary": {
+    "long_range_watermarked_artifact": "NOT_PRESENT_IN_V1.38; requires a separately frozen artifact-extension decision",
+    "prohibition": "this manifest does not reinterpret or extend v1.38 candidate values",
+    "v138_artifact_root": "results/rq1_regen_v1.38",
+    "v138_key_derivation_canonical_sha256": "7009ecca7227e84ccdbccb85e04a1b638634df064b3ffdca2851d5b8d6adcd78",
+    "v138_spatial_coverage": [
+      "S01_north_latitude_half",
+      "S02_south_latitude_half"
+    ],
+    "v138_status": "ARTIFACT_REGENERATION_PASS",
+    "v138_temporal_coverage": {
+      "split": "confirmation",
+      "time_indices": [
+        1618,
+        1669
+      ],
+      "weeks": 52
+    }
+  },
+  "future_gate": {
+    "no_automatic_embedding": true,
+    "no_automatic_method_or_RQ1_change": true,
+    "required_before_RQ2_execution": [
+      "long-support candidate artifact or separately approved representation-support artifact contract",
+      "same mask, coordinate and PK ordering",
+      "rank-300 POD/EOF and rank-100 CPQR support validation for every analyzed branch",
+      "split-contained temporal windows and explicit N/A for unsupported remainders"
+    ]
+  },
+  "manifest_version": "1.41",
+  "mask": {
+    "coordinate_order": {
+      "lat": "descending",
+      "lon": "ascending"
+    },
+    "coordinate_sha256": {
+      "lat_float32_c_order": "dfca7e377d30053b6f940992ada07c30e3f40ce123ace571c175a05e82122a8f",
+      "lon_float32_c_order": "490c7f8130ed6d7772a0d826a736e96abe81c48536912f8be99771c8fb9ede76"
+    },
+    "immutable": true,
+    "land_count": 20581,
+    "mask_authoritative": true,
+    "ocean_count": 44219,
+    "path": "data/lsmask.nc",
+    "sha256": "7f5a9e7459a42c29ec5658e1458f71205034de1a01fc30f8225d5905a8fe2078",
+    "shape": [
+      180,
+      360
+    ],
+    "variable": "mask"
+  },
+  "packing": {
+    "add_offset": 0.0,
+    "analysis_domain": "decoded physical degC; packed source remains immutable",
+    "missing_value": 32767,
+    "scale_factor": 0.01,
+    "storage_dtype": "int16",
+    "valid_range_packed": [
+      -500,
+      4000
+    ],
+    "variable": "sst"
+  },
+  "primary_key": {
+    "coordinates_immutable": true,
+    "fields": [
+      "time_index",
+      "lat_index",
+      "lon_index"
+    ],
+    "full_ocean_time_rows": 73845730,
+    "ordering": "C-order time, latitude, longitude",
+    "pk_domain": "all non-Test time rows crossed with locked ocean spatial PKs",
+    "spatial_flat_formula": "lat_index * 360 + lon_index",
+    "spatial_ocean_pk_count": 44219,
+    "spatial_ocean_pk_first_last": [
+      0,
+      60447
+    ],
+    "spatial_ocean_pk_sha256_int64_le": "3769580b2e050b5c45e363acaad7ff69584b89503c42b2d9eeb110e2c29cbde0",
+    "temporal_index_sha256_int64_le": "a9cc084efa9d3478df174970e1a9cf710aa583ed6c1963458a519f5754082ee0"
+  },
+  "purpose": "Independent long-support contract for RQ2 representation analysis; not an RQ1 detection host block",
+  "role_separation": {
+    "RQ1_detection_unit": {
+      "manifest": "manifests/rq1_formal_host_blocks_v1.34.json",
+      "purpose": "embedding artifact and ownership detection denominator",
+      "spatial": [
+        "S01_north_latitude_half",
+        "S02_south_latitude_half"
+      ],
+      "temporal": "confirmation 2021, time indices 1618..1669 (52 weeks)"
+    },
+    "RQ2_representation_unit": {
+      "does_not_replace_RQ1": true,
+      "purpose": "rank/POD/EOF/CPQR support and split-contained representation blocks",
+      "spatial": "full locked 180 x 360 grid with all 44,219 ocean points",
+      "temporal": "train-release non-Test support, indices 0..1669 (1670 weeks)",
+      "this_manifest": true
+    }
+  },
+  "source": {
+    "calendar": "standard",
+    "dataset_manifest": "manifests/dataset_manifest_v1.24.1.json",
+    "dataset_manifest_sha256": "197bf9aa007b752659da758ee51e9c498aa9fca0bd93dc507f537d2634fc6ebc",
+    "date_range": [
+      "1989-12-31",
+      "2021-12-26"
+    ],
+    "dimensions": [
+      1670,
+      180,
+      360
+    ],
+    "path": "data/processed/oisst_train_original.nc",
+    "sha256": "e7fb6850e2e8ca4d71b6be289636eef2f3aed4af1dc6797b055ca133837e3ea5",
+    "time_index_range": [
+      0,
+      1669
+    ],
+    "time_units": "days since 1800-1-1 00:00:00"
+  },
+  "spatial_support": {
+    "grid_shape": [
+      180,
+      360
+    ],
+    "land_count": 20581,
+    "land_value": 0,
+    "lat_bounds": [
+      89.5,
+      -89.5
+    ],
+    "lat_index_range": [
+      0,
+      179
+    ],
+    "latitude_order": "descending",
+    "lon_bounds": [
+      0.5,
+      359.5
+    ],
+    "lon_index_range": [
+      0,
+      359
+    ],
+    "longitude_order": "ascending",
+    "ocean_count": 44219,
+    "ocean_value": 1,
+    "partition": "full locked ocean domain; no spatial subsampling for rank feasibility"
+  },
+  "status": "LOCKED_SUPPORT_ONLY_NOT_EXECUTED",
+  "support_validation": {
+    "all_ocean_sst_valid_for_support": true,
+    "coordinate_order": true,
+    "cpqr_rank_100_available": true,
+    "mask_checksum": true,
+    "mask_values": true,
+    "rank": {
+      "centered_rank_upper_bound": 1669,
+      "cpqr_dimension_available": true,
+      "cpqr_point_count": 44219,
+      "cpqr_rank": 100,
+      "execution_status": "SUPPORT_VALIDATION_ONLY",
+      "matrix_orientation": "ocean_point x time",
+      "matrix_shape": [
+        44219,
+        1670
+      ],
+      "method": "temporal Gram eigenvalue support check on Original train-release domain",
+      "numerical_tolerance": 1.490305770774582e-07,
+      "rank_300_available": true,
+      "sigma_100": 225.25404228964362,
+      "sigma_300": 92.91118980829027,
+      "sigma_300_above_tolerance": true
+    },
+    "rank_300_available": true,
+    "source_shape": true,
+    "status": "PASS",
+    "valid_sst_per_time_min_max": [
+      44219,
+      44219
+    ],
+    "validation_scope": "Original support only; no watermark artifact, detector, POD/EOF result, or CPQR result generated",
+    "weekly_time_axis": true
+  },
+  "temporal_support": {
+    "block_policy": {
+      "confirmation": {
+        "cross_split_windows_forbidden": true,
+        "full_52_week_blocks": 1,
+        "remainder_weeks": 0
+      },
+      "development": {
+        "cross_split_windows_forbidden": true,
+        "full_52_week_blocks": 30,
+        "remainder_weeks": 6
+      },
+      "validation": {
+        "cross_split_windows_forbidden": true,
+        "full_52_week_blocks": 1,
+        "remainder_weeks": 0
+      }
+    },
+    "end_date": "2021-12-26",
+    "included_split_components": {
+      "confirmation": {
+        "end_index": 1669,
+        "start_index": 1618,
+        "weeks": 52
+      },
+      "development": {
+        "end_index": 1565,
+        "start_index": 0,
+        "weeks": 1566
+      },
+      "validation": {
+        "end_index": 1617,
+        "start_index": 1566,
+        "weeks": 52
+      }
+    },
+    "rank_support_policy": "full non-Test train-release support may establish rank feasibility; execution reports split/block provenance",
+    "spectrum_window_policy": "52-week windows remain split-contained; six-week development remainder is N/A for spectrum",
+    "start_date": "1989-12-31",
+    "support_id": "T_RQ2_train_release_non_test",
+    "test_excluded": true,
+    "test_reason": "RQ2 representation support does not read the untouched downstream Test file",
+    "weekly_step_days": 7,
+    "weeks": 1670
+  }
+}

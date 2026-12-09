@@ -1,0 +1,9 @@
+{
+  "parent": "rp1_comparable_best_v8.json",
+  "reason": "Same raw recovery length is not the same as matched information capacity. QIM carries 64 message bits as 240 coded bits; HGW128 repeats the same 64-bit message twice. Excluding HGW128 would discard a strong valid 64-information-bit profile.",
+  "change": "Keep the original four-profile comparison. Add HGW128 and report five profiles from four methods in the 64-information-bit group. Select HGW's best profile using only the already tabulated 2014-2020 worst-label-rate rule; retain both profiles in all tables and joint null validation.",
+  "timing_disclosure": "Amendment made after 2021 scientific summaries were available; no claim of fully independent or prospectively preregistered confirmation. The information-bit correction is justified by source-code payload definitions, not by the 2021 ranking.",
+  "added_point": "hgw_128",
+  "new_validation": "Same 300 fresh key families as the original four-profile validation, same 2021 hosts, existing frozen threshold, full repeated-message recovery. ANY of five profiles across Original/marked per family.",
+  "unchanged": ["Old candidate files", "Scientific thresholds", "Detector thresholds", "Original four-profile results", "Excluded baseline scope", "RP2 paused"]
+}

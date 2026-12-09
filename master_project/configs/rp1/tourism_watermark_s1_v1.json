@@ -1,0 +1,127 @@
+{
+  "version": "1.0",
+  "authorization": "用户明确要求Tourism模型输入用途条件允许就立即开始",
+  "dataset": "tourism_monthly_v3",
+  "stage": "S1",
+  "output": "reports/rp1_tourism_watermark_20261116_v1",
+  "baseline_output": "reports/rp1_tourism_baseline_20261115_v1",
+  "baseline_completion_required": "observed/completed.json completed and run_exit code0; independent saved-result verification",
+  "methods": [
+    {
+      "id": "QIM-tourism-s1-v1",
+      "parent": "QIM-grouped64-v2",
+      "label": "QIM",
+      "divisor": 1.0,
+      "native_field": "bits"
+    },
+    {
+      "id": "LiT-tourism-s1-v1",
+      "parent": "Li-T-lattice64",
+      "label": "Li-T",
+      "divisor": 1.5,
+      "native_field": "bits"
+    },
+    {
+      "id": "ATBaM-tourism-s1-v1",
+      "parent": "ATBaM-lattice64-v1",
+      "label": "ATBaM",
+      "divisor": 4.5,
+      "native_field": "paper_bits"
+    },
+    {
+      "id": "Li2005-tourism-s1-v1",
+      "parent": "Li2005-lattice64-v1",
+      "label": "Li2005",
+      "divisor": 1.5,
+      "native_field": "bits"
+    },
+    {
+      "id": "Zhang2011-tourism-s1-v1",
+      "parent": "Zhang2011-lattice64-v1",
+      "label": "Zhang2011",
+      "divisor": 1.5,
+      "native_field": "bits"
+    },
+    {
+      "id": "Gort2017-tourism-s1-v1",
+      "parent": "Gort2017-lattice64-v1",
+      "label": "Gort2017",
+      "divisor": 4.5,
+      "native_field": "bits"
+    },
+    {
+      "id": "Huang2009-tourism-s1-v1",
+      "parent": "Huang2009-lattice64-v1",
+      "label": "Huang2009",
+      "divisor": 1.5,
+      "native_field": "bits"
+    },
+    {
+      "id": "DCT2010-tourism-s1-v1",
+      "parent": "DCT2010-lattice64-v1",
+      "label": "DCT2010",
+      "divisor": 7.5,
+      "native_field": "bits"
+    }
+  ],
+  "alphas": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "conditions": 24,
+  "message": "SHA256(K1-utility-20261114/message) first 8 bytes; 64 raw information bits",
+  "key": "SHA256(K1-utility-20261114/key) all 32 bytes; fixed public experiment key",
+  "seed": 20261114,
+  "extra_ecc_crc": false,
+  "repeats": 1,
+  "automatic_retry": false,
+  "carrier": {
+    "history_length": 52,
+    "shape": [
+      366,
+      52
+    ],
+    "semantic_unit": "one tourism series at one monthly index",
+    "organization": "stable series name and absolute original monthly index; one mutable demand field",
+    "scale": "original per-series training-prefix population SD ddof=0",
+    "candidate_rule": "SD>0 and original history load>0.05*SD; same candidates for every method and strength. Protect zero/near-zero loads and constant series.",
+    "working_value": "load / original customer training SD; no centering; invert scale when saving delivered load",
+    "public_metadata": "series names, varying training lengths, fixed mask, per-series SD; no original demand in extraction",
+    "protected_values": "noncandidate cells, earlier history, timestamps and all future24 targets",
+    "receive": "save float64 NPY, reload delivered original-unit history, apply public scale and mask, independently extract native final bits"
+  },
+  "constraints": {
+    "nonnegative": true,
+    "finite": true,
+    "per_cell": "abs(watermarked-original)<=alpha*training_SD with floating arithmetic tolerance",
+    "nrmse": "sqrt(mean((delta/training_SD)^2)) over all varying-series52 history cells; B=alpha",
+    "repair": "no clipping, projection, change of candidates or parameter retry after observing results"
+  },
+  "utility_gate": "no-attack BER=0, complete native output, carrier constraints and budgets pass; otherwise no model prediction or conversion control for that condition",
+  "prediction": {
+    "environment": ".env-rp1-k2-deepar-gpu",
+    "model": "reuse frozen Tourism DeepAR predictor; zero fits",
+    "input": "each full original training prefix, replace last52 only; preserve start dates and native age/time features",
+    "horizon": 24,
+    "samples": 100,
+    "point_forecast": "native GluonTS0.8.0 median, no rounding",
+    "seed": 20261114,
+    "randomness": "fresh predictor process, seed Python/NumPy/MXNet immediately before inference; same seed, order, batch size and GPU execution for clean, conversion and watermark inputs",
+    "clean_control": "one clean prediction with frozen model and fixed RNG before inference; original author baseline retained",
+    "conversion_controls": "only after utility gate opens; cache exact full-history model-input float32 hash, reuse identical transformations, including clean equivalence",
+    "primary": "100*(mean_series_RMSE_watermark / mean_series_RMSE_clean_control - 1)",
+    "secondary": "prediction-output RMSE against clean-control predictions; conversion and embedding increments separately shown",
+    "targets": "original final24 float64 values, not passed to embedding or prediction",
+    "device": "gpu(0)",
+    "gpu_uuid": "GPU-5c10eca2-224e-cf70-a5f0-d1ad2e128950"
+  },
+  "scope": "model-input purpose only; no watermark training, attacks, capacity or minimum-retention experiments",
+  "resources": {
+    "embedding_workers": 1,
+    "embedding_threads": 1,
+    "prediction_workers": 1,
+    "prediction_threads": 4,
+    "per_condition_timeout_seconds": 7200
+  }
+}

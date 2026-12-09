@@ -1,0 +1,8 @@
+{
+  "dataset": "D24",
+  "goal": "native_verification",
+  "task_metric": "macro_f1",
+  "max_task_loss": 0.1,
+  "allow_original_information": false,
+  "require_secret_key": true
+}

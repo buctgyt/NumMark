@@ -1,0 +1,77 @@
+{
+  "id": "rp1_remaining3_full_tasks_v23",
+  "created_utc": "2026-10-20T17:18:36.068368+00:00",
+  "authorization": "User: clarify identity, complete task evaluation and explain failures; benchmark allows failed methods.",
+  "methods": {
+    "ga": "GADEW-principle-OISST-prototype",
+    "bio": "Biomedical-SVDD-ICPR2016-OISST-adapted",
+    "mic": "MIC-channel-sensitivity-OISST-prototype"
+  },
+  "datasets": [
+    "weekly_2020",
+    "weekly_2022",
+    "weekly_2019"
+  ],
+  "budgets": [
+    {
+      "id": "B1",
+      "rms_C": 0.001,
+      "max_C": 0.01
+    },
+    {
+      "id": "B2",
+      "rms_C": 0.01,
+      "max_C": 0.05
+    },
+    {
+      "id": "B3",
+      "rms_C": 0.05,
+      "max_C": 0.1
+    }
+  ],
+  "repeats": 3,
+  "settings": "All v22 primary settings retained. Biomedical weekly frame32; four-level Haar and same pilot/owner counts. No artificial samples or cross-cell concatenation.",
+  "daily": "Read-only link of all81 primary and54 MIC control products from v22; same recorded scientific calculations.",
+  "weekly": "81 new primary products; all retained including detection/budget/input failures; 324 fixed task evaluations.",
+  "sampling": "Previously studied periods, new keys; not untouched independent test data. weekly2020 is the inherited52-week index interval.",
+  "MIC_model": "Transfer the frozen daily2007 centers/weights; explicit eight-day to eight-week semantic change. No new fitting.",
+  "calibration": {
+    "dataset": "weekly_cal",
+    "negative_keys": 99,
+    "rule": "max(3.719016,nextafter(max Original score,+inf))",
+    "inference": "Empirical calibration only; no population FPR guarantee."
+  },
+  "negatives": "Every product Original/correct key; repeat0 has20 marked/Original wrong-key families, repeats1/2 each have1; one-bit wrong claim for message methods; errors remain unknown.",
+  "input": "Native int16; no clipping. Shared B1/B2/B3 research budgets and existing weekly uncertainty constraints; unknown uncertainty separate.",
+  "tasks": "Unchanged fixed POD rank64 with three missing masks; fixed LSTM seed0 CUDA inference; no model training; full continuous LSTM context.",
+  "common_scoring": "v19 predefined original, pairwise/triple hidden intersections and full-field sensitivity supports.",
+  "failure_probes": {
+    "bio": "Daily and weekly all9 year/repeat combinations: margin0 paired with original strengths; positive decoding and native distortion; diagnostic intervention only, no promoted method/configuration.",
+    "mic": "Original-background plus added-watermark exact score decomposition; channel weight/quantization bins; compare native control hashes; no threshold adjustment.",
+    "science": "All81 existing primary daily products: label change at directly edited versus unchanged date/cell; DHW84-day edited-history check."
+  },
+  "inference": "Descriptive three repeats per configuration; task RMSE change and output change separate. Tolerance0,1e-4,1e-3,1e-2 are analysis scenarios, not operational requirements.",
+  "identity": "Two principle prototypes, one2016 companion adaptation; does not resolve missing original-paper equations or2017 equivalence.",
+  "source_sha256": {
+    "scripts/rp1/remaining3_full_tasks_v23.py": "909cd45ef35ad4b9ad64d4db8ee270153e4f77851aa8c0d78f715cc8fa3d4388",
+    "src/watermark/literature_v23.py": "c9b3c871a056165d7b9b6bbec9558f1fd052e23114970e24d6571afba8d00fd0",
+    "src/watermark/literature_v22.py": "ea3594149bce49027e21eb86b1b115e2fdf7d357d9bc362a91749879eaa0e87c",
+    "configs/rp1/remaining3_v22/protocol.json": "f6606faff0187eddde4dd91c43b507c094a6d8b373cf5215ddb852a63ab1250c",
+    "results/rp1_remaining3_v22/mic_model.npz": "2bf946027c331281bb88505071b66f40dfeed6f7d17eca2ab627c26a0ba3718e",
+    "results/rp1_remaining3_v22/calibration.json": "d4334b4b954aad18fe7fa11d30927108682ce61d541ba38bf5529915fa59425c",
+    "results/rp1_remaining3_v22/delivery_manifest.json": "53bd1446978ce5ef0fe38e6ae560eb068ad794b703b0873844b427cb564014a8",
+    "results/rp1_remaining3_full_tasks_v23/identity_register.json": "1eca87e3eb6c14f75715d7449e4011a7f04a8cb9f6448b94c0c2884455773c83",
+    "tests/test_literature_v23.py": "74518242038981fb59386cb9652db05c08d1d0818e1532c29873c7bd1c8142ca",
+    "scripts/rp1/reconstruct_grouped_budget_v13.py": "c95ed1b42e94b8b10a50eb67b5dfdc6f43d5f48f90d54631df00cb12aa11a428",
+    "scripts/rp1/verify_grouped_budget_v13.py": "157f013302baaa2b5f4c73ee0d4934fbf3cb33907665a74df4808094d39504ec",
+    "scripts/rp1/diagnose_remaining3_v23.py": "07f54dee3ef7cc5f75e1cac2751b617f3304fbca630902d618e1f2e819c813e6",
+    "scripts/rp1/boundary_validation_v14.py": "923fcc14d3dfa54d1b88fe4828b1de298268c7842066c5cdc71e170452c04426",
+    "scripts/rp1/grouped_budget_v13.py": "10742493d9c8499bc90a700a84b0149d9f6d78a42daeb31eeaef934681a21eb8",
+    "configs/rp1/grouped_budget_v13/protocol.json": "872111518d21cd5ad4a48422a7ffe25438ce28d9d4ff75a1ff99bb13d7b59f22",
+    "results/rp1_original_weekly_baselines_v4/representation.npz": "169fe7ac5d6c1b6f639dbc18ee7d12adf74b6a4de36a34adcb809e4f720c14e2",
+    "results/rp1_original_weekly_baselines_v4/reconstruction_model.npz": "e58b79f37273f22fc49e4e68661883aee9961b165b6407551ddb00bd686acf15",
+    "results/rp1_original_weekly_baselines_v4/missing_masks.npz": "bf401e117542716ee75e431299d0de7494bcc487166d61334b002bd20c866e6c",
+    "results/rp1_confirmation_v2/sdeim/paired_original/seed_0/trained_lstm.pt": "02d193c42b4d4e86f02ea85e0d5b0fd793875a56e4e5a9dde11b981c4c78f4c8",
+    "results/rp1_temporal_pod_diagnostics_v19/pod_supports.npz": "323e7930befec0339aa05f8f6fd8604f327d4bdc665e0719996f2d1a936be392"
+  }
+}

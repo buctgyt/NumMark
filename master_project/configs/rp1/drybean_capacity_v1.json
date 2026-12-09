@@ -1,0 +1,736 @@
+{
+  "version": "1.0",
+  "authorization": "用户：先安排Dry Bean的容量实验，复用HTRU2已有结果；同步优先核对ATBaM、NSHGW和Dataset-DWT的必要接口。",
+  "output": "reports/rp1_drybean_capacity_20261123_v1",
+  "dataset": "dry_bean",
+  "stage": "S1",
+  "data": "reports/rp1_k1_baselines_20261114/dry_bean/data",
+  "task": "configs/rp1/k1_dry_bean_task_v1.json",
+  "alpha": 0.01,
+  "nrmse_budget": 0.01,
+  "mutable_indices": [
+    1,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "seed": 20261114,
+  "repeats": 1,
+  "automatic_retry": false,
+  "extra_ecc_crc": false,
+  "workers": 4,
+  "timeout_seconds": 3600,
+  "length_grid": [
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "message": "SHA256(K1-utility-20261114/message)前8字节 + SHAKE256(K1-capacity-20261115/message-extension)的120字节；各长度取此前缀；前32/64位与历史完全一致。",
+  "key": "SHA256(K1-utility-20261114/key)；SCPW按原生GA每长度产生实际密钥并保存。",
+  "save_format": "float64 .17g CSV；Farfoura沿用npy；保存重读后提取一次",
+  "budget_rule": "MSE按全部16字段记录；NRMSE按冻结train正标准差字段等权；逐单元改动≤0.01×trainSD；整数字段及未登记字段保持不变，遵守Dry Bean字段约束。",
+  "scope": "Dry Bean S1 α=B=0.01；8种已有变长机制及已核验方形消息扩展的ATBaM；64位复用，不训练，不攻击。",
+  "capacity_rule": "已登记长度中BER=0且预算、字段约束通过的最大原始信息位数；SCPW还要求原生嵌入全部完成。到最高档通过写至少L位；固定接口只报告已验证长度；无合格长度不写容量=0。",
+  "run_rule": "不遇首个误码停止；无攻击非零不进入下游任务，本轮没有下游任务；不按结果改参数。",
+  "methods": [
+    {
+      "method": "QIM-grouped64-v2",
+      "source_result": "reports/rp1_k1_qim_grouped_20261114_v2/dry_bean/QIM-grouped64-v2/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_qim_grouped_20261114_v2/dry_bean/QIM-grouped64-v2/a0.01/S1/watermarked/carrier.csv",
+      "source_side": null,
+      "original_length": 64,
+      "divisor": 1,
+      "mutable": [
+        1,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "既有schedule(length)按L均分候选单元，保留原归一化距离汇聚；只放开64位检查。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_qim_grouped_20261114_v2/dry_bean/QIM-grouped64-v2/a0.01/S1/result.json": "77798da39b6fcfdc4c9cb945d57263971c1531e43a06a9743c85ac1592171306",
+        "reports/rp1_k1_qim_grouped_20261114_v2/dry_bean/QIM-grouped64-v2/a0.01/S1/watermarked/carrier.csv": "d17df187be13d4a5cb2ed01502c8a6c7ecc2a481c0396ac3b54f70717f1082d0"
+      },
+      "algorithm": "QIM"
+    },
+    {
+      "method": "Li-T-lattice64",
+      "source_result": "reports/rp1_k1_watermark_utility_20261114/dry_bean/Li-T-lattice64/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_watermark_utility_20261114/dry_bean/Li-T-lattice64/a0.01/S1/watermarked/carrier.csv",
+      "source_side": null,
+      "original_length": 64,
+      "divisor": 1.5,
+      "mutable": [
+        1,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "原类按information_bits定位、分配票数与提取；设置为L，不改变gamma/xi。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_watermark_utility_20261114/dry_bean/Li-T-lattice64/a0.01/S1/result.json": "d676869be5e3c23b3421a166e45a0a7c95a3384c85d52f112f7f939e03adf649",
+        "reports/rp1_k1_watermark_utility_20261114/dry_bean/Li-T-lattice64/a0.01/S1/watermarked/carrier.csv": "987f44dc138301d0b8930a2f2383411d86306b7457d6044236df156e63a18f13"
+      },
+      "algorithm": "Li-T"
+    },
+    {
+      "method": "Li2005-lattice64-v1",
+      "source_result": "reports/rp1_k1_extensions_20261115/dry_bean/Li2005-lattice64-v1/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_extensions_20261115/dry_bean/Li2005-lattice64-v1/a0.01/S1/watermarked/carrier.csv",
+      "source_side": null,
+      "original_length": 64,
+      "divisor": 1.5,
+      "mutable": [
+        1,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "原类按information_bits定位和投票，原有外部消息接口保留；不调用64位buyer_code生成器。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_extensions_20261115/dry_bean/Li2005-lattice64-v1/a0.01/S1/result.json": "6ffa7fe68f8cfe70854a4e0d0218eadb816af8c3fb46cfc14ddc27bfc6236823",
+        "reports/rp1_k1_extensions_20261115/dry_bean/Li2005-lattice64-v1/a0.01/S1/watermarked/carrier.csv": "d6f15fc822cb78ef5bc4c713eb119b44fac21e7158e31be7c7087870a11d003a"
+      },
+      "algorithm": "Li2005"
+    },
+    {
+      "method": "WATERMILL-k1-v7",
+      "source_result": "reports/rp1_k1_remaining_20261115_v7/dry_bean/WATERMILL-k1-v7/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_remaining_20261115_v7/dry_bean/WATERMILL-k1-v7/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_remaining_20261115_v7/dry_bean/WATERMILL-k1-v7/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 1.5,
+      "mutable": [
+        1,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "原生payload_bytes参数与均衡消息映射，配对上限固定。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_remaining_20261115_v7/dry_bean/WATERMILL-k1-v7/a0.01/S1/result.json": "6a597f4e80e5353b3fc5e8f56314978ecbd35b2c7e6bdaf380f2fd28a92d59a6",
+        "reports/rp1_k1_remaining_20261115_v7/dry_bean/WATERMILL-k1-v7/a0.01/S1/watermarked/carrier.csv": "0ec40ab832c8ca7751ec14ba2ee17e3860b39a1f08e094b87e76b6e260d59a42",
+        "reports/rp1_k1_remaining_20261115_v7/dry_bean/WATERMILL-k1-v7/a0.01/S1/extraction_side.json": "49e5ed8381b19d96ead0725355a3714e618ee60370051081f704128b74d212e6"
+      },
+      "algorithm": "WATERMILL"
+    },
+    {
+      "method": "HGW-k1-v7",
+      "source_result": "reports/rp1_k1_remaining_20261115_v7/dry_bean/HGW-k1-v7/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_remaining_20261115_v7/dry_bean/HGW-k1-v7/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_remaining_20261115_v7/dry_bean/HGW-k1-v7/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 1.5,
+      "mutable": [
+        1,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "原生按payload位数建立组，全部候选单元与profile A固定。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_remaining_20261115_v7/dry_bean/HGW-k1-v7/a0.01/S1/result.json": "722dd98bbf980772dae90e419b6ef1a64e9760ffae9acf90e82e652a22adade1",
+        "reports/rp1_k1_remaining_20261115_v7/dry_bean/HGW-k1-v7/a0.01/S1/watermarked/carrier.csv": "b9579ddaeebd403047f165dcecd17f10c93260a33193c87f99083c9e60608843",
+        "reports/rp1_k1_remaining_20261115_v7/dry_bean/HGW-k1-v7/a0.01/S1/extraction_side.json": "7bdc9f872bd75c1dc4f0014aad5f8ce9a0644a9b9ab401f4c80b69c53ec1acc4"
+      },
+      "algorithm": "HGW"
+    },
+    {
+      "method": "NSHGW-k1-v7",
+      "source_result": "reports/rp1_k1_remaining_20261115_v7/dry_bean/NSHGW-k1-v7/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_remaining_20261115_v7/dry_bean/NSHGW-k1-v7/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_remaining_20261115_v7/dry_bean/NSHGW-k1-v7/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 1.5,
+      "mutable": [
+        1,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "原生payload_bytes参数；完整输入上按L均衡分组，不涉及删除定位。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_remaining_20261115_v7/dry_bean/NSHGW-k1-v7/a0.01/S1/result.json": "f5a8c1afe4484131ba07cf56657fab5e10f0cacfd4ff4d6d72c6d6757448455e",
+        "reports/rp1_k1_remaining_20261115_v7/dry_bean/NSHGW-k1-v7/a0.01/S1/watermarked/carrier.csv": "a57499b0f58e6de24d4997acfa929672ed9756d87650bbf076d4a5ac236d3369",
+        "reports/rp1_k1_remaining_20261115_v7/dry_bean/NSHGW-k1-v7/a0.01/S1/extraction_side.json": "52eeb66c74d3263f51f47f772beecb39f9c2a3f24b253d142e1fa5bcad87dfa5"
+      },
+      "algorithm": "NSHGW"
+    },
+    {
+      "method": "SDHSW-k1-v7",
+      "source_result": "reports/rp1_k1_remaining_20261115_v7/dry_bean/SDHSW-k1-v7/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_remaining_20261115_v7/dry_bean/SDHSW-k1-v7/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_remaining_20261115_v7/dry_bean/SDHSW-k1-v7/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 2.5,
+      "mutable": [
+        1,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "原生变长payload及side消息长度；四组两层固定。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_remaining_20261115_v7/dry_bean/SDHSW-k1-v7/a0.01/S1/result.json": "26067b00e9e60461a304145e6bdc8f66f7bdd5b0aefe7ef6a8566eb8c659b28c",
+        "reports/rp1_k1_remaining_20261115_v7/dry_bean/SDHSW-k1-v7/a0.01/S1/watermarked/carrier.csv": "02b1e3389d5e4fd85d4b036608a4deb1418d3a90a18c8188fbefbd8cab5f92df",
+        "reports/rp1_k1_remaining_20261115_v7/dry_bean/SDHSW-k1-v7/a0.01/S1/extraction_side.json": "e7e7603283f4ff6aeafe432f9427b6d87f16fe93dc04d68f67095b6709fac196"
+      },
+      "algorithm": "SDHSW"
+    },
+    {
+      "method": "Farfoura-rowwise64-k1-completion-v1",
+      "source_result": "reports/rp1_farfoura_classification_completion_20261117_v1/dry_bean/S1/result.json",
+      "source_carrier": "reports/rp1_farfoura_classification_completion_20261117_v1/dry_bean/S1/carrier.csv",
+      "source_side": "reports/rp1_farfoura_classification_completion_20261117_v1/dry_bean/S1/receiver.json",
+      "original_length": 64,
+      "divisor": 10.5,
+      "mutable": [
+        1,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "逐记录修正版按H mod L定位，gamma=1、资格筛选与预算不变；只放开64位检查。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_farfoura_classification_completion_20261117_v1/dry_bean/S1/result.json": "6c47b7a3743adb52af6271c37b9fec3d9c2ce4abddee74d3965cf9afb900e460",
+        "reports/rp1_farfoura_classification_completion_20261117_v1/dry_bean/S1/carrier.csv": "627dba138cec8c7a6099d1d4f02368fb17f6590081cb1a2b32a10e21afe56028",
+        "reports/rp1_farfoura_classification_completion_20261117_v1/dry_bean/S1/receiver.json": "de78e087c80e7d9e516e0b5dadb367bf8b7cd5436986064996c80db7bc9150f8"
+      },
+      "algorithm": "Farfoura"
+    },
+    {
+      "method": "ATBaM-lattice64-v1",
+      "source_result": "reports/rp1_k1_extensions_20261115/dry_bean/ATBaM-lattice64-v1/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_extensions_20261115/dry_bean/ATBaM-lattice64-v1/a0.01/S1/watermarked/carrier.csv",
+      "source_side": null,
+      "original_length": 64,
+      "divisor": 4.5,
+      "mutable": [
+        1
+      ],
+      "native_output": "paper_bits",
+      "lengths": [
+        16,
+        64,
+        256,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "Nw×Nw二值消息，Nw进入分组哈希；保持原生Arnold变换和平票取1，主BER取paper_bits。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_extensions_20261115/dry_bean/ATBaM-lattice64-v1/a0.01/S1/result.json": "6d02d08f350d7b69079657dea18a38818811a31944e44b32cf84bbeeacf85166",
+        "reports/rp1_k1_extensions_20261115/dry_bean/ATBaM-lattice64-v1/a0.01/S1/watermarked/carrier.csv": "0922235d4c341e47c005bf4257dde467ea32493d6f5fb695c5ae17d584e26f57"
+      },
+      "algorithm": "ATBaM"
+    }
+  ],
+  "htru2_reuse": "reports/rp1_htru2_capacity_20261115_v1/display_summary.json",
+  "conditions": [
+    {
+      "method": "QIM-grouped64-v2",
+      "length": 8,
+      "reuse": false
+    },
+    {
+      "method": "QIM-grouped64-v2",
+      "length": 16,
+      "reuse": false
+    },
+    {
+      "method": "QIM-grouped64-v2",
+      "length": 32,
+      "reuse": false
+    },
+    {
+      "method": "QIM-grouped64-v2",
+      "length": 64,
+      "reuse": true
+    },
+    {
+      "method": "QIM-grouped64-v2",
+      "length": 128,
+      "reuse": false
+    },
+    {
+      "method": "QIM-grouped64-v2",
+      "length": 256,
+      "reuse": false
+    },
+    {
+      "method": "QIM-grouped64-v2",
+      "length": 512,
+      "reuse": false
+    },
+    {
+      "method": "QIM-grouped64-v2",
+      "length": 1024,
+      "reuse": false
+    },
+    {
+      "method": "Li-T-lattice64",
+      "length": 8,
+      "reuse": false
+    },
+    {
+      "method": "Li-T-lattice64",
+      "length": 16,
+      "reuse": false
+    },
+    {
+      "method": "Li-T-lattice64",
+      "length": 32,
+      "reuse": false
+    },
+    {
+      "method": "Li-T-lattice64",
+      "length": 64,
+      "reuse": true
+    },
+    {
+      "method": "Li-T-lattice64",
+      "length": 128,
+      "reuse": false
+    },
+    {
+      "method": "Li-T-lattice64",
+      "length": 256,
+      "reuse": false
+    },
+    {
+      "method": "Li-T-lattice64",
+      "length": 512,
+      "reuse": false
+    },
+    {
+      "method": "Li-T-lattice64",
+      "length": 1024,
+      "reuse": false
+    },
+    {
+      "method": "Li2005-lattice64-v1",
+      "length": 8,
+      "reuse": false
+    },
+    {
+      "method": "Li2005-lattice64-v1",
+      "length": 16,
+      "reuse": false
+    },
+    {
+      "method": "Li2005-lattice64-v1",
+      "length": 32,
+      "reuse": false
+    },
+    {
+      "method": "Li2005-lattice64-v1",
+      "length": 64,
+      "reuse": true
+    },
+    {
+      "method": "Li2005-lattice64-v1",
+      "length": 128,
+      "reuse": false
+    },
+    {
+      "method": "Li2005-lattice64-v1",
+      "length": 256,
+      "reuse": false
+    },
+    {
+      "method": "Li2005-lattice64-v1",
+      "length": 512,
+      "reuse": false
+    },
+    {
+      "method": "Li2005-lattice64-v1",
+      "length": 1024,
+      "reuse": false
+    },
+    {
+      "method": "WATERMILL-k1-v7",
+      "length": 8,
+      "reuse": false
+    },
+    {
+      "method": "WATERMILL-k1-v7",
+      "length": 16,
+      "reuse": false
+    },
+    {
+      "method": "WATERMILL-k1-v7",
+      "length": 32,
+      "reuse": false
+    },
+    {
+      "method": "WATERMILL-k1-v7",
+      "length": 64,
+      "reuse": true
+    },
+    {
+      "method": "WATERMILL-k1-v7",
+      "length": 128,
+      "reuse": false
+    },
+    {
+      "method": "WATERMILL-k1-v7",
+      "length": 256,
+      "reuse": false
+    },
+    {
+      "method": "WATERMILL-k1-v7",
+      "length": 512,
+      "reuse": false
+    },
+    {
+      "method": "WATERMILL-k1-v7",
+      "length": 1024,
+      "reuse": false
+    },
+    {
+      "method": "HGW-k1-v7",
+      "length": 8,
+      "reuse": false
+    },
+    {
+      "method": "HGW-k1-v7",
+      "length": 16,
+      "reuse": false
+    },
+    {
+      "method": "HGW-k1-v7",
+      "length": 32,
+      "reuse": false
+    },
+    {
+      "method": "HGW-k1-v7",
+      "length": 64,
+      "reuse": true
+    },
+    {
+      "method": "HGW-k1-v7",
+      "length": 128,
+      "reuse": false
+    },
+    {
+      "method": "HGW-k1-v7",
+      "length": 256,
+      "reuse": false
+    },
+    {
+      "method": "HGW-k1-v7",
+      "length": 512,
+      "reuse": false
+    },
+    {
+      "method": "HGW-k1-v7",
+      "length": 1024,
+      "reuse": false
+    },
+    {
+      "method": "NSHGW-k1-v7",
+      "length": 8,
+      "reuse": false
+    },
+    {
+      "method": "NSHGW-k1-v7",
+      "length": 16,
+      "reuse": false
+    },
+    {
+      "method": "NSHGW-k1-v7",
+      "length": 32,
+      "reuse": false
+    },
+    {
+      "method": "NSHGW-k1-v7",
+      "length": 64,
+      "reuse": true
+    },
+    {
+      "method": "NSHGW-k1-v7",
+      "length": 128,
+      "reuse": false
+    },
+    {
+      "method": "NSHGW-k1-v7",
+      "length": 256,
+      "reuse": false
+    },
+    {
+      "method": "NSHGW-k1-v7",
+      "length": 512,
+      "reuse": false
+    },
+    {
+      "method": "NSHGW-k1-v7",
+      "length": 1024,
+      "reuse": false
+    },
+    {
+      "method": "SDHSW-k1-v7",
+      "length": 8,
+      "reuse": false
+    },
+    {
+      "method": "SDHSW-k1-v7",
+      "length": 16,
+      "reuse": false
+    },
+    {
+      "method": "SDHSW-k1-v7",
+      "length": 32,
+      "reuse": false
+    },
+    {
+      "method": "SDHSW-k1-v7",
+      "length": 64,
+      "reuse": true
+    },
+    {
+      "method": "SDHSW-k1-v7",
+      "length": 128,
+      "reuse": false
+    },
+    {
+      "method": "SDHSW-k1-v7",
+      "length": 256,
+      "reuse": false
+    },
+    {
+      "method": "SDHSW-k1-v7",
+      "length": 512,
+      "reuse": false
+    },
+    {
+      "method": "SDHSW-k1-v7",
+      "length": 1024,
+      "reuse": false
+    },
+    {
+      "method": "Farfoura-rowwise64-k1-completion-v1",
+      "length": 8,
+      "reuse": false
+    },
+    {
+      "method": "Farfoura-rowwise64-k1-completion-v1",
+      "length": 16,
+      "reuse": false
+    },
+    {
+      "method": "Farfoura-rowwise64-k1-completion-v1",
+      "length": 32,
+      "reuse": false
+    },
+    {
+      "method": "Farfoura-rowwise64-k1-completion-v1",
+      "length": 64,
+      "reuse": true
+    },
+    {
+      "method": "Farfoura-rowwise64-k1-completion-v1",
+      "length": 128,
+      "reuse": false
+    },
+    {
+      "method": "Farfoura-rowwise64-k1-completion-v1",
+      "length": 256,
+      "reuse": false
+    },
+    {
+      "method": "Farfoura-rowwise64-k1-completion-v1",
+      "length": 512,
+      "reuse": false
+    },
+    {
+      "method": "Farfoura-rowwise64-k1-completion-v1",
+      "length": 1024,
+      "reuse": false
+    },
+    {
+      "method": "ATBaM-lattice64-v1",
+      "length": 16,
+      "reuse": false
+    },
+    {
+      "method": "ATBaM-lattice64-v1",
+      "length": 64,
+      "reuse": true
+    },
+    {
+      "method": "ATBaM-lattice64-v1",
+      "length": 256,
+      "reuse": false
+    },
+    {
+      "method": "ATBaM-lattice64-v1",
+      "length": 1024,
+      "reuse": false
+    }
+  ],
+  "new_conditions": 59,
+  "reused_conditions": 9
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "path": "scripts/rp1/dem_benchmark_v1.py",
+    "original_sha256": "40c4cdf36b56d5a481ac60919c23756542f0e598ba11d245a788425b0210ff05",
+    "amended_sha256": "d04ca6cd667057786d84952103b0f60015d76789af329dda71324815258880cb",
+    "reason": "SDHSW scalar-column mapping creates zero even columns and fails before producing a candidate. Map actual64x64 DEM into unchanged square-prediction algorithm; no invented fields/time, no parameter or threshold tuning. Other27 methods unchanged. Original error retained.",
+    "method": "SDHSW",
+    "new_mapping": "real spatial matrix64x64, inverse to common4096x1 output"
+  }
+]

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rp2_da/public_detection.schema.json",
+  "title": "RP2 public_detection metadata schema",
+  "$comment": "Phase 1 declarative metadata only; no data, arrays, solver or model execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "rp2_da.public_detection"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "lock_id": {
+      "const": "RP2_PreImplementation_Lock_v1.81"
+    },
+    "semantic_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "const": "phase1"
+    },
+    "precision": {
+      "const": "float64"
+    },
+    "public_permission": {
+      "const": "allowed"
+    },
+    "private_permission": {
+      "const": "forbidden"
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lock_id": {
+          "const": "RP2_PreImplementation_Lock_v1.81"
+        },
+        "lock_sha256": {
+          "const": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "const": "phase1"
+        }
+      },
+      "required": [
+        "lock_id",
+        "lock_sha256",
+        "authority",
+        "phase"
+      ]
+    },
+    "method_id": {
+      "const": "RP2-DA-OISST-CANONICAL-v1.81"
+    },
+    "workflow_id": {
+      "const": "OISST_LSTM_SDEIM_LOCKED"
+    },
+    "profile": {
+      "enum": [
+        "V1_HISTORICAL_REFERENCE",
+        "V2_ONLY",
+        "TASK_OFF",
+        "SENSOR_NULL",
+        "FULL_RP2_DA"
+      ]
+    },
+    "payload_frame_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "support_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pair_schedule_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "detector_acceptance_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "serialization_profile_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_access": {
+      "const": "forbidden"
+    },
+    "candidate_identity_reference": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lock_id",
+    "semantic_owner",
+    "phase",
+    "precision",
+    "public_permission",
+    "private_permission",
+    "lock",
+    "method_id",
+    "workflow_id",
+    "profile",
+    "payload_frame_id",
+    "support_id",
+    "pair_schedule_id",
+    "detector_acceptance_id",
+    "serialization_profile_id",
+    "test_access",
+    "candidate_identity_reference"
+  ]
+}

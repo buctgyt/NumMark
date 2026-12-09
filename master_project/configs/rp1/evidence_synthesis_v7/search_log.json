@@ -1,0 +1,73 @@
+{
+  "date": "2026-10-18",
+  "timezone": "America/New_York",
+  "mode": "targeted_primary_source_comparison",
+  "purpose": "scientific-use evaluation precedent; contribution boundary; justified baseline coverage",
+  "queries": [
+    "tabular relational database watermarking benchmark evaluation utility TabularMark WaterBench",
+    "scientific data watermarking utility benchmark sea surface temperature heatwave watermark",
+    "data watermarking benchmark tabular datasets WatermarkLab utility preservation",
+    "watermarking relational databases preserving data mining statistics Shehab Sion 2008",
+    "\"watermarking\" \"benchmark\" \"relational\" databases",
+    "\"scientific data\" watermarking evaluation utility",
+    "\"watermarking\" \"preserving\" \"data mining\" Shehab",
+    "\"TabularMark\" \"MUSE\" watermark",
+    "\"Comparative Analysis of Relational Database\" \"halder\" pdf",
+    "\"WATERMILL\" \"Gross-Amblard\" pdf",
+    "\"MUSE\" \"watermark\" \"tabular\" arxiv",
+    "\"TAB-DRW\" arxiv",
+    "\"ST-Mark: A Spatiotemporal\"",
+    "\"ST-Mark\" \"marine\" \"github\"",
+    "\"Comparative Analysis\" \"Watermarking\" \"data usability\" \"variance\""
+  ],
+  "query_list_scope": "principal discovery and follow-up queries, not a database export or exhaustive query ledger",
+  "selection": "primary studies directly affecting design, contribution or supported input/function scope; include contrary precedents",
+  "excluded": [
+    "generic image/text tools as direct comparators",
+    "model-weight watermarking",
+    "secondary generated summaries as evidence"
+  ],
+  "limitations": [
+    "No full database export or recall estimate",
+    "Rani and ST-Mark partially read through indexed primary text",
+    "MUSE comparison pinned to v1",
+    "No paper experiments rerun",
+    "No third-party manuscript/data upload"
+  ],
+  "selected_comparison_works": 11,
+  "task_definition_sources": 3,
+  "retrieval_failures": [
+    {
+      "source": "Rani2022",
+      "failure": "publisher robots/sparse page and direct mirror timeout",
+      "fallback": "author publication metadata plus indexed primary-paper III.B and table explanation"
+    },
+    {
+      "source": "ST-Mark2026",
+      "failure": "publisher full page429",
+      "fallback": "indexed publisher text; no claim that unreviewed tasks absent"
+    },
+    {
+      "source": "TabWak",
+      "failure": "OpenReview browser challenge",
+      "fallback": "official ICLR proceedings PDF"
+    },
+    {
+      "source": "MUSE",
+      "failure": "OpenReview browser challenge and v2 HTML unavailable",
+      "fallback": "arXivv1 primary fulltext; final version not fully audited"
+    },
+    {
+      "source": "AK2002",
+      "failure": "VLDB PDF direct fetch failed this turn",
+      "fallback": "retain earlier audit; not counted among11 fresh comparison rows"
+    },
+    {
+      "source": "WATERMILL",
+      "failure": "DOI fulltext fetch unavailable",
+      "fallback": "author-uploaded primary manuscript"
+    }
+  ],
+  "certainty": "search-bounded comparison; no first/only/exhaustive claim",
+  "human_confirmation_needed_now": false
+}

@@ -1,0 +1,324 @@
+{
+  "version": "domain-expansion-v5",
+  "dataset": "D13",
+  "methods": [
+    "HGW",
+    "Medical-CP",
+    "ST-Mark",
+    "DEM-DCT",
+    "Physics-aware",
+    "Energy-frequency-NN"
+  ],
+  "phases": {
+    "development": {
+      "dataset": "D13",
+      "phase": "development",
+      "shape": [
+        157,
+        8
+      ],
+      "support_samples": 157,
+      "support_cells": 1256,
+      "phase_eligible_samples": 157,
+      "clean_task": {
+        "rmse": 10.356516372119195,
+        "mae": 8.330771199450242,
+        "r2": 0.5079846234482099
+      },
+      "represented_task": {
+        "rmse": 10.356639992888582,
+        "mae": 8.331162959455236,
+        "r2": 0.5079728774749072
+      },
+      "controls_sha256": "a693756a7ca0c36b85c808555c0ec92b8065688b68f8f5fece2fbb52dcd71d44",
+      "prepared_sha256": "947f3338f9ad07ad1bc01cb4b050904ba80749ecd00d4734e627d92b3e69df1f",
+      "representation": {
+        "columns": [
+          "Cement",
+          "Blast Furnace Slag",
+          "Fly Ash",
+          "Water",
+          "Superplasticizer",
+          "Coarse Aggregate",
+          "Fine Aggregate",
+          "Age"
+        ],
+        "quantum": [
+          0.10494473094179937,
+          0.08769511154398657,
+          0.06558720437848756,
+          0.022610612102877122,
+          0.005936500921434123,
+          0.07676869882805429,
+          0.0820519256543064,
+          1.0
+        ],
+        "training_std": [
+          104.94473094179938,
+          87.69511154398657,
+          65.58720437848756,
+          22.610612102877123,
+          5.936500921434123,
+          76.76869882805428,
+          82.0519256543064,
+          64.88618024100408
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "nonnegative_fields": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "physical_budget": [
+          1.0494473094179937,
+          0.8769511154398657,
+          0.6558720437848756,
+          0.22610612102877123,
+          0.059365009214341236,
+          0.7676869882805428,
+          0.820519256543064,
+          0.6488618024100409
+        ],
+        "budget_ticks": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          0.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    },
+    "calibration": {
+      "dataset": "D13",
+      "phase": "calibration",
+      "shape": [
+        123,
+        8
+      ],
+      "support_samples": 123,
+      "support_cells": 984,
+      "phase_eligible_samples": 123,
+      "clean_task": {
+        "rmse": 9.604749349614373,
+        "mae": 6.947620329971093,
+        "r2": 0.7383744089225206
+      },
+      "represented_task": {
+        "rmse": 9.605170475880177,
+        "mae": 6.9478424996492745,
+        "r2": 0.7383514661429439
+      },
+      "controls_sha256": "65248866e73b04d20f9e8e775b301ffc987f6d7fbda2ce9d85acd7fbc2d50d28",
+      "prepared_sha256": "947f3338f9ad07ad1bc01cb4b050904ba80749ecd00d4734e627d92b3e69df1f",
+      "representation": {
+        "columns": [
+          "Cement",
+          "Blast Furnace Slag",
+          "Fly Ash",
+          "Water",
+          "Superplasticizer",
+          "Coarse Aggregate",
+          "Fine Aggregate",
+          "Age"
+        ],
+        "quantum": [
+          0.10494473094179937,
+          0.08769511154398657,
+          0.06558720437848756,
+          0.022610612102877122,
+          0.005936500921434123,
+          0.07676869882805429,
+          0.0820519256543064,
+          1.0
+        ],
+        "training_std": [
+          104.94473094179938,
+          87.69511154398657,
+          65.58720437848756,
+          22.610612102877123,
+          5.936500921434123,
+          76.76869882805428,
+          82.0519256543064,
+          64.88618024100408
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "nonnegative_fields": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "physical_budget": [
+          1.0494473094179937,
+          0.8769511154398657,
+          0.6558720437848756,
+          0.22610612102877123,
+          0.059365009214341236,
+          0.7676869882805428,
+          0.820519256543064,
+          0.6488618024100409
+        ],
+        "budget_ticks": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          0.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    },
+    "validation": {
+      "dataset": "D13",
+      "phase": "validation",
+      "shape": [
+        163,
+        8
+      ],
+      "support_samples": 163,
+      "support_cells": 1304,
+      "phase_eligible_samples": 163,
+      "clean_task": {
+        "rmse": 10.432634111272705,
+        "mae": 8.50509969336443,
+        "r2": 0.576004738188517
+      },
+      "represented_task": {
+        "rmse": 10.43219628608007,
+        "mae": 8.504920892226917,
+        "r2": 0.5760403249655326
+      },
+      "controls_sha256": "7bc37f931e38f449e23b3bc9c5f6e57a95971176d1161fc8de33ec6792f2e762",
+      "prepared_sha256": "947f3338f9ad07ad1bc01cb4b050904ba80749ecd00d4734e627d92b3e69df1f",
+      "representation": {
+        "columns": [
+          "Cement",
+          "Blast Furnace Slag",
+          "Fly Ash",
+          "Water",
+          "Superplasticizer",
+          "Coarse Aggregate",
+          "Fine Aggregate",
+          "Age"
+        ],
+        "quantum": [
+          0.10494473094179937,
+          0.08769511154398657,
+          0.06558720437848756,
+          0.022610612102877122,
+          0.005936500921434123,
+          0.07676869882805429,
+          0.0820519256543064,
+          1.0
+        ],
+        "training_std": [
+          104.94473094179938,
+          87.69511154398657,
+          65.58720437848756,
+          22.610612102877123,
+          5.936500921434123,
+          76.76869882805428,
+          82.0519256543064,
+          64.88618024100408
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "nonnegative_fields": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "physical_budget": [
+          1.0494473094179937,
+          0.8769511154398657,
+          0.6558720437848756,
+          0.22610612102877123,
+          0.059365009214341236,
+          0.7676869882805428,
+          0.820519256543064,
+          0.6488618024100409
+        ],
+        "budget_ticks": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          0.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    }
+  },
+  "budget_ticks": 10,
+  "physical_budget_fraction": 0.01,
+  "repeats": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "negative_families": {
+    "calibration": 99,
+    "validation": 199
+  },
+  "false_rate_target": 0.05,
+  "seed": "rp1-domain-expansion-v5",
+  "scope": "Per-dataset engineering budget, frozen models and actual task definitions; prior306 rows keep protocol identity; no pooled universal ranking",
+  "files": {
+    "data/derived/numerical_expansion_v1/concrete/model.npz": "e0a420c59a74b2fefe1ea3d20a1017d87dc922099a7f6ead92e0138b19c1889d",
+    "data/derived/numerical_expansion_v1/concrete/prepared.npz": "947f3338f9ad07ad1bc01cb4b050904ba80749ecd00d4734e627d92b3e69df1f",
+    "data/derived/numerical_expansion_v1/concrete/metadata.json": "dce8bc03ecfb8cf9fb7b725e9a29cd68ddec5ac0a8ee59d2569094d8c9e4b7a3"
+  }
+}

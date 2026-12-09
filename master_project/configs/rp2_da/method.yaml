@@ -1,0 +1,127 @@
+{
+  "schema_id": "rp2_da.method",
+  "schema_version": "1.0.0",
+  "lock_id": "RP2_PreImplementation_Lock_v1.81",
+  "lock_sha256": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999",
+  "semantic_owner": "RP2-scientific-definition",
+  "phase": "phase1",
+  "precision": "float64",
+  "public_permission": "metadata_only",
+  "private_permission": "forbidden",
+  "lock": {
+    "lock_id": "RP2_PreImplementation_Lock_v1.81",
+    "lock_sha256": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999",
+    "authority": "RP2_PreImplementation_Lock_v1.81",
+    "phase": "phase1"
+  },
+  "method_id": "RP2-DA-OISST-CANONICAL-v1.81",
+  "public_profile": "RP2_DA_CANONICAL",
+  "workflow_id": "OISST_LSTM_SDEIM_LOCKED",
+  "scientific_scope": "OISST weekly SST under the locked LSTM-S-DEIM workflow",
+  "primary_endpoint": "paired S-DEIM mean reconstruction-error equivalence",
+  "dimensions": {
+    "N": 44219,
+    "M": 1670,
+    "k": 300,
+    "r": 100,
+    "P": 832,
+    "d": 480
+  },
+  "profiles": [
+    "V1_HISTORICAL_REFERENCE",
+    "V2_ONLY",
+    "TASK_OFF",
+    "SENSOR_NULL",
+    "FULL_RP2_DA"
+  ],
+  "payload": {
+    "payload_id": "OISSTV21",
+    "dataset_id_hex": "0x4f49535354563231",
+    "width_bits": 64,
+    "byte_order": "big_endian",
+    "crc_name": "CRC-16/CCITT-FALSE",
+    "crc_polynomial": "0x1021",
+    "crc_init": "0xFFFF",
+    "reflection": false,
+    "xor_out": "0x0000",
+    "uncoded_bits": 80,
+    "repetition": 3,
+    "coded_bits": 240,
+    "bit_order": "msb_first",
+    "bit_sign": "bit0:-1,bit1:+1",
+    "detector_semantics": "exact ID + CRC + coded BER 0 + z>=5",
+    "public_frame_id": "RP2_PUBLIC_FRAME_V1",
+    "private_key_required": true
+  },
+  "representation": {
+    "spatial_basis_id": "ORIGINAL_TRAIN_U300",
+    "temporal_basis_id": "ORIGINAL_TRAIN_V300",
+    "protected_subspace_ids": [
+      "Q_s",
+      "Q_tau"
+    ],
+    "hard_constraints": [
+      "detection",
+      "representation",
+      "physical_perturbation"
+    ],
+    "gate_ids": [
+      "Dproj",
+      "Dsv",
+      "Dspec",
+      "dominant_order",
+      "cpqr_kernel"
+    ],
+    "dominant_order_margin": "0.1_C",
+    "cpqr_rank": 100,
+    "kernel_residual_tolerance": "1e-10",
+    "evaluator_identity": "locked_RP2_representation_evaluator_v1",
+    "evaluation_enabled": false
+  },
+  "dictionary": {
+    "logical_dimension": 480,
+    "ordering_id": "G_1..G_240_then_SST_G_1..SST_G_240",
+    "inactive_policy": "retain_logical_column_zero_projection",
+    "zero_projection_tolerance": "1e-12",
+    "dependency_tolerance": "1e-12",
+    "active_rank_rule": "480*eps_float64*max(sigma1,1)",
+    "operator_semantics": "apply R^480 -> R^(44219x1670), adjoint Frobenius dual",
+    "execution_enabled": false
+  },
+  "physical_budget": {
+    "rms_celsius": "0.001941739",
+    "max_abs_celsius": "0.01",
+    "readback_precision": "float64"
+  },
+  "task_objective": {
+    "terms": [
+      "L_Y",
+      "L_Q",
+      "L_J",
+      "L_E"
+    ],
+    "lambda_Y": "1",
+    "lambda_Q": "1",
+    "lambda_J": "1",
+    "lambda_E": "1e-2",
+    "teacher_scope": "Original Train full scope",
+    "teacher_ids": [
+      "teacher_90",
+      "teacher_91",
+      "teacher_92",
+      "teacher_93",
+      "teacher_94"
+    ],
+    "task_as_hard_constraint": false,
+    "sensor_null_constraint": "S^T Delta = 0",
+    "evaluation_enabled": false
+  },
+  "candidate_generation": false,
+  "solver_execution": false,
+  "embedding": false,
+  "detection": false,
+  "lstm": false,
+  "result_creation": false,
+  "ranking_allowed": false,
+  "composite_score_allowed": false
+}

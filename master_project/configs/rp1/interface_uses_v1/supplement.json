@@ -1,0 +1,64 @@
+{
+  "sources": {
+    "scripts/rp1/interface_uses_supplement_v1.py": "439b794c208e70421ba42e3519e6c26e1effe086085da4adb833787c158b311c",
+    "scripts/rp1/parameter_anomaly_v1.py": "9d573997e399e4a528f86302b659aca49237cfae2d1f277c10d3163f4b855c77",
+    "scripts/rp1/zero_cluster_v1.py": "115c7d868614c111e60b422607eba8c06163b123822306d3c0b36dbbf8f11a2f",
+    "scripts/rp1/use_depth_v1.py": "3932b467c96150efb0d45a055f92c26d54b77027e85abde3b4937148aee6b625",
+    "scripts/rp1/task_model_validation_v1.py": "2b069fdf1d3392955b115dc081a507335e4f1298117a50af4012b962d6a2c873",
+    "scripts/rp1/training_use_v1.py": "1f35a4c479e8ba85d3665e4960f36c8f44a04d61c6014245438446ece28d0d44",
+    "src/watermark/benchmark/interface_expansion_v1.py": "fdd33f9a3481cf37912ac7fe8e4b14ff22f94c0454f3c9737d7570f4e3278562",
+    "results/rp1_use_depth_v1/recluster/clean.npz": "8ef45d641d2cc71e74088a3fde461559743547435ead3c5c4d96f5c01af0c521",
+    "results/rp1_use_depth_v1/recluster/clean.json": "4c6b67e73c3094c4d26496b99b4e2471cc9760ed718a698db847ac388b1e8f94",
+    "configs/rp1/training_use_v1/protocol.json": "91892e827aba9690635e98f3974e6cc524c6631d58a09ec679c90dbb5711a2c9",
+    "configs/rp1/interface_expansion_v1/D15/ECGMetadata.json": "91fc540c2379a32a8c466bf0b4743f1d3e0d0e860bba26aad3950978ce24da91",
+    "results/rp1_interface_expansion_v1/execution/D15/ECGMetadata/validation/r0/record.json": "567a2b7f9ff94dd562a99428a6e6a1337634de60809b0289e31e42e4c18cbecf",
+    "configs/rp1/interface_expansion_v1/D19/ECGMetadata.json": "3837683a86ece79efa7395f147ff8981304e9d8f3d7a68b90d885e74f3e8fe0c",
+    "results/rp1_interface_expansion_v1/execution/D19/ECGMetadata/validation/r0/record.json": "8edda4ee80cfaa79ff72e8df187455d7a1ca747aa1ec431eede658fdfb27e1e4",
+    "results/rp1_use_depth_v1/inputs/camels/02046000/calibration.npz": "cce470dbfe7477641a86823d5f18ba92be6a16e224050d323b31cf586ab0be05",
+    "results/rp1_use_depth_v1/inputs/camels/02046000/validation.npz": "f352becccccbd17d3b05ddb6a9f3915bf5c2e2bda1c01faf79d64f1919c272c8",
+    "results/rp1_use_depth_v1/inputs/camels/05291000/calibration.npz": "2fa3ab3d894a2403be44765644b081b5748eb7da40eabe87d57c19bbc2154f5c",
+    "results/rp1_use_depth_v1/inputs/camels/05291000/validation.npz": "cc9842b0acaf3e00a7c9bea39564cb3c8e9cb3876488c0919dadd14f15e9c804",
+    "results/rp1_use_depth_v1/inputs/camels/08023080/calibration.npz": "b307cb96cacac08557d05d5d248d0b92c776b6f57bd9948e217a270714a76d34",
+    "results/rp1_use_depth_v1/inputs/camels/08023080/validation.npz": "61cfe84a55b8a6a37a203ffeac292ae8fe9f10d03c446191064dd04b49233e58",
+    "results/rp1_training_use_v1/controls/D19/s0/raw/model.joblib": "5198a3c2f477b7c64675b006919aa611eb91b2f8fd051f54520ba32ddcc8071d",
+    "results/rp1_training_use_v1/controls/D19/s0/raw/prediction.npz": "cac072a8b2ffc7e69d4e7046988d619f47ad9738beea9c3b8eced4b5d954937d",
+    "results/rp1_training_use_v1/controls/D19/s0/raw/record.json": "b35fb6087afdc74d846cb2ba8384085d8723512f44dde8dd5b764df65a4a249b",
+    "results/rp1_training_use_v1/controls/D19/s0/represented/model.joblib": "2d83f92793549660c31400af1d7e58db0359c19a5798dfada09e43bd8f818d8b",
+    "results/rp1_training_use_v1/controls/D19/s0/represented/prediction.npz": "cc8015a6c7064eb1b6d16807003b53a1f5dc920cca8e92217c29f3dce568ce50",
+    "results/rp1_training_use_v1/controls/D19/s0/represented/record.json": "5db11b61b67b383480f8c3e4f32024697c06fd0eded233be83d42da15d69a88a",
+    "configs/rp1/interface_uses_v1/supplement_initial.py.txt": "fa4cb22ce8af58b1fc298eb935434d43ad49dd63edfb960d588bb9b315a55007"
+  },
+  "new_embeddings": 5,
+  "tasks": [
+    "fixed anomaly",
+    "fixed and paired re-clustering",
+    "Gas frozen ExtraTrees",
+    "CAMELS continuous Q95 events",
+    "CAMELS training Ridge"
+  ],
+  "input_cases": [
+    "Hydraulic32normal32anomalous",
+    "02046000",
+    "05291000",
+    "08023080",
+    "CAMELS training3824"
+  ],
+  "repeats_per_new_input": 1,
+  "watermark_threshold": "transfer frozen interface-v1 threshold; not recalibrated or tuned",
+  "scientific_threshold": "reuse frozen task definitions",
+  "budget": "10ticks AND 0.01trainingSD; same representation",
+  "comparisons": [
+    "representation",
+    "watermark",
+    "total"
+  ],
+  "training": "Ridge alpha10; frozen protocol; reuse exact clean/represented controls; no validation fit",
+  "scope": "Supplementary input-specific evidence; no stability claim from one credential; no dataset or attack expansion",
+  "execution_repairs": [
+    {
+      "reason": "Fix duplicate support_samples keyword when merging existing embedding metadata; no protocol, embedding or metric change.",
+      "prior_script_sha256": "fa4cb22ce8af58b1fc298eb935434d43ad49dd63edfb960d588bb9b315a55007",
+      "snapshot": "configs/rp1/interface_uses_v1/supplement_initial.py.txt"
+    }
+  ]
+}

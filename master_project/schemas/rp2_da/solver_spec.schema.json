@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rp2_da/solver_spec.schema.json",
+  "title": "RP2 solver_spec metadata schema",
+  "$comment": "Component/fixture contract for solver metadata. Whole-file configs/rp2_da/solver.yaml are validated by runtime_config.schema.json plus io.py::_validate_solver.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "rp2_da.solver_spec"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "lock_id": {
+      "const": "RP2_PreImplementation_Lock_v1.81"
+    },
+    "semantic_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "const": "phase1"
+    },
+    "precision": {
+      "const": "float64"
+    },
+    "public_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "private_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lock_id": {
+          "const": "RP2_PreImplementation_Lock_v1.81"
+        },
+        "lock_sha256": {
+          "const": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "const": "phase1"
+        }
+      },
+      "required": [
+        "lock_id",
+        "lock_sha256",
+        "authority",
+        "phase"
+      ]
+    },
+    "backend_name": {
+      "const": "Clarabel"
+    },
+    "backend_version": {
+      "const": "0.11.1"
+    },
+    "build_identity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deterministic_settings": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "items": false
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "resource_limit_references": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "residual_tolerance_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "certificate_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "execution_enabled": {
+      "const": false
+    },
+    "fallback_allowed": {
+      "const": false
+    },
+    "import_forbidden": {
+      "const": true
+    },
+    "test_access": {
+      "const": "forbidden"
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lock_id",
+    "semantic_owner",
+    "phase",
+    "precision",
+    "public_permission",
+    "private_permission",
+    "lock",
+    "backend_name",
+    "backend_version",
+    "build_identity",
+    "deterministic_settings",
+    "resource_limit_references",
+    "residual_tolerance_reference",
+    "certificate_type",
+    "execution_enabled",
+    "fallback_allowed",
+    "import_forbidden",
+    "test_access"
+  ]
+}

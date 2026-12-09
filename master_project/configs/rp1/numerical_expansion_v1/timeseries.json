@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "batch": "rp1_numerical_expansion_v1",
+  "scope": "numeric sensor sequences only; no image/audio/video/model watermarking",
+  "execution_status": "prepared_baseline_only",
+  "preparation_command": "TMPDIR=artifacts/benchmark_stage3_tmp OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python scripts/rp1/prepare_numerical_timeseries_v1.py",
+  "datasets": [
+    {
+      "id": "D14",
+      "name": "har",
+      "prepared_path": "data/derived/numerical_expansion_v1/har/prepared.npz",
+      "metadata_path": "data/derived/numerical_expansion_v1/har/metadata.json",
+      "model_path": "data/derived/numerical_expansion_v1/har/model.npz",
+      "task_entry": "watermark.benchmark.numerical_timeseries_v1:evaluate",
+      "task_arguments": {
+        "dataset_dir": "data/derived/numerical_expansion_v1/har",
+        "phase": "development",
+        "return_arrays": false
+      },
+      "watermark_input": "values only, phase-specific rows; never labels/identity arrays",
+      "eligibility_array": "eligible",
+      "split_codes": {
+        "train": 0,
+        "development": 1,
+        "calibration": 2,
+        "validation": 3
+      },
+      "method_selection": "resolve after numerical-method scope review; no image/audio/video/model methods",
+      "no_validation_parameter_selection": true
+    },
+    {
+      "id": "D15",
+      "name": "hydraulic",
+      "prepared_path": "data/derived/numerical_expansion_v1/hydraulic/prepared.npz",
+      "metadata_path": "data/derived/numerical_expansion_v1/hydraulic/metadata.json",
+      "model_path": "data/derived/numerical_expansion_v1/hydraulic/model.npz",
+      "task_entry": "watermark.benchmark.numerical_timeseries_v1:evaluate",
+      "task_arguments": {
+        "dataset_dir": "data/derived/numerical_expansion_v1/hydraulic",
+        "phase": "development",
+        "return_arrays": false
+      },
+      "watermark_input": "values only, phase-specific rows; never labels/identity arrays",
+      "eligibility_array": "eligible",
+      "split_codes": {
+        "train": 0,
+        "development": 1,
+        "calibration": 2,
+        "validation": 3
+      },
+      "method_selection": "resolve after numerical-method scope review; no image/audio/video/model methods",
+      "no_validation_parameter_selection": true
+    },
+    {
+      "id": "D16",
+      "name": "appliances",
+      "prepared_path": "data/derived/numerical_expansion_v1/appliances/prepared.npz",
+      "metadata_path": "data/derived/numerical_expansion_v1/appliances/metadata.json",
+      "model_path": "data/derived/numerical_expansion_v1/appliances/model.npz",
+      "task_entry": "watermark.benchmark.numerical_timeseries_v1:evaluate",
+      "task_arguments": {
+        "dataset_dir": "data/derived/numerical_expansion_v1/appliances",
+        "phase": "development",
+        "return_arrays": false
+      },
+      "watermark_input": "values only, phase-specific rows; never labels/identity arrays",
+      "eligibility_array": "eligible",
+      "split_codes": {
+        "train": 0,
+        "development": 1,
+        "calibration": 2,
+        "validation": 3
+      },
+      "method_selection": "resolve after numerical-method scope review; no image/audio/video/model methods",
+      "no_validation_parameter_selection": true
+    }
+  ],
+  "task_protocol": {
+    "scenario": "fixed clean-trained model I",
+    "feature_recalculation": "always from candidate arrays",
+    "model_selection": "fixed alpha; no validation tuning",
+    "report_failure": true,
+    "precision_rule": "preserve original units and protected integer fields; no fabricated measurement quantum",
+    "validation_gate": "freeze watermark parameters and independent detection calibration before validation"
+  }
+}

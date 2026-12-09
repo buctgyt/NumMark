@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rp2_da/solver_record.schema.json",
+  "title": "RP2 solver_record metadata schema",
+  "$comment": "Phase 1 declarative metadata only; no data, arrays, solver or model execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "rp2_da.solver_record"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "lock_id": {
+      "const": "RP2_PreImplementation_Lock_v1.81"
+    },
+    "semantic_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "const": "phase1"
+    },
+    "precision": {
+      "const": "float64"
+    },
+    "public_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "private_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lock_id": {
+          "const": "RP2_PreImplementation_Lock_v1.81"
+        },
+        "lock_sha256": {
+          "const": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "const": "phase1"
+        }
+      },
+      "required": [
+        "lock_id",
+        "lock_sha256",
+        "authority",
+        "phase"
+      ]
+    },
+    "backend_name": {
+      "const": "Clarabel"
+    },
+    "backend_version": {
+      "const": "0.11.1"
+    },
+    "status": {
+      "enum": [
+        "PENDING_CONTRACT",
+        "PHASE1_EXECUTION_DISABLED",
+        "FEASIBLE_VERIFIED",
+        "INFEASIBLE_CERTIFIED",
+        "NO_FEASIBLE_CANDIDATE_FOUND",
+        "SOLVER_NOT_CONVERGED",
+        "SERIALIZATION_CAP_OVERFLOW",
+        "REPRESENTATION_GATE_FAIL",
+        "DETECTION_GATE_FAIL",
+        "DATA_CONTRACT_MISMATCH"
+      ]
+    },
+    "execution_attempted": {
+      "const": false
+    },
+    "residual_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "certificate_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "failure_record_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_access": {
+      "const": "forbidden"
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lock_id",
+    "semantic_owner",
+    "phase",
+    "precision",
+    "public_permission",
+    "private_permission",
+    "lock",
+    "backend_name",
+    "backend_version",
+    "status",
+    "execution_attempted",
+    "residual_reference",
+    "certificate_reference",
+    "failure_record_reference",
+    "test_access"
+  ]
+}

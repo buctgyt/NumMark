@@ -1,0 +1,12 @@
+{
+  "dataset": "D18",
+  "block": "2020",
+  "function": "message_recovery",
+  "message_bits": 64,
+  "empty_side_information": true,
+  "objectives": [
+    "task_harm_percent",
+    "temperature_temporal_K_watermark_rmse",
+    "temperature_spatial_K_watermark_rmse"
+  ]
+}

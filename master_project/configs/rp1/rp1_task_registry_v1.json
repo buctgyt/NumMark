@@ -1,0 +1,104 @@
+{
+  "registry_id": "RP1_FOUR_METHOD_TASKS_V1_20261009",
+  "status": "EXECUTABLE",
+  "purpose": "RP1 benchmark of the four pre-existing watermark methods on the local OI SST weekly data; RP2 candidates are excluded.",
+  "scope": {
+    "methods": ["AK", "SRP-WM", "ST-Mark", "HGW-OISST-adapted"],
+    "reference": "Original",
+    "source_file": "data/processed/oisst_train_original.nc",
+    "mask_file": "data/lsmask.nc",
+    "source_description": "Local OI SST V2 product: 1 degree grid, weekly means, 1989-12-31 through 2021-12-26.",
+    "confirmation_block": {"time_index_start": 1618, "time_index_stop_exclusive": 1670, "calendar": "2021 weekly block"},
+    "test_access": false,
+    "ocean_cell_count": 44219,
+    "sst_decoder": {"packed_scale_nominal": 0.01, "packed_scale_source": "data/processed/oisst_train_original.nc:sst.scale_factor (checked; float32 attribute is not used for the RP1 packed mapping)", "packed_offset_source": "data/processed/oisst_train_original.nc:sst.add_offset", "float_artifacts": "literal decoded degree_C values"},
+    "fixed_deployment": {"seed_ids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "burn_in_weeks": 50},
+    "rp2_independent_lstm_sdeim_confirmation": "DEFERRED_UNTIL_RP1_COMPLETE"
+  },
+  "artifact_policy": {
+    "unit": "unique method-key artifact pair; ST-Mark aliases of one native artifact are counted once",
+    "comparison_truth": "Original confirmation block",
+    "candidate_target": "candidate method output",
+    "no_composite_score": true,
+    "no_result_based_retuning": true,
+    "precision": "evaluate decoded published values; do not treat differences below the local 0.01 degree storage precision as independently meaningful"
+  },
+  "tasks": [
+    {
+      "task_id": "T1_spatial_sst_field",
+      "name": "Spatial SST field fidelity",
+      "primary_metric": {"id": "area_weighted_spatial_rmse", "unit": "degree_C", "definition": "cos(latitude)-weighted RMSE over valid ocean cells, per week then averaged"},
+      "secondary_metrics": [
+        {"id": "area_weighted_bias", "unit": "degree_C"},
+        {"id": "absolute_error_p95", "unit": "degree_C"},
+        {"id": "nonzero_error_fraction", "unit": "fraction_of_ocean_time_cells"},
+        {"id": "spatial_gradient_rmse", "unit": "degree_C_per_grid_cell"}
+      ],
+      "role": "primary scientific field check"
+    },
+    {
+      "task_id": "T2_nino34_like_weekly_anomaly",
+      "name": "Nino3.4-like weekly anomaly monitor",
+      "region": {"latitude": [-5.0, 5.0], "longitude_east": [190.0, 240.0]},
+      "baseline": "Original-only 1991-2020 ISO-week climatology",
+      "primary_metric": {"id": "regional_anomaly_mae", "unit": "degree_C"},
+      "secondary_metrics": [
+        {"id": "regional_anomaly_bias", "unit": "degree_C"},
+        {"id": "regional_anomaly_correlation", "unit": "unitless"},
+        {"id": "warm_neutral_cold_state_disagreement", "unit": "fraction", "thresholds": {"warm": 0.5, "cold": -0.5}}
+      ],
+      "interpretation": "This is a local weekly proxy, not the official CPC ONI or a daily product."
+    },
+    {
+      "task_id": "T4_seasonal_regional_monitor",
+      "name": "Seasonal regional climate monitor",
+      "region": "same Nino3.4-like box as T2; seasonal means are DJF/MAM/JJA/SON over the 2021 confirmation block",
+      "primary_metric": {"id": "seasonal_anomaly_mae", "unit": "degree_C"},
+      "secondary_metrics": [{"id": "seasonal_anomaly_bias", "unit": "degree_C"}],
+      "interpretation": "Descriptive seasonal monitor; the 2021 block is not sufficient for a climate-trend claim."
+    },
+    {
+      "task_id": "T3_weekly_warm_anomaly_episode",
+      "name": "Weekly warm-anomaly episode state",
+      "definition": "Four-week rolling regional anomaly exceeds the Original-only 1991-2020 seasonal 90th-percentile threshold",
+      "primary_metric": {"id": "episode_state_disagreement", "unit": "fraction_of_weeks"},
+      "secondary_metrics": [
+        {"id": "episode_jaccard", "unit": "unitless"},
+        {"id": "episode_f1", "unit": "unitless"},
+        {"id": "episode_count_and_duration_difference", "unit": "weeks"},
+        {"id": "episode_intensity_difference", "unit": "degree_C_excess_above_threshold"},
+        {"id": "event_area", "unit": "not_applicable", "reason": "T3 is a regional scalar proxy; no spatial event mask is claimed"},
+        {"id": "threshold_near_fraction", "unit": "fraction", "band": "0.1 degree_C around frozen threshold"}
+      ],
+      "interpretation": "A weekly warm-anomaly episode; do not apply the daily marine-heatwave five-day definition."
+    },
+    {
+      "task_id": "T5_fixed_lstm_sdeim_deployment",
+      "name": "Fixed downstream reconstruction sensitivity",
+      "pipeline": "LSTM-SDEIM",
+      "primary_metric": {"id": "common_truth_relative_error_delta", "unit": "unitless", "definition": "watermarked reconstruction error minus Original reconstruction error against the same Original truth"},
+      "secondary_metrics": [
+        {"id": "common_truth_rmse_delta", "unit": "degree_C"},
+        {"id": "common_truth_mae_delta", "unit": "degree_C"},
+        {"id": "weekly_relative_error_delta", "unit": "unitless", "weeks": 52}
+      ],
+      "fixed_components": ["Original POD", "Original sensors", "Original basis", "Original pseudoinverse", "Original latent operator", "Original seed-specific LSTM", "Original normalization"],
+      "evaluation_mode": "in_sample_frozen_model_diagnostic",
+      "limitation": "The existing fixed model and basis were fit using the full 1670-week training archive, so this RP1 supplement is sensitivity evidence, not an independent confirmation or equivalence claim."
+    }
+  ],
+  "statistical_policy": {
+    "reporting": "method-by-task vector profile; retain per-artifact and per-week values",
+    "uncertainty": "bootstrap confidence intervals over unique artifact pairs and confirmation weeks where defined",
+    "equivalence": "not asserted for RP1 from this registry; RP2 will separately pre-register a seed-calibrated equivalence margin",
+    "continuous_metric_acceptance_thresholds": "not yet registered; report descriptive values and do not back-fit a pass/fail threshold from these results",
+    "final_rp1_statement": "没有一种方法同时满足全部已锁定要求。",
+    "final_rp1_statement_status": "target_statement_pending_threshold_and_independent_confirmation_closure"
+  },
+  "literature_basis": [
+    "https://www.ncei.noaa.gov/products/optimum-interpolation-sst",
+    "https://www.cpc.ncep.noaa.gov/data/indices/",
+    "https://www.psl.noaa.gov/marine-heatwaves/index.html",
+    "https://doi.org/10.1177/1948550617697177"
+  ]
+}

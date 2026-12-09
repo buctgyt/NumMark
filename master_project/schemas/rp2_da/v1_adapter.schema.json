@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rp2_da/v1_adapter.schema.json",
+  "title": "RP2 v1_adapter metadata schema",
+  "$comment": "Phase 1 declarative metadata only; no data, arrays, solver or model execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "rp2_da.v1_adapter"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "lock_id": {
+      "const": "RP2_PreImplementation_Lock_v1.81"
+    },
+    "semantic_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "const": "phase1"
+    },
+    "precision": {
+      "enum": [
+        "float32",
+        "opaque"
+      ]
+    },
+    "public_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "private_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lock_id": {
+          "const": "RP2_PreImplementation_Lock_v1.81"
+        },
+        "lock_sha256": {
+          "const": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "const": "phase1"
+        }
+      },
+      "required": [
+        "lock_id",
+        "lock_sha256",
+        "authority",
+        "phase"
+      ]
+    },
+    "native_schedule_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "native_dtype": {
+      "const": "float32"
+    },
+    "native_serialization_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload_profile_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "detector_profile_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "comparison_mode": {
+      "const": "semantic_matched"
+    },
+    "historical_artifact_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "regeneration_allowed": {
+      "const": false
+    },
+    "mutation_allowed": {
+      "const": false
+    },
+    "test_access": {
+      "const": "forbidden"
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lock_id",
+    "semantic_owner",
+    "phase",
+    "precision",
+    "public_permission",
+    "private_permission",
+    "lock",
+    "native_schedule_id",
+    "native_dtype",
+    "native_serialization_id",
+    "payload_profile_id",
+    "detector_profile_id",
+    "comparison_mode",
+    "historical_artifact_reference",
+    "regeneration_allowed",
+    "mutation_allowed",
+    "test_access"
+  ]
+}

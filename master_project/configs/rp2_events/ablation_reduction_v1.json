@@ -1,0 +1,30 @@
+{
+  "id": "rp2_events_ablation_reduction_v1",
+  "stage": "development_comparison_not_independent_confirmation",
+  "years": [2014, 2020],
+  "case_source": "configs/rp2_events/pilot_v1.json",
+  "ablation_tasks": {"none": [], "mhw": ["mhw"], "dhw": ["dhw"], "both": ["mhw", "dhw"]},
+  "ablation_strategy": "same full QIM integer proposal and chronological window filter; change only task list",
+  "reduction_methods": {
+    "integer_no_task": {"tasks": [], "strategy": "window"},
+    "integer_local": {"tasks": ["mhw", "dhw"], "strategy": "local"},
+    "integer_window": {"tasks": ["mhw", "dhw"], "strategy": "window"}
+  },
+  "integer_choices": [-1, 1],
+  "payload_bits": 64,
+  "coded_bits": 240,
+  "strength_C": 0.006,
+  "reliability_target": "For each of 240 coded bits, correct-sign mean score >= that of the same-year same-key same-message full QIM saved host; no original/expected message supplied to detector.",
+  "ranking": "Descending raw correct-sign score improvement per unit one-tick edit; stable flattened cell/day index and direction resolve ties; same ranking rule for all three methods",
+  "stop": "Stop modifying a bit group as soon as its target score sum is met; no claim of global optimum, especially under coupled task constraints",
+  "source_directories": {"2014": "results/rp2_events_pilot_v1", "2020": "results/rp2_events_high_stress_v1"},
+  "threshold_source": "results/rp2_events_pilot_v1/calibrated_detection_v1/threshold.json",
+  "wrong_key_families": 300,
+  "wrong_key_domain": "RP2-events-ablation-reduction-v1/validation/{index}",
+  "family_scope": "union across both years, Original, all 24 task ablations and all 18 reduced candidates; family is not a cell/day observation",
+  "primary_reduction_comparison": "Each task-preserving reduced method vs its full task-preserving counterpart AND vs full QIM; compare input changed-count/RMS/max and exact target scores",
+  "all_outputs_reported": true,
+  "scientific_scope": "MHW members/categories/catalog; DHW daily/7-day levels and threshold states on saved files and unchanged Original context, same RP1 references",
+  "unchanged_conditions": "native int16, Original scale, strict per-modified-point err bound, same 932/422 cells, no new model or GPU task",
+  "interpretation": "Equal or higher clean-file bit margins and matched conditional false-accept bounds do not prove robustness to attacks or a population false-negative rate. Six paired year/key/message cases are development evidence."
+}

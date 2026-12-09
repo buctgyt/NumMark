@@ -1,0 +1,1436 @@
+{
+  "version": "dataset-expansion-v1",
+  "seed": 2026102601,
+  "repeats": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "calibration_families": 99,
+  "validation_families": 199,
+  "target": 0.05,
+  "confidence": 0.95,
+  "parameter_policy": "fixed engineering configurations, no selection or validation retuning",
+  "comparison": "same per-dataset raw supports, per-field grid, max one tick, payload and null protocol",
+  "limitations": [
+    "one fixed parameter point",
+    "three key/message repeats, not independent datasets",
+    "field grids are analysis precision, not instrument uncertainty or usability tolerances",
+    "one household with exact hourly sampling",
+    "Beijing calendar2015 subset, all12 stations",
+    "existing three datasets reused unchanged, scenarios differ and remain stratified",
+    "no attacks or universal scientific usability judgment"
+  ],
+  "datasets": [
+    {
+      "id": "D08",
+      "name": "UCI Wine Quality (red and white)",
+      "kind": "npz",
+      "path": "data/processed/benchmark/dataset_expansion_v1/D08.npz",
+      "domain": "general",
+      "axes": [
+        "physical_record",
+        "numeric_field"
+      ],
+      "encoding": {
+        "dtype": "int64",
+        "scale": 1.0
+      },
+      "physical_quantum": [
+        0.01,
+        0.001,
+        0.01,
+        0.01,
+        0.001,
+        0.1,
+        0.1,
+        1e-06,
+        0.01,
+        0.01,
+        0.001
+      ],
+      "physical_units": [
+        "source unit",
+        "source unit",
+        "source unit",
+        "source unit",
+        "source unit",
+        "source unit",
+        "source unit",
+        "source unit",
+        "source unit",
+        "source unit",
+        "source unit"
+      ],
+      "coverage_quantum": 1.0,
+      "budget_ticks": 1,
+      "value_constraints": {
+        "fixed acidity": {
+          "integer": true,
+          "min": 0
+        },
+        "volatile acidity": {
+          "integer": true,
+          "min": 0
+        },
+        "citric acid": {
+          "integer": true,
+          "min": 0
+        },
+        "residual sugar": {
+          "integer": true,
+          "min": 0
+        },
+        "chlorides": {
+          "integer": true,
+          "min": 0
+        },
+        "free sulfur dioxide": {
+          "integer": true,
+          "min": 0
+        },
+        "total sulfur dioxide": {
+          "integer": true,
+          "min": 0
+        },
+        "density": {
+          "integer": true,
+          "min": 0
+        },
+        "pH": {
+          "integer": true,
+          "min": 0
+        },
+        "sulphates": {
+          "integer": true,
+          "min": 0
+        },
+        "alcohol": {
+          "integer": true,
+          "min": 0
+        }
+      },
+      "panel_splits": {
+        "development": "development",
+        "calibration": "calibration",
+        "validation": "train"
+      },
+      "bounds_ticks": [
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ]
+      ],
+      "task": {
+        "kind": "physical_tabular_regression",
+        "scenario": "T",
+        "l2": 1.0,
+        "reference_path": "data/processed/benchmark/dataset_expansion_v1/D08_reference.npz"
+      },
+      "source_files": {
+        "data/raw/wine_quality_186/download.json": "8fc27de5160063f282a2217633efd188d9cdd71071a874f0793f4e6f419ea5ca",
+        "data/raw/wine_quality_186/source.zip": "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4",
+        "data/raw/wine_quality_186/winequality-red.csv": "4a402cf041b025d4566d954c3b9ba8635a3a8a01e039005d97d6a710278cf05e",
+        "data/raw/wine_quality_186/winequality-white.csv": "76c3f809815c17c07212622f776311faeb31e87610d52c26d87d6e361b169836",
+        "data/raw/wine_quality_186/winequality.names": "15d215e73b39105952380fd487e4ce1bf5a6b83a425abb285c2ec55193d3ca92"
+      },
+      "column_names": [
+        "fixed acidity",
+        "volatile acidity",
+        "citric acid",
+        "residual sugar",
+        "chlorides",
+        "free sulfur dioxide",
+        "total sulfur dioxide",
+        "density",
+        "pH",
+        "sulphates",
+        "alcohol"
+      ],
+      "columns": [
+        "fixed acidity",
+        "volatile acidity",
+        "citric acid",
+        "residual sugar",
+        "chlorides",
+        "free sulfur dioxide",
+        "total sulfur dioxide",
+        "density",
+        "pH",
+        "sulphates",
+        "alcohol"
+      ],
+      "methods": [
+        {
+          "name": "AK",
+          "adapter": "AK",
+          "parameters": {
+            "gamma": 1,
+            "xi": 1,
+            "quantum": 1.0
+          },
+          "literature_id": "N01",
+          "function": "presence",
+          "identity_note": "fixed keyed LSB presence; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "QIM",
+          "adapter": "QIM",
+          "parameters": {
+            "strength": 1.0
+          },
+          "literature_id": "N02",
+          "function": "message",
+          "identity_note": "64 information bits + CRC16, tripled frame 240 bits; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "HGW",
+          "adapter": "HGW",
+          "parameters": {
+            "quantum": 1.0,
+            "profile": "B"
+          },
+          "literature_id": "N09",
+          "function": "message",
+          "identity_note": "existing SST-only range restriction; keep table incompatibility; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "TabularMark",
+          "adapter": "TabularMark",
+          "parameters": {
+            "p": 1.0,
+            "nw": 1024,
+            "k": 20
+          },
+          "literature_id": "N15",
+          "function": "presence",
+          "identity_note": "aligned Original required; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "TAB-DRW",
+          "adapter": "TAB-DRW-stable",
+          "parameters": {
+            "fraction": 0.1,
+            "attenuation": 0.1
+          },
+          "literature_id": "N18",
+          "function": "presence",
+          "identity_note": "affine-preconditioned numerical variant from batch2; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "Sion",
+          "adapter": "Sion-control",
+          "parameters": {
+            "quantum": 1.0,
+            "budget_ticks": 1,
+            "bounds_ticks": [
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ]
+            ],
+            "search_iterations": 16
+          },
+          "literature_id": "N03",
+          "function": "message",
+          "identity_note": "64-bit main configuration; no 16-bit/large-budget substitution; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "WATERMILL",
+          "adapter": "WATERMILL-balanced",
+          "parameters": {
+            "quantum": 1.0,
+            "budget_ticks": 1,
+            "bounds_ticks": [
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ]
+            ]
+          },
+          "literature_id": "N05",
+          "function": "message",
+          "identity_note": "balanced message assignment from batch2; pairing only; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "Shehab",
+          "adapter": "Shehab-control",
+          "parameters": {
+            "quantum": 1.0,
+            "budget_ticks": 1,
+            "bounds_ticks": [
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ]
+            ],
+            "normalize": true,
+            "max_sweeps": 8
+          },
+          "literature_id": "N04",
+          "function": "message",
+          "identity_note": "fixed normalization and 8 sweeps on every dataset; no tuning; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "NSHGW",
+          "adapter": "NSHGW",
+          "parameters": {
+            "quantum": 1.0
+          },
+          "literature_id": "N10",
+          "function": "message",
+          "identity_note": "balanced 64 value groups; recovery side information; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "SDHSW",
+          "adapter": "SDHSW",
+          "parameters": {
+            "quantum": 1.0,
+            "groups": 4
+          },
+          "literature_id": "N11",
+          "function": "message",
+          "identity_note": "two-layer adaptation, four groups, frequency2; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "B2Mark",
+          "adapter": "B2Mark",
+          "parameters": {
+            "quantum": 1.0,
+            "domains_ticks": [
+              [
+                459.0,
+                1432.0
+              ],
+              [
+                84.0,
+                1332.0
+              ],
+              [
+                -1.0,
+                102.0
+              ],
+              [
+                59.0,
+                6582.0
+              ],
+              [
+                8.0,
+                269.0
+              ],
+              [
+                19.0,
+                1467.0
+              ],
+              [
+                79.0,
+                3667.0
+              ],
+              [
+                987399.0,
+                1038982.0
+              ],
+              [
+                278.0,
+                381.0
+              ],
+              [
+                27.0,
+                164.0
+              ],
+              [
+                8399.0,
+                14002.0
+              ]
+            ]
+          },
+          "literature_id": "N16",
+          "function": "presence",
+          "identity_note": "presence-only development-fitted per-field domains; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "WGTD",
+          "adapter": "WGTD",
+          "parameters": {
+            "quantum": 1.0
+          },
+          "literature_id": "G01",
+          "function": "presence",
+          "identity_note": "numeric post-edit,32 tick period,8 green pairs; field-specific ticks, public row/field table view"
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "name": "UCI Household Power Consumption (exact hourly samples)",
+      "kind": "npz",
+      "path": "data/processed/benchmark/dataset_expansion_v1/D09.npz",
+      "domain": "general",
+      "axes": [
+        "physical_record",
+        "numeric_field"
+      ],
+      "encoding": {
+        "dtype": "int64",
+        "scale": 1.0
+      },
+      "physical_quantum": [
+        0.001,
+        0.001,
+        0.01,
+        0.1,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "physical_units": [
+        "kW",
+        "kVAR",
+        "V",
+        "A",
+        "Wh per sampled minute",
+        "Wh per sampled minute",
+        "Wh per sampled minute"
+      ],
+      "coverage_quantum": 1.0,
+      "budget_ticks": 1,
+      "value_constraints": {
+        "Global_active_power": {
+          "integer": true,
+          "min": 0
+        },
+        "Global_reactive_power": {
+          "integer": true,
+          "min": 0
+        },
+        "Voltage": {
+          "integer": true,
+          "min": 0
+        },
+        "Global_intensity": {
+          "integer": true,
+          "min": 0
+        },
+        "Sub_metering_1": {
+          "integer": true,
+          "min": 0
+        },
+        "Sub_metering_2": {
+          "integer": true,
+          "min": 0
+        },
+        "Sub_metering_3": {
+          "integer": true,
+          "min": 0
+        }
+      },
+      "panel_splits": {
+        "development": "development",
+        "calibration": "calibration",
+        "validation": "test"
+      },
+      "bounds_ticks": [
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ]
+      ],
+      "task": {
+        "kind": "rolling_raw_record_regression",
+        "scenario": "I",
+        "l2": 1.0,
+        "reference_path": "data/processed/benchmark/dataset_expansion_v1/D09_reference.npz",
+        "lags_hours": [
+          1,
+          2,
+          3,
+          24,
+          48,
+          168
+        ]
+      },
+      "source_files": {
+        "data/raw/household_power_235/download.json": "23a55b97787494245e4233fe530ea9e0398aacc6c2c723d597a3148d9f263881",
+        "data/raw/household_power_235/household_power_consumption.txt": "4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7",
+        "data/raw/household_power_235/source.zip": "9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff"
+      },
+      "column_names": [
+        "Global_active_power",
+        "Global_reactive_power",
+        "Voltage",
+        "Global_intensity",
+        "Sub_metering_1",
+        "Sub_metering_2",
+        "Sub_metering_3"
+      ],
+      "columns": [
+        "Global_active_power",
+        "Global_reactive_power",
+        "Voltage",
+        "Global_intensity",
+        "Sub_metering_1",
+        "Sub_metering_2",
+        "Sub_metering_3"
+      ],
+      "methods": [
+        {
+          "name": "AK",
+          "adapter": "AK",
+          "parameters": {
+            "gamma": 1,
+            "xi": 1,
+            "quantum": 1.0
+          },
+          "literature_id": "N01",
+          "function": "presence",
+          "identity_note": "fixed keyed LSB presence; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "QIM",
+          "adapter": "QIM",
+          "parameters": {
+            "strength": 1.0
+          },
+          "literature_id": "N02",
+          "function": "message",
+          "identity_note": "64 information bits + CRC16, tripled frame 240 bits; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "HGW",
+          "adapter": "HGW",
+          "parameters": {
+            "quantum": 1.0,
+            "profile": "B"
+          },
+          "literature_id": "N09",
+          "function": "message",
+          "identity_note": "existing SST-only range restriction; keep table incompatibility; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "TabularMark",
+          "adapter": "TabularMark",
+          "parameters": {
+            "p": 1.0,
+            "nw": 1024,
+            "k": 20
+          },
+          "literature_id": "N15",
+          "function": "presence",
+          "identity_note": "aligned Original required; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "TAB-DRW",
+          "adapter": "TAB-DRW-stable",
+          "parameters": {
+            "fraction": 0.1,
+            "attenuation": 0.1
+          },
+          "literature_id": "N18",
+          "function": "presence",
+          "identity_note": "affine-preconditioned numerical variant from batch2; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "Sion",
+          "adapter": "Sion-control",
+          "parameters": {
+            "quantum": 1.0,
+            "budget_ticks": 1,
+            "bounds_ticks": [
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ]
+            ],
+            "search_iterations": 16
+          },
+          "literature_id": "N03",
+          "function": "message",
+          "identity_note": "64-bit main configuration; no 16-bit/large-budget substitution; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "WATERMILL",
+          "adapter": "WATERMILL-balanced",
+          "parameters": {
+            "quantum": 1.0,
+            "budget_ticks": 1,
+            "bounds_ticks": [
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ]
+            ]
+          },
+          "literature_id": "N05",
+          "function": "message",
+          "identity_note": "balanced message assignment from batch2; pairing only; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "Shehab",
+          "adapter": "Shehab-control",
+          "parameters": {
+            "quantum": 1.0,
+            "budget_ticks": 1,
+            "bounds_ticks": [
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ]
+            ],
+            "normalize": true,
+            "max_sweeps": 8
+          },
+          "literature_id": "N04",
+          "function": "message",
+          "identity_note": "fixed normalization and 8 sweeps on every dataset; no tuning; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "NSHGW",
+          "adapter": "NSHGW",
+          "parameters": {
+            "quantum": 1.0
+          },
+          "literature_id": "N10",
+          "function": "message",
+          "identity_note": "balanced 64 value groups; recovery side information; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "SDHSW",
+          "adapter": "SDHSW",
+          "parameters": {
+            "quantum": 1.0,
+            "groups": 4
+          },
+          "literature_id": "N11",
+          "function": "message",
+          "identity_note": "two-layer adaptation, four groups, frequency2; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "B2Mark",
+          "adapter": "B2Mark",
+          "parameters": {
+            "quantum": 1.0,
+            "domains_ticks": [
+              [
+                133.0,
+                8760.0
+              ],
+              [
+                -1.0,
+                698.0
+              ],
+              [
+                22553.0,
+                25319.0
+              ],
+              [
+                5.0,
+                378.0
+              ],
+              [
+                -1.0,
+                82.0
+              ],
+              [
+                -1.0,
+                77.0
+              ],
+              [
+                -1.0,
+                33.0
+              ]
+            ]
+          },
+          "literature_id": "N16",
+          "function": "presence",
+          "identity_note": "presence-only development-fitted per-field domains; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "WGTD",
+          "adapter": "WGTD",
+          "parameters": {
+            "quantum": 1.0
+          },
+          "literature_id": "G01",
+          "function": "presence",
+          "identity_note": "numeric post-edit,32 tick period,8 green pairs; field-specific ticks, public row/field table view"
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "name": "UCI Beijing Multi-Site Air Quality (2015, all12 stations)",
+      "kind": "npz",
+      "path": "data/processed/benchmark/dataset_expansion_v1/D10.npz",
+      "domain": "air_quality",
+      "axes": [
+        "physical_record",
+        "numeric_field"
+      ],
+      "encoding": {
+        "dtype": "int64",
+        "scale": 1.0
+      },
+      "physical_quantum": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "physical_units": [
+        "ug/m3",
+        "ug/m3",
+        "ug/m3",
+        "ug/m3",
+        "ug/m3",
+        "ug/m3",
+        "degC",
+        "hPa",
+        "degC",
+        "mm",
+        "m/s"
+      ],
+      "coverage_quantum": 1.0,
+      "budget_ticks": 1,
+      "value_constraints": {
+        "PM2.5": {
+          "integer": true,
+          "min": 0
+        },
+        "PM10": {
+          "integer": true,
+          "min": 0
+        },
+        "SO2": {
+          "integer": true,
+          "min": 0
+        },
+        "NO2": {
+          "integer": true,
+          "min": 0
+        },
+        "CO": {
+          "integer": true,
+          "min": 0
+        },
+        "O3": {
+          "integer": true,
+          "min": 0
+        },
+        "TEMP": {
+          "integer": true
+        },
+        "PRES": {
+          "integer": true,
+          "min": 0
+        },
+        "DEWP": {
+          "integer": true
+        },
+        "RAIN": {
+          "integer": true,
+          "min": 0
+        },
+        "WSPM": {
+          "integer": true,
+          "min": 0
+        }
+      },
+      "panel_splits": {
+        "development": "development",
+        "calibration": "calibration",
+        "validation": "test"
+      },
+      "bounds_ticks": [
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          -1099511627776,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          -1099511627776,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ],
+        [
+          0,
+          1099511627776
+        ]
+      ],
+      "task": {
+        "kind": "rolling_raw_record_regression",
+        "scenario": "I",
+        "l2": 1.0,
+        "reference_path": "data/processed/benchmark/dataset_expansion_v1/D10_reference.npz",
+        "lags_hours": [
+          1,
+          2,
+          3,
+          24,
+          48,
+          168
+        ]
+      },
+      "source_files": {
+        "data/raw/beijing_air_501/2A2478DC-8517-4490-9FA7-36F9A7A542BE.JPG": "b18003e2f3612d683daea2c623e65327e7a2fab63f0ff23f7b3cbda1a704290a",
+        "data/raw/beijing_air_501/PRSA2017_Data_20130301-20170228.zip": "d1b9261c54132f04c374f762f1e5e512af19f95c95fd6bfa1e8ac7e927e3b0b8",
+        "data/raw/beijing_air_501/data.csv": "cfd747b9f7308e6e5ec84944f963bbb2ca39a90e1d235c0f1e2c565afed88b3d",
+        "data/raw/beijing_air_501/download.json": "a7210d1c155d914db0f8da581bd26ae5a136606f54f88fdf03d71aab37244ffa",
+        "data/raw/beijing_air_501/source.zip": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
+        "data/raw/beijing_air_501/test.csv": "0a1478eb69615e3673601dfd028251898faae73c73f0cbb0b7653b26c8b74b9e"
+      },
+      "column_names": [
+        "PM2.5",
+        "PM10",
+        "SO2",
+        "NO2",
+        "CO",
+        "O3",
+        "TEMP",
+        "PRES",
+        "DEWP",
+        "RAIN",
+        "WSPM"
+      ],
+      "columns": [
+        "PM2.5",
+        "PM10",
+        "SO2",
+        "NO2",
+        "CO",
+        "O3",
+        "TEMP",
+        "PRES",
+        "DEWP",
+        "RAIN",
+        "WSPM"
+      ],
+      "methods": [
+        {
+          "name": "AK",
+          "adapter": "AK",
+          "parameters": {
+            "gamma": 1,
+            "xi": 1,
+            "quantum": 1.0
+          },
+          "literature_id": "N01",
+          "function": "presence",
+          "identity_note": "fixed keyed LSB presence; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "QIM",
+          "adapter": "QIM",
+          "parameters": {
+            "strength": 1.0
+          },
+          "literature_id": "N02",
+          "function": "message",
+          "identity_note": "64 information bits + CRC16, tripled frame 240 bits; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "HGW",
+          "adapter": "HGW",
+          "parameters": {
+            "quantum": 1.0,
+            "profile": "B"
+          },
+          "literature_id": "N09",
+          "function": "message",
+          "identity_note": "existing SST-only range restriction; keep table incompatibility; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "TabularMark",
+          "adapter": "TabularMark",
+          "parameters": {
+            "p": 1.0,
+            "nw": 1024,
+            "k": 20
+          },
+          "literature_id": "N15",
+          "function": "presence",
+          "identity_note": "aligned Original required; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "TAB-DRW",
+          "adapter": "TAB-DRW-stable",
+          "parameters": {
+            "fraction": 0.1,
+            "attenuation": 0.1
+          },
+          "literature_id": "N18",
+          "function": "presence",
+          "identity_note": "affine-preconditioned numerical variant from batch2; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "Sion",
+          "adapter": "Sion-control",
+          "parameters": {
+            "quantum": 1.0,
+            "budget_ticks": 1,
+            "bounds_ticks": [
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                -1099511627776,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                -1099511627776,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ]
+            ],
+            "search_iterations": 16
+          },
+          "literature_id": "N03",
+          "function": "message",
+          "identity_note": "64-bit main configuration; no 16-bit/large-budget substitution; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "WATERMILL",
+          "adapter": "WATERMILL-balanced",
+          "parameters": {
+            "quantum": 1.0,
+            "budget_ticks": 1,
+            "bounds_ticks": [
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                -1099511627776,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                -1099511627776,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ]
+            ]
+          },
+          "literature_id": "N05",
+          "function": "message",
+          "identity_note": "balanced message assignment from batch2; pairing only; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "Shehab",
+          "adapter": "Shehab-control",
+          "parameters": {
+            "quantum": 1.0,
+            "budget_ticks": 1,
+            "bounds_ticks": [
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                -1099511627776,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                -1099511627776,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ],
+              [
+                0,
+                1099511627776
+              ]
+            ],
+            "normalize": true,
+            "max_sweeps": 8
+          },
+          "literature_id": "N04",
+          "function": "message",
+          "identity_note": "fixed normalization and 8 sweeps on every dataset; no tuning; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "NSHGW",
+          "adapter": "NSHGW",
+          "parameters": {
+            "quantum": 1.0
+          },
+          "literature_id": "N10",
+          "function": "message",
+          "identity_note": "balanced 64 value groups; recovery side information; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "SDHSW",
+          "adapter": "SDHSW",
+          "parameters": {
+            "quantum": 1.0,
+            "groups": 4
+          },
+          "literature_id": "N11",
+          "function": "message",
+          "identity_note": "two-layer adaptation, four groups, frequency2; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "B2Mark",
+          "adapter": "B2Mark",
+          "parameters": {
+            "quantum": 1.0,
+            "domains_ticks": [
+              [
+                29.0,
+                2062.0
+              ],
+              [
+                29.0,
+                7482.0
+              ],
+              [
+                19.0,
+                512.0
+              ],
+              [
+                19.0,
+                1772.0
+              ],
+              [
+                999.0,
+                40002.0
+              ],
+              [
+                19.0,
+                4232.0
+              ],
+              [
+                147.0,
+                395.0
+              ],
+              [
+                9863.0,
+                10117.0
+              ],
+              [
+                18.0,
+                264.0
+              ],
+              [
+                -1.0,
+                523.0
+              ],
+              [
+                -1.0,
+                85.0
+              ]
+            ]
+          },
+          "literature_id": "N16",
+          "function": "presence",
+          "identity_note": "presence-only development-fitted per-field domains; field-specific ticks, public row/field table view"
+        },
+        {
+          "name": "WGTD",
+          "adapter": "WGTD",
+          "parameters": {
+            "quantum": 1.0
+          },
+          "literature_id": "G01",
+          "function": "presence",
+          "identity_note": "numeric post-edit,32 tick period,8 green pairs; field-specific ticks, public row/field table view"
+        }
+      ]
+    }
+  ],
+  "messages_hex": {
+    "development": [
+      "05f88ec5471e9725"
+    ],
+    "calibration": [
+      "834c7f83bc11e226",
+      "c05090b4a48cbc54",
+      "7d901c984b4f6c81"
+    ],
+    "validation": [
+      "b692931e1bf81708",
+      "66bb9a880a09a8c4",
+      "b55096e7146e07f0"
+    ]
+  }
+}

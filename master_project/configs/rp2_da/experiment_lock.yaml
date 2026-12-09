@@ -1,0 +1,110 @@
+{
+  "schema_id": "rp2_da.experiment_lock",
+  "schema_version": "1.0.0",
+  "lock_id": "RP2_PreImplementation_Lock_v1.81",
+  "lock_sha256": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999",
+  "semantic_owner": "RP2-experiment-contract",
+  "phase": "phase1",
+  "precision": "float64",
+  "public_permission": "metadata_only",
+  "private_permission": "forbidden",
+  "test_access": "forbidden",
+  "workflow_id": "OISST_LSTM_SDEIM_LOCKED",
+  "method_id": "RP2-DA-OISST-CANONICAL-v1.81",
+  "source_roles": [
+    {
+      "role": "development",
+      "path_reference": "data/processed/oisst_train_original.nc",
+      "hash_reference": "e7fb6850e2e8ca4d71b6be289636eef2f3aed4af1dc6797b055ca133837e3ea5",
+      "permission": "metadata_only"
+    },
+    {
+      "role": "validation",
+      "path_reference": "data/processed/oisst_train_original.nc",
+      "hash_reference": "e7fb6850e2e8ca4d71b6be289636eef2f3aed4af1dc6797b055ca133837e3ea5",
+      "permission": "metadata_only"
+    },
+    {
+      "role": "confirmation",
+      "path_reference": "data/processed/oisst_train_original.nc",
+      "hash_reference": "e7fb6850e2e8ca4d71b6be289636eef2f3aed4af1dc6797b055ca133837e3ea5",
+      "permission": "metadata_only"
+    },
+    {
+      "role": "test",
+      "path_reference": "data/processed/oisst_test_original.nc",
+      "hash_reference": "26e1caba3f91d53aa1c83107fdde1194fc2ee0e8ba6d6edb6c575146bfb76b1b",
+      "permission": "forbidden",
+      "test_access": "forbidden"
+    }
+  ],
+  "land_mask_reference": {
+    "path_reference": "data/lsmask.nc",
+    "hash_reference": "7f5a9e7459a42c29ec5658e1458f71205034de1a01fc30f8225d5905a8fe2078",
+    "permission": "metadata_only"
+  },
+  "pair_schedule": {
+    "schedule_id": "RP2_MODIFIED_832_ANTITHETIC_PAIRS",
+    "pair_count": 832,
+    "j_shape": [
+      1670,
+      832
+    ],
+    "enumeration": "blocks 0-29 start 52b; block 30 start 1566; block 31 start 1618; p=0..25",
+    "pair_orientation": [
+      "+1/sqrt2",
+      "-1/sqrt2"
+    ],
+    "remainder_rows": 6,
+    "remainder_policy": "six_week_zero_rows",
+    "legacy_v1_helper_allowed": false,
+    "pair_data_materialized": false
+  },
+  "support": {
+    "grid": [
+      180,
+      360
+    ],
+    "ocean_cells": 44219,
+    "land_cells": 20581,
+    "snapshot_count": 1670,
+    "flattening": "C-order PK",
+    "matrix_orientation": "ocean_point_by_time"
+  },
+  "seeds": {
+    "primary": "70-89",
+    "teacher": "90-94",
+    "gauge": "95-99",
+    "historical_excluded": "0-69"
+  },
+  "profiles": [
+    "V1_HISTORICAL_REFERENCE",
+    "V2_ONLY",
+    "TASK_OFF",
+    "SENSOR_NULL",
+    "FULL_RP2_DA"
+  ],
+  "shared_fields": [
+    "support",
+    "key",
+    "payload",
+    "seed",
+    "host_block",
+    "budget",
+    "evaluation_protocol"
+  ],
+  "shared_contract": {
+    "support_id": "OISST_WEEKLY_SST_LOCKED",
+    "key_role": "embed_001",
+    "payload_id": "OISSTV21",
+    "budget_id": "RMS_0.001941739_MAX_0.01",
+    "evaluation_protocol_id": "LOCKED_LSTM_SDEIM_V1"
+  },
+  "denominator_rules": {
+    "downstream_primary_paired_slots": 20,
+    "missing_rows": "retain_scheduled_denominator_null_with_reason",
+    "composite_score_allowed": false,
+    "ranking_allowed": false
+  },
+  "allow_campaign_start": false
+}

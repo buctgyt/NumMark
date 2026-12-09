@@ -1,0 +1,42 @@
+{
+  "version": "3.0",
+  "task": "电力负荷预测",
+  "selected_model": "DeepAR",
+  "authorization": "用户要求使用论文效果最好的模型；完成该模型原始基线，停止新增较弱预测基线。水印、攻击本轮不启动。",
+  "selection": {
+    "dataset": "Electricity Hourly",
+    "metric": "Mean RMSE",
+    "paper_location": "NeurIPS 2021 supplement page 26, Table 13",
+    "url": "https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/file/eddea82ad2755b24c4e168c5fc2ebd40-Supplemental-round2.zip",
+    "published_scores": {"DeepAR":477.99,"WaveNet":489.91,"N-BEATS":510.91,"Transformer":514.68,"FFNN":519.06,"CatBoost":582.66,"PR":689.85,"TBATS":743.35,"SES":1026.29,"Theta":1026.36,"DHR-ARIMA":1082.44,"ETS":1524.87},
+    "rule": "Select the minimum published mean RMSE for this dataset. Do not choose by current test scores or by a different metric."
+  },
+  "source_root": "third_party/tsforecasting_author_v1/TSForecasting-d187b057af25a203f8b321ad52edf11bc3c8b619",
+  "source_commit": "d187b057af25a203f8b321ad52edf11bc3c8b619",
+  "source_file": "experiments/deep_learning_experiments.py",
+  "source_call": "get_deep_nn_forecasts('electricity_hourly', 30, 'electricity_hourly_dataset.tsf', 'deepar', 168, True)",
+  "python_environment": ".env-rp1-k2-deepar",
+  "r_environment": ".env-rp1-k2-author",
+  "data_file": "data/rp1_k2_electricity_v1/source/electricity_hourly_dataset.tsf",
+  "data_manifest": "data/rp1_k2_electricity_v1/manifest.json",
+  "output_dir": "reports/rp1_k2_deepar_20261115_v3",
+  "protocol": {
+    "series_count":321,"observations_per_series":26304,"training_length":26136,"horizon":168,"context_length":30,
+    "preprocessing": "Native GluonTS 0.8.0: float32 inputs, time features, automatic seasonal lags and internal scaling. No extra per-series mean scaling from old regression tasks.",
+    "parameters": "Author estimator with freq=1H, context_length=30, prediction_length=168; other GluonTS 0.8.0 defaults saved before training.",
+    "seed":20261114,"runs_per_condition":1,"automatic_retry":false,
+    "prediction": "One native make_evaluation_predictions call, 100 internal sample paths, median then numpy round as author source. Save sample paths and final predictions.",
+    "samples_are_not_replicates": "100 samples are the native probabilistic predictor's numerical procedure, not 100 fits, seeds or experiment scores. Report one score per condition.",
+    "metric": "mean over 321 individual series RMSE on last 168 hours; score against original float64 targets",
+    "reference": "reuse prior saved weekly seasonal baseline; lower than reference is descriptive, not an automatic admission gate",
+    "model_selection": "DeepAR fixed before fitting; no grid, alternate seeds, test-based model changes or rerun",
+    "watermark":false,"attacks":false
+  },
+  "purpose_plan": {
+    "model_input": "固定原始DeepAR模型；后续只修改预测所需历史负荷，时间戳及未来168小时真实目标固定。原生季节滞后也属于输入，不能只修改最后30个数值。",
+    "training": "保留训练用途。后续适配需区分受水印影响的训练输入与原始监督目标，干净评价输入及目标固定；本次原始源码运行不代表该水印训练接口已完成。"
+  },
+  "retired_from_future_k2_runs": ["pooled_regression","catboost"],
+  "history_rule": "All prior K1 and K2 output files preserved; do not rerun weaker baselines.",
+  "resources": {"cpu_threads":8,"cpu_affinity_count":8,"timeout_seconds":21600}
+}

@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rp2_da/support.schema.json",
+  "title": "RP2 support metadata schema",
+  "$comment": "Phase 1 declarative metadata only; no data, arrays, solver or model execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "rp2_da.support"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "lock_id": {
+      "const": "RP2_PreImplementation_Lock_v1.81"
+    },
+    "semantic_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "const": "phase1"
+    },
+    "precision": {
+      "const": "float64"
+    },
+    "public_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "private_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lock_id": {
+          "const": "RP2_PreImplementation_Lock_v1.81"
+        },
+        "lock_sha256": {
+          "const": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "const": "phase1"
+        }
+      },
+      "required": [
+        "lock_id",
+        "lock_sha256",
+        "authority",
+        "phase"
+      ]
+    },
+    "workflow_id": {
+      "const": "OISST_LSTM_SDEIM_LOCKED"
+    },
+    "method_id": {
+      "const": "RP2-DA-OISST-CANONICAL-v1.81"
+    },
+    "grid_shape": {
+      "const": [
+        180,
+        360
+      ]
+    },
+    "latitude_order": {
+      "const": "descending"
+    },
+    "longitude_order": {
+      "const": "ascending"
+    },
+    "flattening": {
+      "const": "C-order PK"
+    },
+    "ocean_cells": {
+      "const": 44219
+    },
+    "land_cells": {
+      "const": 20581
+    },
+    "snapshot_count": {
+      "const": 1670
+    },
+    "pair_count": {
+      "const": 832
+    },
+    "logical_dimension": {
+      "const": 480
+    },
+    "ocean_index_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "land_mask_hash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_split": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_roles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "host_block_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "pair_schedule_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pair_orientation": {
+      "const": "antithetic"
+    },
+    "pair_list": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "integer",
+              "minimum": 0
+            }
+          ],
+          "items": false
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "minItems": 832,
+      "maxItems": 832
+    },
+    "gap_row_count": {
+      "const": 6
+    },
+    "gap_rows": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "uniqueItems": true
+    },
+    "j_shape": {
+      "const": [
+        1670,
+        832
+      ]
+    },
+    "fit_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "embed_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluation_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decode_policy": {
+      "const": "decoded_sst_celsius"
+    },
+    "test_access": {
+      "const": "forbidden"
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lock_id",
+    "semantic_owner",
+    "phase",
+    "precision",
+    "public_permission",
+    "private_permission",
+    "lock",
+    "workflow_id",
+    "method_id",
+    "grid_shape",
+    "latitude_order",
+    "longitude_order",
+    "flattening",
+    "ocean_cells",
+    "land_cells",
+    "snapshot_count",
+    "pair_count",
+    "logical_dimension",
+    "ocean_index_hash",
+    "land_mask_hash",
+    "source_split",
+    "source_roles",
+    "host_block_ids",
+    "pair_schedule_id",
+    "pair_orientation",
+    "pair_list",
+    "gap_row_count",
+    "gap_rows",
+    "j_shape",
+    "fit_scope",
+    "embed_scope",
+    "evaluation_scope",
+    "decode_policy",
+    "test_access"
+  ]
+}

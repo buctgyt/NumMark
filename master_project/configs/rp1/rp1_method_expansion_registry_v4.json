@@ -1,0 +1,126 @@
+{
+  "created_at_utc": "2026-10-12T02:52:53.475546+00:00",
+  "host": [
+    1253,
+    1305
+  ],
+  "points": [
+    {
+      "point_id": "rcv01",
+      "method": "RCV-adapted",
+      "n_pairs": 512,
+      "group_weeks": 13
+    },
+    {
+      "point_id": "rcv02",
+      "method": "RCV-adapted",
+      "n_pairs": 512,
+      "group_weeks": 26
+    },
+    {
+      "point_id": "rcv03",
+      "method": "RCV-adapted",
+      "n_pairs": 512,
+      "group_weeks": 52
+    },
+    {
+      "point_id": "rcv04",
+      "method": "RCV-adapted",
+      "n_pairs": 128,
+      "group_weeks": 26
+    },
+    {
+      "point_id": "wgtd01",
+      "method": "WGTD-float-adapted",
+      "m": 10
+    },
+    {
+      "point_id": "wgtd02",
+      "method": "WGTD-float-adapted",
+      "m": 50
+    },
+    {
+      "point_id": "wgtd03",
+      "method": "WGTD-float-adapted",
+      "m": 100
+    },
+    {
+      "point_id": "wgtd04",
+      "method": "WGTD-float-adapted",
+      "m": 500
+    },
+    {
+      "point_id": "shehab01",
+      "method": "Shehab-sparse-adapted",
+      "bound_C": 0.1,
+      "n_selected": 8192
+    },
+    {
+      "point_id": "shehab02",
+      "method": "Shehab-sparse-adapted",
+      "bound_C": 0.3,
+      "n_selected": 8192
+    },
+    {
+      "point_id": "shehab03",
+      "method": "Shehab-sparse-adapted",
+      "bound_C": 1.0,
+      "n_selected": 8192
+    },
+    {
+      "point_id": "shehab04",
+      "method": "Shehab-sparse-adapted",
+      "bound_C": 3.0,
+      "n_selected": 8192
+    }
+  ],
+  "objective": "Method applicability, normal float64 save/read, detection and actual perturbation; not a final science or downstream judgment",
+  "source_sha256": {
+    "scripts/rp1/run_method_expansion_v4.py": "5c8a0c48d9562c28fdc5946d36465b4f2b790be9c9fa482c2ca6542e8e85b55b",
+    "scripts/rp1/expanded_methods_v4.py": "4526074381ea56c6cf755b84854598e1c910831caf5b1e8ff663a8a84e5faa2f",
+    "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+    "SciWaterBench/results/shehab_v0.8.1/preregistration.json": "d8a99a6c48622700ed7b13442489ffafb15851f337248ce4ceb9083031a536ff",
+    "scripts/rp1/expand_regions_events_v3.py": "a9104d8fefaa5921059fda7c93348ba26a652146b91fe2eb94e549407bd2519e",
+    "scripts/rp1/evaluate_detection_science_v3.py": "f5327aeb3f4db94476f5fd4674787a93cd8f1ba4a57fe82246017df90be4e436",
+    "scripts/rp1/scan_baseline_parameters_v3.py": "ca032bcaaafac2a37948519ce51eb0b49dc0c6188dc4ceccc0205f298f4cbf6e"
+  },
+  "storage": "float64 NetCDF; no decimal rounding attack",
+  "RP2": false,
+  "key_schedule": "existing embed_001/wrong_001; negatives HMAC-SHA256(root, rp1_v4_PHASE_INDEX), disjoint calibration/validation",
+  "calibration": {
+    "keys": 20,
+    "method": "WGTD only",
+    "rule": "max(0.95, nextafter(max Original/wrong green fractions across all WGTD points, +inf))"
+  },
+  "validation": {
+    "keys": 60,
+    "family": "any false acceptance across all 12 points, Original and marked host",
+    "scope": "conditional on one marked host and embedding key; not general FPR or independent embedding-key replication"
+  },
+  "RCV": {
+    "paper": "https://justc.ustc.edu.cn/article/pdf/preview/JUSTC-2023-0091.pdf",
+    "changes": "real neighboring SST series as unchanged reference; keyed disjoint pairs; 13/26/52 weekly samples per group; spatial ID added to time-based bit assignment",
+    "message_hex": "4f49535354563231",
+    "decision": "complete exact 64-bit recovery, ties/no votes are errors",
+    "attempt_cap": 64,
+    "failure_rule": "retain original group, log embedding failure; no resampling of cells or keys",
+    "verification_statistic": "keyed hash of sum(floor(physical SST in Celsius))",
+    "detection": "blind after coordinate/time alignment; reference series not needed by detector"
+  },
+  "WGTD": {
+    "changes": "physical fractional SST in [0,1); nearest green interval, uniform interior; no preprocessing jitter; empirically calibrated presence score",
+    "decision": "green fraction >= frozen threshold; presence detection, no payload BER"
+  },
+  "Shehab": {
+    "changes": "keyed 8192-cell subset of the full host, absolute per-cell bounds 0.1/0.3/1/3 C; same existing profile A solver and 128 partitions",
+    "selection": "keyed sampling without replacement, fixed for all four strengths; other cells untouched",
+    "decision": "exact 16-bit message with erasures counted as errors",
+    "detection": "semi-blind: frozen embedding-time T_star sidecar required, Original not required",
+    "bounds": "exploratory parameters, NOT scientific safety tolerances; no physical clipping or hidden budget gate"
+  },
+  "prior_summary_sha256": {
+    "results/rp1_regions_events_v3/final_manifest.json": "3c3bfcbb1359907448673a41f22a6d1d61b1949ed9e7c3043fee08e228c719b0",
+    "results/rp1_regions_events_v3/scientific_summary.json": "69e88c5b09ba52d39f9f74b7d57dd28c0b75533caafca8493ff3318475f6bc67",
+    "results/rp1_baseline_expansion_v3/final_manifest.json": "e92a3fdded4949a5aef897c1624081fbfab9c8c5db1c12c3aa3049b3599cd7a0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "rp2_events_subset_release_diagnosis_v1",
+  "years": [2014, 2020],
+  "case_source": "configs/rp2_events/pilot_v1.json",
+  "region_source": "configs/rp1/rp1_daily_mhw_dhw_v1.json",
+  "scenario": "Embed once in existing annual host, then extract an unmodified rectangular space/time subset; no re-embedding and no noise/resampling/rounding attack.",
+  "regions": "all 932 study cells together, and each of the four existing 4x4 degree research boxes separately; not global ocean or official reef masks",
+  "time_windows": "whole calendar year, all four calendar quarters, all twelve calendar months; no outcome-dependent window selection",
+  "methods": ["parity_full", "parity_majority", "QIM_full", "QIM_local", "HGW240", "HGW240_local"],
+  "aligned_detection": "QIM/parity receive public parent-year layout and crop coordinates/dates to retain original maps. No Original values, expected message, selected-edit map, or missing values supplied. HGW uses stable date/global-grid primary keys plus its existing per-file auxiliary parameters.",
+  "renumbered_diagnostic": "Also re-run QIM/parity maps at cropped shape to separate current API reindexing failure from loss of evidence after retaining correct parent mapping. Not used for false-accept claims.",
+  "detection_rules": "Freeze existing per-method CRC and score/vote rules; never tune to crop positives. Report payload correctness separately from acceptance, and Original/crop wrong-key false accepts.",
+  "wrong_key_families": 300,
+  "null_domain": "RP2-subset-release-v1/validation/{index}",
+  "null_unit": "one family jointly tests both years, all preselected subsets, all cases and six aligned methods; also give per-method family counts, not independent-row confidence intervals",
+  "reembedding_secondary": "Only compute independent-safe group coverage and guaranteed construction cost on each Original subset with full scientific context. This is a different scenario; no saved re-embedded candidate or robustness claim.",
+  "science": "Reuse hash-verified annual scientific evidence; cropping is value-preserving. Do not recompute a truncated MHW/DHW history and attribute boundary effects to the watermark. New subset detection does not imply all standalone science contexts are available.",
+  "roundtrip_witness": "For every annual source, save/read the January GBR subset with unchanged native integer packing; all other subset diagnostics operate directly on the already-saved annual arrays.",
+  "independent_confirmation": false,
+  "neural_task": false,
+  "old_outputs_overwritten": false
+}

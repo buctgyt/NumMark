@@ -1,0 +1,508 @@
+{
+  "version": "1.0",
+  "authorization": "用户2026-11-16明确授权：完成9个组合适配、固定配置、合成检查并成批执行，高并发利用空闲GPU。",
+  "alpha": 0.01,
+  "message_hex": "0755705c4610ad04",
+  "seed": 20261114,
+  "gpu_uuid": "GPU-87082df0-9e5e-cc2a-7d35-25eaf80f4265",
+  "gpu_parallel": 3,
+  "cpu_workers": 12,
+  "conditions": [
+    {
+      "id": "WATERMILL-electricity-supp-v1",
+      "task": "electricity",
+      "region": null,
+      "method": "WATERMILL",
+      "condition": "electricity/WATERMILL",
+      "dataset": "electricity_hourly_v3",
+      "stage": "S1",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.0000822994417156,
+        "calibration_max_abs_normalized": 15.188438389662116,
+        "information_bits": 64,
+        "max_cells": 29369
+      },
+      "shape": [
+        321,
+        751
+      ],
+      "eligible_cells": 237893,
+      "context": "electricity/WATERMILL",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/electricity/WATERMILL"
+    },
+    {
+      "id": "NSHGW-electricity-supp-v1",
+      "task": "electricity",
+      "region": null,
+      "method": "NSHGW",
+      "condition": "electricity/NSHGW",
+      "dataset": "electricity_hourly_v3",
+      "stage": "S1",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.0000822994417156,
+        "calibration_max_abs_normalized": 15.188438389662116,
+        "information_bits": 64,
+        "max_cells": 29369
+      },
+      "shape": [
+        321,
+        751
+      ],
+      "eligible_cells": 237893,
+      "context": "electricity/NSHGW",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/electricity/NSHGW"
+    },
+    {
+      "id": "Dataset-DWT-electricity-supp-v1",
+      "task": "electricity",
+      "region": null,
+      "method": "Dataset-DWT",
+      "condition": "electricity/Dataset-DWT",
+      "dataset": "electricity_hourly_v3",
+      "stage": "S1",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.0000822994417156,
+        "calibration_max_abs_normalized": 15.188438389662116,
+        "information_bits": 64,
+        "max_cells": 29369
+      },
+      "shape": [
+        321,
+        751
+      ],
+      "eligible_cells": 237893,
+      "context": "electricity/Dataset-DWT",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/electricity/Dataset-DWT"
+    },
+    {
+      "id": "WATERMILL-tourism-supp-v1",
+      "task": "tourism",
+      "region": null,
+      "method": "WATERMILL",
+      "condition": "tourism/WATERMILL",
+      "dataset": "tourism_monthly_v3",
+      "stage": "S1",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.000134323374706,
+        "calibration_max_abs_normalized": 9.30590079899619,
+        "information_bits": 64,
+        "max_cells": 2158
+      },
+      "shape": [
+        366,
+        52
+      ],
+      "eligible_cells": 18963,
+      "context": "tourism/WATERMILL",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/tourism/WATERMILL"
+    },
+    {
+      "id": "NSHGW-tourism-supp-v1",
+      "task": "tourism",
+      "region": null,
+      "method": "NSHGW",
+      "condition": "tourism/NSHGW",
+      "dataset": "tourism_monthly_v3",
+      "stage": "S1",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.000134323374706,
+        "calibration_max_abs_normalized": 9.30590079899619,
+        "information_bits": 64,
+        "max_cells": 2158
+      },
+      "shape": [
+        366,
+        52
+      ],
+      "eligible_cells": 18963,
+      "context": "tourism/NSHGW",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/tourism/NSHGW"
+    },
+    {
+      "id": "Dataset-DWT-tourism-supp-v1",
+      "task": "tourism",
+      "region": null,
+      "method": "Dataset-DWT",
+      "condition": "tourism/Dataset-DWT",
+      "dataset": "tourism_monthly_v3",
+      "stage": "S1",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.000134323374706,
+        "calibration_max_abs_normalized": 9.30590079899619,
+        "information_bits": 64,
+        "max_cells": 2158
+      },
+      "shape": [
+        366,
+        52
+      ],
+      "eligible_cells": 18963,
+      "context": "tourism/Dataset-DWT",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/tourism/Dataset-DWT"
+    },
+    {
+      "id": "WATERMILL-mhw-supp-v1",
+      "task": "mhw",
+      "region": "NE_Pacific",
+      "method": "WATERMILL",
+      "condition": "mhw/NE_Pacific/WATERMILL",
+      "dataset": "oisst_v21_daily_NE_Pacific",
+      "stage": "S3",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.0001800206945006,
+        "calibration_max_abs_normalized": 6.943646137284827,
+        "information_bits": 64,
+        "max_cells": 116736
+      },
+      "shape": [
+        256,
+        3653
+      ],
+      "eligible_cells": 935168,
+      "context": "mhw/NE_Pacific/WATERMILL",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/mhw/NE_Pacific/WATERMILL"
+    },
+    {
+      "id": "NSHGW-mhw-supp-v1",
+      "task": "mhw",
+      "region": "NE_Pacific",
+      "method": "NSHGW",
+      "condition": "mhw/NE_Pacific/NSHGW",
+      "dataset": "oisst_v21_daily_NE_Pacific",
+      "stage": "S3",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.0001800206945006,
+        "calibration_max_abs_normalized": 6.943646137284827,
+        "information_bits": 64,
+        "max_cells": 116736
+      },
+      "shape": [
+        256,
+        3653
+      ],
+      "eligible_cells": 935168,
+      "context": "mhw/NE_Pacific/NSHGW",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/mhw/NE_Pacific/NSHGW"
+    },
+    {
+      "id": "Dataset-DWT-mhw-supp-v1",
+      "task": "mhw",
+      "region": "NE_Pacific",
+      "method": "Dataset-DWT",
+      "condition": "mhw/NE_Pacific/Dataset-DWT",
+      "dataset": "oisst_v21_daily_NE_Pacific",
+      "stage": "S3",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.0001800206945006,
+        "calibration_max_abs_normalized": 6.943646137284827,
+        "information_bits": 64,
+        "max_cells": 116736
+      },
+      "shape": [
+        256,
+        3653
+      ],
+      "eligible_cells": 935168,
+      "context": "mhw/NE_Pacific/Dataset-DWT",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/mhw/NE_Pacific/Dataset-DWT"
+    },
+    {
+      "id": "WATERMILL-mhw-supp-v1",
+      "task": "mhw",
+      "region": "West_Mediterranean",
+      "method": "WATERMILL",
+      "condition": "mhw/West_Mediterranean/WATERMILL",
+      "dataset": "oisst_v21_daily_West_Mediterranean",
+      "stage": "S3",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.000163553562233,
+        "calibration_max_abs_normalized": 7.642756189066798,
+        "information_bits": 64,
+        "max_cells": 115824
+      },
+      "shape": [
+        254,
+        3653
+      ],
+      "eligible_cells": 927862,
+      "context": "mhw/West_Mediterranean/WATERMILL",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/mhw/West_Mediterranean/WATERMILL"
+    },
+    {
+      "id": "NSHGW-mhw-supp-v1",
+      "task": "mhw",
+      "region": "West_Mediterranean",
+      "method": "NSHGW",
+      "condition": "mhw/West_Mediterranean/NSHGW",
+      "dataset": "oisst_v21_daily_West_Mediterranean",
+      "stage": "S3",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.000163553562233,
+        "calibration_max_abs_normalized": 7.642756189066798,
+        "information_bits": 64,
+        "max_cells": 115824
+      },
+      "shape": [
+        254,
+        3653
+      ],
+      "eligible_cells": 927862,
+      "context": "mhw/West_Mediterranean/NSHGW",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/mhw/West_Mediterranean/NSHGW"
+    },
+    {
+      "id": "Dataset-DWT-mhw-supp-v1",
+      "task": "mhw",
+      "region": "West_Mediterranean",
+      "method": "Dataset-DWT",
+      "condition": "mhw/West_Mediterranean/Dataset-DWT",
+      "dataset": "oisst_v21_daily_West_Mediterranean",
+      "stage": "S3",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.000163553562233,
+        "calibration_max_abs_normalized": 7.642756189066798,
+        "information_bits": 64,
+        "max_cells": 115824
+      },
+      "shape": [
+        254,
+        3653
+      ],
+      "eligible_cells": 927862,
+      "context": "mhw/West_Mediterranean/Dataset-DWT",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/mhw/West_Mediterranean/Dataset-DWT"
+    },
+    {
+      "id": "WATERMILL-mhw-supp-v1",
+      "task": "mhw",
+      "region": "GBR_nearby",
+      "method": "WATERMILL",
+      "condition": "mhw/GBR_nearby/WATERMILL",
+      "dataset": "oisst_v21_daily_GBR_nearby",
+      "stage": "S3",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.0000645923209635,
+        "calibration_max_abs_normalized": 19.352145601118078,
+        "information_bits": 64,
+        "max_cells": 80712
+      },
+      "shape": [
+        177,
+        3653
+      ],
+      "eligible_cells": 646581,
+      "context": "mhw/GBR_nearby/WATERMILL",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/mhw/GBR_nearby/WATERMILL"
+    },
+    {
+      "id": "NSHGW-mhw-supp-v1",
+      "task": "mhw",
+      "region": "GBR_nearby",
+      "method": "NSHGW",
+      "condition": "mhw/GBR_nearby/NSHGW",
+      "dataset": "oisst_v21_daily_GBR_nearby",
+      "stage": "S3",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.0000645923209635,
+        "calibration_max_abs_normalized": 19.352145601118078,
+        "information_bits": 64,
+        "max_cells": 80712
+      },
+      "shape": [
+        177,
+        3653
+      ],
+      "eligible_cells": 646581,
+      "context": "mhw/GBR_nearby/NSHGW",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/mhw/GBR_nearby/NSHGW"
+    },
+    {
+      "id": "Dataset-DWT-mhw-supp-v1",
+      "task": "mhw",
+      "region": "GBR_nearby",
+      "method": "Dataset-DWT",
+      "condition": "mhw/GBR_nearby/Dataset-DWT",
+      "dataset": "oisst_v21_daily_GBR_nearby",
+      "stage": "S3",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.0000645923209635,
+        "calibration_max_abs_normalized": 19.352145601118078,
+        "information_bits": 64,
+        "max_cells": 80712
+      },
+      "shape": [
+        177,
+        3653
+      ],
+      "eligible_cells": 646581,
+      "context": "mhw/GBR_nearby/Dataset-DWT",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/mhw/GBR_nearby/Dataset-DWT"
+    },
+    {
+      "id": "WATERMILL-mhw-supp-v1",
+      "task": "mhw",
+      "region": "Caribbean",
+      "method": "WATERMILL",
+      "condition": "mhw/Caribbean/WATERMILL",
+      "dataset": "oisst_v21_daily_Caribbean",
+      "stage": "S3",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.0000414226467265,
+        "calibration_max_abs_normalized": 30.17672936870158,
+        "information_bits": 64,
+        "max_cells": 111720
+      },
+      "shape": [
+        245,
+        3653
+      ],
+      "eligible_cells": 894985,
+      "context": "mhw/Caribbean/WATERMILL",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/mhw/Caribbean/WATERMILL"
+    },
+    {
+      "id": "NSHGW-mhw-supp-v1",
+      "task": "mhw",
+      "region": "Caribbean",
+      "method": "NSHGW",
+      "condition": "mhw/Caribbean/NSHGW",
+      "dataset": "oisst_v21_daily_Caribbean",
+      "stage": "S3",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.0000414226467265,
+        "calibration_max_abs_normalized": 30.17672936870158,
+        "information_bits": 64,
+        "max_cells": 111720
+      },
+      "shape": [
+        245,
+        3653
+      ],
+      "eligible_cells": 894985,
+      "context": "mhw/Caribbean/NSHGW",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/mhw/Caribbean/NSHGW"
+    },
+    {
+      "id": "Dataset-DWT-mhw-supp-v1",
+      "task": "mhw",
+      "region": "Caribbean",
+      "method": "Dataset-DWT",
+      "condition": "mhw/Caribbean/Dataset-DWT",
+      "dataset": "oisst_v21_daily_Caribbean",
+      "stage": "S3",
+      "params": {
+        "alpha": 0.01,
+        "quantum": 0.0025,
+        "window_length": 8,
+        "coefficient_frame": 2,
+        "reference_base": 0.000625,
+        "ratio": 1.0000414226467265,
+        "calibration_max_abs_normalized": 30.17672936870158,
+        "information_bits": 64,
+        "max_cells": 111720
+      },
+      "shape": [
+        245,
+        3653
+      ],
+      "eligible_cells": 894985,
+      "context": "mhw/Caribbean/Dataset-DWT",
+      "output": "reports/rp1_task_supplement_20261116_v1/conditions/mhw/Caribbean/Dataset-DWT"
+    }
+  ],
+  "single_run": true,
+  "automatic_retry": false,
+  "new_training": 0,
+  "new_attacks": 0,
+  "method_scope": "existing numerical adaptations, not full author-paper reproduction",
+  "DWT": "8 consecutive samples, Haar level1, 2 approximation coefficients per message vote; all full eligible windows; fixed boundaries, no Barker synchronization; sign retained; native floating output; no rounding/projection",
+  "WATERMILL": "per-entity opposite-LSB pairing; all eligible disjoint pairs, no 128-pair cap; balanced message map from existing numerical implementation; registration contains pair positions, not original values; conversion quantum alpha/4",
+  "NSHGW": "native peak-gap; fixed message groups over original eligible (entity,time) IDs; integer quantum alpha/4; registration predictor and bins retained",
+  "comparison": "common alpha budget, not equal actual distortion or security; entity x time fixed layout; physical masks/tails unchanged",
+  "gpu_note": "GPU2 free at launch planning; GPU0 occupied by another service, GPU1 busy. Original predictors and random seed retained; no new clean inference."
+}

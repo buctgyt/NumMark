@@ -1,0 +1,203 @@
+{
+  "points": [
+    {
+      "id": "hgw_32",
+      "method": "HGW-OISST-adapted",
+      "payload_bits": 32,
+      "profile": "A"
+    },
+    {
+      "id": "hgw_64",
+      "method": "HGW-OISST-adapted",
+      "payload_bits": 64,
+      "profile": "A"
+    },
+    {
+      "id": "hgw_128",
+      "method": "HGW-OISST-adapted",
+      "payload_bits": 128,
+      "profile": "A"
+    },
+    {
+      "id": "tdwt_0.001",
+      "method": "TemporalDWT-QIM",
+      "delta": 0.001
+    },
+    {
+      "id": "tdwt_0.01",
+      "method": "TemporalDWT-QIM",
+      "delta": 0.01
+    },
+    {
+      "id": "tdwt_0.1",
+      "method": "TemporalDWT-QIM",
+      "delta": 0.1
+    },
+    {
+      "id": "rcv_13",
+      "method": "RCV-adapted",
+      "group_days": 13,
+      "n_pairs": 400
+    },
+    {
+      "id": "rcv_26",
+      "method": "RCV-adapted",
+      "group_days": 26,
+      "n_pairs": 400
+    },
+    {
+      "id": "rcv_52",
+      "method": "RCV-adapted",
+      "group_days": 52,
+      "n_pairs": 400
+    },
+    {
+      "id": "shehab_0.3",
+      "method": "Shehab-sparse-adapted",
+      "bound_C": 0.3,
+      "n_selected": 8192
+    },
+    {
+      "id": "shehab_1.0",
+      "method": "Shehab-sparse-adapted",
+      "bound_C": 1.0,
+      "n_selected": 8192
+    },
+    {
+      "id": "shehab_3.0",
+      "method": "Shehab-sparse-adapted",
+      "bound_C": 3.0,
+      "n_selected": 8192
+    },
+    {
+      "id": "st_216_0.001",
+      "method": "ST-Mark",
+      "payload_bits": 216,
+      "delta": 0.001
+    },
+    {
+      "id": "st_216_0.01",
+      "method": "ST-Mark",
+      "payload_bits": 216,
+      "delta": 0.01
+    },
+    {
+      "id": "st_216_0.1",
+      "method": "ST-Mark",
+      "payload_bits": 216,
+      "delta": 0.1
+    },
+    {
+      "id": "st_16_0.001",
+      "method": "ST-Mark",
+      "payload_bits": 16,
+      "delta": 0.001
+    },
+    {
+      "id": "st_16_0.01",
+      "method": "ST-Mark",
+      "payload_bits": 16,
+      "delta": 0.01
+    },
+    {
+      "id": "st_16_0.1",
+      "method": "ST-Mark",
+      "payload_bits": 16,
+      "delta": 0.1
+    },
+    {
+      "id": "srp_0.01",
+      "method": "SRP-WM",
+      "strength": 0.01,
+      "rank": 300
+    },
+    {
+      "id": "srp_0.03",
+      "method": "SRP-WM",
+      "strength": 0.03,
+      "rank": 300
+    },
+    {
+      "id": "srp_0.1",
+      "method": "SRP-WM",
+      "strength": 0.1,
+      "rank": 300
+    }
+  ],
+  "reference_config": "configs/rp1/rp1_daily_mhw_dhw_v1.json",
+  "reference_sha256": "087b55f2dd1b7ac35562268dc423bcf7162327176dfe3f1073a3a7ef3dc6130c",
+  "regions": [
+    {
+      "id": "NE_Pacific",
+      "name": "东北太平洋",
+      "bounds": [
+        42,
+        46,
+        211,
+        215
+      ],
+      "dhw": false
+    },
+    {
+      "id": "West_Mediterranean",
+      "name": "西地中海",
+      "bounds": [
+        38,
+        42,
+        3,
+        7
+      ],
+      "dhw": false
+    },
+    {
+      "id": "GBR_nearby",
+      "name": "大堡礁邻近海域",
+      "bounds": [
+        -20,
+        -16,
+        145,
+        149
+      ],
+      "dhw": true
+    },
+    {
+      "id": "Caribbean",
+      "name": "加勒比海",
+      "bounds": [
+        16,
+        20,
+        292,
+        296
+      ],
+      "dhw": true
+    }
+  ],
+  "evaluation_dates": [
+    "2014-01-01",
+    "2020-12-31"
+  ],
+  "watermarked_years": [
+    2013,
+    2021
+  ],
+  "source_hashes": {
+    "scripts/rp1/daily_remaining_v2.py": "d907acbead789fa21898c737c46249d8702f832a8102aeb72b660ab9eb9aea68",
+    "scripts/rp1/run_daily_watermarks_v1.py": "2a23c675ed33904d27b28a44908391d14dac4ec87c361af05522cf1e5239be19",
+    "SciWaterBench/results/baseline_phase1/source/watermark_embedding_sst.py": "58ac1bea4240c531a4cbfdcc2cf7dcfdfed4dd8a5fda5f863f024b023159c2b4",
+    "SciWaterBench/results/baseline_phase1/source/watermark_extraction_sst.py": "a26259442a5290e95a35689438e93b0bb5788af811fc036a8ddb820f4942ff8c",
+    "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+    "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+    "scripts/rp1/expanded_methods_v4.py": "4526074381ea56c6cf755b84854598e1c910831caf5b1e8ff663a8a84e5faa2f"
+  },
+  "methods": {
+    "HGW": "Native packed integers using actual source scale; 32/64/128-bit payload, profile A, reversible side information.",
+    "TDWT": "Same level2 Haar-QIM on four consecutive days, not weeks; annual trailing 1/2 days left unchanged.",
+    "RCV": "Disjoint genuinely adjacent native .25-degree longitude pairs; up to400; 13/26/52-day groups. Same regression/compensation/hash; trailing incomplete group unchanged.",
+    "Shehab": "Same profile A and128 partitions, keyed8192 values per annual block, 16-bit message; threshold fitted during embedding only.",
+    "ST": "Pinned author-code variant, .25degree resolution. Feature extraction separately per disconnected box; common geometric anchors. Native216 bits plus explicit16-bit capacity adaptation; no secret-key mechanism invented, negative tests use wrong reference anchors. Float32 arithmetic retained.",
+    "SRP": "POD rank300 fitted to Original daily1982-2012 four-box932cells; native spatial/temporal projection; coherent3276-day host in2013-2021 with52-day blocks. Remaining11 end days unchanged outside evaluation. Three fieldRMS strengths. Detector candidate-only, no fitted basis or Original."
+  },
+  "science": "All saved candidates including detection failures; same Original MHW/DHW climatologies and rules; no new continuous metric.",
+  "detection": "Normal save/read plus correct-key Original and20/60 disjoint null-reference families, per-parameter threshold; no attacks, single embedding key.",
+  "RP2": false
+}

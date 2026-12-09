@@ -1,0 +1,545 @@
+{
+  "schema_version": 1,
+  "protocol_mode": "engineering",
+  "campaign_kind": "first_real_data_pilot",
+  "seed": 20261022,
+  "message_hex": "52503150494c4f54",
+  "null_calibration_families": 8,
+  "null_test_families": 16,
+  "matched_noise_control": true,
+  "output_dir": "results/rp1_uci_oisst_pilot_v1",
+  "datasets": [
+    {
+      "id": "D01",
+      "kind": "csv",
+      "path": "data/processed/benchmark/D01_credit_default.csv",
+      "domain": "general",
+      "axes": [
+        "record",
+        "attribute"
+      ],
+      "source_role": "real_UCI_350_all_30000_rows_group_split",
+      "columns": [
+        "LIMIT_BAL",
+        "BILL_AMT1",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6",
+        "PAY_AMT1",
+        "PAY_AMT2",
+        "PAY_AMT3",
+        "PAY_AMT4",
+        "PAY_AMT5",
+        "PAY_AMT6"
+      ],
+      "id_column": "ID",
+      "label_column": "default.payment.next.month",
+      "split_column": "benchmark_split",
+      "protected_columns": [
+        "SEX",
+        "EDUCATION",
+        "MARRIAGE",
+        "PAY_0",
+        "PAY_2",
+        "PAY_3",
+        "PAY_4",
+        "PAY_5",
+        "PAY_6",
+        "AGE",
+        "benchmark_group"
+      ],
+      "task_context": {
+        "numeric": [
+          "AGE"
+        ],
+        "categorical": [
+          "SEX",
+          "EDUCATION",
+          "MARRIAGE",
+          "PAY_0",
+          "PAY_2",
+          "PAY_3",
+          "PAY_4",
+          "PAY_5",
+          "PAY_6"
+        ]
+      },
+      "value_constraints": {
+        "LIMIT_BAL": {
+          "min": 0,
+          "strict_min": true,
+          "integer": true
+        },
+        "PAY_AMT1": {
+          "min": 0,
+          "integer": true
+        },
+        "PAY_AMT2": {
+          "min": 0,
+          "integer": true
+        },
+        "PAY_AMT3": {
+          "min": 0,
+          "integer": true
+        },
+        "PAY_AMT4": {
+          "min": 0,
+          "integer": true
+        },
+        "PAY_AMT5": {
+          "min": 0,
+          "integer": true
+        },
+        "PAY_AMT6": {
+          "min": 0,
+          "integer": true
+        },
+        "BILL_AMT1": {
+          "integer": true
+        },
+        "BILL_AMT2": {
+          "integer": true
+        },
+        "BILL_AMT3": {
+          "integer": true
+        },
+        "BILL_AMT4": {
+          "integer": true
+        },
+        "BILL_AMT5": {
+          "integer": true
+        },
+        "BILL_AMT6": {
+          "integer": true
+        }
+      },
+      "encoding": {
+        "dtype": "int64",
+        "scale": 1
+      },
+      "task": {
+        "kind": "binary_classification",
+        "scenario": "T",
+        "l2": 1.0,
+        "optimizer_maxiter": 3000
+      },
+      "provenance_paths": [
+        "data/raw/uci_credit_default_350/data.csv",
+        "data/raw/uci_credit_default_350/metadata.json",
+        "reports/rp1_uci_oisst_pilot_v1/source.json",
+        "reports/rp1_uci_oisst_pilot_v1/data_precheck.json",
+        "reports/rp1_uci_oisst_pilot_v1/split_manifest.csv",
+        "scripts/rp1/prepare_uci_oisst_pilot.py"
+      ],
+      "methods": [
+        {
+          "id": "ak_r0",
+          "name": "AK",
+          "parameters": {
+            "gamma": 1,
+            "xi": 1,
+            "quantum": 1.0
+          },
+          "repeat": 0,
+          "budget": {
+            "max_abs": 1.0
+          }
+        },
+        {
+          "id": "qim_r0",
+          "name": "QIM",
+          "parameters": {
+            "strength": 1.0
+          },
+          "repeat": 0,
+          "budget": {
+            "max_abs": 1.0
+          }
+        },
+        {
+          "id": "tabularmark_r0",
+          "name": "TabularMark",
+          "parameters": {
+            "p": 1.0,
+            "nw": 1024,
+            "k": 20
+          },
+          "repeat": 0,
+          "budget": {
+            "max_abs": 1.0
+          }
+        },
+        {
+          "id": "tabdrw_r0",
+          "name": "TAB-DRW",
+          "parameters": {
+            "fraction": 0.1,
+            "attenuation": 0.1
+          },
+          "repeat": 0,
+          "budget": {
+            "max_abs": 1.0
+          }
+        },
+        {
+          "id": "hgw_r0",
+          "name": "HGW",
+          "parameters": {
+            "quantum": 1.0,
+            "profile": "B"
+          },
+          "repeat": 0,
+          "budget": {
+            "max_abs": 1.0
+          }
+        },
+        {
+          "id": "ak_r1",
+          "name": "AK",
+          "parameters": {
+            "gamma": 1,
+            "xi": 1,
+            "quantum": 1.0
+          },
+          "repeat": 1,
+          "budget": {
+            "max_abs": 1.0
+          }
+        },
+        {
+          "id": "qim_r1",
+          "name": "QIM",
+          "parameters": {
+            "strength": 1.0
+          },
+          "repeat": 1,
+          "budget": {
+            "max_abs": 1.0
+          }
+        },
+        {
+          "id": "tabularmark_r1",
+          "name": "TabularMark",
+          "parameters": {
+            "p": 1.0,
+            "nw": 1024,
+            "k": 20
+          },
+          "repeat": 1,
+          "budget": {
+            "max_abs": 1.0
+          }
+        },
+        {
+          "id": "tabdrw_r1",
+          "name": "TAB-DRW",
+          "parameters": {
+            "fraction": 0.1,
+            "attenuation": 0.1
+          },
+          "repeat": 1,
+          "budget": {
+            "max_abs": 1.0
+          }
+        },
+        {
+          "id": "hgw_r1",
+          "name": "HGW",
+          "parameters": {
+            "quantum": 1.0,
+            "profile": "B"
+          },
+          "repeat": 1,
+          "budget": {
+            "max_abs": 1.0
+          }
+        },
+        {
+          "id": "ak_r2",
+          "name": "AK",
+          "parameters": {
+            "gamma": 1,
+            "xi": 1,
+            "quantum": 1.0
+          },
+          "repeat": 2,
+          "budget": {
+            "max_abs": 1.0
+          }
+        },
+        {
+          "id": "qim_r2",
+          "name": "QIM",
+          "parameters": {
+            "strength": 1.0
+          },
+          "repeat": 2,
+          "budget": {
+            "max_abs": 1.0
+          }
+        },
+        {
+          "id": "tabularmark_r2",
+          "name": "TabularMark",
+          "parameters": {
+            "p": 1.0,
+            "nw": 1024,
+            "k": 20
+          },
+          "repeat": 2,
+          "budget": {
+            "max_abs": 1.0
+          }
+        },
+        {
+          "id": "tabdrw_r2",
+          "name": "TAB-DRW",
+          "parameters": {
+            "fraction": 0.1,
+            "attenuation": 0.1
+          },
+          "repeat": 2,
+          "budget": {
+            "max_abs": 1.0
+          }
+        },
+        {
+          "id": "hgw_r2",
+          "name": "HGW",
+          "parameters": {
+            "quantum": 1.0,
+            "profile": "B"
+          },
+          "repeat": 2,
+          "budget": {
+            "max_abs": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "kind": "npz",
+      "path": "/home/gaoyutao/OISSTv2/fixtures/rp1_benchmark_stage3_v1_final/oisst_daily_subset.npz",
+      "domain": "sst",
+      "axes": [
+        "cell",
+        "time"
+      ],
+      "source_role": "real_OISST_reused_32cell_2014_block_not_new_independent_data",
+      "provenance_paths": [
+        "/home/gaoyutao/OISSTv2/fixtures/rp1_benchmark_stage3_v1_final/preparation.json",
+        "/home/gaoyutao/OISSTv2/scripts/rp1/prepare_benchmark_stage3.py",
+        "/home/gaoyutao/OISSTv2/results/rp1_daily_mhw_dhw_v1/original_packed.npy",
+        "/home/gaoyutao/OISSTv2/results/rp1_daily_mhw_dhw_v1/dates.npy",
+        "/home/gaoyutao/OISSTv2/results/rp1_daily_mhw_dhw_v1/coordinates.npz",
+        "/home/gaoyutao/OISSTv2/results/rp1_daily_mhw_dhw_v1/mhw_climatology.npz",
+        "/home/gaoyutao/OISSTv2/results/rp1_daily_mhw_dhw_v1/dhw_climatology.npz",
+        "/home/gaoyutao/OISSTv2/results/rp1_daily_mhw_dhw_v1/extraction.json"
+      ],
+      "encoding": {
+        "dtype": "int16",
+        "scale": 0.009999999776482582
+      },
+      "task": {
+        "kind": "mhw_dhw",
+        "reference_path": "/home/gaoyutao/OISSTv2/fixtures/rp1_benchmark_stage3_v1_final/oisst_daily_reference.npz",
+        "score_start": "2014-01-01",
+        "score_end": "2014-12-31"
+      },
+      "methods": [
+        {
+          "id": "ak_r0",
+          "name": "AK",
+          "parameters": {
+            "gamma": 1,
+            "xi": 1,
+            "quantum": 0.009999999776482582
+          },
+          "repeat": 0,
+          "budget": {
+            "max_abs": 0.03
+          }
+        },
+        {
+          "id": "qim_r0",
+          "name": "QIM",
+          "parameters": {
+            "strength": 0.02
+          },
+          "budget": {
+            "max_abs": 0.03
+          },
+          "repeat": 0
+        },
+        {
+          "id": "hgw_r0",
+          "name": "HGW",
+          "parameters": {
+            "quantum": 0.009999999776482582,
+            "profile": "B"
+          },
+          "repeat": 0,
+          "budget": {
+            "max_abs": 0.03
+          }
+        },
+        {
+          "id": "tabularmark_r0",
+          "name": "TabularMark",
+          "parameters": {
+            "p": 0.02,
+            "nw": 256,
+            "k": 20
+          },
+          "repeat": 0,
+          "budget": {
+            "max_abs": 0.03
+          }
+        },
+        {
+          "id": "tabdrw_r0",
+          "name": "TAB-DRW",
+          "parameters": {
+            "fraction": 0.1,
+            "attenuation": 0.1
+          },
+          "budget": {
+            "max_abs": 0.03
+          },
+          "repeat": 0
+        },
+        {
+          "id": "ak_r1",
+          "name": "AK",
+          "parameters": {
+            "gamma": 1,
+            "xi": 1,
+            "quantum": 0.009999999776482582
+          },
+          "repeat": 1,
+          "budget": {
+            "max_abs": 0.03
+          }
+        },
+        {
+          "id": "qim_r1",
+          "name": "QIM",
+          "parameters": {
+            "strength": 0.02
+          },
+          "budget": {
+            "max_abs": 0.03
+          },
+          "repeat": 1
+        },
+        {
+          "id": "hgw_r1",
+          "name": "HGW",
+          "parameters": {
+            "quantum": 0.009999999776482582,
+            "profile": "B"
+          },
+          "repeat": 1,
+          "budget": {
+            "max_abs": 0.03
+          }
+        },
+        {
+          "id": "tabularmark_r1",
+          "name": "TabularMark",
+          "parameters": {
+            "p": 0.02,
+            "nw": 256,
+            "k": 20
+          },
+          "repeat": 1,
+          "budget": {
+            "max_abs": 0.03
+          }
+        },
+        {
+          "id": "tabdrw_r1",
+          "name": "TAB-DRW",
+          "parameters": {
+            "fraction": 0.1,
+            "attenuation": 0.1
+          },
+          "budget": {
+            "max_abs": 0.03
+          },
+          "repeat": 1
+        },
+        {
+          "id": "ak_r2",
+          "name": "AK",
+          "parameters": {
+            "gamma": 1,
+            "xi": 1,
+            "quantum": 0.009999999776482582
+          },
+          "repeat": 2,
+          "budget": {
+            "max_abs": 0.03
+          }
+        },
+        {
+          "id": "qim_r2",
+          "name": "QIM",
+          "parameters": {
+            "strength": 0.02
+          },
+          "budget": {
+            "max_abs": 0.03
+          },
+          "repeat": 2
+        },
+        {
+          "id": "hgw_r2",
+          "name": "HGW",
+          "parameters": {
+            "quantum": 0.009999999776482582,
+            "profile": "B"
+          },
+          "repeat": 2,
+          "budget": {
+            "max_abs": 0.03
+          }
+        },
+        {
+          "id": "tabularmark_r2",
+          "name": "TabularMark",
+          "parameters": {
+            "p": 0.02,
+            "nw": 256,
+            "k": 20
+          },
+          "repeat": 2,
+          "budget": {
+            "max_abs": 0.03
+          }
+        },
+        {
+          "id": "tabdrw_r2",
+          "name": "TAB-DRW",
+          "parameters": {
+            "fraction": 0.1,
+            "attenuation": 0.1
+          },
+          "budget": {
+            "max_abs": 0.03
+          },
+          "repeat": 2
+        }
+      ],
+      "value_constraints": {
+        "*": {
+          "min": -5.0,
+          "max": 40.0
+        }
+      }
+    }
+  ]
+}

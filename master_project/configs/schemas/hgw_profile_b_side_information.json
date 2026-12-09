@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "owb://schemas/hgw_profile_b_native_side_information/v1.37",
+  "title": "HGW Profile B native side information",
+  "type": "object",
+  "required": ["version", "profile", "ng", "scale_celsius", "original_range", "predictor", "params", "collision_signs"],
+  "properties": {
+    "version": {"type": "string", "const": "1.18"},
+    "profile": {"type": "string", "const": "B"},
+    "ng": {"type": "integer", "minimum": 1},
+    "scale_celsius": {"type": "number", "const": 0.01},
+    "original_range": {"type": "array", "prefixItems": [{"type": "integer"}, {"type": "integer"}], "minItems": 2, "maxItems": 2},
+    "predictor": {"type": "integer"},
+    "params": {"type": "object", "additionalProperties": {"type": "object"}},
+    "collision_signs": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "integer"}, {"type": "integer"}], "minItems": 2, "maxItems": 2}}
+  },
+  "additionalProperties": false
+}

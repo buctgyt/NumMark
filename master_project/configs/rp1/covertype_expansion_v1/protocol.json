@@ -1,0 +1,344 @@
+{
+  "version": "covertype-classic-v1",
+  "date": "2026-10-23",
+  "panel": [
+    [
+      "D24",
+      "AK"
+    ],
+    [
+      "D24",
+      "B2Mark"
+    ],
+    [
+      "D24",
+      "Farfoura-PEE"
+    ],
+    [
+      "D24",
+      "GAHSW"
+    ],
+    [
+      "D24",
+      "HGW"
+    ],
+    [
+      "D24",
+      "Medical-CP"
+    ],
+    [
+      "D24",
+      "NSHGW"
+    ],
+    [
+      "D24",
+      "Ontology-guided"
+    ],
+    [
+      "D24",
+      "PKF"
+    ],
+    [
+      "D24",
+      "QIM"
+    ],
+    [
+      "D24",
+      "SCPW"
+    ],
+    [
+      "D24",
+      "SDHSW"
+    ],
+    [
+      "D24",
+      "Shehab"
+    ],
+    [
+      "D24",
+      "Sion"
+    ],
+    [
+      "D24",
+      "TabularMark"
+    ],
+    [
+      "D24",
+      "WATERMILL"
+    ],
+    [
+      "D24",
+      "SelfID"
+    ],
+    [
+      "D24",
+      "MomentCorr"
+    ],
+    [
+      "D24",
+      "Li-T-fingerprint"
+    ],
+    [
+      "D08",
+      "Li-T-fingerprint"
+    ],
+    [
+      "D17",
+      "Li-T-fingerprint"
+    ]
+  ],
+  "component_profiles": [
+    [
+      "D24",
+      "Li-M-VPK-component"
+    ],
+    [
+      "D08",
+      "Li-M-VPK-component"
+    ],
+    [
+      "D17",
+      "Li-M-VPK-component"
+    ]
+  ],
+  "zero_panel": [
+    [
+      "D24",
+      "Camara2014-adapted"
+    ],
+    [
+      "D24",
+      "KhanHusain2013-adapted"
+    ],
+    [
+      "D24",
+      "CuiXu2020-adapted"
+    ],
+    [
+      "D24",
+      "BC2009-int64-adapted"
+    ],
+    [
+      "D24",
+      "DCT2018-adapted"
+    ],
+    [
+      "D08",
+      "BC2009-int64-adapted"
+    ],
+    [
+      "D08",
+      "DCT2018-adapted"
+    ],
+    [
+      "D17",
+      "BC2009-int64-adapted"
+    ],
+    [
+      "D17",
+      "DCT2018-adapted"
+    ]
+  ],
+  "incompatible": {
+    "RCV": "requires genuine contiguous time samples and distinct reference/target fields",
+    "Dataset-DWT": "requires genuine contiguous time samples",
+    "Energy-frequency-NN": "requires genuine temporal windows; unordered rows are not time",
+    "SensorStream": "requires genuine sensor streams",
+    "ECGMetadata": "requires ECG signals and ECG-specific metadata",
+    "ST-Mark": "requires real spatial coordinates and temporal neighborhoods",
+    "DEM-DCT": "requires a real elevation grid; tabular elevation alone is insufficient"
+  },
+  "repeats": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "null_families": {
+    "development": 0,
+    "calibration": 39,
+    "validation": 59
+  },
+  "zero_wrong_keys": 9,
+  "zero_processing_robustness": false,
+  "support": "up to512 rows with equally sized disjoint other-data controls; same support across methods; data source is full CoverType but watermarking is sampled",
+  "engineering_budget": "min(10ticks,floor(0.01 training SD / quantum)); integer and physical bounds; not a user utility tolerance",
+  "threshold": "strictly greater than all calibration null scores, including unmarked and different content under same IDs; fixed for validation and precision processing",
+  "statistical_scope": "conditional pseudorandom wrong-key/message families, one data split; no population FPR or cross-region claim",
+  "processing": "one 2-quantum rounding operation, no reembedding; paired processed-clean control; no zero-watermark robustness sweep",
+  "identities": {
+    "Li-T-fingerprint": "T-scheme core from authors CCS2003 section2; associated Li2005 fingerprint family, not complete 2005 reproduction",
+    "Li-M-VPK-component": "CCS2003 M virtual-key component configuration; not counted as a new independent baseline",
+    "BC2009-int64-adapted": "declared signed-int64 feature encoding; original bit serialization unspecified",
+    "DCT2018-adapted": "DCT sign/group mechanism with stable-ID ordering and external frozen registry"
+  },
+  "frozen_files": {
+    "scripts/rp1/covertype_expansion_v1.py": "6e8a875e249f32b7b1c9b2ff15b14130f0d1212317961533ca28b047f8dfe5dd",
+    "scripts/rp1/prepare_covertype_v1.py": "73c45a487b3b701d7de97af5ddd2dc0ab3adfda19d43a3d03649c895e3986b5f",
+    "tests/test_classic_numeric_v1.py": "a63e65f40709506be2f48f605f49fea039dab81cbda8c3b31b724e51bc0f5cb2",
+    "configs/rp1/numerical_scope_v3/method_scope.json": "ec89244bb8f414f4377be9b98ae9e1356166fad956b3b478673f278e1d8671ef",
+    "results/rp1_covertype_expansion_v1/training/D24/Medical-CP/fit.json": "574dd6823c267f358422251a335883a1a59acc84e1fa1600086d44d0f646ee15",
+    "src/watermark/neural_v12.py": "ce4d3ee02d1bbe23e1067a8e719aaa128820a5e0be84e85c5ce237ae33ff3b05",
+    "src/watermark/literature_v11.py": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4",
+    "src/watermark/__init__.py": "93294b4c309fcc2cdd6fa9e92eef8fa57bce9a5d97f82bfcaefc768122ae912d",
+    "src/watermark/data.py": "29633f7abc8a78f60f42beef8839e15d31292d821ff51c9d1ab584985584f0a8",
+    "src/watermark/payload.py": "bc3245e48cf6129cd9f213e1ec361ae8282d1cfaad48539dfd6ef4d3f48e8ccd",
+    "src/watermark/literature_v9.py": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9",
+    "src/watermark/carrier.py": "f671c2e8a2c890e2153c25c5995eac01db856b3fe6b7ac1420c22e173904e253",
+    "src/watermark/literature_v23.py": "c9b3c871a056165d7b9b6bbec9558f1fd052e23114970e24d6571afba8d00fd0",
+    "src/watermark/literature_v12.py": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c",
+    "src/watermark/energy_frequency_v11.py": "c6d44784921fdb45f9c19f44c8536f798ec045b4e901f0abbfd9d285a7bb075c",
+    "src/watermark/literature_v20.py": "c80782d83c5c14cc0d0e5bd69580bcbafbb5daceba804f58f80f8e4d86f3cfd5",
+    "src/watermark/detect.py": "cf86105b8e5a245c98497c209cabcc17473ab29cffb2e8df65ddfc70b4ea0443",
+    "src/watermark/literature_v22.py": "ea3594149bce49027e21eb86b1b115e2fdf7d357d9bc362a91749879eaa0e87c",
+    "src/watermark/embed.py": "f9aef6e727d0306bfa3bbe0fbd5725f8211e5c6684ff8badeed7f7f5aeee9b12",
+    "src/watermark/metrics.py": "d62be99d44b31e9458cded0b40ed8701506daa7d524513931e11968730d85de6",
+    "src/watermark/sweep.py": "4a9c1dc766acdf16ef43a064aeba215bfc1a4b4d3bc484dfcdb7d265e7b8571b",
+    "src/watermark/rp2_da/support.py": "15586b49efa2e15afdb31a5ff5bc91de3739003ddcbb4d461cb620aa9f440e94",
+    "src/watermark/rp2_da/representation.py": "791d2f81e4d16e7216b8bc8a6b1ee414b922660277fc9d2bd311630ba7012f1d",
+    "src/watermark/rp2_da/v1_adapter.py": "1ff5e9b663683b6dfc63bdc67df2a4c074ba2eb07c71b04c25a1cf7445c51953",
+    "src/watermark/rp2_da/__init__.py": "5a790613aefd2e2eea10bdbcd641a5bf526ee46b5996e64151697a382907f78e",
+    "src/watermark/rp2_da/fit_only_option_a.py": "c8119c507b11bf7608c0ddda6e03fa012b05481c39fac56c4245bb4f9fbebee6",
+    "src/watermark/rp2_da/numerical_dictionary.py": "529fc92c179d6b27fd3a4f126d5772571574224d9926099a743cd83aa180e636",
+    "src/watermark/rp2_da/provenance.py": "8b375b171c25ff8f25524c11628849bc8c0a85ff3bd5967ad0ce6efb06f30041",
+    "src/watermark/rp2_da/fitseason_task.py": "8b9bd7a28c1718ecaac7e4698fe00bd4af9c9aa75f9ba252f3e002348b84d6ed",
+    "src/watermark/rp2_da/carrier_adapter.py": "fbcfcf6ed2aa21ee93ea8a098d0761ed4e4978162a0837b6e8e66a931173bde2",
+    "src/watermark/rp2_da/fitseason_solver.py": "83d9aa9329d7f5aa468f464fc9b0b7082f333491f50e4fb7063b4ece28b3f6db",
+    "src/watermark/rp2_da/io.py": "251c0a1c0220b98279eecf403115ec86025b06c87e72cce7096afe91733659c1",
+    "src/watermark/rp2_da/errors.py": "f8ac7486d841f15d36464def89ac3f7eb19a27389baee56d3df33a5f887ffdcf",
+    "src/watermark/rp2_da/dictionary.py": "51417d46455cff628cb98f1493b37a580492f8bfaa99738f4e3d2cd09e0f1068",
+    "src/watermark/rp2_da/phase_guard.py": "5522a2dddcdd4f5419275e1006c371ae2b8bb1a0fe1e9fb3ab32a1050f7ede5a",
+    "src/watermark/rp2_da/schema_mapping.py": "eca7c29caf1b8fddac0fe6b9253e5d6a5fbe353683614b79218e64e133749e05",
+    "src/watermark/rp2_da/detection_penalty.py": "d1f9d3bd581f195ad47a326e8f380ca849de2d521dfa42e8de7080a62eabe92f",
+    "src/watermark/rp2_da/sdeim_adapter.py": "32f528fb1cfd17f9c4192dc218f81dd879e9a8ac234c5307a8c6dbc726bb787c",
+    "src/watermark/rp2_da/detection_affine.py": "3f36edb6f6eb744153ce66c2d79d55d3c5378492230e3bd5c31ce9b84ef8be4a",
+    "src/watermark/rp2_da/detection_energy_bound.py": "5622d7bfc322015790640ab86a8df12b2a76fae6afefdaec83cabf1751660f79",
+    "src/watermark/rp2_da/projection.py": "4c6c9e3499d96277ec616b14373cb0d19bf1eb70aee45b884a6b5ebd97d53a16",
+    "src/watermark/rp2_da/payload_adapter.py": "17f0f7cedfe30a48184001f7dfb07eea60efdcc5d9ad0cfdc012460950093863",
+    "src/watermark/rp2_da/phase2_guard.py": "e9b966d6b8337a9014142da7c48c9f15ac072662a6d867e9236379c1ddeeab9a",
+    "src/watermark/rp2_da/penalty_candidate_gates.py": "20b63c6a8abeff12f62a702c4b75fa2113d8f26fba4fd2538c13f7eb52aa2ce8",
+    "src/watermark/rp2_da/preparation.py": "509321da3d0fee753bb1b4b3b8e17f63081ce03d755e14f33db87229fd57c142",
+    "src/watermark/rp2_da/contracts.py": "e264063904dd66ac760f375fbbb8242c28737398084b90ce3cd73cf9559f1de6",
+    "src/watermark/rp2_da/task_qim.py": "15e9772745fa73f523b59f79dc399bd2038fd9fcf7fa59163692f8239dc86aad",
+    "src/watermark/rp2_da/fitseason_dictionary.py": "fcfd2a0969b2e3608e1a8938e2f877841a89130afa461fa61ceefec60eaaa1a4",
+    "src/watermark/rp2_da/problem_assembly.py": "ddbe7aed17e6722db712feefb7aa4139f33917c9ba722b19f11743b2a0e76a1a",
+    "src/watermark/rp2_da/v2_adapter.py": "f4c5f7199a80179f1e03e16de62682ab05d42e9494e151363157a6a4512a64e7",
+    "src/watermark/benchmark/legacy_adapters_v4.py": "498b19ee8852a409c15d3de47825a65772a8ed5f9801d240fff684734971c1c0",
+    "src/watermark/benchmark/coverage3_methods.py": "a510f9481ab60fd62c659b3d23150ef6d9577a881924e9c5c933ff361e477f5f",
+    "src/watermark/benchmark/scientific_grid_extension2.py": "19a47468f4d21f0898c7839316d38c7cb0f5b684e86c4f7aa1c33a076831ca31",
+    "src/watermark/benchmark/__init__.py": "dcd0d52953f137ed5ffd2df1a8e084bf9396303c69629178aac57e976b87947d",
+    "src/watermark/benchmark/zero_numeric_v2.py": "58503919806c1e84a975c3b1a17797123f16ecffb47a5128b272692aecef6d72",
+    "src/watermark/benchmark/datasets.py": "8fd65f770c51ad4192de263a08796b8bf8953fec88c7d865e8d7c06b94ebe906",
+    "src/watermark/benchmark/domain_neural_v5.py": "5e4220e218ac5f8156c2b9f3cb41cba9cf0b24bd983b03049da32359eee0cbed",
+    "src/watermark/benchmark/numerical_timeseries_v1.py": "27cfe3291c00787aca4b1ee6301259705a1b2225c30267da07aae1912394bdef",
+    "src/watermark/benchmark/classic_numeric_v1.py": "7c3d158b085b831802c86dda34cbf6d27a091e2854f6f1e916f1398bc322ae7d",
+    "src/watermark/benchmark/input_checks.py": "dfda0ce775b7bcea152189462fd1e1373d57c111134ac8cae7bed25031835d75",
+    "src/watermark/benchmark/runner.py": "ea263397d2cd90a9ede1c8e71cf1238b701cc2862e85ddfb8cd17ff19ec46a76",
+    "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+    "src/watermark/benchmark/detection_protocol.py": "fa9ac296131ea5c41b9a0340ea9f7bd925c9a4b571adc26487fff64742785964",
+    "src/watermark/benchmark/coverage4_methods.py": "32ed95cdc95793ffe48f0a16c4cb847dadf075690a377a73342372886c5f881f",
+    "src/watermark/benchmark/tasks.py": "e4b463ce923602ddf6065408f585517d5c1053379e355cc7dbb145345f178074",
+    "src/watermark/benchmark/numerical_tabular_v1.py": "ef863fff86e3cfd99b7dfb7b7de719bb13c5ab0aaef94417b96cd58de40021d9",
+    "src/watermark/benchmark/scientific_grid_extension.py": "5bb1423295c8ac93b26131c69f5c50f8564ca1b28860860f682d637b678ca1d6",
+    "src/watermark/benchmark/dataset_expansion.py": "fd83aa60670921b886806a068ff93ae80fd13b0a407cd6b25a9cd7bb3b435900",
+    "src/watermark/benchmark/coverage2_methods.py": "4707e0f20534ca9c258a7a2b329b2e0cdb13d5500d7621e4f178dd1078641c75",
+    "src/watermark/benchmark/scientific_grid.py": "f44314b06408cfd7bc8b7d5d18834b77476ab7805daa8ff1db4d4b0984732103",
+    "src/watermark/benchmark/scientific_adapters_v3.py": "0235f3cb69d1433a8c00d9debe8201e51fd560f1c0965cad6bd46b27cf9c137f",
+    "src/watermark/benchmark/method_extension2.py": "f82d9777ecdadc0757b278cf0a8437badd428796f4123c730134d699a5ee085d",
+    "src/watermark/benchmark/common_panel.py": "7b94175ec67c2aa054ea3c8a801b858cab210ef7d98e582642c91ab6e228c59a",
+    "src/watermark/benchmark/cli.py": "f48dc726ad124e421e81eb84a06a5e0c850995624607bb3d0ecd37130742e47d",
+    "src/watermark/benchmark/constraint_adapter.py": "2e41229852d85c168397b19b39ec380e60f110d33783faae016315fdfa09a5bb",
+    "src/watermark/benchmark/expansion_tasks.py": "dc11140ed746db6658790c19d20ba6e453ae2498390b7213d7fef134c1cec09c",
+    "src/watermark/benchmark/numerical_adapters_v2.py": "7dd52ff11b69c1245ff10a80d38e1bd82aaee3859dbd059974d88421e6a70665",
+    "src/watermark/benchmark/methods.py": "7dfa5d3ba40613648357aa580808bf553935739647576a1cb4e908a1e5dd158a",
+    "src/watermark/benchmark/method_extension.py": "bc0514502c276dc8ad8803138d9642270163d7a1cb4d6e61b462905c4d206de6",
+    "src/watermark/benchmark/common.py": "49fdbdbacec9612ca74d894664b5466395dcba2e46aabf506c00257d079a2ed9",
+    "src/watermark/benchmark/coverage_methods.py": "73d9526736ed726f86902447439ac121c3b6fc51c03873098b40fa1854594ce2",
+    "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+    "src/watermark/benchmark/domain_methods_v5.py": "0a4decf7ec628dc44bee97e1746255878b1d3122dfb06cec6fa0d07013dd934c",
+    "src/watermark/s_cpw_adapter/__init__.py": "a928d5ed31e9c131edf84a5eaee90952e710e549c55561fde0db259f5ed164b6",
+    "src/watermark/s_cpw_adapter/core.py": "be488269fb0276fab1b8a8fad7c80c826d95354f593bdcf640103d83548ca2f3",
+    "src/watermark/srpwm_adapter/__init__.py": "26b9dab6becaf2db588f6c9d4b6f5a414c33e5aee69fb40abd7065456f0b8209",
+    "src/watermark/srpwm_adapter/detector.py": "a56a1babca916e5056581dc6a7c668a6a7f2c98aca52dac7c0f3a3382fcbfc41",
+    "src/watermark/srpwm_adapter/detect.py": "0b1df4c21029b1e49320043d04a94b68ce65ac185a0c2be93955decb49deb3f3",
+    "src/watermark/benchmark_contract/__init__.py": "b3acb11e2fe2ae6abf94c34b8005114f9d49a874226c3a649a9aa1a407be8639",
+    "src/watermark/benchmark_contract/mapping.py": "fbd191d846c34971bee1d26a6f8e7f9a7920c20296de68dd9ad18b1f9b5bcd06",
+    "src/watermark/benchmark_contract/integrity.py": "288388e6bf6fa05b9619fefc0b21aa4da9eda860e24881381de49e88dcebbe94",
+    "src/watermark/benchmark_contract/keys.py": "5f77a19b5e88e21509ee646ec64ed35f9a309c2280f0ad14d8067c8c1681024b",
+    "src/watermark/system/replay_weekly.py": "1fb12b3fb4c9a9c9ceb2cc8f16eafe3ab290b16f940b51f0ef33660de35766f5",
+    "src/watermark/system/replay_daily.py": "aa3e37d24863aa8e2a6a681d2a713fd86292efdb33d55b901a3d8ecb2cc7c569",
+    "src/watermark/system/__init__.py": "72f3b1c2894978ca8fe38de018ebb7b92fe9544e16b532094c987d96850208b9",
+    "src/watermark/system/replay_generation.py": "aca0b8a235612e70e657a36b5e0645586fff6680ef9eeaf301e0bbe06da2ee13",
+    "src/watermark/system/report.py": "035636cb7262d284c299bcf8afdaf6b5e7fc2f75e424643c1e24d532b89b1910",
+    "src/watermark/system/evidence.py": "d52a91df6c6a3dcda95f58b49b0cde14fc93c5e7435d0224acc7fbac10ff1ec3",
+    "src/watermark/system/cli.py": "bff9ce7dd30276cd3025e6470d575b5857783273559e98f4ec58bac550b40642",
+    "src/watermark/system/contracts.py": "fada5808b3c424407a567f78ffc2ed40bb221b888f098d716aeab979122b8aa2",
+    "src/watermark/system/replay_support.py": "998d73d3b88731f9111a4cc876be048b54c259b0dc0f9e55bc1d2ca0db95f0f2",
+    "src/watermark/system/common.py": "84d5fb422e36ef092b5fb9d07bd5c8e7df5290b9d456039d71fa9d7e9704c50e",
+    "src/watermark/system/registry.py": "a6396673920a6ae226735619d828f6f26d3cf91db328dc3e6802a56a911d0219",
+    "src/watermark/system/replay.py": "15d72e38aeba6dbbe228f8a490b2390e6aedcf3ac112fe90922c5dacb68f42f9",
+    "src/watermark/hgw_adapter/__init__.py": "d6647c8168657aed23b3feef83851ceec015c9233068afab2e7fd78f427a5717",
+    "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+    "src/watermark/stmark_adapter/__init__.py": "7ef4ece48146f89287738acf90b02fa28c8d72e50caa5246cc0b7971f25676f8",
+    "src/watermark/stmark_adapter/detector.py": "44c18a0f0cab9591535cb4443c93f052077156b59d90dad32f373c622dc84304",
+    "src/watermark/stmark_adapter/_phase.py": "61af7be1dc471510cb4ba422f6765535dec4a9d42f3c90db204bd30ecf9da4c1",
+    "src/watermark/stmark_adapter/detect.py": "717f63cc8404a84841dc216ad3b09d4ca88eef1f267962c9147a40eb01f4f8be",
+    "src/watermark/stmark_adapter/embed.py": "86b4c56908aeef6cf22737afd5c21b83545fccf2ad3a22d4eb006f0681abbc7e",
+    "src/watermark/rp2_da/solver/block_lifted.py": "732557cb141b998cc090d209c2e9b4ec0c860bfcd3e9dd0d13ecb877ce015734",
+    "src/watermark/rp2_da/solver/__init__.py": "e8951c2860dc14593831eb98c3b4c855ac22f5ae2afdcd62ab9e1b8e84fb5939",
+    "src/watermark/rp2_da/solver/representation_soc.py": "5aec7edae033441315334d3d830720c094f360e0ee046ac480c2184a2b41e4bc",
+    "src/watermark/rp2_da/solver/problem.py": "0f4d1e8fe04d04ce9f4a96870740b5021969a7939249c2f2934f44af83f2cf07",
+    "src/watermark/rp2_da/solver/interface.py": "e42366639e0604bad4f86453edacf6e8e0ba840b302e060db93054bfee9d5f60",
+    "src/watermark/rp2_da/solver/residuals.py": "340c637566ed3d76f1cadbba5511e811076b4c400f89103a01b68fb69f0df25e",
+    "src/watermark/rp2_da/solver/detection_soc.py": "bb35387cde0774f40dfcbe817b404140f927ccf5108b3673f62c4b387247e4be",
+    "src/watermark/rp2_da/solver/backend_adapter.py": "02de2f47a97ae987d7fed9c53432d8c129e48843708304d56a14baa38422bb3c",
+    "src/watermark/rp2_da/solver/detection_compressed.py": "83cdf218651b3e2ffbeba78e2ae344284f00a63e21baf3c19d835dd34dc529bf",
+    "src/watermark/rp2_da/task/__init__.py": "e6b71f5bc8960a01b08f8e2e7901b54cb378d9897880a6f41a57edcdbb18f69a",
+    "src/watermark/rp2_da/task/downstream_linear.py": "168e696bc59e27eeef3c5c9b9df34959d84376584e74e8763a29a2113122d17f",
+    "src/watermark/rp2_da/task/objective.py": "429fbbea3452c3d7502e988d8567aeadc4e4f7819efb049af3c37d0c5f574838",
+    "src/watermark/rp2_da/task/teacher_jacobian.py": "c66784fabe32f30f44c627aa52e0eec5b5c556bfb9f63a581126a917c4e2b868",
+    "src/watermark/rp2_da/validation/__init__.py": "753b3db72148556dc6872a5374e8b094ca65d5e122e4cb976275f81bb4b94170",
+    "src/watermark/rp2_da/validation/detection_gate.py": "5e7ef6aef5f6eb568ceb526bf4af37b26182c87e743f37335c4ec7fe1a76a725",
+    "src/watermark/rp2_da/validation/serialization_gate.py": "730b1f8255e1207a59b5094d6c60e10a61d01513fe4670edf0352b1f8b861f20",
+    "src/watermark/rp2_da/validation/report.py": "a91b16d0c4bd3cbad6f17d508bc3453a07ebf3bcff8db9c339337ce4c4d7ae62",
+    "src/watermark/rp2_da/validation/representation_gate.py": "5a9a94592478b04c3822b41eecb640d5b4dad8bf03436795f5463aab0e29f3f4",
+    "src/watermark/rp2_da/validation/permission_gate.py": "ba2798517b70a307ea7748b1ccc508f5f54f5ac23d3b8f5567d3f953af2563ee",
+    "src/watermark/rp2_da/validation/downstream_prep.py": "c6a3668ad024218c1022519aae13ab218e8c94bf9164fba193ee93a04bcf106d",
+    "src/watermark/rp2_da/validation/contract_gate.py": "0b95278e9bc47bab4182c92a23c9784333eb68477d4a87ea548de70cce23e31b",
+    "scripts/rp1/domain_expansion_v5.py": "8b52182af3969a991b8a0c3a984bbf98dfca9c3f951538248e016dd3cafe2c03",
+    "scripts/rp1/literature_comparison_v9.py": "f5140ea75b25614dd6dc0ce7a80b6ab73cbc65c9f56b917c95b546037174db87",
+    "scripts/rp1/legacy_uniform_v4.py": "b71169e0731a00e45c4274b61c4e26a08ef2fe9a6dbc65ee05d8e4cbf07e77d2",
+    "scripts/rp1/scientific_expansion_v3.py": "7531596dcbb5276b7c671851bca89e02e5b7dda1d433f7a7a66e35116d68ca9c",
+    "data/derived/covertype_v1/D24/validation_prediction.npz": "37b2fd9e3469e524344aa671220a8332c6abcb214ec83640bf2515e4041ac393",
+    "data/derived/covertype_v1/D24/model.npz": "4d9d633b48772d1910a6b6a3a05491bd321a01cbc6042631b0f9e79458d8d985",
+    "data/derived/covertype_v1/D24/calibration_prediction.npz": "dec38f36b3a92545c6d2497413c503ca7aa150a027c7382c9f352db130276299",
+    "data/derived/covertype_v1/D24/development_prediction.npz": "0daa0c78168b72e2757ddb0c714d3ae57b3de7fc4f1e06c04ffd9390dddb5bd2",
+    "data/derived/covertype_v1/D24/prepared.npz": "58d972fbb86009d60a5bb5a214ace9aa3b4134a48368ee0d9cd594c4290e23de",
+    "data/derived/covertype_v1/D24/metadata.json": "8c52132cdb8b4790b1bf6abe9cc4f351c23e30dbd7ea8678a39f749cbe987922",
+    "data/derived/covertype_v1/D24/baseline.json": "053e083e690155a505954638828612ec49020cb763ce8f8f92f3e474d433a9d6",
+    "data/derived/legacy_uniform_v4/D08/model.npz": "b5c264a428e60732c2148c767937607604d411b12d274673f70555a1a8866720",
+    "data/derived/legacy_uniform_v4/D08/baseline_predictions.npz": "e61c9fa6873497b7f25cbc0756c853f9bae1977a0586b5fb82db80361fd6f3e6",
+    "data/derived/legacy_uniform_v4/D08/prepared.npz": "de1d2aa4db0c77870b6eb509eca6cdc6ffda4bca2abf1c920b695daa360e100d",
+    "data/derived/legacy_uniform_v4/D08/metadata.json": "2db9abbbdcf12b238d5aaa93f8f44865acd6b0d1b9bddd2693d6eea28c3833ac",
+    "data/derived/numerical_expansion_v1/D17/model.npz": "e33708d29d29680d9b71739811f1ac61480282a7b1a3616f3aeae992845b4f7f",
+    "data/derived/numerical_expansion_v1/D17/prepared.npz": "05d12cc46c3c44c739f2d0b9cca4bf5ede7298706114dbe88a80c76553cadc24",
+    "data/derived/numerical_expansion_v1/D17/metadata.json": "c54835942391edbe4a8e2bb7374ccdcca58e2a3402625b8eedf966ef734e1752",
+    "results/rp1_covertype_expansion_v1/controls/D17/calibration/record.json": "69bb4e419a42d836e39b5e6155998a1342ed9b0cc4621dba7d16b886d087cd25",
+    "results/rp1_covertype_expansion_v1/controls/D17/validation/record.json": "acb27bccded11eff27857a4beede668dc03f42fb23d37b6fdf22a1f333d43ddd",
+    "results/rp1_covertype_expansion_v1/controls/D17/development/record.json": "6006ce597d829842c601ddcf59fb780f8bdb53e37dd29e3fd9110c13cddcb7e1",
+    "results/rp1_covertype_expansion_v1/controls/D08/calibration/record.json": "c7e82f3e3761a0760a9fc0a4203e2e300238a481f7556ab8ddc20d8072386c77",
+    "results/rp1_covertype_expansion_v1/controls/D08/validation/record.json": "31652f798dc4b2888fc2a55cab3870ced67d7110096ce81fcf624c6475a7f8ef",
+    "results/rp1_covertype_expansion_v1/controls/D08/development/record.json": "c035c3459cf81ef26085ba9430deb9f3be4e5d9be77f30345cc2a43053d57d27",
+    "results/rp1_covertype_expansion_v1/controls/D24/calibration/record.json": "7dd17270f1b786f1e5c2a1843d6f564e31a15139a0fcc81ca7bffd1ded80d176",
+    "results/rp1_covertype_expansion_v1/controls/D24/validation/record.json": "9b08e6f91ad687a3ea88535153545104d46adf4d8be279ae11dd2d7b9a909111",
+    "results/rp1_covertype_expansion_v1/controls/D24/development/record.json": "378d0f82b74626dd97b50091ecd52a5a1d6e504c3843eac9692ded46ff9ab75c",
+    "results/rp1_covertype_expansion_v1/controls/D17/calibration/arrays.npz": "02a3ee11d4931f79009c3ce50e087939af99bb7e98dc892be6fb9def8d75b1f4",
+    "results/rp1_covertype_expansion_v1/controls/D17/validation/arrays.npz": "2fe4731dfa292337cea274111c354c9ec6cb4e4267cfd17db35ffcbc53749d85",
+    "results/rp1_covertype_expansion_v1/controls/D17/development/arrays.npz": "a5f50866d4bbafd6235034cee2daa0bc0354ef807dd4fee0b3e53b4054357d94",
+    "results/rp1_covertype_expansion_v1/controls/D08/calibration/arrays.npz": "bf0c90fa648e238e56dd1599766774ce1b1d2fc24cf306953ec02d8734834049",
+    "results/rp1_covertype_expansion_v1/controls/D08/validation/arrays.npz": "26129b50d208ed6d0c034a200d75a0fdc240b8c39b1c88898d1e63434f82406d",
+    "results/rp1_covertype_expansion_v1/controls/D08/development/arrays.npz": "c5924a388fecb6093d494b1f015bd388beeab09b0058030518e020448ffcfa57",
+    "results/rp1_covertype_expansion_v1/controls/D24/calibration/arrays.npz": "d058a901d7a0d88324ed62c4e4762630511dd53bbb573e55be99b954dc8d6eef",
+    "results/rp1_covertype_expansion_v1/controls/D24/validation/arrays.npz": "033986131318d16d0e2e23b14b9420d60a2632b7d949fe2a70bb45d2de5e36a3",
+    "results/rp1_covertype_expansion_v1/controls/D24/development/arrays.npz": "8182283cb42b7f23ed9b84d005f9d009dbbe5964bd0723c29ed04f18c8a53cd0"
+  }
+}

@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rp2_da/ablation_manifest.schema.json",
+  "title": "RP2 ablation_manifest metadata schema",
+  "$comment": "Phase 1 declarative metadata only; no data, arrays, solver or model execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "rp2_da.ablation_manifest"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "lock_id": {
+      "const": "RP2_PreImplementation_Lock_v1.81"
+    },
+    "semantic_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "const": "phase1"
+    },
+    "precision": {
+      "const": "float64"
+    },
+    "public_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "private_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lock_id": {
+          "const": "RP2_PreImplementation_Lock_v1.81"
+        },
+        "lock_sha256": {
+          "const": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "const": "phase1"
+        }
+      },
+      "required": [
+        "lock_id",
+        "lock_sha256",
+        "authority",
+        "phase"
+      ]
+    },
+    "profile": {
+      "enum": [
+        "V1_HISTORICAL_REFERENCE",
+        "V2_ONLY",
+        "TASK_OFF",
+        "SENSOR_NULL",
+        "FULL_RP2_DA"
+      ]
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parent_profile": {
+      "anyOf": [
+        {
+          "enum": [
+            "V1_HISTORICAL_REFERENCE",
+            "V2_ONLY",
+            "TASK_OFF",
+            "SENSOR_NULL",
+            "FULL_RP2_DA"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "representation_enabled": {
+      "type": "boolean"
+    },
+    "task_enabled": {
+      "type": "boolean"
+    },
+    "sensor_null": {
+      "type": "boolean"
+    },
+    "sensor_null_constraint": {
+      "type": "string"
+    },
+    "sensor_null_hard": {
+      "type": "boolean"
+    },
+    "sensor_null_soft_penalty": {
+      "type": "boolean"
+    },
+    "shared_fields": {
+      "const": [
+        "support",
+        "key",
+        "payload",
+        "seed",
+        "host_block",
+        "budget",
+        "evaluation_protocol"
+      ]
+    },
+    "exception_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "ranking_allowed": {
+      "const": false
+    },
+    "support_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "key_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seed_set_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "host_block_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "budget_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluation_protocol_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_objective_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "task_active_terms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "regeneration_allowed": {
+      "const": false
+    },
+    "test_access": {
+      "const": "forbidden"
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lock_id",
+    "semantic_owner",
+    "phase",
+    "precision",
+    "public_permission",
+    "private_permission",
+    "lock",
+    "profile",
+    "purpose",
+    "parent_profile",
+    "representation_enabled",
+    "task_enabled",
+    "sensor_null",
+    "sensor_null_constraint",
+    "sensor_null_hard",
+    "sensor_null_soft_penalty",
+    "shared_fields",
+    "exception_fields",
+    "ranking_allowed",
+    "support_id",
+    "key_id",
+    "payload_id",
+    "seed_set_id",
+    "host_block_id",
+    "budget_id",
+    "evaluation_protocol_id",
+    "task_objective_id",
+    "task_active_terms",
+    "regeneration_allowed",
+    "test_access"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "V1_HISTORICAL_REFERENCE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "task_enabled": {
+            "const": false
+          },
+          "sensor_null": {
+            "const": false
+          },
+          "regeneration_allowed": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "V2_ONLY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "representation_enabled": {
+            "const": true
+          },
+          "task_enabled": {
+            "const": false
+          },
+          "sensor_null": {
+            "const": false
+          },
+          "task_active_terms": {
+            "const": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "TASK_OFF"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "task_enabled": {
+            "const": false
+          },
+          "sensor_null": {
+            "const": false
+          },
+          "task_active_terms": {
+            "const": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "SENSOR_NULL"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "task_enabled": {
+            "const": true
+          },
+          "sensor_null": {
+            "const": true
+          },
+          "sensor_null_constraint": {
+            "const": "S^TΔ=0"
+          },
+          "sensor_null_hard": {
+            "const": true
+          },
+          "sensor_null_soft_penalty": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "FULL_RP2_DA"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "task_enabled": {
+            "const": true
+          },
+          "sensor_null": {
+            "const": false
+          },
+          "task_active_terms": {
+            "allOf": [
+              {
+                "contains": {
+                  "const": "L_Y"
+                }
+              },
+              {
+                "contains": {
+                  "const": "L_Q"
+                }
+              },
+              {
+                "contains": {
+                  "const": "L_J"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

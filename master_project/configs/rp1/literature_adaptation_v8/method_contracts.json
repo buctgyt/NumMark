@@ -1,0 +1,56 @@
+{
+  "version": "literature-adaptation-v8",
+  "authority": "User authorizes starting C01/C02/C03/C06 adaptations and reopening numerical zero watermarking.",
+  "fidelity": "Mechanism-preserving declared engineering adaptations, not paper-exact reproductions. Failures remain results.",
+  "SelfID": {
+    "source": "https://ceskalka.w3.uvm.edu/skalka-pubs/chong-skalka-vaughan-jdiq14.pdf",
+    "mechanism": "High-word-dependent provenance pieces, parameter check bit, message check bit; sections3-5",
+    "payload_bits": 32,
+    "adaptations": ["Signed fixed-point values shifted by fixed public 2^46", "3 metadata bits per scalar", "SHA256 with domain-separated serialization", "Known representation and piece count; no parameter-search decoder", "Piece majority recovery without directed candidate search"],
+    "detection_information": "Public representation parameters and candidate identifier for one-bit checking; piece recovery does not consume expected identifier",
+    "negative_model": "Alternative public identifiers, not wrong secret keys",
+    "limitations": ["Provenance under benign transforms, not adversarial ownership security", "Low-entropy high words may not cover payload", "Projection or publication precision may erase bits"]
+  },
+  "MomentCorr": {
+    "source": "https://www.researchgate.net/publication/220354602_WATERMARKING_NUMERICAL_DATA_IN_THE_PRESENCE_OF_NOISE",
+    "mechanism": "Keyed +/-1 column correlation, first/second/cross-moment objective, constrained hill climbing; sections2,4",
+    "information_bits": 0,
+    "adaptations": ["Training range midpoint and training SD as frozen affine representation", "Target correlation0.005, slack0.1,512 proposals uniform[-0.01,0.01]", "Statistical detection calibrated empirically rather than claiming theoretical epsilon bound", "Skip constant columns", "Shared lattice/budget projection followed by re-detection"],
+    "detection_information": "Key, column selection, training transformation and threshold; row order preserved",
+    "limitations": ["Presence only, no arbitrary message extraction", "No row-resynchronization claim", "Projection can destroy correlation", "Moment preservation is not task preservation"]
+  },
+  "SensorStream": {
+    "source": "https://www.vldb.org/conf/2004/RS19P3.PDF",
+    "mechanism": "Extrema, local differential labels, multihash encoding of contiguous subinterval means; sections3-4",
+    "payload_bits": 16,
+    "adaptations": ["Stable coarse fixed-point runs replace exact native-radius extrema", "10-extreme history and offset2 for local labels", "At most4 active adjacent points per extremum", "512 bounded random candidates; preserve data on unsuccessful search", "Floor interval means to declared fixed-point units before hash", "SHA256 hash convention"],
+    "detection_information": "Key, public representation, temporal segment boundaries; no original values or watermark positions",
+    "limitations": ["Finite-window prototype, no live streaming service", "No automatic unknown-rate or affine resynchronization claim", "Short or flat segments can have no capacity", "Capped active subset and search reduce robustness", "Different from relation-table Sion"]
+  },
+  "ECGMetadata": {
+    "source": "https://www.ee.bilkent.edu.tr/~kozat/papers/5_1.pdf",
+    "mechanism": "Repeated additive Fourier-magnitude marking, original phase, Hamming(7,4), original magnitude-average beta; sectionIII",
+    "payload_bits": 32,
+    "coded_bits": 56,
+    "adaptations": ["Robust layer only; heartbeat-based fragile layer not implemented", "32-bit test identifier with keyed XOR randomization; no confidential metadata encryption claim", "168-sample segments, real rFFT conjugate symmetry", "0.5 tick Fourier amplitude then common publication projection", "Pool decoded frequency differences over registered records and leads"],
+    "detection_information": "Key, per-record/lead original beta, aligned complete1000-sample records; auxiliary bytes reported",
+    "limitations": ["Original-derived statistics required", "No proof of clinical acceptability", "No crop or resampling synchronization claim", "No claim of full paper pipeline reproduction"]
+  },
+  "Camara2014-adapted": {
+    "source": "https://onlinelibrary.wiley.com/doi/10.1155/2014/697165",
+    "mechanism": "Numeric group determinant and all diagonal minors, frozen certificate, group integrity verification; section4",
+    "purpose": "Fragile integrity authentication",
+    "adaptations": ["Key-sorted balanced groups instead of ambiguous modulo-to-square assignment", "Column blocks of at most4, all columns covered", "Exact binary-rational determinant arithmetic", "Last group padding from initial sorted rows as virtual data only", "SHA256 feature certificate and externally frozen expected certificate hash", "Local registry emulation, no operational certification authority"],
+    "limitations": ["Transposition preserves determinants and diagonal minors: explicit white-box collision test", "Rank deficiency can produce collisions", "Not robust ownership or recipient tracing", "Authentication claims are conditional on immutable prior registration"]
+  },
+  "CanonicalHash": {
+    "role": "Exact-match reference, not additional literature baseline",
+    "normalization": "Sort unique stable row IDs, float64 little-endian numerical values, fixed shape/columns; preserves signed zero distinction"
+  },
+  "pending": {
+    "C04": "Full numerical branch text needed",
+    "C05": "Message-dependent detection parameter audit required",
+    "PhiMark": "Robust numeric zero-watermark candidate, full method not yet obtained",
+    "TIN-DEM-zero": "Existing corrected OISST adaptation is historical boundary evidence; no new DEM experiment in this batch"
+  }
+}

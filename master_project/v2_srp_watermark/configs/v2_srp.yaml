@@ -1,0 +1,68 @@
+version: 2
+method: SRP-WM
+
+data:
+  original_train: /home/gaoyutao/OISSTv2/data/processed/oisst_train_original.nc
+  original_test: /home/gaoyutao/OISSTv2/data/processed/oisst_test_original.nc
+  mask: /home/gaoyutao/OISSTv2/data/lsmask.nc
+  sst_variable: sst
+  mask_variable: mask
+  ocean_value: 1
+
+representation:
+  protected_modes: 300
+  pair_count: 835
+  train_snapshots: 1670
+  ocean_points: 44219
+
+payload:
+  dataset_id_hex: "4f49535354563231"
+  coded_bits: 240
+  repetition: 3
+
+carrier:
+  algorithm: hmac_sha256_pcg64_v1
+
+private:
+  master_key: /home/gaoyutao/OISSTv2/keys/watermark_v1.key
+
+strength:
+  target_rms: 0.001941739
+  max_abs_delta: 0.01
+  elementwise_clipping: false
+
+time:
+  block_weeks: 52
+  partial_block_min_weeks: 26
+
+io:
+  compression_level: 4
+  sst_dtype: float64
+
+detection:
+  wrong_key_count: 50
+  wrong_key_workers: 8
+  public_config: /home/gaoyutao/OISSTv2/v2_srp_watermark/configs/v2_public.yaml
+
+artifacts:
+  original_sdeim: /home/gaoyutao/OISSTv2/downstream/sdeim_python/artifacts/original
+  directory: /home/gaoyutao/OISSTv2/v2_srp_watermark/artifacts
+
+outputs:
+  candidate: /home/gaoyutao/OISSTv2/v2_srp_watermark/artifacts/oisst_train_watermarked_v2_srp.nc
+  core_metrics: /home/gaoyutao/OISSTv2/v2_srp_watermark/results/v2_core_metrics.json
+  detection: /home/gaoyutao/OISSTv2/v2_srp_watermark/results/v2_detection.json
+  comparison: /home/gaoyutao/OISSTv2/v2_srp_watermark/results/v2_vs_v1.json
+  report: /home/gaoyutao/OISSTv2/v2_srp_watermark/reports/v2_srp_report.md
+
+frozen_sha256:
+  original_train: e7fb6850e2e8ca4d71b6be289636eef2f3aed4af1dc6797b055ca133837e3ea5
+  train_anomalies: 7912eb7cca57ca2741c60bebef6f427b8f5a8a794fdcb4d75ffb66338de5a47e
+  singular_values: 5094725e255a1c9b40fba923c91cfdc2c18bc03d1a90db98382ac7edaa7b75a6
+  ocean_indices: 8d2547ff555a456644162ea3cf335c10e7745b4607cb3c0fb06ad0711530de8b
+  Phi_300: c6524c74a75e2849d851e795c320245c14f9fdbf96bded56a706d7f575cde64f
+  train_mean: b8c7d5b18ae2f998b4a518b06167830c15a30e9749054429fed74694695f7f45
+  master_key: 60c3909a235e250417931d7e07dcfec48bac04a111cdf2c6fe91210d279e64c0
+  v1_metrics: 2f071802ea436728cbd40b1633f2c1092595c48f518d1795add94466402f90f5
+  v1_detection: ac8cfc8c374a300a8228455c98851c18b61fc693472a5429bf0c791d9c9c8f54
+  v1_deterministic: 3ebe177c133affb8de25bbdab4c8c3e3800c5fbb68834490fba1997f748ac038

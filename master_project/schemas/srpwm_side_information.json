@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "owb://schemas/srpwm_native_side_information/v1.37",
+  "title": "SRP-WM native detector side information",
+  "type": "object",
+  "required": ["basis_path", "basis_rank", "singular_values", "key_identifier", "payload", "normalization", "detector_metadata", "grid_shape", "ocean_flat_indices"],
+  "properties": {
+    "basis_path": {"type": "string", "description": "registered POD/spatial basis artifact used by SRP-WM embedding"},
+    "basis_rank": {"type": "integer", "minimum": 1},
+    "singular_values": {"type": "array", "items": {"type": "number"}},
+    "key_identifier": {"type": "string"},
+    "payload": {"type": "object", "required": ["mode"], "properties": {"mode": {"type": "string"}, "length_bits": {"type": ["integer", "null"]}}},
+    "normalization": {"type": "object", "required": ["physical_unit", "scale", "centered"], "properties": {"physical_unit": {"type": "string"}, "scale": {"type": "number"}, "centered": {"type": "boolean"}}},
+    "detector_metadata": {"type": "object", "required": ["native_detector", "threshold_source", "coded_bits", "block_weeks", "partial_min"], "properties": {"native_detector": {"type": "string"}, "threshold_source": {"type": "string"}, "coded_bits": {"type": "integer"}, "block_weeks": {"type": "integer"}, "partial_min": {"type": "integer"}}},
+    "grid_shape": {"type": "array", "prefixItems": [{"type": "integer"}, {"type": "integer"}, {"type": "integer"}], "minItems": 3, "maxItems": 3},
+    "ocean_flat_indices": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+    "sst_variable": {"type": "string"}
+  },
+  "additionalProperties": false
+}

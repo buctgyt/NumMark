@@ -1,0 +1,13 @@
+{
+  "evaluator": "run_expanded_panel_v9.reconstruct body unchanged except final candidate loader",
+  "evaluator_sha256": "4a5857e7eb5c6d33e25a89b2bbb47b88d726119944b9911abb5fa9eec60d5e46",
+  "loader_sha256": "8c56f2aa07db99d1c1a4cb6553963b5d2e85a4d22c1948343a872782d160bbec",
+  "primary_protocol_sha256": "8605ab96788b16ca897f6bc7bd017e7beaa429990f765fe2931466e2c4203a6a",
+  "repair_protocol_sha256": "4382556739a79178b1de8d65046f54a26eb7f564fbfce2fbebb72ffcd99a41b6",
+  "conditions": [
+    "lstm_seed0",
+    "pod_random_20pct_seed11",
+    "pod_random_20pct_seed23",
+    "pod_block_nino34"
+  ]
+}

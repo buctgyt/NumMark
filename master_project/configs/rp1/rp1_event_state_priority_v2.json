@@ -1,0 +1,20 @@
+{
+  "status": "EVENT_STATE_PRIORITY",
+  "active_scientific_rows": [
+    "区域周暖异常",
+    "Niño3.4 单周冷暖状态",
+    "相对 Niño3.4 / RONI 类指数及持续状态",
+    "DMI / IOD 持续状态",
+    "格点周极端暖异常面积",
+    "日尺度海洋热浪 MHW",
+    "珊瑚热应激 HotSpot / DHW"
+  ],
+  "continuous_expansion": "paused_by_user; existing results retained",
+  "front_extraction": "deferred as spatial structure task",
+  "RP2": false,
+  "scope_marker_policy": "Retain √ for included but paused items; pause is not exclusion.",
+  "completion_policy": "Weekly five tasks cover 10 methods/72 archived configurations; daily MHW/DHW cover 5 methods/15 configurations. Six baseline entries still lack full-period/detectable/implemented candidates; do not claim RP1 complete.",
+  "report": "docs/RP1_Event_State_Coverage_Results_v2.0.md",
+  "next_step": "Daily adapters and normal detection for remaining implemented methods, then same frozen MHW/DHW evaluation; B2Mark also lacks full-period weekly data.",
+  "coverage": "results/rp1_event_state_coverage_v2/method_task_coverage.csv"
+}

@@ -1,0 +1,23 @@
+{
+  "version": "2.0",
+  "operation": "saved_results_computation_and_aggregation_only",
+  "scope": "中期报告当前正式用途结果及已核验攻击条件；Tourism采用ETS，复用同一含水印完整历史",
+  "output": "reports/rp1_metric_completion_20261123_v2",
+  "inputs": "408个正式用途载体配置；优先复用同定义已计算结果，补算其余强度",
+  "classification": "全部552项正式分类比较；NFR=由正确变错误记录数/全部固定评价记录数；单位%",
+  "input_metrics": "逐字段MSE；正参照标准差字段等权NRMSE、归一化均值变化、归一化方差变化；全部登记字段等权实际修改比例；常量字段检查不变",
+  "mber": {
+    "non_ocean_families": ["noise", "quantization", "delete_random", "crop_records_center_or_time"],
+    "ocean_families": ["noise", "quantization", "delete_random", "crop_time", "crop_space"],
+    "weights": "各类攻击等权；每类内部按已登记强度等权。海温的时间和空间截取为不同类型，分别各占1/5；其他数据集四类各占1/4。",
+    "numeric_grid": [0.001,0.002,0.005,0.01,0.02,0.05,0.1],
+    "deletion_grid": [0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,0.95],
+    "crop_retained_grid": [0.9,0.8,0.7,0.6,0.5,0.4,0.3,0.2,0.1],
+    "missing": "任一登记类型或档位缺少有效BER时，不输出完整mBER，保留已完成的逐类均值；不跳过、不填零、不把接口异常算作BER=1。",
+    "comparison": "仅在相同数据、用途阶段、区域、消息长度、水印类型和攻击集合内比较；无攻击基线不纳入mBER。"
+  },
+  "retention": "按载体、截取方式分别统计；实际保留单元数/原始单元数；已测9档及原有100%基线。完整网格才输出最小已测可恢复比例；不插值，不假设恢复单调性；最低档通过写边界未探明。",
+  "zero_watermark": "单列；直接复用已核验数值不变和原始用途结果。CuiXu2020的特征退化诊断保留，不参与推荐。",
+  "forbidden_operations": ["重新水印嵌入或注册", "重新提取", "重新施加攻击", "模型训练或预测", "重建或事件识别程序执行", "修改冻结实验文件"],
+  "capacity_and_interfaces": "本轮形成基于缺口的后续工作清单与准入检查安排；不自动重跑异常或执行新容量条件"
+}

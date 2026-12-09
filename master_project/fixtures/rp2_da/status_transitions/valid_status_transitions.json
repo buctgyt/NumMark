@@ -1,0 +1,20 @@
+{
+  "fixture_id": "phase1_status_transition_valid",
+  "phase": "phase1",
+  "statuses": [
+    "PENDING_CONTRACT",
+    "PHASE1_EXECUTION_DISABLED"
+  ],
+  "future_statuses": [
+    "FEASIBLE_VERIFIED",
+    "INFEASIBLE_CERTIFIED",
+    "NO_FEASIBLE_CANDIDATE_FOUND",
+    "SOLVER_NOT_CONVERGED",
+    "SERIALIZATION_CAP_OVERFLOW",
+    "REPRESENTATION_GATE_FAIL",
+    "DETECTION_GATE_FAIL",
+    "DATA_CONTRACT_MISMATCH"
+  ],
+  "scientific_execution_started": false,
+  "denominator_eligible": false
+}

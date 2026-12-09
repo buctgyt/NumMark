@@ -1,0 +1,163 @@
+{
+  "dataset": "D15",
+  "method": "ECGMetadata",
+  "budget_ticks": 10,
+  "physical_sd_fraction": 0.01,
+  "length": 60,
+  "information_bits": 8,
+  "power": 0.5,
+  "coded_bits": 14,
+  "selection": "one structure-based profile fixed from development input, not validation outcomes",
+  "phases": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "null_families": {
+    "calibration": 39,
+    "validation": 59
+  },
+  "threshold": "nextafter(maximum of all calibration wrong-key, unmarked, other-data scores)",
+  "representation": {
+    "columns": [
+      "TS1",
+      "TS2",
+      "TS3",
+      "TS4"
+    ],
+    "quantum": [
+      0.007740587479042078,
+      0.007199750464192079,
+      0.007203037060890324,
+      0.007861938696933192
+    ],
+    "training_std": [
+      7.740587479042078,
+      7.199750464192079,
+      7.203037060890324,
+      7.861938696933192
+    ],
+    "integer_fields": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "nonnegative_fields": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "physical_budget": [
+      0.07740587479042078,
+      0.0719975046419208,
+      0.07203037060890324,
+      0.07861938696933192
+    ],
+    "budget_ticks": [
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+    "fit_source": "training numeric inputs only"
+  },
+  "source_prepared": "data/derived/numerical_expansion_v1/hydraulic/prepared.npz",
+  "source_prepared_sha256": "2ef74be4f41e6d8cb0cafaa37ad34962b9ac06e79902025bc173ff9338bc3eed",
+  "metadata_sha256": "2a8b95db24ab1acf39bc64cfa7ac25a4ad82af63545f05bafc087dc9fd91c8a7",
+  "model_sources": {},
+  "code_sha256": {
+    "scripts/rp1/interface_expansion_v1.py": "6cdbb2168a0c65de471f2f6ed00f3ddbc5671170a182187bdab9d9de195b148d",
+    "src/watermark/benchmark/interface_expansion_v1.py": "fdd33f9a3481cf37912ac7fe8e4b14ff22f94c0454f3c9737d7570f4e3278562",
+    "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+    "scripts/rp1/domain_expansion_v5.py": "8b52182af3969a991b8a0c3a984bbf98dfca9c3f951538248e016dd3cafe2c03"
+  },
+  "score_scope": "correct credential detection; incomplete messages allowed; negatives retained separately",
+  "task_scope": "existing fixed model/definition; validation only; no task retraining",
+  "development_revisions": [
+    {
+      "configuration_sha256": "ad3f7a319c1ee12f4d97a00747a518fdc6ebf79a70a214bf09bc4e82262fcec5",
+      "code_sha256": {
+        "scripts/rp1/interface_expansion_v1.py": "82e01b35f77282fcb55b53edd612e4d777af7bdcb73723d7d99c5da5bab24b95",
+        "src/watermark/benchmark/interface_expansion_v1.py": "3fc67a85ab5ed0ef45163c9ec38e72eaf7a72ca363445a735783932e122549d6",
+        "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+        "scripts/rp1/domain_expansion_v5.py": "8b52182af3969a991b8a0c3a984bbf98dfca9c3f951538248e016dd3cafe2c03"
+      },
+      "parameters": {
+        "dataset": "D15",
+        "method": "ECGMetadata",
+        "budget_ticks": 10,
+        "physical_sd_fraction": 0.01,
+        "length": 60,
+        "information_bits": 8,
+        "power": 0.5,
+        "coded_bits": 14,
+        "selection": "one structure-based profile fixed from development input, not validation outcomes",
+        "phases": {
+          "development": 1,
+          "calibration": 3,
+          "validation": 3
+        },
+        "null_families": {
+          "calibration": 39,
+          "validation": 59
+        },
+        "threshold": "nextafter(maximum of all calibration wrong-key, unmarked, other-data scores)",
+        "representation": {
+          "columns": [
+            "TS1",
+            "TS2",
+            "TS3",
+            "TS4"
+          ],
+          "quantum": [
+            0.007740587479042078,
+            0.007199750464192079,
+            0.007203037060890324,
+            0.007861938696933192
+          ],
+          "training_std": [
+            7.740587479042078,
+            7.199750464192079,
+            7.203037060890324,
+            7.861938696933192
+          ],
+          "integer_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "nonnegative_fields": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "physical_budget": [
+            0.07740587479042078,
+            0.0719975046419208,
+            0.07203037060890324,
+            0.07861938696933192
+          ],
+          "budget_ticks": [
+            10.0,
+            10.0,
+            10.0,
+            10.0
+          ],
+          "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+          "fit_source": "training numeric inputs only"
+        },
+        "source_prepared": "data/derived/numerical_expansion_v1/hydraulic/prepared.npz",
+        "source_prepared_sha256": "2ef74be4f41e6d8cb0cafaa37ad34962b9ac06e79902025bc173ff9338bc3eed",
+        "metadata_sha256": "2a8b95db24ab1acf39bc64cfa7ac25a4ad82af63545f05bafc087dc9fd91c8a7",
+        "model_sources": {},
+        "score_scope": "correct credential detection; incomplete messages allowed; negatives retained separately",
+        "task_scope": "existing fixed model/definition; validation only; no task retraining"
+      }
+    }
+  ]
+}

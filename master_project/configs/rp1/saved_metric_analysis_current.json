@@ -1,0 +1,17 @@
+{
+  "status": "completed_saved_metrics_capacity_and_interfaces_planned",
+  "operation": "saved_results_computation_and_aggregation_only",
+  "report": "reports/rp1_metric_completion_20261123_v2/已有结果补算与汇总.html",
+  "workbook": "reports/rp1_metric_completion_20261123_v2/已有结果补算与后续安排.xlsx",
+  "verification": "reports/rp1_metric_completion_20261123_v2/verification.json",
+  "data": "reports/rp1_metric_completion_20261123_v2/补齐指标后的用途保护联合表.csv",
+  "scope": "当前正式用途408个失真水印载体、791项用途评分；α=0.01已登记攻击及单列无失真水印",
+  "previous_data": "reports/rp1_saved_metric_analysis_20261117_v1/analysis.json",
+  "capacity_and_interfaces": "reports/rp1_metric_completion_20261123_v2/后续工作安排.json",
+  "midterm_pdf": "reports/midterm_20261123_v13/高郁滔_中期报告_指标完成状态更新版.pdf",
+  "new_experiments": 0,
+  "analysis_script": "scripts/rp1/complete_saved_metrics_v2.py",
+  "publisher": "scripts/rp1/publish_metric_completion_v2.py",
+  "latest_capacity_results": "configs/rp1/capacity_current.json",
+  "latest_interface_review": "reports/rp1_priority_interfaces_20261123_v1/优先接口核对与补齐.html"
+}

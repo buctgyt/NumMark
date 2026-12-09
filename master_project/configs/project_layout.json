@@ -1,0 +1,1030 @@
+{
+  "updated": "2026-10-22",
+  "purpose": "Navigation of existing physical paths; not a replacement execution registry",
+  "physical_migration": false,
+  "scope": "configs/rp1/rp1_current_baseline_scope.json",
+  "current_experiments": [
+    {
+      "id": "rp1_core_evaluation_v1",
+      "runner": "scripts/rp1/run_core_evaluation_v1.py",
+      "configuration": "configs/rp1/core_evaluation_v1",
+      "results": "results/rp1_core_evaluation_v1",
+      "report": "results/rp1_core_evaluation_v1/report.md",
+      "detection_identity": "historical imported records"
+    },
+    {
+      "id": "rp1_targeted_validation_v2",
+      "runner": "scripts/rp1/run_targeted_validation_v2.py",
+      "configuration": "configs/rp1/targeted_validation_v2/protocol.json",
+      "results": "results/rp1_targeted_validation_v2",
+      "report": "results/rp1_targeted_validation_v2/report/report.md",
+      "embedding_and_detection": "results/rp1_targeted_validation_v2/repetitions",
+      "daily_controls": "results/rp1_targeted_validation_v2/daily_controls",
+      "reconstruction_controls": "results/rp1_targeted_validation_v2/reconstruction",
+      "figures_and_conditional_verdicts": "results/rp1_targeted_validation_v2/figures",
+      "validation": "results/rp1_targeted_validation_v2/validation.json",
+      "detection_identity": "fresh daily embeddings and detection; fixed previously used host"
+    },
+    {
+      "id": "rp1_use_case_evaluation_v3",
+      "runner": "scripts/rp1/evaluate_use_cases_v3.py",
+      "configuration": "configs/rp1/use_case_evaluation_v3/requirements.json",
+      "results": "results/rp1_use_case_evaluation_v3",
+      "report": "results/rp1_use_case_evaluation_v3/report.md",
+      "validation_plan": "results/rp1_use_case_evaluation_v3/validation_plan.json",
+      "validation": "results/rp1_use_case_evaluation_v3/validation.json",
+      "detection_identity": "existing v1 imported and v2 freshly measured records; no new detection in this analysis"
+    },
+    {
+      "id": "rp1_presence_validation_v4",
+      "runner": "scripts/rp1/run_presence_validation_v4.py",
+      "summary_runner": "scripts/rp1/summarize_presence_validation_v4.py",
+      "configuration": "configs/rp1/presence_validation_v4/protocol.json",
+      "results": "results/rp1_presence_validation_v4",
+      "report": "results/rp1_presence_validation_v4/report/report.md",
+      "verification": "results/rp1_presence_validation_v4/verification.json",
+      "detection_identity": "354 fresh daily embeddings; new paired and fixed-host wrong-key families; frozen historical thresholds",
+      "prior_use": "Historical weekly RP2 contact with 2022/2023; not untouched holdout"
+    },
+    {
+      "id": "rp1_reconstruction_validation_v5",
+      "runner": "scripts/rp1/run_reconstruction_validation_v5.py",
+      "summary_runner": "scripts/rp1/summarize_reconstruction_validation_v5.py",
+      "configuration": "configs/rp1/reconstruction_validation_v5/protocol.json",
+      "results": "results/rp1_reconstruction_validation_v5",
+      "report": "results/rp1_reconstruction_validation_v5/report/report.md",
+      "verification": "results/rp1_reconstruction_validation_v5/verification.json",
+      "embeddings": "results/rp1_reconstruction_validation_v5/embeddings",
+      "fixed_reconstruction": "results/rp1_reconstruction_validation_v5/downstream",
+      "method_adapter": "scripts/rp1/reconstruction_adapters_v5.py",
+      "runtime_library": "results/rp1_reconstruction_validation_v5/runtime/hgw_hash.so",
+      "detection_identity": "90 fresh complete weekly embeddings, 30 paired null families, historical thresholds fixed",
+      "scope": "same previously explored 364-week host; 10 frozen CUDA LSTM models and 9 native-linear POD masks; no new training"
+    },
+    {
+      "id": "rp1_message_boundary_v6",
+      "runner": "scripts/rp1/run_message_boundary_v6.py",
+      "configuration": "configs/rp1/message_boundary_v6/protocol.json",
+      "results": "results/rp1_message_boundary_v6",
+      "report": "results/rp1_message_boundary_v6/report/report.md",
+      "verification": "results/rp1_message_boundary_v6/verification.json",
+      "summary_runner": "scripts/rp1/summarize_message_boundary_v6.py",
+      "embeddings": "results/rp1_message_boundary_v6/repetitions",
+      "detection_identity": "60 fresh paired64-bit messages;300 checks;previously examined2022 host"
+    },
+    {
+      "id": "rp1_reconstruction_sensitivity_v6",
+      "runner": "scripts/rp1/analyze_reconstruction_sensitivity_v6.py",
+      "configuration": "configs/rp1/reconstruction_sensitivity_v6/protocol.json",
+      "results": "results/rp1_reconstruction_sensitivity_v6",
+      "report": "results/rp1_reconstruction_sensitivity_v6/report.md",
+      "verification": "results/rp1_reconstruction_sensitivity_v6/verification.json",
+      "detection_identity": "v5 existing records;no new trials",
+      "scope": "Retrospective distributions and assumed tolerance curves;no operational standard"
+    },
+    {
+      "id": "rp1_expanded_panel_v12",
+      "runner": "scripts/rp1/run_expanded_panel_v12.py",
+      "current_adapter": "scripts/rp1/panel_adapters_v12_final.py",
+      "runtime_repair": "scripts/rp1/repair_panel_runtime_v12.py",
+      "configuration": "configs/rp1/expanded_panel_v12",
+      "results": "results/rp1_expanded_panel_v12",
+      "report": "results/rp1_expanded_panel_v12/report.md",
+      "verification": "results/rp1_expanded_panel_v12/verification.json",
+      "development": "results/rp1_expanded_panel_v12/development",
+      "training": "results/rp1_expanded_panel_v12/training",
+      "fixed_reconstruction": "results/rp1_expanded_panel_v12/reconstruction",
+      "detection_identity": "66 final new artifacts;24 superseded attempts retained;19 historical methods reused;fixed and variable messages separate"
+    },
+    {
+      "id": "rp1_grouped_budget_v13",
+      "runner": "scripts/rp1/grouped_budget_v13.py",
+      "configuration": "configs/rp1/grouped_budget_v13/protocol.json",
+      "results": "results/rp1_grouped_budget_v13",
+      "report": "results/rp1_grouped_budget_v13/report.md",
+      "verification": "results/rp1_grouped_budget_v13/verification.json",
+      "embeddings": "results/rp1_grouped_budget_v13/runs",
+      "fixed_reconstruction": "results/rp1_grouped_budget_v13/reconstruction",
+      "remaining10": "results/rp1_grouped_budget_v13/remaining10",
+      "detection_identity": "483 fresh native artifacts;264development and219 tests;frozen thresholds and selection;23 methods retained"
+    },
+    {
+      "id": "rp1_boundary_validation_v14",
+      "runner": "scripts/rp1/boundary_validation_v14.py",
+      "configuration": "configs/rp1/boundary_validation_v14/protocol.json",
+      "results": "results/rp1_boundary_validation_v14",
+      "report": "results/rp1_boundary_validation_v14/report.md",
+      "verification": "results/rp1_boundary_validation_v14/verification.json",
+      "embeddings": "results/rp1_boundary_validation_v14/runs",
+      "fixed_reconstruction": "results/rp1_boundary_validation_v14/reconstruction",
+      "generation": "results/rp1_boundary_validation_v14/generation",
+      "remaining10": "results/rp1_boundary_validation_v14/remaining10",
+      "detection_identity": "280 new native artifacts;96 interventions;160 fixed reconstruction;66 independent generation pairs;main23 retained"
+    },
+    {
+      "id": "rp1_detection_audit_v15",
+      "runner": "scripts/rp1/detection_audit_v15.py",
+      "configuration": "configs/rp1/detection_audit_v15/protocol.json",
+      "results": "results/rp1_detection_audit_v15",
+      "report": "results/rp1_detection_audit_v15/report.md",
+      "verification": "results/rp1_detection_audit_v15/verification.json",
+      "scope": "Independent four-generator detection validation; main23 stays in v14"
+    },
+    {
+      "id": "rp1_generation_usefulness_v16",
+      "runner": "scripts/rp1/generation_usefulness_v16.py",
+      "configuration": "configs/rp1/generation_usefulness_v16/protocol.json",
+      "results": "results/rp1_generation_usefulness_v16",
+      "report": "results/rp1_generation_usefulness_v16/report.md",
+      "verification": "results/rp1_generation_usefulness_v16/verification.json",
+      "use_comparison": "results/rp1_generation_usefulness_v16/use_comparison.csv",
+      "scope": "Same-product detection/science/quality linkage for all4712 existing v15 validation pairs;no new embeddings;main23 remains v14"
+    },
+    {
+      "id": "rp1_generation_controls_v17",
+      "runner": "scripts/rp1/generation_controls_v17.py",
+      "configuration": "configs/rp1/generation_controls_v17/protocol.json",
+      "results": "results/rp1_generation_controls_v17",
+      "report": "results/rp1_generation_controls_v17/report.md",
+      "verification": "results/rp1_generation_controls_v17/verification.json",
+      "synthesis_runner": "scripts/rp1/synthesize_benchmark_v17.py",
+      "benchmark_synthesis": "results/rp1_generation_controls_v17/benchmark/report.md",
+      "experimental_identity": "4712 new unmarked controls only;old marked/detection immutable;observational synthesis reuses 763 artifacts/1012 reconstructions"
+    },
+    {
+      "id": "rp1_temporal_pod_diagnostics_v19",
+      "runner": "scripts/rp1/diagnostics_v19.py",
+      "configuration": "configs/rp1/temporal_pod_diagnostics_v19/protocol.json",
+      "results": "results/rp1_temporal_pod_diagnostics_v19",
+      "report": "results/rp1_temporal_pod_diagnostics_v19/report.md",
+      "detection_identity": "Existing v13-v17 results;all4712triplets and121PODproducts;new analysis only,no new independent trials"
+    },
+    {
+      "id": "rp1_full_task_extension_v21",
+      "runner": "scripts/rp1/full_task_extension_v21.py",
+      "comparison_runner": "scripts/rp1/compare_full_task_v21.py",
+      "configuration": "configs/rp1/full_task_extension_v21/protocol.json",
+      "results": "results/rp1_full_task_extension_v21",
+      "report": "results/rp1_full_task_extension_v21/report.md",
+      "verification": "results/rp1_full_task_extension_v21/delivery_validation.json",
+      "embeddings": "results/rp1_full_task_extension_v21/runs",
+      "fixed_reconstruction": "results/rp1_full_task_extension_v21/reconstruction",
+      "shared_POD": "results/rp1_full_task_extension_v21/pod",
+      "mechanism_audit": "results/rp1_full_task_extension_v21/mechanism_audit.json",
+      "experimental_identity": "54 new weekly products/216 fixed reconstructions;54 reused daily products;25-method grouped linkage"
+    },
+    {
+      "id": "rp1_remaining3_v22",
+      "runner": "scripts/rp1/remaining3_v22.py",
+      "implementation": "src/watermark/literature_v22.py",
+      "configuration": "configs/rp1/remaining3_v22/protocol.json",
+      "results": "results/rp1_remaining3_v22",
+      "report": "results/rp1_remaining3_v22/report.md",
+      "verification": "results/rp1_remaining3_v22/delivery_validation.json",
+      "embeddings": "results/rp1_remaining3_v22/runs",
+      "source_audit": "results/rp1_remaining3_v22/source_register.json",
+      "experimental_identity": "81 primary daily products and 54 MIC controls; two principle prototypes and one 2016 companion adaptation; main25 unchanged"
+    },
+    {
+      "id": "rp1_remaining3_full_tasks_v23",
+      "runner": "scripts/rp1/remaining3_full_tasks_v23.py",
+      "implementation": "src/watermark/literature_v23.py",
+      "configuration": "configs/rp1/remaining3_full_tasks_v23/protocol.json",
+      "results": "results/rp1_remaining3_full_tasks_v23",
+      "report": "results/rp1_remaining3_full_tasks_v23/report.md",
+      "verification": "results/rp1_remaining3_full_tasks_v23/delivery_validation.json",
+      "fixed_reconstruction": "results/rp1_remaining3_full_tasks_v23/reconstruction",
+      "failure_diagnostics": "results/rp1_remaining3_full_tasks_v23/failure_probes",
+      "identity": "81new weekly products;324fixed tasks;1215sharedPOD scores;two local principle prototypes and one2016companion adaptation"
+    },
+    {
+      "id": "rp1_dataset_expansion_v1",
+      "implementation": "src/watermark/benchmark/dataset_expansion.py",
+      "tasks": "src/watermark/benchmark/expansion_tasks.py",
+      "entry": "scripts/rp1/dataset_expansion_v1.py",
+      "configuration": "configs/rp1/dataset_expansion_v1/protocol.json",
+      "results": "results/rp1_dataset_expansion_v1",
+      "report": "results/rp1_dataset_expansion_v1/report.md",
+      "main_table": "results/rp1_dataset_expansion_v1/main_table_6datasets.csv",
+      "verification": "results/rp1_dataset_expansion_v1/verification.json",
+      "acceptance": "results/rp1_dataset_expansion_v1/delivery_validation.json",
+      "preparation": "scripts/rp1/prepare_dataset_expansion_v1.py",
+      "raw_data": [
+        "data/raw/wine_quality_186",
+        "data/raw/household_power_235",
+        "data/raw/beijing_air_501"
+      ],
+      "prepared_data": "data/processed/benchmark/dataset_expansion_v1",
+      "datasets": [
+        "D08",
+        "D09",
+        "D10"
+      ],
+      "new_planned_records": 252,
+      "new_validation_artifacts": 99,
+      "datasets_with_comparison": 6,
+      "all_combinations": 72,
+      "connected_methods": 12,
+      "registered_methods": 33,
+      "full_33_method_benchmark_complete": false
+    },
+    {
+      "id": "rp1_method_extension_v1",
+      "implementation": "src/watermark/benchmark/coverage3_methods.py",
+      "evaluation": "src/watermark/benchmark/method_extension.py",
+      "entry": "scripts/rp1/method_extension_v1.py",
+      "independent_verifier": "scripts/rp1/verify_method_extension_v1.py",
+      "configuration": "configs/rp1/method_extension_v1/protocol.json",
+      "results": "results/rp1_method_extension_v1",
+      "report": "results/rp1_method_extension_v1/report.md",
+      "main_table": "results/rp1_method_extension_v1/main_table_16methods_6datasets.csv",
+      "capabilities": "results/rp1_method_extension_v1/method_capabilities.csv",
+      "verification": "results/rp1_method_extension_v1/verification.json",
+      "acceptance": "results/rp1_method_extension_v1/delivery_validation.json",
+      "connected_methods": 16,
+      "registered_methods": 33,
+      "remaining_methods": 17,
+      "datasets": [
+        "D01",
+        "D03",
+        "D04",
+        "D08",
+        "D09",
+        "D10"
+      ],
+      "all_combinations": 96,
+      "new_combinations": 24,
+      "new_records": 168,
+      "new_validation_artifacts": 72,
+      "all_validation_artifacts": 273,
+      "full_33_method_benchmark_complete": false
+    },
+    {
+      "id": "rp1_method_extension_v2",
+      "implementation": "src/watermark/benchmark/coverage4_methods.py",
+      "evaluation": "src/watermark/benchmark/method_extension2.py",
+      "entry": "scripts/rp1/method_extension_v2.py",
+      "independent_verifier": "scripts/rp1/verify_method_extension_v2.py",
+      "configuration": "configs/rp1/method_extension_v2/protocol.json",
+      "results": "results/rp1_method_extension_v2",
+      "report": "results/rp1_method_extension_v2/report.md",
+      "main_table": "results/rp1_method_extension_v2/main_table_20methods_6datasets.csv",
+      "capabilities": "results/rp1_method_extension_v2/method_capabilities.csv",
+      "verification": "results/rp1_method_extension_v2/verification.json",
+      "acceptance": "results/rp1_method_extension_v2/delivery_validation.json",
+      "connected_methods": 20,
+      "registered_methods": 33,
+      "remaining_methods": 13,
+      "datasets": [
+        "D01",
+        "D03",
+        "D04",
+        "D08",
+        "D09",
+        "D10"
+      ],
+      "all_combinations": 120,
+      "new_combinations": 24,
+      "new_compatible_combinations": 13,
+      "new_incompatible_combinations": 11,
+      "new_records": 168,
+      "new_validation_artifacts": 39,
+      "all_validation_artifacts": 312,
+      "full_33_method_benchmark_complete": false
+    },
+    {
+      "id": "rp1_scientific_grid_v1",
+      "implementation": "src/watermark/benchmark/scientific_grid.py",
+      "entry": "scripts/rp1/scientific_grid_v1.py",
+      "preparation": "scripts/rp1/prepare_scientific_grid_v1.py",
+      "verifier": "scripts/rp1/verify_scientific_grid_v1.py",
+      "protocol": "configs/rp1/scientific_grid_v1/protocol.json",
+      "report": "results/rp1_scientific_grid_v1/report.md",
+      "main_table": "results/rp1_scientific_grid_v1/main_table.csv",
+      "results": "results/rp1_scientific_grid_v1",
+      "acceptance": "results/rp1_scientific_grid_v1/delivery_validation.json",
+      "datasets": [
+        "D06",
+        "D07"
+      ],
+      "methods": [
+        "QIM",
+        "NearLossless-DWT"
+      ],
+      "method_ids": [
+        "N02",
+        "S10"
+      ],
+      "parameter_levels": 4,
+      "comparison_rows": 16,
+      "validation_artifacts": 48,
+      "total_records": 112,
+      "full_20_method_8_dataset_panel": false
+    },
+    {
+      "id": "rp1_scientific_grid_extension_v1",
+      "implementation": "src/watermark/benchmark/scientific_grid_extension.py",
+      "entry": "scripts/rp1/scientific_grid_extension_v1.py",
+      "verifier": "scripts/rp1/verify_scientific_grid_extension_v1.py",
+      "protocol": "configs/rp1/scientific_grid_extension_v1/protocol.json",
+      "report": "results/rp1_scientific_grid_extension_v1/report.md",
+      "main_table": "results/rp1_scientific_grid_extension_v1/main_table.csv",
+      "results": "results/rp1_scientific_grid_extension_v1",
+      "acceptance": "results/rp1_scientific_grid_extension_v1/delivery_validation.json",
+      "datasets": [
+        "D06",
+        "D07"
+      ],
+      "methods": [
+        "QIM",
+        "NearLossless-DWT",
+        "TabularMark",
+        "WATERMILL",
+        "Ontology-guided",
+        "DEM-DCT"
+      ],
+      "parameter_levels": 4,
+      "comparison_rows": 48,
+      "validation_artifacts": 144,
+      "new_records": 224,
+      "full_20_method_8_dataset_panel": false
+    },
+    {
+      "id": "rp1_scientific_grid_extension_v2",
+      "implementation": "src/watermark/benchmark/scientific_grid_extension2.py",
+      "entry": "scripts/rp1/scientific_grid_extension_v2.py",
+      "verifier": "scripts/rp1/verify_scientific_grid_extension_v2.py",
+      "protocol": "configs/rp1/scientific_grid_extension_v2/protocol.json",
+      "report": "results/rp1_scientific_grid_extension_v2/report.md",
+      "main_table": "results/rp1_scientific_grid_extension_v2/main_table.csv",
+      "results": "results/rp1_scientific_grid_extension_v2",
+      "acceptance": "results/rp1_scientific_grid_extension_v2/delivery_validation.json",
+      "datasets": [
+        "D06",
+        "D07"
+      ],
+      "eurosat_methods": 10,
+      "pde_distinct_methods": 8,
+      "pde_temporal_panel_methods": 4,
+      "comparison_rows": 84,
+      "validation_artifacts": 252,
+      "new_records": 252,
+      "full_20_method_8_dataset_panel": false
+    }
+  ],
+  "baselines": [
+    {
+      "method": "AK",
+      "implementation_paths": [
+        "SciWaterBench/baselines_v07/methods.py"
+      ]
+    },
+    {
+      "method": "ST-Mark",
+      "implementation_paths": [
+        "SciWaterBench/reproduction_phase1/stmark_phase1.py",
+        "SciWaterBench/results/baseline_phase1/source",
+        "scripts/rp1/daily_remaining_v2.py"
+      ]
+    },
+    {
+      "method": "HGW-OISST-adapted",
+      "implementation_paths": [
+        "src/watermark/hgw_adapter/core.py",
+        "scripts/rp1/daily_remaining_v2.py"
+      ]
+    },
+    {
+      "method": "QIM",
+      "implementation_paths": [
+        "SciWaterBench/owb/methods.py"
+      ]
+    },
+    {
+      "method": "TabularMark",
+      "implementation_paths": [
+        "scripts/rp1/tabularmark_v3.py",
+        "scripts/rp1/native_precision_tabular_v9.py"
+      ]
+    },
+    {
+      "method": "RCV-adapted",
+      "implementation_paths": [
+        "scripts/rp1/expanded_methods_v4.py",
+        "scripts/rp1/daily_remaining_v2.py"
+      ]
+    },
+    {
+      "method": "WGTD-float-adapted",
+      "implementation_paths": [
+        "scripts/rp1/expanded_methods_v4.py"
+      ]
+    },
+    {
+      "method": "Shehab-sparse-adapted",
+      "implementation_paths": [
+        "SciWaterBench/shehab_v083/method.py",
+        "scripts/rp1/run_method_expansion_v4.py"
+      ]
+    },
+    {
+      "method": "SCPW-OISST-adapted",
+      "implementation_paths": [
+        "scripts/rp1/three_adapted_methods_v4.py",
+        "scripts/rp1/adapted_hash_v4.c",
+        "results/rp1_three_adapted_v4/adapted_hash_v4.so"
+      ]
+    },
+    {
+      "method": "GAHSW-OISST-adapted",
+      "implementation_paths": [
+        "scripts/rp1/three_adapted_methods_v4.py",
+        "results/rp1_three_adapted_v4/adapted_hash_v4.so"
+      ]
+    },
+    {
+      "method": "Farfoura-PEE-OISST-adapted",
+      "implementation_paths": [
+        "scripts/rp1/three_adapted_methods_v4.py",
+        "results/rp1_three_adapted_v4/adapted_hash_v4.so"
+      ]
+    },
+    {
+      "method": "PKF-adapted",
+      "implementation_paths": [
+        "scripts/rp1/expanded_methods_v5.py",
+        "scripts/rp1/recalibrate_pkf_v4.py"
+      ]
+    },
+    {
+      "method": "B2Mark-numeric-presence-adapted",
+      "implementation_paths": [
+        "scripts/rp1/expanded_methods_v5.py"
+      ]
+    },
+    {
+      "method": "NSHGW-OISST-adapted",
+      "implementation_paths": [
+        "src/watermark/literature_v12.py",
+        "scripts/rp1/panel_adapters_v12_final.py"
+      ]
+    },
+    {
+      "method": "Ontology-CHQIM-OISST-adapted",
+      "implementation_paths": [
+        "src/watermark/literature_v12.py",
+        "scripts/rp1/repair_panel_runtime_v12.py",
+        "scripts/rp1/panel_adapters_v12_final.py"
+      ]
+    },
+    {
+      "method": "Medical-CP-preserving-OISST-adapted",
+      "implementation_paths": [
+        "src/watermark/literature_v12.py",
+        "scripts/rp1/develop_baselines_v12.py",
+        "scripts/rp1/panel_adapters_v12_final.py"
+      ]
+    },
+    {
+      "method": "Physics-aware-fixed-message-OISST-adapted",
+      "implementation_paths": [
+        "src/watermark/neural_v12.py",
+        "scripts/rp1/refine_physics_v12.py",
+        "scripts/rp1/panel_adapters_v12_final.py"
+      ]
+    },
+    {
+      "method": "Sion-statistical-OISST-adapted",
+      "implementation_paths": [
+        "src/watermark/literature_v11.py",
+        "src/watermark/literature_v12.py",
+        "scripts/rp1/panel_adapters_v12_final.py"
+      ]
+    },
+    {
+      "method": "Energy-frequency-NN-OISST-adapted",
+      "implementation_paths": [
+        "src/watermark/energy_frequency_v11.py",
+        "src/watermark/neural_v12.py",
+        "scripts/rp1/panel_adapters_v12_final.py"
+      ]
+    },
+    {
+      "method": "DatasetDWT-aligned-real-OISST-adapted",
+      "implementation_paths": [
+        "src/watermark/literature_v11.py",
+        "scripts/rp1/panel_adapters_v11.py"
+      ]
+    },
+    {
+      "method": "WATERMILL-pairing-OISST-adapted",
+      "implementation_paths": [
+        "src/watermark/literature_v11.py",
+        "scripts/rp1/panel_adapters_v11.py"
+      ]
+    },
+    {
+      "method": "TAB-DRW-numeric-adapted",
+      "implementation_paths": [
+        "src/watermark/literature_v9.py",
+        "scripts/rp1/panel_adapters_v9.py"
+      ]
+    },
+    {
+      "method": "SDHSW-OISST-adapted",
+      "implementation_paths": [
+        "src/watermark/literature_v9.py",
+        "scripts/rp1/panel_adapters_v9.py"
+      ]
+    },
+    {
+      "method": "DEM-DCT-accuracy-OISST-adapted",
+      "implementation_paths": [
+        "src/watermark/literature_v20.py"
+      ],
+      "runner": "scripts/rp1/full_task_extension_v21.py",
+      "scope": "Explicit OISST adaptation; all currently defined tasks evaluated"
+    },
+    {
+      "method": "NearLossless-DWT-companion-OISST-adapted",
+      "implementation_paths": [
+        "src/watermark/literature_v20.py"
+      ],
+      "runner": "scripts/rp1/full_task_extension_v21.py",
+      "scope": "Explicit OISST adaptation; all currently defined tasks evaluated"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "daily_mhw_dhw",
+      "implementation": [
+        "scripts/rp1/daily_mhw_dhw_v1.py",
+        "scripts/rp1/native_precision_science_v9.py"
+      ],
+      "results": [
+        "results/rp1_native_precision_v9/scientific_results.csv",
+        "results/rp1_native_precision_v9/science"
+      ],
+      "dependencies": [
+        "results/rp1_daily_mhw_dhw_v1"
+      ]
+    },
+    {
+      "id": "continuous_science",
+      "implementation": [
+        "scripts/rp1/evaluate_science_complete_v6.py"
+      ],
+      "results": [
+        "results/rp1_common_completion_v6/science"
+      ]
+    },
+    {
+      "id": "lstm_sdeim",
+      "implementation": [
+        "downstream/sdeim_python/src/sdeim",
+        "scripts/rp1/evaluate_lstm_cuda_v7.py"
+      ],
+      "results": [
+        "results/rp1_gpu_completion_v7/lstm/metrics.csv"
+      ],
+      "models": [
+        "results/rp1_confirmation_v2/sdeim"
+      ]
+    },
+    {
+      "id": "weekly_forecast_and_missing_reconstruction",
+      "implementation": [
+        "scripts/rp1/build_original_weekly_baselines_v4.py",
+        "scripts/rp1/evaluate_cpu_downstream_v6.py"
+      ],
+      "results": [
+        "results/rp1_common_completion_v6/cpu_downstream/metrics.csv"
+      ],
+      "models": [
+        "results/rp1_original_weekly_baselines_v4"
+      ]
+    },
+    {
+      "id": "moving_observations_forecast",
+      "implementation": [
+        "scripts/rp1/dsovt_cuda_v7_1.py"
+      ],
+      "results": [
+        "results/rp1_gpu_completion_v7/dsovt_v7_1"
+      ],
+      "models": [
+        "results/rp1_gpu_completion_v7/dsovt_v7_1"
+      ]
+    },
+    {
+      "id": "v9_eligible_weekly_tasks",
+      "implementation": [
+        "scripts/rp1/native_precision_weekly_tasks_v9.py"
+      ],
+      "results": [
+        "results/rp1_native_precision_v9/weekly/all_task_results.csv"
+      ]
+    }
+  ],
+  "preserve_shared": [
+    "data",
+    "downstream/sdeim_python/artifacts/original",
+    "downstream/sdeim_python/artifacts/paired_original",
+    "results/rp1_confirmation_v2/sdeim",
+    "v2_srp_watermark/src",
+    "v2_srp_watermark/artifacts",
+    "SciWaterBench/results/baseline_phase1/source",
+    "results/rp1_three_adapted_v4/adapted_hash_v4.so"
+  ],
+  "rp2_retained_source_config": [
+    "src/watermark/rp2_da",
+    "scripts/rp2_da",
+    "scripts/rp2_events",
+    "scripts/rp2_sul",
+    "configs/rp2_da",
+    "configs/rp2_events",
+    "configs/rp2_sul",
+    "schemas/rp2_da",
+    "tests/rp2_da",
+    "fixtures/rp2_da",
+    "v2_srp_watermark/src",
+    "v2_srp_watermark/scripts",
+    "v2_srp_watermark/configs",
+    "v2_srp_watermark/tests"
+  ],
+  "cleanup_audit": "reports/project_cleanup_20261016",
+  "independent_adapters": [
+    {
+      "method": "MUSE",
+      "implementation": "scripts/rp1/generation_adapters_v14.py"
+    },
+    {
+      "method": "TableMark",
+      "implementation": "scripts/rp1/generation_adapters_v14.py"
+    },
+    {
+      "method": "TabWak",
+      "implementation": "scripts/rp1/latent_diffusion_v14.py"
+    },
+    {
+      "method": "TimeWak",
+      "implementation": "scripts/rp1/timewak_adapter_v14.py"
+    },
+    {
+      "method": "TIN",
+      "implementation": "scripts/rp1/independent_branches_v13.py"
+    }
+  ],
+  "system_design": {
+    "current_document": "docs/Watermark_System_Design_v2.0.md",
+    "historical_preparation": "docs/Watermark_System_Preparation_v1.0.md",
+    "status": "design_only; common system interfaces not implemented or accepted",
+    "next_system_work": "S0 contracts and registration; S1 read-only evidence import",
+    "planned_paths_created": false
+  },
+  "paper_materials": [
+    {
+      "id": "rp1_paper_evidence_v18",
+      "root": "reports/rp1_paper_evidence_v18",
+      "entry": "docs/RP1_Paper_Results_and_Validation_Plan_v18.0.md",
+      "tables": "reports/rp1_paper_evidence_v18/tables",
+      "cases": "reports/rp1_paper_evidence_v18/cases",
+      "verification": "reports/rp1_paper_evidence_v18/verification.json",
+      "followup_plan": "reports/rp1_paper_evidence_v18/supplement_plan.json",
+      "identity": "Existing scientific evidence reformatted and two-cell case replay;no new independent experiment;followup plans not executed"
+    }
+  ],
+  "experimental_remaining3_v22": [
+    {
+      "method": "GADEW-principle-OISST-prototype",
+      "implementation": "src/watermark/literature_v22.py",
+      "source_status": "experimental_principle_prototype_not_original_baseline_completed",
+      "full_main_panel_member": false
+    },
+    {
+      "method": "Biomedical-SVDD-ICPR2016-OISST-adapted",
+      "implementation": "src/watermark/literature_v22.py",
+      "source_status": "runnable_2016_companion_adaptation_original_2017_equivalence_unverified",
+      "full_main_panel_member": false
+    },
+    {
+      "method": "MIC-channel-sensitivity-OISST-prototype",
+      "implementation": "src/watermark/literature_v22.py",
+      "source_status": "experimental_principle_prototype_not_original_baseline_completed",
+      "full_main_panel_member": false
+    }
+  ],
+  "benchmark_framework": {
+    "version": "0.2.0",
+    "scope": "20-method six-dataset common panel plus two-method EuroSAT/PDEBench grid pilot; not a full20x8 panel",
+    "implementation": "src/watermark/benchmark",
+    "entry": "scripts/rp1/benchmark.py",
+    "configuration": "configs/rp1/benchmark_stage3_v1",
+    "documentation": "docs/RP1_Benchmark_Stage3_Framework.md",
+    "engineering_results": "results/rp1_benchmark_stage3_v1_final",
+    "engineering_inputs": "fixtures/rp1_benchmark_stage3_v1_final",
+    "acceptance": "reports/rp1_benchmark_stage3_v1/validation.json",
+    "connected_adapters": [
+      "AK",
+      "QIM",
+      "HGW",
+      "TabularMark",
+      "TAB-DRW",
+      "Sion",
+      "WATERMILL",
+      "Shehab",
+      "NSHGW",
+      "SDHSW",
+      "B2Mark",
+      "WGTD",
+      "Farfoura-PEE",
+      "GAHSW",
+      "SCPW",
+      "PKF",
+      "RCV",
+      "Dataset-DWT",
+      "Ontology-guided",
+      "Medical-CP"
+    ],
+    "literature_registry": "configs/rp1/benchmark_redesign_v1/method_registry.csv",
+    "remaining_registered_methods": 13,
+    "formal_cross_dataset_experiments": false,
+    "current_pilot": {
+      "configuration": "configs/rp1/uci_oisst_pilot_v1/protocol.json",
+      "results": "results/rp1_uci_oisst_pilot_v1",
+      "report": "reports/rp1_uci_oisst_pilot_v1/pilot_report.md",
+      "acceptance": "reports/rp1_uci_oisst_pilot_v1/validation.json",
+      "raw_data": "data/raw/uci_credit_default_350",
+      "prepared_data": "data/processed/benchmark/D01_credit_default.csv",
+      "preparation": "scripts/rp1/prepare_uci_oisst_pilot.py",
+      "report_builder": "scripts/rp1/report_uci_oisst_pilot.py"
+    },
+    "previous_source_snapshot": "artifacts/benchmark_code_snapshots/stage3_v0_1/manifest.json",
+    "constraint_detection_followup": {
+      "id": "uci_constraints_v2",
+      "protocol": "configs/rp1/uci_constraints_v2/protocol.json",
+      "entry": "scripts/rp1/uci_constraints_v2.py",
+      "independent_verifier": "scripts/rp1/verify_uci_constraints_v2.py",
+      "constraint_module": "src/watermark/benchmark/constraint_adapter.py",
+      "detection_module": "src/watermark/benchmark/detection_protocol.py",
+      "documentation": "docs/RP1_UCI_Constraint_and_Detection_Protocol_v2.md",
+      "results": "results/rp1_uci_constraints_v2",
+      "report": "results/rp1_uci_constraints_v2/report.md",
+      "verification": "results/rp1_uci_constraints_v2/verification.json",
+      "audit": "reports/rp1_uci_constraints_v2",
+      "methods": 4,
+      "variants_per_method": 2,
+      "configurations": 80,
+      "formal_population_fpr_claim": false
+    },
+    "legacy_cli_connected_adapters": [
+      "AK",
+      "QIM",
+      "HGW",
+      "TabularMark",
+      "TAB-DRW"
+    ],
+    "coverage_batch1": {
+      "entry": "scripts/rp1/run_coverage_batch1.py",
+      "adapter": "src/watermark/benchmark/coverage_methods.py",
+      "protocol": "configs/rp1/coverage_batch1/protocol.json",
+      "documentation": "docs/RP1_Coverage_Batch1_Protocol.md",
+      "report": "results/rp1_coverage_batch1/report.md",
+      "verification": "results/rp1_coverage_batch1/verification.json",
+      "configurations": 96,
+      "validation_evaluated": 63,
+      "datasets": [
+        "D01",
+        "D03",
+        "D04"
+      ]
+    },
+    "coverage_batch2": {
+      "entry": "scripts/rp1/run_coverage_batch2.py",
+      "adapter": "src/watermark/benchmark/coverage2_methods.py",
+      "protocol": "configs/rp1/coverage_batch2/protocol.json",
+      "report": "results/rp1_coverage_batch2/report.md",
+      "verification": "results/rp1_coverage_batch2/verification.json",
+      "development_verification": "results/rp1_coverage_batch2/development_verification.json",
+      "development_records": 144,
+      "main_records": 96,
+      "task_artifacts": 72
+    },
+    "scientific_precheck": {
+      "report": "results/rp1_scientific_precheck_v1/report.md",
+      "decision": "deferred_by_user_both_retained",
+      "datasets": [
+        "D06",
+        "D07"
+      ],
+      "decision_receipt": "configs/rp1/benchmark_redesign_v1/scientific_priority_decision.json",
+      "priority": null,
+      "blocks_current_benchmark": false
+    },
+    "common_panel_v1": {
+      "implementation": "src/watermark/benchmark/common_panel.py",
+      "entry": "scripts/rp1/common_panel_v1.py",
+      "independent_verifier": "scripts/rp1/verify_common_panel_v1.py",
+      "report_builder": "scripts/rp1/report_common_panel_v1.py",
+      "protocol": "configs/rp1/common_panel_v1/protocol.json",
+      "documentation": "docs/RP1_Common_12_Method_Protocol_v1.md",
+      "report": "results/rp1_common_panel_v1/report.md",
+      "main_table": "results/rp1_common_panel_v1/main_table.csv",
+      "verification": "results/rp1_common_panel_v1/verification.json",
+      "acceptance": "results/rp1_common_panel_v1/delivery_validation.json",
+      "combinations": 36,
+      "compatible_combinations": 34,
+      "planned_records": 252,
+      "validation_artifacts": 102,
+      "full_33_method_benchmark_complete": false,
+      "scope": "same fixed parameter points, shared per-dataset max budget; conditional key/message validation"
+    },
+    "dataset_expansion_v1": {
+      "id": "rp1_dataset_expansion_v1",
+      "implementation": "src/watermark/benchmark/dataset_expansion.py",
+      "tasks": "src/watermark/benchmark/expansion_tasks.py",
+      "entry": "scripts/rp1/dataset_expansion_v1.py",
+      "configuration": "configs/rp1/dataset_expansion_v1/protocol.json",
+      "results": "results/rp1_dataset_expansion_v1",
+      "report": "results/rp1_dataset_expansion_v1/report.md",
+      "main_table": "results/rp1_dataset_expansion_v1/main_table_6datasets.csv",
+      "verification": "results/rp1_dataset_expansion_v1/verification.json",
+      "acceptance": "results/rp1_dataset_expansion_v1/delivery_validation.json",
+      "preparation": "scripts/rp1/prepare_dataset_expansion_v1.py",
+      "raw_data": [
+        "data/raw/wine_quality_186",
+        "data/raw/household_power_235",
+        "data/raw/beijing_air_501"
+      ],
+      "prepared_data": "data/processed/benchmark/dataset_expansion_v1",
+      "datasets": [
+        "D08",
+        "D09",
+        "D10"
+      ],
+      "new_planned_records": 252,
+      "new_validation_artifacts": 99,
+      "datasets_with_comparison": 6,
+      "all_combinations": 72,
+      "connected_methods": 12,
+      "registered_methods": 33,
+      "full_33_method_benchmark_complete": false
+    },
+    "formal_experiment_scope": "120 combinations registered;104 compatible; full33-method benchmark remains incomplete",
+    "datasets_with_comparison": [
+      "D01",
+      "D03",
+      "D04",
+      "D08",
+      "D09",
+      "D10"
+    ],
+    "method_extension_v1": {
+      "id": "rp1_method_extension_v1",
+      "implementation": "src/watermark/benchmark/coverage3_methods.py",
+      "evaluation": "src/watermark/benchmark/method_extension.py",
+      "entry": "scripts/rp1/method_extension_v1.py",
+      "independent_verifier": "scripts/rp1/verify_method_extension_v1.py",
+      "configuration": "configs/rp1/method_extension_v1/protocol.json",
+      "results": "results/rp1_method_extension_v1",
+      "report": "results/rp1_method_extension_v1/report.md",
+      "main_table": "results/rp1_method_extension_v1/main_table_16methods_6datasets.csv",
+      "capabilities": "results/rp1_method_extension_v1/method_capabilities.csv",
+      "verification": "results/rp1_method_extension_v1/verification.json",
+      "acceptance": "results/rp1_method_extension_v1/delivery_validation.json",
+      "connected_methods": 16,
+      "registered_methods": 33,
+      "remaining_methods": 17,
+      "datasets": [
+        "D01",
+        "D03",
+        "D04",
+        "D08",
+        "D09",
+        "D10"
+      ],
+      "all_combinations": 96,
+      "new_combinations": 24,
+      "new_records": 168,
+      "new_validation_artifacts": 72,
+      "all_validation_artifacts": 273,
+      "full_33_method_benchmark_complete": false
+    },
+    "method_extension_v2": {
+      "id": "rp1_method_extension_v2",
+      "implementation": "src/watermark/benchmark/coverage4_methods.py",
+      "evaluation": "src/watermark/benchmark/method_extension2.py",
+      "entry": "scripts/rp1/method_extension_v2.py",
+      "independent_verifier": "scripts/rp1/verify_method_extension_v2.py",
+      "configuration": "configs/rp1/method_extension_v2/protocol.json",
+      "results": "results/rp1_method_extension_v2",
+      "report": "results/rp1_method_extension_v2/report.md",
+      "main_table": "results/rp1_method_extension_v2/main_table_20methods_6datasets.csv",
+      "capabilities": "results/rp1_method_extension_v2/method_capabilities.csv",
+      "verification": "results/rp1_method_extension_v2/verification.json",
+      "acceptance": "results/rp1_method_extension_v2/delivery_validation.json",
+      "connected_methods": 20,
+      "registered_methods": 33,
+      "remaining_methods": 13,
+      "datasets": [
+        "D01",
+        "D03",
+        "D04",
+        "D08",
+        "D09",
+        "D10"
+      ],
+      "all_combinations": 120,
+      "new_combinations": 24,
+      "new_compatible_combinations": 13,
+      "new_incompatible_combinations": 11,
+      "new_records": 168,
+      "new_validation_artifacts": 39,
+      "all_validation_artifacts": 312,
+      "full_33_method_benchmark_complete": false
+    },
+    "scientific_grid_v1": {
+      "id": "rp1_scientific_grid_v1",
+      "implementation": "src/watermark/benchmark/scientific_grid.py",
+      "entry": "scripts/rp1/scientific_grid_v1.py",
+      "preparation": "scripts/rp1/prepare_scientific_grid_v1.py",
+      "verifier": "scripts/rp1/verify_scientific_grid_v1.py",
+      "protocol": "configs/rp1/scientific_grid_v1/protocol.json",
+      "report": "results/rp1_scientific_grid_v1/report.md",
+      "main_table": "results/rp1_scientific_grid_v1/main_table.csv",
+      "results": "results/rp1_scientific_grid_v1",
+      "acceptance": "results/rp1_scientific_grid_v1/delivery_validation.json",
+      "datasets": [
+        "D06",
+        "D07"
+      ],
+      "methods": [
+        "QIM",
+        "NearLossless-DWT"
+      ],
+      "method_ids": [
+        "N02",
+        "S10"
+      ],
+      "parameter_levels": 4,
+      "comparison_rows": 16,
+      "validation_artifacts": 48,
+      "total_records": 112,
+      "full_20_method_8_dataset_panel": false
+    },
+    "grid_pilot_datasets": [
+      "D06",
+      "D07"
+    ],
+    "scientific_grid_extension_v1": {
+      "id": "rp1_scientific_grid_extension_v1",
+      "implementation": "src/watermark/benchmark/scientific_grid_extension.py",
+      "entry": "scripts/rp1/scientific_grid_extension_v1.py",
+      "verifier": "scripts/rp1/verify_scientific_grid_extension_v1.py",
+      "protocol": "configs/rp1/scientific_grid_extension_v1/protocol.json",
+      "report": "results/rp1_scientific_grid_extension_v1/report.md",
+      "main_table": "results/rp1_scientific_grid_extension_v1/main_table.csv",
+      "results": "results/rp1_scientific_grid_extension_v1",
+      "acceptance": "results/rp1_scientific_grid_extension_v1/delivery_validation.json",
+      "datasets": [
+        "D06",
+        "D07"
+      ],
+      "methods": [
+        "QIM",
+        "NearLossless-DWT",
+        "TabularMark",
+        "WATERMILL",
+        "Ontology-guided",
+        "DEM-DCT"
+      ],
+      "parameter_levels": 4,
+      "comparison_rows": 48,
+      "validation_artifacts": 144,
+      "new_records": 224,
+      "full_20_method_8_dataset_panel": false
+    },
+    "scientific_grid_extension_v2": {
+      "id": "rp1_scientific_grid_extension_v2",
+      "implementation": "src/watermark/benchmark/scientific_grid_extension2.py",
+      "entry": "scripts/rp1/scientific_grid_extension_v2.py",
+      "verifier": "scripts/rp1/verify_scientific_grid_extension_v2.py",
+      "protocol": "configs/rp1/scientific_grid_extension_v2/protocol.json",
+      "report": "results/rp1_scientific_grid_extension_v2/report.md",
+      "main_table": "results/rp1_scientific_grid_extension_v2/main_table.csv",
+      "results": "results/rp1_scientific_grid_extension_v2",
+      "acceptance": "results/rp1_scientific_grid_extension_v2/delivery_validation.json",
+      "datasets": [
+        "D06",
+        "D07"
+      ],
+      "eurosat_methods": 10,
+      "pde_distinct_methods": 8,
+      "pde_temporal_panel_methods": 4,
+      "comparison_rows": 84,
+      "validation_artifacts": 252,
+      "new_records": 252,
+      "full_20_method_8_dataset_panel": false
+    }
+  }
+}

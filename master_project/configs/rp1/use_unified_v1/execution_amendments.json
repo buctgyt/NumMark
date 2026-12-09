@@ -1,0 +1,9 @@
+[
+  {
+    "path": "scripts/rp1/dem_transfer_v1.py",
+    "original_sha256": "cd12c234f163039059e82701dbf28af7ff126f6c73a2b6082c46a40ae910e6c8",
+    "amended_sha256": "11638ad3ef22e7ddffbfa5a838f3cf334358ef1172269c7bcb7abd6b9a3bbbfb",
+    "reason": "Add required null-family key_sha256 metadata; no parameter or detector change; reuse first candidate",
+    "original_snapshot": "configs/rp1/use_unified_v1/execution_original.py"
+  }
+]

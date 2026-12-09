@@ -1,0 +1,9 @@
+{
+  "protocol_sha256": "cb89244f04c8d948d18288bd0ff1d2d7f1d147a2c15d1dc74aced94af20bf90c",
+  "code_path": "scripts/rp1/zero_completion_v3_execute.py",
+  "code_sha256": "2de22c2f550ee764efa856d371c29ee27ecc0d5ae9e0d942c22cb48e6e598822",
+  "change": "ProcessPoolExecutor without max_tasks_per_child; explicit pair context cache clearing retained",
+  "reason": "Original worker recycling stalled after twelve completed pairs; saved results reused",
+  "method_changed": false,
+  "protocol_changed": false
+}

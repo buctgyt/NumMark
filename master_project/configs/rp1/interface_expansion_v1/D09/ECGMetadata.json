@@ -1,0 +1,243 @@
+{
+  "dataset": "D09",
+  "method": "ECGMetadata",
+  "budget_ticks": 10,
+  "physical_sd_fraction": 0.01,
+  "length": 168,
+  "information_bits": 32,
+  "power": 0.5,
+  "coded_bits": 56,
+  "selection": "one structure-based profile fixed from development input, not validation outcomes",
+  "phases": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "null_families": {
+    "calibration": 39,
+    "validation": 59
+  },
+  "threshold": "nextafter(maximum of all calibration wrong-key, unmarked, other-data scores)",
+  "representation": {
+    "columns": [
+      "Global_active_power",
+      "Global_reactive_power",
+      "Voltage",
+      "Global_intensity",
+      "Sub_metering_1",
+      "Sub_metering_2",
+      "Sub_metering_3"
+    ],
+    "quantum": [
+      0.0011351465574892725,
+      0.00010933396357875266,
+      0.003287079058720583,
+      0.004790301576910873,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "training_std": [
+      1.1351465574892725,
+      0.10933396357875265,
+      3.287079058720583,
+      4.790301576910872,
+      6.4027033663177635,
+      6.401182079451533,
+      8.245487458470427
+    ],
+    "integer_fields": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true
+    ],
+    "nonnegative_fields": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "physical_budget": [
+      0.011351465574892725,
+      0.0010933396357875266,
+      0.03287079058720583,
+      0.04790301576910872,
+      0.06402703366317763,
+      0.06401182079451533,
+      0.08245487458470427
+    ],
+    "budget_ticks": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+    "fit_source": "training numeric inputs only",
+    "boundary_policy": "clamp to feasible integer ticks, before clean control and after embedding",
+    "lower_ticks": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "upper_ticks": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "source_prepared": "data/derived/legacy_uniform_v4/D09/prepared.npz",
+  "source_prepared_sha256": "03392ba0b7c38acaaacb95e62d6e1c5bc9fb80d3d6e55b64cb3580e5cb19d01f",
+  "metadata_sha256": "a39b7fd4b9a5205b2ce2798e579ed870d63e18f894c9f4f8453e6a479e95189b",
+  "model_sources": {},
+  "code_sha256": {
+    "scripts/rp1/interface_expansion_v1.py": "6cdbb2168a0c65de471f2f6ed00f3ddbc5671170a182187bdab9d9de195b148d",
+    "src/watermark/benchmark/interface_expansion_v1.py": "fdd33f9a3481cf37912ac7fe8e4b14ff22f94c0454f3c9737d7570f4e3278562",
+    "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+    "scripts/rp1/domain_expansion_v5.py": "8b52182af3969a991b8a0c3a984bbf98dfca9c3f951538248e016dd3cafe2c03"
+  },
+  "score_scope": "correct credential detection; incomplete messages allowed; negatives retained separately",
+  "task_scope": "existing fixed model/definition; validation only; no task retraining",
+  "development_revisions": [
+    {
+      "configuration_sha256": "8362f087182bed56012d31ea4141c56eddd8511af42b8b257888cc7fcb87f6f2",
+      "code_sha256": {
+        "scripts/rp1/interface_expansion_v1.py": "82e01b35f77282fcb55b53edd612e4d777af7bdcb73723d7d99c5da5bab24b95",
+        "src/watermark/benchmark/interface_expansion_v1.py": "3fc67a85ab5ed0ef45163c9ec38e72eaf7a72ca363445a735783932e122549d6",
+        "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+        "scripts/rp1/domain_expansion_v5.py": "8b52182af3969a991b8a0c3a984bbf98dfca9c3f951538248e016dd3cafe2c03"
+      },
+      "parameters": {
+        "dataset": "D09",
+        "method": "ECGMetadata",
+        "budget_ticks": 10,
+        "physical_sd_fraction": 0.01,
+        "length": 168,
+        "information_bits": 32,
+        "power": 0.5,
+        "coded_bits": 56,
+        "selection": "one structure-based profile fixed from development input, not validation outcomes",
+        "phases": {
+          "development": 1,
+          "calibration": 3,
+          "validation": 3
+        },
+        "null_families": {
+          "calibration": 39,
+          "validation": 59
+        },
+        "threshold": "nextafter(maximum of all calibration wrong-key, unmarked, other-data scores)",
+        "representation": {
+          "columns": [
+            "Global_active_power",
+            "Global_reactive_power",
+            "Voltage",
+            "Global_intensity",
+            "Sub_metering_1",
+            "Sub_metering_2",
+            "Sub_metering_3"
+          ],
+          "quantum": [
+            0.0011351465574892725,
+            0.00010933396357875266,
+            0.003287079058720583,
+            0.004790301576910873,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "training_std": [
+            1.1351465574892725,
+            0.10933396357875265,
+            3.287079058720583,
+            4.790301576910872,
+            6.4027033663177635,
+            6.401182079451533,
+            8.245487458470427
+          ],
+          "integer_fields": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "nonnegative_fields": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "physical_budget": [
+            0.011351465574892725,
+            0.0010933396357875266,
+            0.03287079058720583,
+            0.04790301576910872,
+            0.06402703366317763,
+            0.06401182079451533,
+            0.08245487458470427
+          ],
+          "budget_ticks": [
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+          "fit_source": "training numeric inputs only",
+          "boundary_policy": "clamp to feasible integer ticks, before clean control and after embedding",
+          "lower_ticks": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "upper_ticks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "source_prepared": "data/derived/legacy_uniform_v4/D09/prepared.npz",
+        "source_prepared_sha256": "03392ba0b7c38acaaacb95e62d6e1c5bc9fb80d3d6e55b64cb3580e5cb19d01f",
+        "metadata_sha256": "a39b7fd4b9a5205b2ce2798e579ed870d63e18f894c9f4f8453e6a479e95189b",
+        "model_sources": {},
+        "score_scope": "correct credential detection; incomplete messages allowed; negatives retained separately",
+        "task_scope": "existing fixed model/definition; validation only; no task retraining"
+      }
+    }
+  ]
+}

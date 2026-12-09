@@ -1,0 +1,10 @@
+{
+  "dataset": "D04",
+  "goal": "provided_message",
+  "information_bits": 64,
+  "max_ber": 0,
+  "task_metric": "mhw_membership_change_fraction",
+  "max_task_loss": 0.001,
+  "allow_original_information": false,
+  "require_secret_key": true
+}

@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "protocol_mode": "engineering",
+  "seed": 20261021,
+  "message_hex": "5250315354414733",
+  "null_calibration_families": 3,
+  "null_test_families": 3,
+  "matched_noise_control": true,
+  "output_dir": "results/rp1_benchmark_stage3_v1_final",
+  "datasets": [
+    {
+      "id": "synthetic_table",
+      "kind": "csv",
+      "path": "/home/gaoyutao/OISSTv2/fixtures/rp1_benchmark_stage3_v1_final/synthetic_table.csv",
+      "columns": [
+        "feature_0",
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5"
+      ],
+      "id_column": "id",
+      "label_column": "label",
+      "split_column": "split",
+      "protected_columns": [
+        "protected_category"
+      ],
+      "domain": "general",
+      "axes": [
+        "record",
+        "attribute"
+      ],
+      "source_role": "synthetic_engineering_fixture_not_UCI",
+      "task": {
+        "kind": "binary_classification",
+        "scenario": "T",
+        "l2": 1.0
+      },
+      "methods": [
+        {
+          "id": "ak",
+          "name": "AK",
+          "parameters": {
+            "gamma": 1,
+            "xi": 1,
+            "quantum": 1.0
+          }
+        },
+        {
+          "id": "qim",
+          "name": "QIM",
+          "parameters": {
+            "strength": 0.5
+          }
+        },
+        {
+          "id": "tabularmark",
+          "name": "TabularMark",
+          "parameters": {
+            "p": 0.5,
+            "nw": 256,
+            "k": 20
+          }
+        },
+        {
+          "id": "tabdrw",
+          "name": "TAB-DRW",
+          "parameters": {
+            "fraction": 0.5,
+            "attenuation": 0.1
+          }
+        },
+        {
+          "id": "hgw_boundary",
+          "name": "HGW",
+          "parameters": {
+            "quantum": 1.0,
+            "profile": "B"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oisst_daily_subset",
+      "kind": "npz",
+      "path": "/home/gaoyutao/OISSTv2/fixtures/rp1_benchmark_stage3_v1_final/oisst_daily_subset.npz",
+      "domain": "sst",
+      "axes": [
+        "cell",
+        "time"
+      ],
+      "source_role": "real_OISST_engineering_subset_not_independent_validation",
+      "provenance_paths": [
+        "/home/gaoyutao/OISSTv2/fixtures/rp1_benchmark_stage3_v1_final/preparation.json",
+        "/home/gaoyutao/OISSTv2/scripts/rp1/prepare_benchmark_stage3.py",
+        "/home/gaoyutao/OISSTv2/results/rp1_daily_mhw_dhw_v1/original_packed.npy",
+        "/home/gaoyutao/OISSTv2/results/rp1_daily_mhw_dhw_v1/dates.npy",
+        "/home/gaoyutao/OISSTv2/results/rp1_daily_mhw_dhw_v1/coordinates.npz",
+        "/home/gaoyutao/OISSTv2/results/rp1_daily_mhw_dhw_v1/mhw_climatology.npz",
+        "/home/gaoyutao/OISSTv2/results/rp1_daily_mhw_dhw_v1/dhw_climatology.npz",
+        "/home/gaoyutao/OISSTv2/results/rp1_daily_mhw_dhw_v1/extraction.json"
+      ],
+      "encoding": {
+        "dtype": "int16",
+        "scale": 0.009999999776482582
+      },
+      "task": {
+        "kind": "mhw_dhw",
+        "reference_path": "/home/gaoyutao/OISSTv2/fixtures/rp1_benchmark_stage3_v1_final/oisst_daily_reference.npz",
+        "score_start": "2014-01-01",
+        "score_end": "2014-12-31"
+      },
+      "methods": [
+        {
+          "id": "ak",
+          "name": "AK",
+          "parameters": {
+            "gamma": 1,
+            "xi": 1,
+            "quantum": 0.009999999776482582
+          }
+        },
+        {
+          "id": "qim",
+          "name": "QIM",
+          "parameters": {
+            "strength": 0.02
+          },
+          "budget": {
+            "max_abs": 0.03
+          }
+        },
+        {
+          "id": "hgw",
+          "name": "HGW",
+          "parameters": {
+            "quantum": 0.009999999776482582,
+            "profile": "B"
+          }
+        },
+        {
+          "id": "tabularmark",
+          "name": "TabularMark",
+          "parameters": {
+            "p": 0.02,
+            "nw": 256,
+            "k": 20
+          }
+        },
+        {
+          "id": "tabdrw",
+          "name": "TAB-DRW",
+          "parameters": {
+            "fraction": 0.1,
+            "attenuation": 0.1
+          },
+          "budget": {
+            "max_abs": 0.03
+          }
+        }
+      ]
+    },
+    {
+      "id": "synthetic_pod",
+      "kind": "npz",
+      "path": "/home/gaoyutao/OISSTv2/fixtures/rp1_benchmark_stage3_v1_final/synthetic_pod.npz",
+      "domain": "fixture",
+      "axes": [
+        "cell",
+        "time"
+      ],
+      "source_role": "synthetic_engineering_fixture_not_OISST_POD",
+      "task": {
+        "kind": "fixed_pod",
+        "reference_path": "/home/gaoyutao/OISSTv2/fixtures/rp1_benchmark_stage3_v1_final/synthetic_pod_reference.npz"
+      },
+      "methods": [
+        {
+          "id": "qim",
+          "name": "QIM",
+          "parameters": {
+            "strength": 0.01
+          }
+        }
+      ]
+    }
+  ]
+}

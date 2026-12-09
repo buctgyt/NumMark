@@ -1,0 +1,16 @@
+{
+  "files": {
+    "scripts/rp1/zero_expansion_tasks_v2.py": "9ed032126926b54186bdbab0cf6cd30f56a6d24e1185da3f01b45e5a4c7dd914",
+    "configs/rp1/zero_expansion_v2/protocol.json": "65c04d49ba45cc92fac5712f13cc0a1c95151983100f640c37f3cd50515a17ca"
+  },
+  "operations": [
+    "round_1q",
+    "q2",
+    "q4",
+    "float32"
+  ],
+  "control": "old v9 original predictions; full fixed model; original inputs shared across methods",
+  "affected": "input-row alignment for lagged Air; source window/row membership otherwise",
+  "unsupported": "delete/insert/subset task not run: requires separate missing-input protocol; detector test is still executed",
+  "reuse": "same512-row input repeats share task output; unmodified task uses saved original results"
+}

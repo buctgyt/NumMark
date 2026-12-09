@@ -1,0 +1,14 @@
+{
+  "dataset": "D25",
+  "metadata": "data/derived/dem_v1/D25/metadata.json",
+  "prepared": "data/derived/dem_v1/D25/prepared.npz",
+  "runner": "scripts/rp1/dem_benchmark_v1.py",
+  "task_function": "terrain/task",
+  "artifact_layout": "native64x64 grids;flatten4096x1 only at algorithm interface",
+  "baseline_directory": "results/rp1_dem_benchmark_v1/baselines",
+  "records": "results/rp1_dem_benchmark_v1/execution",
+  "methods": 40,
+  "direct_evaluated": 28,
+  "direct_incompatible": 6,
+  "zero_pending": 6
+}

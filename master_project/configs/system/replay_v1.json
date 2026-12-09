@@ -1,0 +1,2496 @@
+{
+  "cases": [
+    {
+      "adapter": "daily_mhw_dhw",
+      "array_layout": "candidate [ocean_cell, score_day]; context [day, ocean_cell]",
+      "branch": "daily",
+      "comparison_group": "existence / no Original required by historical detector",
+      "dataset": "daily_2024",
+      "dependencies": [
+        {
+          "bytes": 80,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/baselines_v07/__init__.py",
+          "sha256": "fff7d6c82edc1c65d0adfbdeee1d050ab9de83093bba4dfec4a5b3c71cd91b99"
+        },
+        {
+          "bytes": 7615,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/baselines_v07/methods.py",
+          "sha256": "bcdd8a1f7f3b9fb1f9ba947b93d105abfbf32bb6586b3f061d52ba7a6d053fc9"
+        },
+        {
+          "bytes": 75,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/__init__.py",
+          "sha256": "5c1f8af2d3187e9c4ae3ede1bfee31d9c5995aa788d5d5fdbc47b804629cb806"
+        },
+        {
+          "bytes": 994,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/common.py",
+          "sha256": "c8e7a09177cfe1fa4dd3295e80d83432048117f61de28fb997417bcb261aad3e"
+        },
+        {
+          "bytes": 4369,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/data.py",
+          "sha256": "bab7826d87ce4a6c7aca250c9e93fac748591a50df95b4f39930cf2ead59d9ed"
+        },
+        {
+          "bytes": 3187,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/keys.py",
+          "sha256": "f6ad3b52a344bee9882220fc2c6d0c8132e4a32bf3cea9e405fa3a7823429215"
+        },
+        {
+          "bytes": 6017,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/methods.py",
+          "sha256": "1496a850a0a276c7c61d18155a244fff562dd0f8508e5775619f292f26d8613d"
+        },
+        {
+          "bytes": 1287,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/payload.py",
+          "sha256": "c20c8e92f625d507b3e06c522d9b085ec540f6f421b4f425ac280271b0f51b8a"
+        },
+        {
+          "bytes": 14369,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/reproduction_phase1/stmark_phase1.py",
+          "sha256": "9727c2a6a5c7f3b7f7ac84e5892729eeeab16c00aaa4e28f7e4ca7ce3f8a30f8"
+        },
+        {
+          "bytes": 15728,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/results/baseline_phase1/source/watermark_embedding_sst.py",
+          "sha256": "58ac1bea4240c531a4cbfdcc2cf7dcfdfed4dd8a5fda5f863f024b023159c2b4"
+        },
+        {
+          "bytes": 16216,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/results/baseline_phase1/source/watermark_extraction_sst.py",
+          "sha256": "a26259442a5290e95a35689438e93b0bb5788af811fc036a8ddb820f4942ff8c"
+        },
+        {
+          "bytes": 62,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/shehab_v083/__init__.py",
+          "sha256": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72"
+        },
+        {
+          "bytes": 7279,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/shehab_v083/method.py",
+          "sha256": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764"
+        },
+        {
+          "bytes": 56476,
+          "identity_basis": [
+            "configs/rp1/boundary_validation_v14/protocol.json",
+            "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/protocol.json",
+            "reports/system_maintenance/s0_s1_v1/batches/v13/manifest.json",
+            "reports/system_maintenance/s0_s1_v1/batches/v14/manifest.json",
+            "results/rp1_grouped_budget_v13/delivery_manifest.json"
+          ],
+          "path": "configs/rp1/grouped_budget_v13/protocol.json",
+          "sha256": "872111518d21cd5ad4a48422a7ffe25438ce28d9d4ff75a1ff99bb13d7b59f22"
+        },
+        {
+          "bytes": 103,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/__init__.py",
+          "sha256": "efef5ba4663c75f697be4bdff710195289b4eca926f2b3e021e13cf18b31d836"
+        },
+        {
+          "bytes": 3323,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/data.py",
+          "sha256": "b16863fd9061269fef5065c5603f5859e791669af70951c88033d6145ed48f8c"
+        },
+        {
+          "bytes": 830,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/kernel.py",
+          "sha256": "f77964a7b8ccaf3c6b49e2538c1f184d0eef50da2f7353fb07b2bed761caf636"
+        },
+        {
+          "bytes": 4438,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/lstm.py",
+          "sha256": "0eac1137a272e72f068ae39a4b8ac229ad58d4b33384f95a9953204beea5d3cc"
+        },
+        {
+          "bytes": 850,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/metrics.py",
+          "sha256": "83e3715a698dee8f84ed27d8587fb35efec42063ffb03c84b941d7b0c96b2d60"
+        },
+        {
+          "bytes": 699,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/reconstruct.py",
+          "sha256": "75e21fb989a8c1b07dee2986716bf68261c4e55733b6bcfc47675a83399ab288"
+        },
+        {
+          "bytes": 429,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/sensors.py",
+          "sha256": "d5a54219bd97dd4d614bd4591cd6d0e9ba0522ca78a55a0122eff299dcaae0e5"
+        },
+        {
+          "bytes": 1739,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/utils.py",
+          "sha256": "04b417ea44432951c15e092cbef66d4892449fa5a555ddd9b47460c997c42930"
+        },
+        {
+          "bytes": 23362,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json"
+          ],
+          "path": "results/rp1_daily_mhw_dhw_v1/coordinates.npz",
+          "sha256": "6d48cdf3c25de924063c75a688602699804d499582797c87c029e600f31d5858"
+        },
+        {
+          "bytes": 187150,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json"
+          ],
+          "path": "results/rp1_daily_mhw_dhw_v1/dhw_climatology.npz",
+          "sha256": "01804fdd9bd13d73bbe835d1d3f0a6ffa37584f11963c25cd31d68668438ae7e"
+        },
+        {
+          "bytes": 820,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json"
+          ],
+          "path": "results/rp1_daily_mhw_dhw_v1/extraction.json",
+          "sha256": "2d25035e21a5f14d7f266b2c38943bd089be89b6ac5e4598d355cd0c4499e64b"
+        },
+        {
+          "bytes": 5458312,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json"
+          ],
+          "path": "results/rp1_daily_mhw_dhw_v1/mhw_climatology.npz",
+          "sha256": "a371ac4cefab268b633d021446a74378c0d56976c00455ee3d1dd1f1fba64411"
+        },
+        {
+          "bytes": 3048,
+          "identity_basis": [
+            "results/rp1_grouped_budget_v13/delivery_manifest.json",
+            "results/rp1_grouped_budget_v13/data/daily_2023/manifest.json"
+          ],
+          "path": "results/rp1_grouped_budget_v13/data/daily_2023/dates.npy",
+          "sha256": "1f12fcea599be2b967482cd8065a996b57920b7a0639c3ddee47b9cf201de460"
+        },
+        {
+          "bytes": 74455,
+          "identity_basis": [
+            "results/rp1_grouped_budget_v13/delivery_manifest.json"
+          ],
+          "path": "results/rp1_grouped_budget_v13/data/daily_2023/manifest.json",
+          "sha256": "d556526a18cc7a03bcd597f59f483c706e874114df1750e9cc5078bced6f8e09"
+        },
+        {
+          "bytes": 680488,
+          "identity_basis": [
+            "results/rp1_grouped_budget_v13/delivery_manifest.json",
+            "results/rp1_grouped_budget_v13/data/daily_2023/manifest.json"
+          ],
+          "path": "results/rp1_grouped_budget_v13/data/daily_2023/original.npy",
+          "sha256": "668e98657c9b6c67907acd6f71af59fd71143ada854217ef52be51bc07d3279d"
+        },
+        {
+          "bytes": 3056,
+          "identity_basis": [
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_grouped_budget_v13/delivery_manifest.json",
+            "results/rp1_grouped_budget_v13/data/daily_2024/manifest.json"
+          ],
+          "path": "results/rp1_grouped_budget_v13/data/daily_2024/dates.npy",
+          "sha256": "65bee0a134c2141c88ae6eae1bbd60e5b9d2b34e1e9a047695c5647dd7161876"
+        },
+        {
+          "bytes": 74658,
+          "identity_basis": [
+            "results/rp1_grouped_budget_v13/delivery_manifest.json"
+          ],
+          "path": "results/rp1_grouped_budget_v13/data/daily_2024/manifest.json",
+          "sha256": "266491db5ccca30c019f3ef283029522ccf6084203c94c52a3758fc3cfd44515"
+        },
+        {
+          "bytes": 682352,
+          "identity_basis": [
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_grouped_budget_v13/delivery_manifest.json",
+            "results/rp1_grouped_budget_v13/data/daily_2024/manifest.json"
+          ],
+          "path": "results/rp1_grouped_budget_v13/data/daily_2024/original.npy",
+          "sha256": "3fd9f29be4c9a70096475fd64401f7cc2cf2c7408d4cebef34140832ed0d386a"
+        },
+        {
+          "bytes": 3048,
+          "identity_basis": [
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_grouped_budget_v13/delivery_manifest.json",
+            "results/rp1_grouped_budget_v13/data/daily_2025/manifest.json"
+          ],
+          "path": "results/rp1_grouped_budget_v13/data/daily_2025/dates.npy",
+          "sha256": "3682c46e530076599006fd7f150079b0b00c6857f60178ef65eaf35a96fe0ad3"
+        },
+        {
+          "bytes": 74455,
+          "identity_basis": [
+            "results/rp1_grouped_budget_v13/delivery_manifest.json"
+          ],
+          "path": "results/rp1_grouped_budget_v13/data/daily_2025/manifest.json",
+          "sha256": "5c13c003c5f3777940b83f9ed1a5807afa2f07401e4087cb53995c23a51bcdea"
+        },
+        {
+          "bytes": 680488,
+          "identity_basis": [
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_grouped_budget_v13/delivery_manifest.json",
+            "results/rp1_grouped_budget_v13/data/daily_2025/manifest.json"
+          ],
+          "path": "results/rp1_grouped_budget_v13/data/daily_2025/original.npy",
+          "sha256": "98c7b8bab9fe62745c0824c81fdd3ebb41b9f044e4c257ce5df9b959f3b1c43c"
+        },
+        {
+          "bytes": 1272,
+          "identity_basis": [
+            "results/rp1_grouped_budget_v13/delivery_manifest.json",
+            "results/rp1_grouped_budget_v13/runs/daily_2024/ak_0/r000/metadata.json"
+          ],
+          "path": "results/rp1_grouped_budget_v13/runs/daily_2024/ak_0/r000/candidate.npz",
+          "sha256": "51d1c1e831d91a5af531df80431e1099876b37d70af916251f812783e4ee4b02"
+        },
+        {
+          "bytes": 6187,
+          "identity_basis": [
+            "results/rp1_grouped_budget_v13/delivery_manifest.json",
+            "results/rp1_grouped_budget_v13/runs/daily_2024/ak_0/r000/metadata.json"
+          ],
+          "path": "results/rp1_grouped_budget_v13/runs/daily_2024/ak_0/r000/detection.json",
+          "sha256": "1f01db81b40061b7ba855ebc9183bab1ff4252e56e4aa9db9e383b7247e802b3"
+        },
+        {
+          "bytes": 1864469,
+          "identity_basis": [
+            "results/rp1_grouped_budget_v13/delivery_manifest.json",
+            "results/rp1_grouped_budget_v13/runs/daily_2024/ak_0/r000/metadata.json"
+          ],
+          "path": "results/rp1_grouped_budget_v13/runs/daily_2024/ak_0/r000/events.json",
+          "sha256": "afc64a8817d904b3dd746884df5efa390e5f71ad5b820df4de4b1f3a6a9789cf"
+        },
+        {
+          "bytes": 942,
+          "identity_basis": [
+            "reports/system_maintenance/s0_s1_v1/batches/v13/manifest.json",
+            "reports/system_maintenance/s0_s1_v1/batches/v14/manifest.json",
+            "results/rp1_grouped_budget_v13/delivery_manifest.json"
+          ],
+          "path": "results/rp1_grouped_budget_v13/runs/daily_2024/ak_0/r000/metadata.json",
+          "sha256": "a0360533fbcd3518b8d18a5d3661c8156c0259a123c899fc685e1169c8a629ef"
+        },
+        {
+          "bytes": 1923,
+          "identity_basis": [
+            "results/rp1_grouped_budget_v13/delivery_manifest.json"
+          ],
+          "path": "results/rp1_grouped_budget_v13/runs/daily_2024/ak_0/r000/metrics.json",
+          "sha256": "7ab9032e9dd8d4700c35d7d5acbf4da0157b1d81df7ce22f1ddbb909f06936a8"
+        },
+        {
+          "bytes": 2348,
+          "identity_basis": [
+            "results/rp1_grouped_budget_v13/delivery_manifest.json",
+            "results/rp1_grouped_budget_v13/runs/daily_2024/ak_0/r000/metadata.json"
+          ],
+          "path": "results/rp1_grouped_budget_v13/runs/daily_2024/ak_0/r000/scientific_changes.npz",
+          "sha256": "ec2acf0ad4b9a11b415832b7ddc10c67aabce2ea5f51ed6e035d60996090a515"
+        },
+        {
+          "bytes": 21040,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/calibrate_detection_v3.py",
+          "sha256": "bdd485cacc9121552c77ea9cf59194514c1cd2feeeef46158d44ae735a11a3b7"
+        },
+        {
+          "bytes": 15330,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/comparable_best_v8.py",
+          "sha256": "6b9e8a4066bc2be8c2b6dcaf99e24736871d7c976bd66df7adad3a1a3fae988f"
+        },
+        {
+          "bytes": 7291,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json"
+          ],
+          "path": "scripts/rp1/daily_mhw_dhw_v1.py",
+          "sha256": "242cf5b937edefb1343310077d881e2809caf7886e828206ef4a76596a151eaf"
+        },
+        {
+          "bytes": 14863,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/daily_remaining_v2.py",
+          "sha256": "d907acbead789fa21898c737c46249d8702f832a8102aeb72b660ab9eb9aea68"
+        },
+        {
+          "bytes": 18866,
+          "identity_basis": [
+            "configs/rp1/detection_audit_v15/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_detection_audit_v15/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/detection_audit_v15.py",
+          "sha256": "d1c79b34841fe6c439b5c51169fd695586943b67bc9f8125269d98a239bb8a6b"
+        },
+        {
+          "bytes": 23673,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/develop_baselines_v12.py",
+          "sha256": "566bd1f395638ecef51879d38ee1867257d6f7973cc13fbb634e55fe11381e07"
+        },
+        {
+          "bytes": 23754,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/evaluate_independent_sdeim_v1.py",
+          "sha256": "a2e5aebaa2b62f651bd6bd18e9c636d9042663dedfadf16cf185e1b26dbd199e"
+        },
+        {
+          "bytes": 4188,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/expanded_methods_v4.py",
+          "sha256": "4526074381ea56c6cf755b84854598e1c910831caf5b1e8ff663a8a84e5faa2f"
+        },
+        {
+          "bytes": 3323,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/expanded_methods_v5.py",
+          "sha256": "971a41b830984eb86fc275dcd40ae049b1aa6f74dcf7a7c9fcc07567747d1aa0"
+        },
+        {
+          "bytes": 10261,
+          "identity_basis": [
+            "configs/rp1/detection_audit_v15/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/generation_adapters_v14.py",
+          "sha256": "2592bdd6562b4daea88008e234a112719c989a3e05a0ca2b260cb2b887fc0556"
+        },
+        {
+          "bytes": 19417,
+          "identity_basis": [
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_generation_usefulness_v16/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/generation_usefulness_v16.py",
+          "sha256": "0870773daa895cfc46bf1ef2591868e186333d78fa77417a0d4504549764ff2f"
+        },
+        {
+          "bytes": 25750,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/protocol.json",
+            "results/rp1_grouped_budget_v13/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/grouped_budget_v13.py",
+          "sha256": "10742493d9c8499bc90a700a84b0149d9f6d78a42daeb31eeaef934681a21eb8"
+        },
+        {
+          "bytes": 5836,
+          "identity_basis": [
+            "configs/rp1/detection_audit_v15/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/latent_diffusion_v14.py",
+          "sha256": "a4931c926dfd742a915d67834323e5d0fbc85eac8e4352c78186b473410864cf"
+        },
+        {
+          "bytes": 1986,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/panel_adapters_v11.py",
+          "sha256": "669237625294964d3d6270a152bdcb546c10befbe10fa842b15b9a8a49ccd37f"
+        },
+        {
+          "bytes": 5885,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/panel_adapters_v12.py",
+          "sha256": "c5e843fcb22b3521534fd3e0d3f4447b72e531c92eccba9d9db32bee399f30ee"
+        },
+        {
+          "bytes": 410,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/panel_adapters_v12_final.py",
+          "sha256": "e756168c8b9187021b6e8a384678c80ae8a6d0eb3fa8f6ea10fd355a02d1dd4b"
+        },
+        {
+          "bytes": 11180,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/panel_adapters_v9.py",
+          "sha256": "4a4507cc5c734ff2bba6fd068eebba62e486c8670707a1166264b8d906e2815a"
+        },
+        {
+          "bytes": 8226,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/prepare_daily_mhw_dhw_v1.py",
+          "sha256": "666dcaa1ef01efa1f23955b557a1086a3ef3671973f6d217e0babf9622bce396"
+        },
+        {
+          "bytes": 6232,
+          "identity_basis": [
+            "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/protocol.json",
+            "results/rp1_grouped_budget_v13/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/reconstruct_grouped_budget_v13.py",
+          "sha256": "c95ed1b42e94b8b10a50eb67b5dfdc6f43d5f48f90d54631df00cb12aa11a428"
+        },
+        {
+          "bytes": 2676,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/reconstruction_adapters_v5.py",
+          "sha256": "d3a4beb284cf28c9c95e39d43d22926a54f04560419d3bfe8c004d0c5b1ae128"
+        },
+        {
+          "bytes": 6487,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/refine_physics_v12.py",
+          "sha256": "9f9251a9d4b3c2b5035469660ff086f88a6e04fa9850db986bd9b0e0ef2f486c"
+        },
+        {
+          "bytes": 6359,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/repair_panel_runtime_v12.py",
+          "sha256": "1dd4b997b0f3c27e408aaa1eff0242a41979e3d5a33b7aca0511e3345707cf18"
+        },
+        {
+          "bytes": 46986,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_core_evaluation_v1.py",
+          "sha256": "e16a74a0a8b258bb02535cc6eaa4a8dc05117f8adb97baca27813a6b49b2854f"
+        },
+        {
+          "bytes": 12066,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_daily_watermarks_v1.py",
+          "sha256": "2a23c675ed33904d27b28a44908391d14dac4ec87c361af05522cf1e5239be19"
+        },
+        {
+          "bytes": 7004,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_expanded_panel_v11.py",
+          "sha256": "3171d044a82c0315eb7613d4eaf702bc7e1e6c97f3f5e1ca984300a716864967"
+        },
+        {
+          "bytes": 11836,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_expanded_panel_v12.py",
+          "sha256": "f898a1acff38a3d498e19b93d0ac7315a86a081fdd35a573c85cfaf1d399c58a"
+        },
+        {
+          "bytes": 27421,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_expanded_panel_v9.py",
+          "sha256": "4a5857e7eb5c6d33e25a89b2bbb47b88d726119944b9911abb5fa9eec60d5e46"
+        },
+        {
+          "bytes": 26500,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_reconstruction_validation_v5.py",
+          "sha256": "bb155fbc2eb3004243a0a7fa03a15444efd6794b5d342947e1a2551d53b71b86"
+        },
+        {
+          "bytes": 22488,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/scan_baseline_parameters_v3.py",
+          "sha256": "ca032bcaaafac2a37948519ce51eb0b49dc0c6188dc4ceccc0205f298f4cbf6e"
+        },
+        {
+          "bytes": 2479,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/tabularmark_v3.py",
+          "sha256": "809626daa32e1a28c868a81b254a62d16136f95b1203ab8d78f411d21120622c"
+        },
+        {
+          "bytes": 11588,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/three_adapted_methods_v4.py",
+          "sha256": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f"
+        },
+        {
+          "bytes": 10528,
+          "identity_basis": [
+            "configs/rp1/detection_audit_v15/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/timewak_adapter_v14.py",
+          "sha256": "36770519040a70bed8886d50eda2115d2e694e96ad2a2ec37c8422dc5bfaa90d"
+        },
+        {
+          "bytes": 8051,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/train_energy_watermark_v11.py",
+          "sha256": "b445b880f5e6e2e484d1362980d5aa29b4e0549a7d257f9574e0cd4c1067ef40"
+        },
+        {
+          "bytes": 4758,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/validate_energy_development_v12.py",
+          "sha256": "e129a37432e1a7972e7689bcded4e430f9a58308424e22549ddc08f96988f8dc"
+        },
+        {
+          "bytes": 86,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/__init__.py",
+          "sha256": "93294b4c309fcc2cdd6fa9e92eef8fa57bce9a5d97f82bfcaefc768122ae912d"
+        },
+        {
+          "bytes": 181,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/benchmark_contract/__init__.py",
+          "sha256": "b3acb11e2fe2ae6abf94c34b8005114f9d49a874226c3a649a9aa1a407be8639"
+        },
+        {
+          "bytes": 2013,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/benchmark_contract/keys.py",
+          "sha256": "5f77a19b5e88e21509ee646ec64ed35f9a309c2280f0ad14d8067c8c1681024b"
+        },
+        {
+          "bytes": 2307,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/carrier.py",
+          "sha256": "f671c2e8a2c890e2153c25c5995eac01db856b3fe6b7ac1420c22e173904e253"
+        },
+        {
+          "bytes": 7118,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/data.py",
+          "sha256": "29633f7abc8a78f60f42beef8839e15d31292d821ff51c9d1ab584985584f0a8"
+        },
+        {
+          "bytes": 5253,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/detect.py",
+          "sha256": "cf86105b8e5a245c98497c209cabcc17473ab29cffb2e8df65ddfc70b4ea0443"
+        },
+        {
+          "bytes": 4507,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/energy_frequency_v11.py",
+          "sha256": "c6d44784921fdb45f9c19f44c8536f798ec045b4e901f0abbfd9d285a7bb075c"
+        },
+        {
+          "bytes": 181,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/hgw_adapter/__init__.py",
+          "sha256": "d6647c8168657aed23b3feef83851ceec015c9233068afab2e7fd78f427a5717"
+        },
+        {
+          "bytes": 7032,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/hgw_adapter/core.py",
+          "sha256": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343"
+        },
+        {
+          "bytes": 9243,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/literature_v11.py",
+          "sha256": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4"
+        },
+        {
+          "bytes": 13852,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/literature_v12.py",
+          "sha256": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c"
+        },
+        {
+          "bytes": 9064,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/literature_v9.py",
+          "sha256": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9"
+        },
+        {
+          "bytes": 8476,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/neural_v12.py",
+          "sha256": "ce4d3ee02d1bbe23e1067a8e719aaa128820a5e0be84e85c5ce237ae33ff3b05"
+        },
+        {
+          "bytes": 2307,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/payload.py",
+          "sha256": "bc3245e48cf6129cd9f213e1ec361ae8282d1cfaad48539dfd6ef4d3f48e8ccd"
+        },
+        {
+          "bytes": 259,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "v2_srp_watermark/src/srpwm/__init__.py",
+          "sha256": "c93b7aa39f53b290d282979e6e3935f1161344e225ccfed023ad016d42ef23db"
+        },
+        {
+          "bytes": 3907,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "v2_srp_watermark/src/srpwm/core.py",
+          "sha256": "ec0b3dca3b78766b22aeb09587b8a54f9969b82632cadae589c516034c1b1765"
+        }
+      ],
+      "historical_experiment_id": "observational:results/rp1_grouped_budget_v13/runs/daily_2024/ak_0/r000",
+      "id": "daily_2024_ak_r000",
+      "independent_unit": "one historical marked annual input, not a new repeat",
+      "inputs": {
+        "artifact": "results/rp1_grouped_budget_v13/runs/daily_2024/ak_0/r000",
+        "context_folders": [
+          "results/rp1_grouped_budget_v13/data/daily_2023",
+          "results/rp1_grouped_budget_v13/data/daily_2024",
+          "results/rp1_grouped_budget_v13/data/daily_2025"
+        ],
+        "reference": "results/rp1_daily_mhw_dhw_v1"
+      },
+      "method": "AK",
+      "prior_use": "v13 temporal transfer on historically available inputs; no untouched-test claim",
+      "product_version": "OISST v2.1 daily",
+      "protocols": [
+        {
+          "bytes": 56476,
+          "path": "configs/rp1/grouped_budget_v13/protocol.json",
+          "sha256": "872111518d21cd5ad4a48422a7ffe25438ce28d9d4ff75a1ff99bb13d7b59f22"
+        }
+      ],
+      "resources": {
+        "cuda": false,
+        "minimum_free_disk_bytes": 134217728,
+        "minimum_free_gpu_bytes": 0
+      },
+      "tasks": [
+        "daily_mhw",
+        "daily_dhw"
+      ],
+      "units": "degree_Celsius",
+      "year": 2024
+    },
+    {
+      "adapter": "weekly_fixed_reconstruction",
+      "array_layout": "native [ocean_cell, week]; reconstruction [week, ocean_cell]",
+      "branch": "weekly",
+      "comparison_group": "frozen QIM configuration / per-model scoring support",
+      "dataset": "weekly_2019",
+      "dependencies": [
+        {
+          "bytes": 80,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/baselines_v07/__init__.py",
+          "sha256": "fff7d6c82edc1c65d0adfbdeee1d050ab9de83093bba4dfec4a5b3c71cd91b99"
+        },
+        {
+          "bytes": 7615,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/baselines_v07/methods.py",
+          "sha256": "bcdd8a1f7f3b9fb1f9ba947b93d105abfbf32bb6586b3f061d52ba7a6d053fc9"
+        },
+        {
+          "bytes": 75,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/__init__.py",
+          "sha256": "5c1f8af2d3187e9c4ae3ede1bfee31d9c5995aa788d5d5fdbc47b804629cb806"
+        },
+        {
+          "bytes": 994,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/common.py",
+          "sha256": "c8e7a09177cfe1fa4dd3295e80d83432048117f61de28fb997417bcb261aad3e"
+        },
+        {
+          "bytes": 4369,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/data.py",
+          "sha256": "bab7826d87ce4a6c7aca250c9e93fac748591a50df95b4f39930cf2ead59d9ed"
+        },
+        {
+          "bytes": 3187,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/keys.py",
+          "sha256": "f6ad3b52a344bee9882220fc2c6d0c8132e4a32bf3cea9e405fa3a7823429215"
+        },
+        {
+          "bytes": 6017,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/methods.py",
+          "sha256": "1496a850a0a276c7c61d18155a244fff562dd0f8508e5775619f292f26d8613d"
+        },
+        {
+          "bytes": 1287,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/payload.py",
+          "sha256": "c20c8e92f625d507b3e06c522d9b085ec540f6f421b4f425ac280271b0f51b8a"
+        },
+        {
+          "bytes": 14369,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/reproduction_phase1/stmark_phase1.py",
+          "sha256": "9727c2a6a5c7f3b7f7ac84e5892729eeeab16c00aaa4e28f7e4ca7ce3f8a30f8"
+        },
+        {
+          "bytes": 15728,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/results/baseline_phase1/source/watermark_embedding_sst.py",
+          "sha256": "58ac1bea4240c531a4cbfdcc2cf7dcfdfed4dd8a5fda5f863f024b023159c2b4"
+        },
+        {
+          "bytes": 16216,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/results/baseline_phase1/source/watermark_extraction_sst.py",
+          "sha256": "a26259442a5290e95a35689438e93b0bb5788af811fc036a8ddb820f4942ff8c"
+        },
+        {
+          "bytes": 62,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/shehab_v083/__init__.py",
+          "sha256": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72"
+        },
+        {
+          "bytes": 7279,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/shehab_v083/method.py",
+          "sha256": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764"
+        },
+        {
+          "bytes": 3556,
+          "identity_basis": [
+            "reports/system_maintenance/s0_s1_v1/batches/v14/manifest.json",
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "configs/rp1/boundary_validation_v14/protocol.json",
+          "sha256": "c2e2b2cd747defdad79fcdd0c5714b105dc7be7a81aabc78f3ed7fcec1e92865"
+        },
+        {
+          "bytes": 56476,
+          "identity_basis": [
+            "configs/rp1/boundary_validation_v14/protocol.json",
+            "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/protocol.json",
+            "reports/system_maintenance/s0_s1_v1/batches/v13/manifest.json",
+            "reports/system_maintenance/s0_s1_v1/batches/v14/manifest.json",
+            "results/rp1_grouped_budget_v13/delivery_manifest.json"
+          ],
+          "path": "configs/rp1/grouped_budget_v13/protocol.json",
+          "sha256": "872111518d21cd5ad4a48422a7ffe25438ce28d9d4ff75a1ff99bb13d7b59f22"
+        },
+        {
+          "bytes": 3603,
+          "identity_basis": [
+            "S2 registration snapshot; no older hash asserted"
+          ],
+          "path": "configs/rp1/rp1_original_weekly_baselines_v4.json",
+          "sha256": "31d359502804a2b4bf53988335bb5f9bb536badde7aa1c0eb0411d6c9804ec37"
+        },
+        {
+          "bytes": 223865152,
+          "identity_basis": [
+            "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/protocol.json"
+          ],
+          "path": "data/sst.wkmean.1990-present.nc",
+          "sha256": "07cb78dcda836d1322897141fbdd79be1bd20190eeb10ffe6e9596588d2160f8"
+        },
+        {
+          "bytes": 103,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/__init__.py",
+          "sha256": "efef5ba4663c75f697be4bdff710195289b4eca926f2b3e021e13cf18b31d836"
+        },
+        {
+          "bytes": 3323,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/data.py",
+          "sha256": "b16863fd9061269fef5065c5603f5859e791669af70951c88033d6145ed48f8c"
+        },
+        {
+          "bytes": 830,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/kernel.py",
+          "sha256": "f77964a7b8ccaf3c6b49e2538c1f184d0eef50da2f7353fb07b2bed761caf636"
+        },
+        {
+          "bytes": 4438,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/lstm.py",
+          "sha256": "0eac1137a272e72f068ae39a4b8ac229ad58d4b33384f95a9953204beea5d3cc"
+        },
+        {
+          "bytes": 850,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/metrics.py",
+          "sha256": "83e3715a698dee8f84ed27d8587fb35efec42063ffb03c84b941d7b0c96b2d60"
+        },
+        {
+          "bytes": 699,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/reconstruct.py",
+          "sha256": "75e21fb989a8c1b07dee2986716bf68261c4e55733b6bcfc47675a83399ab288"
+        },
+        {
+          "bytes": 429,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/sensors.py",
+          "sha256": "d5a54219bd97dd4d614bd4591cd6d0e9ba0522ca78a55a0122eff299dcaae0e5"
+        },
+        {
+          "bytes": 1739,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/utils.py",
+          "sha256": "04b417ea44432951c15e092cbef66d4892449fa5a555ddd9b47460c997c42930"
+        },
+        {
+          "bytes": 1212,
+          "identity_basis": [
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/lstm_seed0/qim_0_r000.json",
+          "sha256": "c5588c79fd63f145c20595a8baae435b7788ae4802aada7b7808625fd8e5475d"
+        },
+        {
+          "bytes": 120843,
+          "identity_basis": [
+            "results/rp1_boundary_validation_v14/delivery_manifest.json",
+            "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/lstm_seed0/qim_0_r000.json"
+          ],
+          "path": "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/lstm_seed0/qim_0_r000.npz",
+          "sha256": "41516e429440a33a07fd3d64649ff5bad35feabb4f781767a97095ab7d6d5c98"
+        },
+        {
+          "bytes": 903,
+          "identity_basis": [
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/pod_block_nino34/qim_0_r000.json",
+          "sha256": "2107d3a53f99262563b988489ed23dc63f1afd1ad68faeaaa0a3f6ece09b1c13"
+        },
+        {
+          "bytes": 25939,
+          "identity_basis": [
+            "results/rp1_boundary_validation_v14/delivery_manifest.json",
+            "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/pod_block_nino34/qim_0_r000.json"
+          ],
+          "path": "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/pod_block_nino34/qim_0_r000.npz",
+          "sha256": "362cfaa02a90f414cab2e548180b430159819ac27fedd2878bb3eb666cd9ec28"
+        },
+        {
+          "bytes": 1237,
+          "identity_basis": [
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/pod_random_20pct_seed11/qim_0_r000.json",
+          "sha256": "f9b865544189bb083f566a3d9eea1e1c7bfeac9b16a593b517ff097caceb2de5"
+        },
+        {
+          "bytes": 25967,
+          "identity_basis": [
+            "results/rp1_boundary_validation_v14/delivery_manifest.json",
+            "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/pod_random_20pct_seed11/qim_0_r000.json"
+          ],
+          "path": "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/pod_random_20pct_seed11/qim_0_r000.npz",
+          "sha256": "4f424986fd5e0bdb9c5a7a98426367fb8f6fab276ae6083f76be9508f45f42fc"
+        },
+        {
+          "bytes": 1234,
+          "identity_basis": [
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/pod_random_20pct_seed23/qim_0_r000.json",
+          "sha256": "247ca96849a6ba6ad67e08bb7b5ebe4f00192b2ecd4e7221f9541e27987c1ac9"
+        },
+        {
+          "bytes": 25974,
+          "identity_basis": [
+            "results/rp1_boundary_validation_v14/delivery_manifest.json",
+            "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/pod_random_20pct_seed23/qim_0_r000.json"
+          ],
+          "path": "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/pod_random_20pct_seed23/qim_0_r000.npz",
+          "sha256": "10453eb53353d1a6819aa97789f92bcabbe05ace35463d0ebda27d47ce4835e9"
+        },
+        {
+          "bytes": 2246,
+          "identity_basis": [
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/protocol.json",
+          "sha256": "0e6b6bffd6d11211c673b648f734df47452dd58822006936956774d5bb1f46b7"
+        },
+        {
+          "bytes": 637981,
+          "identity_basis": [
+            "results/rp1_boundary_validation_v14/delivery_manifest.json",
+            "results/rp1_boundary_validation_v14/runs/weekly_2019/qim_0/r000/metadata.json"
+          ],
+          "path": "results/rp1_boundary_validation_v14/runs/weekly_2019/qim_0/r000/candidate.npz",
+          "sha256": "ec294663300f7a5f1fff58390a1547d134b7d4a1094804c65143c4513a80aee6"
+        },
+        {
+          "bytes": 651,
+          "identity_basis": [
+            "results/rp1_boundary_validation_v14/delivery_manifest.json",
+            "results/rp1_boundary_validation_v14/runs/weekly_2019/qim_0/r000/metadata.json"
+          ],
+          "path": "results/rp1_boundary_validation_v14/runs/weekly_2019/qim_0/r000/detection.json",
+          "sha256": "9498132cb492e01f390fd80f9229235c97f1c9affea5e97334b89ac380a6e422"
+        },
+        {
+          "bytes": 783,
+          "identity_basis": [
+            "reports/system_maintenance/s0_s1_v1/batches/v14/manifest.json",
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "results/rp1_boundary_validation_v14/runs/weekly_2019/qim_0/r000/metadata.json",
+          "sha256": "817957e1a06dff1f0d153e7654a964e210ea9d413932241405464c0783e00b0a"
+        },
+        {
+          "bytes": 678,
+          "identity_basis": [
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "results/rp1_boundary_validation_v14/runs/weekly_2019/qim_0/r000/metrics.json",
+          "sha256": "096f7aa3df10900d2ff3f701cc54d37decb19278554f80d731edb994ace4e6a7"
+        },
+        {
+          "bytes": 66403,
+          "identity_basis": [
+            "S2 registration snapshot; no older hash asserted"
+          ],
+          "path": "results/rp1_confirmation_v2/sdeim/manifest.json",
+          "sha256": "8d93302b61b2bf8967542389f014f876d9bbfe79e5c70011d1e5d6b9a259ded0"
+        },
+        {
+          "bytes": 240128,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "results/rp1_confirmation_v2/sdeim/original/B_pseudoinverse.npy",
+          "sha256": "3ec0fbedd4908a68cf4f6bad105f440987df1384077be4a66d5ce2ff92e3c104"
+        },
+        {
+          "bytes": 106125728,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "results/rp1_confirmation_v2/sdeim/original/Phi_300.npy",
+          "sha256": "0610885c5e991a9b113e7ffa8436129ce9f382961383f78070680069af20a2f8"
+        },
+        {
+          "bytes": 480128,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "results/rp1_confirmation_v2/sdeim/original/Z.npy",
+          "sha256": "c82fb977873fd27ace0cdc1e01815d27314e90c8d1d3ee89382b858eb0e4378a"
+        },
+        {
+          "bytes": 928,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "results/rp1_confirmation_v2/sdeim/original/cpqr_sensor_indices.npy",
+          "sha256": "345f44d501978017fb0e0862b5f7042557e4ab38cd7ee202e573a94f44702646"
+        },
+        {
+          "bytes": 353880,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "results/rp1_confirmation_v2/sdeim/original/ocean_indices.npy",
+          "sha256": "8d2547ff555a456644162ea3cf335c10e7745b4607cb3c0fb06ad0711530de8b"
+        },
+        {
+          "bytes": 443251384,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "results/rp1_confirmation_v2/sdeim/original/train_anomalies.npy",
+          "sha256": "84c6f30113765d867aaf6af1a6f05d6e551c235a56bbfdc0c4b6719ed53677d5"
+        },
+        {
+          "bytes": 353880,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "results/rp1_confirmation_v2/sdeim/original/train_mean.npy",
+          "sha256": "9081c9b62b264e248e62f64b4272e0cccd9f89d66383e7517cd645149d6dbc38"
+        },
+        {
+          "bytes": 928,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "results/rp1_confirmation_v2/sdeim/paired_original/seed_0/input_mean.npy",
+          "sha256": "2a5751c3a6515479e4547f9dbb26ac344110a4ed27bf47e2cbb84b0ee4eb7f09"
+        },
+        {
+          "bytes": 928,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "results/rp1_confirmation_v2/sdeim/paired_original/seed_0/input_std.npy",
+          "sha256": "25c6ae6f564a6518d30c2306432f15144c8af02bd91fb4fcc97d2ba5bc84278a"
+        },
+        {
+          "bytes": 1728,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "results/rp1_confirmation_v2/sdeim/paired_original/seed_0/target_mean.npy",
+          "sha256": "d1e8b3ec2022ee9d0518bff442902779154e12d7841cdd8c6bb190dd2957a9d1"
+        },
+        {
+          "bytes": 1728,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "results/rp1_confirmation_v2/sdeim/paired_original/seed_0/target_std.npy",
+          "sha256": "cf26d040007d2601a07f383608f1fb55827035675e1cb862c7d7b003e4b6bd40"
+        },
+        {
+          "bytes": 2173178,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/protocol.json"
+          ],
+          "path": "results/rp1_confirmation_v2/sdeim/paired_original/seed_0/trained_lstm.pt",
+          "sha256": "02d193c42b4d4e86f02ea85e0d5b0fd793875a56e4e5a9dde11b981c4c78f4c8"
+        },
+        {
+          "bytes": 28039801,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "configs/rp1/boundary_validation_v14/protocol.json"
+          ],
+          "path": "results/rp1_original_weekly_baselines_v4/evaluation_reference.npz",
+          "sha256": "a87645aec2d9d49cafe16505777805b8e3845bb7583d6dff758414875ddd2044"
+        },
+        {
+          "bytes": 41753,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/protocol.json"
+          ],
+          "path": "results/rp1_original_weekly_baselines_v4/missing_masks.npz",
+          "sha256": "bf401e117542716ee75e431299d0de7494bcc487166d61334b002bd20c866e6c"
+        },
+        {
+          "bytes": 414,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/protocol.json"
+          ],
+          "path": "results/rp1_original_weekly_baselines_v4/reconstruction_model.npz",
+          "sha256": "e58b79f37273f22fc49e4e68661883aee9961b165b6407551ddb00bd686acf15"
+        },
+        {
+          "bytes": 104,
+          "identity_basis": [
+            "S2 registration snapshot; no older hash asserted"
+          ],
+          "path": "results/rp1_original_weekly_baselines_v4/reconstruction_selected_model.json",
+          "sha256": "296d22cf077e83d6deb1235da03355fd099cb8ec84196d458f9d283eaa69032d"
+        },
+        {
+          "bytes": 65,
+          "identity_basis": [
+            "S2 registration snapshot; no older hash asserted"
+          ],
+          "path": "results/rp1_original_weekly_baselines_v4/registry.sha256",
+          "sha256": "6a0ea2caa20b389a6e2c7ced801b745d6ca2fbb5cc242918d5f8a8904fb74e9b"
+        },
+        {
+          "bytes": 28661208,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/protocol.json"
+          ],
+          "path": "results/rp1_original_weekly_baselines_v4/representation.npz",
+          "sha256": "169fe7ac5d6c1b6f639dbc18ee7d12adf74b6a4de36a34adcb809e4f720c14e2"
+        },
+        {
+          "bytes": 21040,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/calibrate_detection_v3.py",
+          "sha256": "bdd485cacc9121552c77ea9cf59194514c1cd2feeeef46158d44ae735a11a3b7"
+        },
+        {
+          "bytes": 15330,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/comparable_best_v8.py",
+          "sha256": "6b9e8a4066bc2be8c2b6dcaf99e24736871d7c976bd66df7adad3a1a3fae988f"
+        },
+        {
+          "bytes": 7291,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json"
+          ],
+          "path": "scripts/rp1/daily_mhw_dhw_v1.py",
+          "sha256": "242cf5b937edefb1343310077d881e2809caf7886e828206ef4a76596a151eaf"
+        },
+        {
+          "bytes": 14863,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/daily_remaining_v2.py",
+          "sha256": "d907acbead789fa21898c737c46249d8702f832a8102aeb72b660ab9eb9aea68"
+        },
+        {
+          "bytes": 18866,
+          "identity_basis": [
+            "configs/rp1/detection_audit_v15/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_detection_audit_v15/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/detection_audit_v15.py",
+          "sha256": "d1c79b34841fe6c439b5c51169fd695586943b67bc9f8125269d98a239bb8a6b"
+        },
+        {
+          "bytes": 23673,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/develop_baselines_v12.py",
+          "sha256": "566bd1f395638ecef51879d38ee1867257d6f7973cc13fbb634e55fe11381e07"
+        },
+        {
+          "bytes": 23754,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/evaluate_independent_sdeim_v1.py",
+          "sha256": "a2e5aebaa2b62f651bd6bd18e9c636d9042663dedfadf16cf185e1b26dbd199e"
+        },
+        {
+          "bytes": 4188,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/expanded_methods_v4.py",
+          "sha256": "4526074381ea56c6cf755b84854598e1c910831caf5b1e8ff663a8a84e5faa2f"
+        },
+        {
+          "bytes": 3323,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/expanded_methods_v5.py",
+          "sha256": "971a41b830984eb86fc275dcd40ae049b1aa6f74dcf7a7c9fcc07567747d1aa0"
+        },
+        {
+          "bytes": 10261,
+          "identity_basis": [
+            "configs/rp1/detection_audit_v15/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/generation_adapters_v14.py",
+          "sha256": "2592bdd6562b4daea88008e234a112719c989a3e05a0ca2b260cb2b887fc0556"
+        },
+        {
+          "bytes": 19417,
+          "identity_basis": [
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_generation_usefulness_v16/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/generation_usefulness_v16.py",
+          "sha256": "0870773daa895cfc46bf1ef2591868e186333d78fa77417a0d4504549764ff2f"
+        },
+        {
+          "bytes": 25750,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/protocol.json",
+            "results/rp1_grouped_budget_v13/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/grouped_budget_v13.py",
+          "sha256": "10742493d9c8499bc90a700a84b0149d9f6d78a42daeb31eeaef934681a21eb8"
+        },
+        {
+          "bytes": 5836,
+          "identity_basis": [
+            "configs/rp1/detection_audit_v15/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/latent_diffusion_v14.py",
+          "sha256": "a4931c926dfd742a915d67834323e5d0fbc85eac8e4352c78186b473410864cf"
+        },
+        {
+          "bytes": 1986,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/panel_adapters_v11.py",
+          "sha256": "669237625294964d3d6270a152bdcb546c10befbe10fa842b15b9a8a49ccd37f"
+        },
+        {
+          "bytes": 5885,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/panel_adapters_v12.py",
+          "sha256": "c5e843fcb22b3521534fd3e0d3f4447b72e531c92eccba9d9db32bee399f30ee"
+        },
+        {
+          "bytes": 410,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/panel_adapters_v12_final.py",
+          "sha256": "e756168c8b9187021b6e8a384678c80ae8a6d0eb3fa8f6ea10fd355a02d1dd4b"
+        },
+        {
+          "bytes": 11180,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/panel_adapters_v9.py",
+          "sha256": "4a4507cc5c734ff2bba6fd068eebba62e486c8670707a1166264b8d906e2815a"
+        },
+        {
+          "bytes": 8226,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/prepare_daily_mhw_dhw_v1.py",
+          "sha256": "666dcaa1ef01efa1f23955b557a1086a3ef3671973f6d217e0babf9622bce396"
+        },
+        {
+          "bytes": 6232,
+          "identity_basis": [
+            "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/protocol.json",
+            "results/rp1_grouped_budget_v13/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/reconstruct_grouped_budget_v13.py",
+          "sha256": "c95ed1b42e94b8b10a50eb67b5dfdc6f43d5f48f90d54631df00cb12aa11a428"
+        },
+        {
+          "bytes": 2676,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/reconstruction_adapters_v5.py",
+          "sha256": "d3a4beb284cf28c9c95e39d43d22926a54f04560419d3bfe8c004d0c5b1ae128"
+        },
+        {
+          "bytes": 6487,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/refine_physics_v12.py",
+          "sha256": "9f9251a9d4b3c2b5035469660ff086f88a6e04fa9850db986bd9b0e0ef2f486c"
+        },
+        {
+          "bytes": 6359,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/repair_panel_runtime_v12.py",
+          "sha256": "1dd4b997b0f3c27e408aaa1eff0242a41979e3d5a33b7aca0511e3345707cf18"
+        },
+        {
+          "bytes": 46986,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_core_evaluation_v1.py",
+          "sha256": "e16a74a0a8b258bb02535cc6eaa4a8dc05117f8adb97baca27813a6b49b2854f"
+        },
+        {
+          "bytes": 12066,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_daily_watermarks_v1.py",
+          "sha256": "2a23c675ed33904d27b28a44908391d14dac4ec87c361af05522cf1e5239be19"
+        },
+        {
+          "bytes": 7004,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_expanded_panel_v11.py",
+          "sha256": "3171d044a82c0315eb7613d4eaf702bc7e1e6c97f3f5e1ca984300a716864967"
+        },
+        {
+          "bytes": 11836,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_expanded_panel_v12.py",
+          "sha256": "f898a1acff38a3d498e19b93d0ac7315a86a081fdd35a573c85cfaf1d399c58a"
+        },
+        {
+          "bytes": 27421,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_expanded_panel_v9.py",
+          "sha256": "4a5857e7eb5c6d33e25a89b2bbb47b88d726119944b9911abb5fa9eec60d5e46"
+        },
+        {
+          "bytes": 26500,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_reconstruction_validation_v5.py",
+          "sha256": "bb155fbc2eb3004243a0a7fa03a15444efd6794b5d342947e1a2551d53b71b86"
+        },
+        {
+          "bytes": 22488,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/scan_baseline_parameters_v3.py",
+          "sha256": "ca032bcaaafac2a37948519ce51eb0b49dc0c6188dc4ceccc0205f298f4cbf6e"
+        },
+        {
+          "bytes": 2479,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/tabularmark_v3.py",
+          "sha256": "809626daa32e1a28c868a81b254a62d16136f95b1203ab8d78f411d21120622c"
+        },
+        {
+          "bytes": 11588,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/three_adapted_methods_v4.py",
+          "sha256": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f"
+        },
+        {
+          "bytes": 10528,
+          "identity_basis": [
+            "configs/rp1/detection_audit_v15/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/timewak_adapter_v14.py",
+          "sha256": "36770519040a70bed8886d50eda2115d2e694e96ad2a2ec37c8422dc5bfaa90d"
+        },
+        {
+          "bytes": 8051,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/train_energy_watermark_v11.py",
+          "sha256": "b445b880f5e6e2e484d1362980d5aa29b4e0549a7d257f9574e0cd4c1067ef40"
+        },
+        {
+          "bytes": 4758,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/validate_energy_development_v12.py",
+          "sha256": "e129a37432e1a7972e7689bcded4e430f9a58308424e22549ddc08f96988f8dc"
+        },
+        {
+          "bytes": 86,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/__init__.py",
+          "sha256": "93294b4c309fcc2cdd6fa9e92eef8fa57bce9a5d97f82bfcaefc768122ae912d"
+        },
+        {
+          "bytes": 181,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/benchmark_contract/__init__.py",
+          "sha256": "b3acb11e2fe2ae6abf94c34b8005114f9d49a874226c3a649a9aa1a407be8639"
+        },
+        {
+          "bytes": 2013,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/benchmark_contract/keys.py",
+          "sha256": "5f77a19b5e88e21509ee646ec64ed35f9a309c2280f0ad14d8067c8c1681024b"
+        },
+        {
+          "bytes": 2307,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/carrier.py",
+          "sha256": "f671c2e8a2c890e2153c25c5995eac01db856b3fe6b7ac1420c22e173904e253"
+        },
+        {
+          "bytes": 7118,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/data.py",
+          "sha256": "29633f7abc8a78f60f42beef8839e15d31292d821ff51c9d1ab584985584f0a8"
+        },
+        {
+          "bytes": 5253,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/detect.py",
+          "sha256": "cf86105b8e5a245c98497c209cabcc17473ab29cffb2e8df65ddfc70b4ea0443"
+        },
+        {
+          "bytes": 4507,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/energy_frequency_v11.py",
+          "sha256": "c6d44784921fdb45f9c19f44c8536f798ec045b4e901f0abbfd9d285a7bb075c"
+        },
+        {
+          "bytes": 181,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/hgw_adapter/__init__.py",
+          "sha256": "d6647c8168657aed23b3feef83851ceec015c9233068afab2e7fd78f427a5717"
+        },
+        {
+          "bytes": 7032,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/hgw_adapter/core.py",
+          "sha256": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343"
+        },
+        {
+          "bytes": 9243,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/literature_v11.py",
+          "sha256": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4"
+        },
+        {
+          "bytes": 13852,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/literature_v12.py",
+          "sha256": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c"
+        },
+        {
+          "bytes": 9064,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/literature_v9.py",
+          "sha256": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9"
+        },
+        {
+          "bytes": 8476,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/neural_v12.py",
+          "sha256": "ce4d3ee02d1bbe23e1067a8e719aaa128820a5e0be84e85c5ce237ae33ff3b05"
+        },
+        {
+          "bytes": 2307,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/payload.py",
+          "sha256": "bc3245e48cf6129cd9f213e1ec361ae8282d1cfaad48539dfd6ef4d3f48e8ccd"
+        },
+        {
+          "bytes": 259,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "v2_srp_watermark/src/srpwm/__init__.py",
+          "sha256": "c93b7aa39f53b290d282979e6e3935f1161344e225ccfed023ad016d42ef23db"
+        },
+        {
+          "bytes": 3907,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "v2_srp_watermark/src/srpwm/core.py",
+          "sha256": "ec0b3dca3b78766b22aeb09587b8a54f9969b82632cadae589c516034c1b1765"
+        }
+      ],
+      "historical_experiment_id": "observational:results/rp1_boundary_validation_v14/runs/weekly_2019/qim_0/r000",
+      "id": "weekly_2019_qim_r000",
+      "independent_unit": "one historical weekly product; four model/mask views are not repeats",
+      "inputs": {
+        "artifact": "results/rp1_boundary_validation_v14/runs/weekly_2019/qim_0/r000",
+        "lstm": "results/rp1_confirmation_v2/sdeim",
+        "netcdf": "data/sst.wkmean.1990-present.nc",
+        "pod": "results/rp1_original_weekly_baselines_v4",
+        "pod_masks": [
+          "random_20pct_seed11",
+          "random_20pct_seed23",
+          "block_nino34"
+        ],
+        "pod_registry": "configs/rp1/rp1_original_weekly_baselines_v4.json",
+        "point": "qim_0",
+        "reconstruction": "results/rp1_boundary_validation_v14/reconstruction/weekly_2019",
+        "repeat": 0
+      },
+      "method": "QIM",
+      "prior_use": "v14 completeness-based 2019 selection; historically used year; no retraining",
+      "product_version": "OI.v2 weekly",
+      "protocols": [
+        {
+          "bytes": 3556,
+          "path": "configs/rp1/boundary_validation_v14/protocol.json",
+          "sha256": "c2e2b2cd747defdad79fcdd0c5714b105dc7be7a81aabc78f3ed7fcec1e92865"
+        },
+        {
+          "bytes": 2246,
+          "path": "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/protocol.json",
+          "sha256": "0e6b6bffd6d11211c673b648f734df47452dd58822006936956774d5bb1f46b7"
+        },
+        {
+          "bytes": 3603,
+          "path": "configs/rp1/rp1_original_weekly_baselines_v4.json",
+          "sha256": "31d359502804a2b4bf53988335bb5f9bb536badde7aa1c0eb0411d6c9804ec37"
+        }
+      ],
+      "resources": {
+        "cuda": true,
+        "minimum_free_disk_bytes": 268435456,
+        "minimum_free_gpu_bytes": 2147483648
+      },
+      "tasks": [
+        "weekly_fixed_reconstruction"
+      ],
+      "units": "degree_Celsius",
+      "year": 2019
+    },
+    {
+      "adapter": "generation_distribution",
+      "array_layout": "each table [sequence, day]; no shuffled-row pairing",
+      "branch": "generative",
+      "comparison_group": "MUSE / site2 / m4 / frozen v15 detection and v16 science",
+      "dataset": "generation_v15_holdout",
+      "dependencies": [
+        {
+          "bytes": 80,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/baselines_v07/__init__.py",
+          "sha256": "fff7d6c82edc1c65d0adfbdeee1d050ab9de83093bba4dfec4a5b3c71cd91b99"
+        },
+        {
+          "bytes": 7615,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/baselines_v07/methods.py",
+          "sha256": "bcdd8a1f7f3b9fb1f9ba947b93d105abfbf32bb6586b3f061d52ba7a6d053fc9"
+        },
+        {
+          "bytes": 75,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/__init__.py",
+          "sha256": "5c1f8af2d3187e9c4ae3ede1bfee31d9c5995aa788d5d5fdbc47b804629cb806"
+        },
+        {
+          "bytes": 994,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/common.py",
+          "sha256": "c8e7a09177cfe1fa4dd3295e80d83432048117f61de28fb997417bcb261aad3e"
+        },
+        {
+          "bytes": 4369,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/data.py",
+          "sha256": "bab7826d87ce4a6c7aca250c9e93fac748591a50df95b4f39930cf2ead59d9ed"
+        },
+        {
+          "bytes": 3187,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/keys.py",
+          "sha256": "f6ad3b52a344bee9882220fc2c6d0c8132e4a32bf3cea9e405fa3a7823429215"
+        },
+        {
+          "bytes": 6017,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/methods.py",
+          "sha256": "1496a850a0a276c7c61d18155a244fff562dd0f8508e5775619f292f26d8613d"
+        },
+        {
+          "bytes": 1287,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/owb/payload.py",
+          "sha256": "c20c8e92f625d507b3e06c522d9b085ec540f6f421b4f425ac280271b0f51b8a"
+        },
+        {
+          "bytes": 14369,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/reproduction_phase1/stmark_phase1.py",
+          "sha256": "9727c2a6a5c7f3b7f7ac84e5892729eeeab16c00aaa4e28f7e4ca7ce3f8a30f8"
+        },
+        {
+          "bytes": 15728,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/results/baseline_phase1/source/watermark_embedding_sst.py",
+          "sha256": "58ac1bea4240c531a4cbfdcc2cf7dcfdfed4dd8a5fda5f863f024b023159c2b4"
+        },
+        {
+          "bytes": 16216,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/results/baseline_phase1/source/watermark_extraction_sst.py",
+          "sha256": "a26259442a5290e95a35689438e93b0bb5788af811fc036a8ddb820f4942ff8c"
+        },
+        {
+          "bytes": 62,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/shehab_v083/__init__.py",
+          "sha256": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72"
+        },
+        {
+          "bytes": 7279,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "SciWaterBench/shehab_v083/method.py",
+          "sha256": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764"
+        },
+        {
+          "bytes": 7823,
+          "identity_basis": [
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "reports/system_maintenance/s0_s1_v1/batches/v15/manifest.json",
+            "reports/system_maintenance/s0_s1_v1/batches/v16/manifest.json",
+            "results/rp1_detection_audit_v15/delivery_manifest.json"
+          ],
+          "path": "configs/rp1/detection_audit_v15/protocol.json",
+          "sha256": "53a2497888c6016f0256e1d8967f11d3bcaf7c42b6e446af8d4f126c99ed083b"
+        },
+        {
+          "bytes": 7815,
+          "identity_basis": [
+            "reports/system_maintenance/s0_s1_v1/batches/v16/manifest.json",
+            "results/rp1_generation_usefulness_v16/delivery_manifest.json"
+          ],
+          "path": "configs/rp1/generation_usefulness_v16/protocol.json",
+          "sha256": "4b3efafe84b65bf2d6e898cbb7d18daba595e401bb563042887123e5bebca1eb"
+        },
+        {
+          "bytes": 103,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/__init__.py",
+          "sha256": "efef5ba4663c75f697be4bdff710195289b4eca926f2b3e021e13cf18b31d836"
+        },
+        {
+          "bytes": 3323,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/data.py",
+          "sha256": "b16863fd9061269fef5065c5603f5859e791669af70951c88033d6145ed48f8c"
+        },
+        {
+          "bytes": 830,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/kernel.py",
+          "sha256": "f77964a7b8ccaf3c6b49e2538c1f184d0eef50da2f7353fb07b2bed761caf636"
+        },
+        {
+          "bytes": 4438,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/lstm.py",
+          "sha256": "0eac1137a272e72f068ae39a4b8ac229ad58d4b33384f95a9953204beea5d3cc"
+        },
+        {
+          "bytes": 850,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/metrics.py",
+          "sha256": "83e3715a698dee8f84ed27d8587fb35efec42063ffb03c84b941d7b0c96b2d60"
+        },
+        {
+          "bytes": 699,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/reconstruct.py",
+          "sha256": "75e21fb989a8c1b07dee2986716bf68261c4e55733b6bcfc47675a83399ab288"
+        },
+        {
+          "bytes": 429,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/sensors.py",
+          "sha256": "d5a54219bd97dd4d614bd4591cd6d0e9ba0522ca78a55a0122eff299dcaae0e5"
+        },
+        {
+          "bytes": 1739,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "downstream/sdeim_python/src/sdeim/utils.py",
+          "sha256": "04b417ea44432951c15e092cbef66d4892449fa5a555ddd9b47460c997c42930"
+        },
+        {
+          "bytes": 137283,
+          "identity_basis": [
+            "configs/rp1/detection_audit_v15/protocol.json",
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "results/rp1_boundary_validation_v14/generation/models/site2/model.npz",
+          "sha256": "cb6a7dbdb3e2dd898eeaab3e161bc7b7668e26b5792476f1041f3f357e90a465"
+        },
+        {
+          "bytes": 23362,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json"
+          ],
+          "path": "results/rp1_daily_mhw_dhw_v1/coordinates.npz",
+          "sha256": "6d48cdf3c25de924063c75a688602699804d499582797c87c029e600f31d5858"
+        },
+        {
+          "bytes": 187150,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json"
+          ],
+          "path": "results/rp1_daily_mhw_dhw_v1/dhw_climatology.npz",
+          "sha256": "01804fdd9bd13d73bbe835d1d3f0a6ffa37584f11963c25cd31d68668438ae7e"
+        },
+        {
+          "bytes": 820,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json"
+          ],
+          "path": "results/rp1_daily_mhw_dhw_v1/extraction.json",
+          "sha256": "2d25035e21a5f14d7f266b2c38943bd089be89b6ac5e4598d355cd0c4499e64b"
+        },
+        {
+          "bytes": 5458312,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json"
+          ],
+          "path": "results/rp1_daily_mhw_dhw_v1/mhw_climatology.npz",
+          "sha256": "a371ac4cefab268b633d021446a74378c0d56976c00455ee3d1dd1f1fba64411"
+        },
+        {
+          "bytes": 558314,
+          "identity_basis": [
+            "results/rp1_detection_audit_v15/delivery_manifest.json",
+            "results/rp1_detection_audit_v15/runs/MUSE/site2/m4/test/r0000/result.json"
+          ],
+          "path": "results/rp1_detection_audit_v15/runs/MUSE/site2/m4/test/r0000/native.npz",
+          "sha256": "4b241482a37716516c0fd3e3e3b88529a2bfcf472187b843b9b60e482a0d59f0"
+        },
+        {
+          "bytes": 1288,
+          "identity_basis": [
+            "reports/system_maintenance/s0_s1_v1/batches/v15/manifest.json",
+            "reports/system_maintenance/s0_s1_v1/batches/v16/manifest.json",
+            "results/rp1_detection_audit_v15/delivery_manifest.json",
+            "results/rp1_generation_usefulness_v16/runs/MUSE/site2/m4/r0000/metrics.json"
+          ],
+          "path": "results/rp1_detection_audit_v15/runs/MUSE/site2/m4/test/r0000/result.json",
+          "sha256": "825db9e524c28b833c1b9098fb81a6b82810fa61a837b6311b27486b32493d58"
+        },
+        {
+          "bytes": 10912,
+          "identity_basis": [
+            "reports/system_maintenance/s0_s1_v1/batches/v16/manifest.json",
+            "results/rp1_generation_usefulness_v16/delivery_manifest.json"
+          ],
+          "path": "results/rp1_generation_usefulness_v16/runs/MUSE/site2/m4/r0000/metrics.json",
+          "sha256": "9c8819ae97bff01a44f96825ed8ab85216f99d728e785d184e1b9ec6157e3c73"
+        },
+        {
+          "bytes": 48371,
+          "identity_basis": [
+            "results/rp1_generation_usefulness_v16/delivery_manifest.json",
+            "results/rp1_generation_usefulness_v16/runs/MUSE/site2/m4/r0000/metrics.json"
+          ],
+          "path": "results/rp1_generation_usefulness_v16/runs/MUSE/site2/m4/r0000/science.npz",
+          "sha256": "519956a7c1f6ba158e72c4660b78e92e79fe90231092c88bfe18caf6e109be2f"
+        },
+        {
+          "bytes": 21040,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/calibrate_detection_v3.py",
+          "sha256": "bdd485cacc9121552c77ea9cf59194514c1cd2feeeef46158d44ae735a11a3b7"
+        },
+        {
+          "bytes": 15330,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/comparable_best_v8.py",
+          "sha256": "6b9e8a4066bc2be8c2b6dcaf99e24736871d7c976bd66df7adad3a1a3fae988f"
+        },
+        {
+          "bytes": 7291,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json"
+          ],
+          "path": "scripts/rp1/daily_mhw_dhw_v1.py",
+          "sha256": "242cf5b937edefb1343310077d881e2809caf7886e828206ef4a76596a151eaf"
+        },
+        {
+          "bytes": 14863,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/daily_remaining_v2.py",
+          "sha256": "d907acbead789fa21898c737c46249d8702f832a8102aeb72b660ab9eb9aea68"
+        },
+        {
+          "bytes": 18866,
+          "identity_basis": [
+            "configs/rp1/detection_audit_v15/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_detection_audit_v15/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/detection_audit_v15.py",
+          "sha256": "d1c79b34841fe6c439b5c51169fd695586943b67bc9f8125269d98a239bb8a6b"
+        },
+        {
+          "bytes": 23673,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/develop_baselines_v12.py",
+          "sha256": "566bd1f395638ecef51879d38ee1867257d6f7973cc13fbb634e55fe11381e07"
+        },
+        {
+          "bytes": 23754,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/evaluate_independent_sdeim_v1.py",
+          "sha256": "a2e5aebaa2b62f651bd6bd18e9c636d9042663dedfadf16cf185e1b26dbd199e"
+        },
+        {
+          "bytes": 4188,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/expanded_methods_v4.py",
+          "sha256": "4526074381ea56c6cf755b84854598e1c910831caf5b1e8ff663a8a84e5faa2f"
+        },
+        {
+          "bytes": 3323,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/expanded_methods_v5.py",
+          "sha256": "971a41b830984eb86fc275dcd40ae049b1aa6f74dcf7a7c9fcc07567747d1aa0"
+        },
+        {
+          "bytes": 10261,
+          "identity_basis": [
+            "configs/rp1/detection_audit_v15/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/generation_adapters_v14.py",
+          "sha256": "2592bdd6562b4daea88008e234a112719c989a3e05a0ca2b260cb2b887fc0556"
+        },
+        {
+          "bytes": 19417,
+          "identity_basis": [
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_generation_usefulness_v16/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/generation_usefulness_v16.py",
+          "sha256": "0870773daa895cfc46bf1ef2591868e186333d78fa77417a0d4504549764ff2f"
+        },
+        {
+          "bytes": 25750,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json",
+            "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/protocol.json",
+            "results/rp1_grouped_budget_v13/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/grouped_budget_v13.py",
+          "sha256": "10742493d9c8499bc90a700a84b0149d9f6d78a42daeb31eeaef934681a21eb8"
+        },
+        {
+          "bytes": 5836,
+          "identity_basis": [
+            "configs/rp1/detection_audit_v15/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/latent_diffusion_v14.py",
+          "sha256": "a4931c926dfd742a915d67834323e5d0fbc85eac8e4352c78186b473410864cf"
+        },
+        {
+          "bytes": 1986,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/panel_adapters_v11.py",
+          "sha256": "669237625294964d3d6270a152bdcb546c10befbe10fa842b15b9a8a49ccd37f"
+        },
+        {
+          "bytes": 5885,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/panel_adapters_v12.py",
+          "sha256": "c5e843fcb22b3521534fd3e0d3f4447b72e531c92eccba9d9db32bee399f30ee"
+        },
+        {
+          "bytes": 410,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/panel_adapters_v12_final.py",
+          "sha256": "e756168c8b9187021b6e8a384678c80ae8a6d0eb3fa8f6ea10fd355a02d1dd4b"
+        },
+        {
+          "bytes": 11180,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/panel_adapters_v9.py",
+          "sha256": "4a4507cc5c734ff2bba6fd068eebba62e486c8670707a1166264b8d906e2815a"
+        },
+        {
+          "bytes": 8226,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/prepare_daily_mhw_dhw_v1.py",
+          "sha256": "666dcaa1ef01efa1f23955b557a1086a3ef3671973f6d217e0babf9622bce396"
+        },
+        {
+          "bytes": 6232,
+          "identity_basis": [
+            "results/rp1_boundary_validation_v14/reconstruction/weekly_2019/protocol.json",
+            "results/rp1_grouped_budget_v13/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/reconstruct_grouped_budget_v13.py",
+          "sha256": "c95ed1b42e94b8b10a50eb67b5dfdc6f43d5f48f90d54631df00cb12aa11a428"
+        },
+        {
+          "bytes": 2676,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/reconstruction_adapters_v5.py",
+          "sha256": "d3a4beb284cf28c9c95e39d43d22926a54f04560419d3bfe8c004d0c5b1ae128"
+        },
+        {
+          "bytes": 6487,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/refine_physics_v12.py",
+          "sha256": "9f9251a9d4b3c2b5035469660ff086f88a6e04fa9850db986bd9b0e0ef2f486c"
+        },
+        {
+          "bytes": 6359,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/repair_panel_runtime_v12.py",
+          "sha256": "1dd4b997b0f3c27e408aaa1eff0242a41979e3d5a33b7aca0511e3345707cf18"
+        },
+        {
+          "bytes": 46986,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_core_evaluation_v1.py",
+          "sha256": "e16a74a0a8b258bb02535cc6eaa4a8dc05117f8adb97baca27813a6b49b2854f"
+        },
+        {
+          "bytes": 12066,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_daily_watermarks_v1.py",
+          "sha256": "2a23c675ed33904d27b28a44908391d14dac4ec87c361af05522cf1e5239be19"
+        },
+        {
+          "bytes": 7004,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_expanded_panel_v11.py",
+          "sha256": "3171d044a82c0315eb7613d4eaf702bc7e1e6c97f3f5e1ca984300a716864967"
+        },
+        {
+          "bytes": 11836,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_expanded_panel_v12.py",
+          "sha256": "f898a1acff38a3d498e19b93d0ac7315a86a081fdd35a573c85cfaf1d399c58a"
+        },
+        {
+          "bytes": 27421,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_expanded_panel_v9.py",
+          "sha256": "4a5857e7eb5c6d33e25a89b2bbb47b88d726119944b9911abb5fa9eec60d5e46"
+        },
+        {
+          "bytes": 26500,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/run_reconstruction_validation_v5.py",
+          "sha256": "bb155fbc2eb3004243a0a7fa03a15444efd6794b5d342947e1a2551d53b71b86"
+        },
+        {
+          "bytes": 22488,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/scan_baseline_parameters_v3.py",
+          "sha256": "ca032bcaaafac2a37948519ce51eb0b49dc0c6188dc4ceccc0205f298f4cbf6e"
+        },
+        {
+          "bytes": 2479,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/tabularmark_v3.py",
+          "sha256": "809626daa32e1a28c868a81b254a62d16136f95b1203ab8d78f411d21120622c"
+        },
+        {
+          "bytes": 11588,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/three_adapted_methods_v4.py",
+          "sha256": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f"
+        },
+        {
+          "bytes": 10528,
+          "identity_basis": [
+            "configs/rp1/detection_audit_v15/protocol.json",
+            "configs/rp1/generation_usefulness_v16/protocol.json",
+            "results/rp1_boundary_validation_v14/delivery_manifest.json"
+          ],
+          "path": "scripts/rp1/timewak_adapter_v14.py",
+          "sha256": "36770519040a70bed8886d50eda2115d2e694e96ad2a2ec37c8422dc5bfaa90d"
+        },
+        {
+          "bytes": 8051,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/train_energy_watermark_v11.py",
+          "sha256": "b445b880f5e6e2e484d1362980d5aa29b4e0549a7d257f9574e0cd4c1067ef40"
+        },
+        {
+          "bytes": 4758,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "scripts/rp1/validate_energy_development_v12.py",
+          "sha256": "e129a37432e1a7972e7689bcded4e430f9a58308424e22549ddc08f96988f8dc"
+        },
+        {
+          "bytes": 86,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/__init__.py",
+          "sha256": "93294b4c309fcc2cdd6fa9e92eef8fa57bce9a5d97f82bfcaefc768122ae912d"
+        },
+        {
+          "bytes": 181,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/benchmark_contract/__init__.py",
+          "sha256": "b3acb11e2fe2ae6abf94c34b8005114f9d49a874226c3a649a9aa1a407be8639"
+        },
+        {
+          "bytes": 2013,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/benchmark_contract/keys.py",
+          "sha256": "5f77a19b5e88e21509ee646ec64ed35f9a309c2280f0ad14d8067c8c1681024b"
+        },
+        {
+          "bytes": 2307,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/carrier.py",
+          "sha256": "f671c2e8a2c890e2153c25c5995eac01db856b3fe6b7ac1420c22e173904e253"
+        },
+        {
+          "bytes": 7118,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/data.py",
+          "sha256": "29633f7abc8a78f60f42beef8839e15d31292d821ff51c9d1ab584985584f0a8"
+        },
+        {
+          "bytes": 5253,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/detect.py",
+          "sha256": "cf86105b8e5a245c98497c209cabcc17473ab29cffb2e8df65ddfc70b4ea0443"
+        },
+        {
+          "bytes": 4507,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/energy_frequency_v11.py",
+          "sha256": "c6d44784921fdb45f9c19f44c8536f798ec045b4e901f0abbfd9d285a7bb075c"
+        },
+        {
+          "bytes": 181,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/hgw_adapter/__init__.py",
+          "sha256": "d6647c8168657aed23b3feef83851ceec015c9233068afab2e7fd78f427a5717"
+        },
+        {
+          "bytes": 7032,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/hgw_adapter/core.py",
+          "sha256": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343"
+        },
+        {
+          "bytes": 9243,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/literature_v11.py",
+          "sha256": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4"
+        },
+        {
+          "bytes": 13852,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/literature_v12.py",
+          "sha256": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c"
+        },
+        {
+          "bytes": 9064,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/literature_v9.py",
+          "sha256": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9"
+        },
+        {
+          "bytes": 8476,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/neural_v12.py",
+          "sha256": "ce4d3ee02d1bbe23e1067a8e719aaa128820a5e0be84e85c5ce237ae33ff3b05"
+        },
+        {
+          "bytes": 2307,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "src/watermark/payload.py",
+          "sha256": "bc3245e48cf6129cd9f213e1ec361ae8282d1cfaad48539dfd6ef4d3f48e8ccd"
+        },
+        {
+          "bytes": 259,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "v2_srp_watermark/src/srpwm/__init__.py",
+          "sha256": "c93b7aa39f53b290d282979e6e3935f1161344e225ccfed023ad016d42ef23db"
+        },
+        {
+          "bytes": 3907,
+          "identity_basis": [
+            "configs/rp1/grouped_budget_v13/protocol.json"
+          ],
+          "path": "v2_srp_watermark/src/srpwm/core.py",
+          "sha256": "ec0b3dca3b78766b22aeb09587b8a54f9969b82632cadae589c516034c1b1765"
+        }
+      ],
+      "historical_experiment_id": "generative:results/rp1_detection_audit_v15/runs/MUSE/site2/m4/test/r0000/result.json",
+      "id": "generation_muse_site2_m4_r0000",
+      "independent_unit": "one existing generated table pair; no new independent sample",
+      "inputs": {
+        "cell": 602,
+        "detection_result": "results/rp1_detection_audit_v15/runs/MUSE/site2/m4/test/r0000/result.json",
+        "end_exclusive": "2026-02-01",
+        "generator_model": "results/rp1_boundary_validation_v14/generation/models/site2/model.npz",
+        "native_pair": "results/rp1_detection_audit_v15/runs/MUSE/site2/m4/test/r0000/native.npz",
+        "reference": "results/rp1_daily_mhw_dhw_v1",
+        "science_arrays": "results/rp1_generation_usefulness_v16/runs/MUSE/site2/m4/r0000/science.npz",
+        "science_result": "results/rp1_generation_usefulness_v16/runs/MUSE/site2/m4/r0000/metrics.json",
+        "site": 2,
+        "start": "2024-10-09"
+      },
+      "method": "MUSE",
+      "prior_use": "v15 detection known before v16 retrospective science; retained pair, no regeneration",
+      "product_version": "frozen v14 generator / v15 native pair",
+      "protocols": [
+        {
+          "bytes": 7823,
+          "path": "configs/rp1/detection_audit_v15/protocol.json",
+          "sha256": "53a2497888c6016f0256e1d8967f11d3bcaf7c42b6e446af8d4f126c99ed083b"
+        },
+        {
+          "bytes": 7815,
+          "path": "configs/rp1/generation_usefulness_v16/protocol.json",
+          "sha256": "4b3efafe84b65bf2d6e898cbb7d18daba595e401bb563042887123e5bebca1eb"
+        }
+      ],
+      "resources": {
+        "cuda": false,
+        "minimum_free_disk_bytes": 134217728,
+        "minimum_free_gpu_bytes": 0
+      },
+      "tasks": [
+        "generation_distributions"
+      ],
+      "units": "degree_Celsius",
+      "year": 2025
+    }
+  ],
+  "comparison": {
+    "basis": "frozen v13/v14 verification and v16 saved outputs",
+    "engineering_tolerance_is_scientific_tolerance": false,
+    "rule": "exact arrays and scalars; paired undefined NaNs allowed"
+  },
+  "registered_date": "2026-10-20",
+  "schema_version": "1.0",
+  "scope": "S2 representative registered-input replay only; no arbitrary inputs",
+  "timezone": "Asia/Shanghai"
+}

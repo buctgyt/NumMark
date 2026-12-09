@@ -1,0 +1,14 @@
+{
+  "version": "5.0-authorized-reextraction",
+  "authorized": true,
+  "user_authorization": "允许对这10份已保存的删除后数据，用修正接收器各重新提取一次。不重新嵌入、不重新生成攻击，旧结果保留，新结果单独保存。",
+  "automatic_retry": false,
+  "conditions": "reports/rp1_qns_deletion_correction_20261115_v4/conditions_prepared.json",
+  "preparation_manifest": "reports/rp1_qns_deletion_correction_20261115_v4/preparation_manifest.json",
+  "output": "reports/rp1_qns_deletion_reextraction_20261115_v5",
+  "runner": "scripts/rp1/run_qns_deletion_reextraction_v5.py",
+  "receiver": "scripts/rp1/qns_deletion_receivers_v4.py",
+  "scope": "HTRU2 S1 alpha=0.01; QIM/NSHGW; delete10/30/50/70/90%; saved arrays only",
+  "scoring": "Native final64 information bits; erasures count as errors; fixed denominator64",
+  "comparison": "Replace ten main-table readings, preserve ten historical diagnostic results; still361 attack conditions"
+}

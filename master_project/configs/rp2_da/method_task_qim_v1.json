@@ -1,0 +1,186 @@
+{
+  "schema_id": "rp2_da.method",
+  "schema_version": "2.0.0-design",
+  "lock_id": "RP2_TaskAware_QIM_Redesign_v1.0_DESIGN_ONLY",
+  "semantic_owner": "RP2-scientific-definition",
+  "phase": "redesign_prototype",
+  "status": "FUTURE_364_WEEK_COMPARISON_COMPLETE_SINGLE_INSTANCE",
+  "method_id": "RP2-TA-QIM-OISST-LSTM-SDEIM-DESIGN-v1",
+  "public_profile": "RP2_TASK_AWARE_DITHERED_QIM",
+  "workflow_id": "OISST_LSTM_SDEIM_LOCKED",
+  "scientific_scope": "OISST weekly SST; fit-only construction followed by future-period confirmation",
+  "primary_endpoint": "paired LSTM-SDEIM reconstruction-error equivalence",
+  "dimensions": {
+    "N": 44219,
+    "M_fit_data": 1253,
+    "M_fit_pair": 1248,
+    "M_eval": 364,
+    "P_fit": 624,
+    "P_eval": 182,
+    "k": 300,
+    "r": 100,
+    "dictionary": 480
+  },
+  "profiles": [
+    "TA_QIM",
+    "QIM_TASK_OFF",
+    "QIM_SENSOR_NULL",
+    "QIM_RANDOM_DIRECTIONS",
+    "AK",
+    "HGW",
+    "Original"
+  ],
+  "payload": {
+    "source": "V1-compatible",
+    "payload_id": "OISSTV21",
+    "coded_bits": 240,
+    "blind_detection": true,
+    "code": "64-bit identifier + CRC16 + repetition-3",
+    "key_panel": "embed_001..embed_020 and wrong_001..wrong_020; raw key material is never written"
+  },
+  "fit_only_contract": {
+    "fit_data_indices": [
+      0,
+      1253
+    ],
+    "fit_pair_indices": [
+      0,
+      1248
+    ],
+    "eval_indices": [
+      1253,
+      1617
+    ],
+    "test_access": false,
+    "basis_source": "fit-only energy, task, and five teacher Grams",
+    "basis_artifact": "results/rp2_independent_confirmation_v2/development/task_qim_basis/W_task_qim.npy",
+    "parameter_freeze_before_eval": [
+      "key",
+      "dither",
+      "QIM step",
+      "direction basis",
+      "carrier/support",
+      "decoder",
+      "null calibration"
+    ],
+    "allowed_eval_input": "the host OISST block may be read to compute its QIM feature vector for embedding",
+    "forbidden_eval_information": [
+      "labels",
+      "Original-vs-watermarked metrics",
+      "LSTM/SDEIM outputs for tuning",
+      "future-period threshold retuning"
+    ]
+  },
+  "embedding": {
+    "family": "dithered two-coset QIM",
+    "feature_basis": "fit-only task-aware generalized eigenvectors, E-orthonormal",
+    "host_representation": "fixed dictionary coefficient vector h obtained by a frozen host-to-coefficient projection",
+    "host_side_information": true,
+    "dither": "current candidate: deterministic fit carrier-table digest plus slot label; no independent secret-key security claim",
+    "step_rule": "step = 2 * eta_qim / sqrt(240); eta_qim is fit-only and must be frozen before evaluation",
+    "displacement_bound": "each feature displacement <= step/2; normalized field-energy bound <= 240*(step/2)^2",
+    "eta_qim": 0.5,
+    "development_candidate": "results/rp2_independent_confirmation_v2/development/task_qim_formal_candidate/ta_qim_fit_candidate.npy",
+    "physical_rms_benchmark_celsius": 0.00105,
+    "max_abs_benchmark_celsius": 0.01
+  },
+  "decoder": {
+    "features": "same fixed linear feature operator used by the encoder",
+    "decision": "nearest dithered QIM coset per coded bit",
+    "acceptance": [
+      "exact identifier",
+      "CRC16 valid",
+      "coded BER=0",
+      "aggregate null-calibrated z at registered false-positive target"
+    ],
+    "nulls": [
+      "Original",
+      "wrong keys",
+      "unwatermarked blocks"
+    ],
+    "deferred_stress_tests": [
+      "0.01°C value rounding",
+      "missing-cell interpolation",
+      "other storage transformations"
+    ]
+  },
+  "task_objective": {
+    "construction": "task-aware directions minimize trace-normalized LSTM, SDEIM, and mean teacher sensitivity",
+    "evaluation": "paired LSTM-SDEIM error, sensor reconstruction, scientific metrics and event-label preservation",
+    "teacher_seeds": [
+      90,
+      91,
+      92,
+      93,
+      94
+    ],
+    "equivalence_margin": 0.005,
+    "event_rule": "Original and watermarked event/state labels must agree; continuous tolerances are frozen from RP1/Original fit statistics"
+  },
+  "scientific_status": {
+    "candidate_generated": true,
+    "embedding": true,
+    "detection": true,
+    "downstream_evaluation": true,
+    "claim": "Single-instance future-period detection readback, physical budget, registered science and downstream conditions met; primary incremental benefit over Task-off not established; complete multi-key/FPR confirmation pending",
+    "downstream_evaluation_scope": "fit [0,1253), future [1253,1617), common Original burn-in [1203,1253)",
+    "downstream_result": "results/rp2_independent_confirmation_v2/future_task_qim_comparison_v1/downstream.json",
+    "independent_confirmation": false,
+    "downstream_equivalence_established": true,
+    "false_positive_calibration_complete": false,
+    "detection_scope": "normal float64 readback: exact coded bits, ID and CRC; Original plus twenty wrong-dither configuration checks",
+    "future_time_disjoint_comparison_complete": true,
+    "downstream_equivalence_scope": "one embedding instance, fixed 2014-2020 period, 10 frozen Original models; not a population guarantee",
+    "scientific_endpoints_evaluated": true,
+    "complete_research_confirmation": false
+  },
+  "required_confirmation_before_lock": [
+    "whether host-side-information QIM is acceptable for the publication protocol",
+    "fixed host-to-coefficient projection and its rank on a fit-only 52-week block",
+    "eta_qim selection rule for the normal floating-point save/read protocol",
+    "fixed continuous and event-preservation tolerances",
+    "whether 240 coded bits remain mandatory after fit-only rank/energy screening"
+  ],
+  "downstream_comparison": {
+    "report": "docs/RP2_TA_QIM_Downstream_Comparison_v1.0.md",
+    "branch_manifest": "results/rp2_independent_confirmation_v2/downstream/task_qim_comparison/branch_manifest.json",
+    "evaluation_mode": "in_sample_frozen_model_diagnostic",
+    "original_RE_seed_SD": 0.006263219473213983,
+    "original_stability_reference": 0.005,
+    "original_stability_reference_met": false,
+    "main_increment_over_task_off": "evidence_insufficient: paired absolute RE drift contrast CI crosses zero",
+    "sensor_null": "detectable different-dictionary QIM control; all ten fixed model outputs exactly equal Original",
+    "random_direction": "readback detected; maximum single-cell perturbation exceeds 0.01 Celsius benchmark; retained as a failed physical control",
+    "scientific_endpoints_evaluated": false,
+    "candidate_unchanged": true
+  },
+  "future_comparison": {
+    "report": "docs/RP2_TA_QIM_Future_364_Week_Comparison_v1.0.md",
+    "summary": "results/rp2_independent_confirmation_v2/future_task_qim_comparison_v1/summary.json",
+    "scientific_results": "results/rp2_independent_confirmation_v2/future_task_qim_comparison_v1/science.json",
+    "frozen_transfer_protocol": "results/rp2_independent_confirmation_v2/future_task_qim_comparison_v1/protocol.json",
+    "evaluation_indices": [
+      1253,
+      1617
+    ],
+    "embedding_instances": 1,
+    "model_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "original_RE_seed_SD": 0.001081496151896651,
+    "ta_qim_observed_requirements": "满足",
+    "ta_qim_full_research_requirements": "证据不足",
+    "task_off_primary_increment": "证据不足",
+    "false_positive_calibration_complete": false,
+    "robustness_experiments_run": false
+  }
+}

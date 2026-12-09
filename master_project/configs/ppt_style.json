@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "scope": "All future PPT deliverables in this project unless the user explicitly changes these requirements",
+  "slide_width_cm": 33.867,
+  "slide_height_cm": 19.05,
+  "font_family": "Microsoft YaHei",
+  "font_display_name": "微软雅黑",
+  "font_sizes_pt": {
+    "title": 28,
+    "subtitle": 18,
+    "heading": 20,
+    "body": 16,
+    "diagram": 14,
+    "caption": 12,
+    "footer": 10,
+    "identifier": 32
+  },
+  "notes_font_pt": 12,
+  "rules": [
+    "Use integer point sizes only.",
+    "Use the same semantic role and font size across every slide.",
+    "Scale all content to the specified page dimensions; do not only resize the page.",
+    "Keep textual diagram labels editable.",
+    "Do not silently shrink a text box font to resolve overflow; adjust the box or layout.",
+    "Use pure black (#000000) for slide titles and heading text.",
+    "Do not show slide numbers or bottom footer text.",
+    "Use the chapter/section name as the top title, not the method name.",
+    "Do not separate words or phrases with the middle dot (·); use natural phrasing.",
+    "Use 创新点 as the innovation label, without the prefix 拟.",
+    "Minimize small explanatory text; use black for necessary explanations and move detailed protocols and sources to notes or separate supporting material.",
+    "Use concise academic wording and avoid unnecessary engineering terminology."
+  ],
+  "title_color": "000000",
+  "show_slide_numbers": false,
+  "show_footer": false,
+  "presentation_sections": [
+    "研究背景",
+    "国内外研究现状",
+    "研究内容",
+    "研究目标",
+    "创新点及技术路线",
+    "已取得的阶段性成果"
+  ],
+  "top_title_policy": "Use the current presentation section name as the top title; put method names in content-level headings."
+}

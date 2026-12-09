@@ -1,0 +1,10 @@
+{
+  "dataset": "D24",
+  "goal": "provided_message",
+  "information_bits": 64,
+  "max_ber": 0,
+  "task_metric": "macro_f1",
+  "max_task_loss": 0.1,
+  "allow_original_information": false,
+  "require_secret_key": true
+}

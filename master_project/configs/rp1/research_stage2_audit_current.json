@@ -1,0 +1,7 @@
+{
+  "entry": "reports/rp1_stage2_link_audit_v1/结果关联核验与无攻击误码说明.html",
+  "workbook": "reports/rp1_stage2_link_audit_v1/结果关联核验与无攻击误码说明.xlsx",
+  "verification": "reports/rp1_stage2_link_audit_v1/verification.json",
+  "parameter_selection": "deferred_by_user",
+  "scope": "只读核验与原因证据整理；无新实验"
+}

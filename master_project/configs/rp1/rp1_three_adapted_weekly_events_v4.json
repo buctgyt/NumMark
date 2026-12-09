@@ -1,0 +1,800 @@
+{
+  "created_at": "2026-10-12T12:01:03.778094+00:00",
+  "points": [
+    {
+      "point_id": "scpw_a0.1",
+      "method": "SCPW-OISST-adapted",
+      "parameters": {
+        "id": "scpw_a0.1",
+        "method": "SCPW-OISST-adapted",
+        "payload_bits": 48,
+        "residual_fraction": 0.1
+      },
+      "science_dir": "results/rp1_three_adapted_v4/weekly/science/scpw_a0.1",
+      "sources": [
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.1/1253.nc",
+          "sha256": "deda7308d0d69157a6108c0d470824db233d2b0a1e5c69474877d77de5b966ed",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.1/1305.nc",
+          "sha256": "12524560c9ba53df3aa047d443b49987a9fa00a7155c2f5791180c49841b2a6a",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.1/1357.nc",
+          "sha256": "6d2da8bc0d0430b66428909274f13cae5838015938b51d91f1621667442f82b1",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.1/1409.nc",
+          "sha256": "33fd61dd516114d2231edbf0b06f7e41cee4d3f63ff8252bc84142b1867f3c44",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.1/1461.nc",
+          "sha256": "28158764aef3f7dc6155848673c3cbf81ad62aa0d7456e21a5b8489bb1035b70",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.1/1513.nc",
+          "sha256": "7820aef1e4365c37b6b29d23c01b2ef3846367fd2eb7d0d154873c9ae47b76d5",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.1/1565.nc",
+          "sha256": "d524b707382983f0f1bd7f7b567f14e2b25f9ee15c13984910359f916deaca23",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "detection_by_host": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "point_id": "scpw_a0.3",
+      "method": "SCPW-OISST-adapted",
+      "parameters": {
+        "id": "scpw_a0.3",
+        "method": "SCPW-OISST-adapted",
+        "payload_bits": 48,
+        "residual_fraction": 0.3
+      },
+      "science_dir": "results/rp1_three_adapted_v4/weekly/science/scpw_a0.3",
+      "sources": [
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.3/1253.nc",
+          "sha256": "5c3e3d3359ba39a66c05c80919134fdf46cc0dccc12cad2f9eaaae198977c4a4",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.3/1305.nc",
+          "sha256": "22ca4b6e5be3692510aa1522c9ba52ef6d3944e8bf496a62968b3e13ace19f8e",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.3/1357.nc",
+          "sha256": "dea853212a0b7a4c1b5dcbbbeaa2ec319faa3d57ccdf10c9cb20846242c11575",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.3/1409.nc",
+          "sha256": "f6c473ae073734f7007efe24edf10bbb43ceaf5dc00357d328b9a06a8d2ae127",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.3/1461.nc",
+          "sha256": "2770d81dc68b958ab3a078492f62ed17aec5bf88b1e0fb08bc093f65fbba4419",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.3/1513.nc",
+          "sha256": "5b6f358362b01aefba44304afe6ae6e36b5dc0d07bcd112ffe13854b3c507c22",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.3/1565.nc",
+          "sha256": "bf8edb94322ebecd93374586f466addafeff457c029596f65f15463627bfb1f3",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "detection_by_host": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "point_id": "scpw_a0.7",
+      "method": "SCPW-OISST-adapted",
+      "parameters": {
+        "id": "scpw_a0.7",
+        "method": "SCPW-OISST-adapted",
+        "payload_bits": 48,
+        "residual_fraction": 0.7
+      },
+      "science_dir": "results/rp1_three_adapted_v4/weekly/science/scpw_a0.7",
+      "sources": [
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.7/1253.nc",
+          "sha256": "cb57b85f7e6fabfc6114c39e6df2d5c675d2641334e1a2736839a93420f6f559",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.7/1305.nc",
+          "sha256": "d990fbfdb9b139aa9d4aff930c7fd698d3f4e4e423594b7814f3688293cc1fb5",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.7/1357.nc",
+          "sha256": "0ed07291909f37a8fb2beb0cacdf32e0ff3313133b4d1b27870fd9aafad66d24",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.7/1409.nc",
+          "sha256": "d0a03883dfb59e284f63a852b306dc5b2842fcd6e471f0f5b31d8c87269f39fa",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.7/1461.nc",
+          "sha256": "0b3e55c24e876e949f0b3dc552285f02079cec94b8ba199b93faff3aaefb3029",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.7/1513.nc",
+          "sha256": "d6381aa482719ed50c41b5d2c5524d427ec01a321258529a795595ae4debe977",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/scpw_a0.7/1565.nc",
+          "sha256": "1e21bb3558d95e6ac6cd9bd347441291537ebf13bf85a59b7fdd77e3a584621f",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "detection_by_host": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "point_id": "gahsw_b32",
+      "method": "GAHSW-OISST-adapted",
+      "parameters": {
+        "id": "gahsw_b32",
+        "method": "GAHSW-OISST-adapted",
+        "payload_bits": 32
+      },
+      "science_dir": "results/rp1_three_adapted_v4/weekly/science/gahsw_b32",
+      "sources": [
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b32/1253.nc",
+          "sha256": "4f43707bd7977ab33251f0dc87be1aaae51720f8a632498feaeedcaff25b47d6",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b32/1305.nc",
+          "sha256": "cd3a98e3da63d6627e11c0815cef0d9bbe6127649897c3e7f55435636ae4bdc5",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b32/1357.nc",
+          "sha256": "cfa59a294aa71fb3e11930e0161a3d646aa6f08e055e93fd9de9ab6451070a15",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b32/1409.nc",
+          "sha256": "04e481a0eb4a839a8847482d04e73af1fc93df56018c976f3d459cc6e0d4dc0e",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b32/1461.nc",
+          "sha256": "0e7fd1b3382436393a30e5a98d81500bdd5c7846475dd2f323ae0dbb106d2fd1",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b32/1513.nc",
+          "sha256": "f019dfab22d4b03d8dee763c0f54450c780ff0c19f2a2c6bc785ac33ae0bb026",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b32/1565.nc",
+          "sha256": "0816eee33a947d01ad89f814556037fa2ad2af6a5202ab24f7dd85ded489a588",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "detection_by_host": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "point_id": "gahsw_b48",
+      "method": "GAHSW-OISST-adapted",
+      "parameters": {
+        "id": "gahsw_b48",
+        "method": "GAHSW-OISST-adapted",
+        "payload_bits": 48
+      },
+      "science_dir": "results/rp1_three_adapted_v4/weekly/science/gahsw_b48",
+      "sources": [
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b48/1253.nc",
+          "sha256": "2f6c24cf524bcf9781bb11d867f44ce1946e48ec92f8d6909af791eff2c7b2ec",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b48/1305.nc",
+          "sha256": "a9b543ae69ebb456fb42e5a8b6990158db3a94bd999e86853279277e4d732c78",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b48/1357.nc",
+          "sha256": "e600a700623769e90ea4b8bf6a809b2970f4f0b533a055d03ac3609bb177195a",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b48/1409.nc",
+          "sha256": "cb00ee3d7c6d02451482a75abf4cee8b1c170b020664c83ed908eadd9a3e8fe0",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b48/1461.nc",
+          "sha256": "e40aab72aca4ecb4cfccf790c2d4dc1f826a7fda9c9416a18447c4161c5cb45b",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b48/1513.nc",
+          "sha256": "bd315170e838fef681e1c382f290fdf75f34d27fc7252c24f46e40e4df2d0df3",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b48/1565.nc",
+          "sha256": "0695c11b7cb2c229a85d8c8f9f49327339c4e1df9c35e859b927ea701c588fb2",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "detection_by_host": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "point_id": "gahsw_b64",
+      "method": "GAHSW-OISST-adapted",
+      "parameters": {
+        "id": "gahsw_b64",
+        "method": "GAHSW-OISST-adapted",
+        "payload_bits": 64
+      },
+      "science_dir": "results/rp1_three_adapted_v4/weekly/science/gahsw_b64",
+      "sources": [
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b64/1253.nc",
+          "sha256": "260c4651e7846e61bb225835770a7115b9dac1b87939d23c54579ac9b9cfef56",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b64/1305.nc",
+          "sha256": "ec4b334b32df55be26b80ca71df0509f1e4fdeb75efc44be28c60d70732a2c62",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b64/1357.nc",
+          "sha256": "859fed9dad27fd701cd6b5e9736126a5f2e8e01efbdd58ee8d7bb48274c956a6",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b64/1409.nc",
+          "sha256": "238f409278ca44ae78117e0c170efc207f7d72902f9a6f5b02b5926d56514a09",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b64/1461.nc",
+          "sha256": "928bb62b0b922a6698a2fc2f37fe6a7e2524410e61a8b29d2674734317cfdabd",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b64/1513.nc",
+          "sha256": "bdb10cfed19831a37106cffc1ebd1c8106704957125c4d1bf9d0e093a83ec8f3",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/gahsw_b64/1565.nc",
+          "sha256": "f8b4d98767f8f7097f2e812757814771078ac46b93b6bac7a9a77699efb0f33c",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "detection_by_host": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "point_id": "farfoura_g5",
+      "method": "Farfoura-PEE-OISST-adapted",
+      "parameters": {
+        "id": "farfoura_g5",
+        "method": "Farfoura-PEE-OISST-adapted",
+        "payload_bits": 48,
+        "gamma": 5
+      },
+      "science_dir": "results/rp1_three_adapted_v4/weekly/science/farfoura_g5",
+      "sources": [
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g5/1253.nc",
+          "sha256": "1530a7a96e11d7c832fcfa48b45dbd534c998ab7c1662c8abd9956d5c865a1ff",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g5/1305.nc",
+          "sha256": "235613e267a897f9884cda2714dd2ea10e87837bcf6163170ebfb1be12a0357b",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g5/1357.nc",
+          "sha256": "4d20ca8d6d9975a3fca7f81ec9ce136fcd90ad510840d7326e26610b217e1e77",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g5/1409.nc",
+          "sha256": "81a1d4cfbc68e5575e1197d8ff2feee0834ca44a9f672c8fa1a962fdb97c82a6",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g5/1461.nc",
+          "sha256": "f4a745d10880d7c809a415308801411e924f8dee120596e6d1cf92ff459d8d68",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g5/1513.nc",
+          "sha256": "17c0647522a7c8dab64aeaf4a8e063ffd38c518c394fce637fbda66c9591d720",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g5/1565.nc",
+          "sha256": "ec0b488ae782a3e01de27557210bf2045a9cb3ed7b6e36180643861ae257d5bc",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "detection_by_host": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "point_id": "farfoura_g11",
+      "method": "Farfoura-PEE-OISST-adapted",
+      "parameters": {
+        "id": "farfoura_g11",
+        "method": "Farfoura-PEE-OISST-adapted",
+        "payload_bits": 48,
+        "gamma": 11
+      },
+      "science_dir": "results/rp1_three_adapted_v4/weekly/science/farfoura_g11",
+      "sources": [
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g11/1253.nc",
+          "sha256": "4cb7c0b1806fa373994edaa6e363750d6ac98697f1254c0e766237798c45a22f",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g11/1305.nc",
+          "sha256": "c5f6fb10c50cdcbce01b0f21eb3c44919de89fa44eb8aafe17232dadab120f4f",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g11/1357.nc",
+          "sha256": "f2a8d2abba86e4f52d3815494bd9f55f7ecfcdf667f1d9e49f61a4348a1dd5c8",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g11/1409.nc",
+          "sha256": "cd2e3dc43808278424004aa74443fbf9741339432c701d62cf1a945567e4bab4",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g11/1461.nc",
+          "sha256": "b75dff2e1660858c14a02f83a7dee1182d3ee96d4d2075f8360919fdc73294f8",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g11/1513.nc",
+          "sha256": "0ffb3362ecab09b2d6115be3f93854dc9f03bf82b6d61f9006f118a9ff7687e4",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g11/1565.nc",
+          "sha256": "a90a4ea3ff8f2e5f38ed5f62d4acf24af50e85132423eb7e08000280c4e87549",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "detection_by_host": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "point_id": "farfoura_g23",
+      "method": "Farfoura-PEE-OISST-adapted",
+      "parameters": {
+        "id": "farfoura_g23",
+        "method": "Farfoura-PEE-OISST-adapted",
+        "payload_bits": 48,
+        "gamma": 23
+      },
+      "science_dir": "results/rp1_three_adapted_v4/weekly/science/farfoura_g23",
+      "sources": [
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g23/1253.nc",
+          "sha256": "4e189bc48cb003010f09dee17ce525e10bb4aa08ea9dbd04865754f5a7dfbab7",
+          "host": [
+            1253,
+            1305
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g23/1305.nc",
+          "sha256": "105289065639c04e96260728bb2676b0b464683f0d24e1fbf442286c06fb9773",
+          "host": [
+            1305,
+            1357
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g23/1357.nc",
+          "sha256": "f0b0cdc9ddf0af88346d9ff55abd8748ea3ba2cbae2e4130326a000c33b34ce9",
+          "host": [
+            1357,
+            1409
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g23/1409.nc",
+          "sha256": "51b68fb8fd9bb715383beb1a5cde6d8d344f4f09569d97a2234b45ac75485792",
+          "host": [
+            1409,
+            1461
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g23/1461.nc",
+          "sha256": "17e722df7b33cae15b5806c40d130947d8c8883fbd1612b8598afb970bcb1e9b",
+          "host": [
+            1461,
+            1513
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g23/1513.nc",
+          "sha256": "494f0236a6e27d03ded6e2381f8ea957fd16965058d5d2a02e3173b6f96dfb86",
+          "host": [
+            1513,
+            1565
+          ]
+        },
+        {
+          "file": "results/rp1_three_adapted_v4/weekly/candidates/farfoura_g23/1565.nc",
+          "sha256": "e5d8ce729879abc65f384916accc4d2492eade02e5ad51b1f94264c65d7b7c71",
+          "host": [
+            1565,
+            1617
+          ]
+        }
+      ],
+      "detection_by_host": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "eval_indices": [
+    1253,
+    1617
+  ],
+  "inputs": {
+    "configs/rp1/rp1_event_state_completion_v1.json": "4f4ee95983548e08c71d80cb7465560876aab118113c0e415db0b10ad26d5e3e",
+    "results/rp1_event_state_completion_v1/grid_reference.npz": "c0773c068a544530b29a287e173a0ffedef768e614077d3ce6a51491c204444f",
+    "results/rp1_event_state_completion_v1/relative_reference.npz": "1857ddbfb2a0e69c1f770b02b02018c0214cf64552576bf4010aeb905a2a501c",
+    "results/rp1_regions_events_v3/Original_reference.json": "0c978b7d98d4fa54910532dd5491ec7c5249325398e9c6cb699d66ad9d77b628",
+    "data/processed/oisst_train_original.nc": "e7fb6850e2e8ca4d71b6be289636eef2f3aed4af1dc6797b055ca133837e3ea5",
+    "scripts/rp1/event_state_completion_v1.py": "eeaae36c5f9a1645ffbf5276b07a8e8f91a3351d978427cf1a2b6d19e6517fb9",
+    "scripts/rp1/expand_regions_events_v3.py": "a9104d8fefaa5921059fda7c93348ba26a652146b91fe2eb94e549407bd2519e",
+    "scripts/rp1/science_extensions_v5.py": "f0cc055c266159613261af8690c71d03e6880938f699c33d585fe6b9b9d2ca40",
+    "scripts/rp1/scan_baseline_parameters_v3.py": "ca032bcaaafac2a37948519ce51eb0b49dc0c6188dc4ceccc0205f298f4cbf6e",
+    "scripts/rp1/evaluate_detection_science_v3.py": "f5327aeb3f4db94476f5fd4674787a93cd8f1ba4a57fe82246017df90be4e436",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.1/nino34.json": "6a4c578928c1a7abee6e785c87cbfb83729ff200494813c3fde1303604752929",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.1/nino12.json": "8f6c04ddd35bc8be34cf8878b25b02e055a3a41dd95dd91915d6cb124893bc30",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.1/nino4.json": "a41aa013f5ec3db829b374baec10889f022fa49bc0fc146e8c58a5f00c1fd4a9",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.1/wtio.json": "0207908977b1294a09580076b0a8b03810e94dc47f555ac0cec2073f38a9ba81",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.1/setio.json": "4bed025bb90e21ec7ed31529de8dd43dece6c552028af600e7bd58a9a9188d83",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.1/tna.json": "3cacdcef6fa7f1000336d4f8cef3b297fdd36b6de2f7d96defefa708b1cfb8e3",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.1/tsa.json": "9f2eebb273dbc10bc6421ef6b02394919583c50818eeeb09fb911dcaeca2b6eb",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.3/nino34.json": "cf2a9fce05490d0b4e9b284773f6551451cf74d1723d30af9c50a2858dcf8e88",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.3/nino12.json": "99614733c7c7fe7bf2c81380c0f2c95bbf8decddbb67e484d6b2bacd881097e2",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.3/nino4.json": "288299f0b7941effcaf241209c44eb2edfa2c2de5885386b9aaa11396b5388ae",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.3/wtio.json": "c80bf844f05e27f97cae49a3147adcb5f71a0c989b6dfa17672dfe23c2bb0607",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.3/setio.json": "aac2c83f3ade67e642b819794b0f83341710d033f63e0ba832b17bc75d938943",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.3/tna.json": "6a734a2c6c87a910c7e0741d8d1d8a39ec4b03f0d0bab062d96bca15c88f3803",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.3/tsa.json": "f3c785f3b87f472d75639b64a550472e7fd2dcbb4d7640b741ce3eedef9521e9",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.7/nino34.json": "b9bdc5dfc3ff7457a366aad948c3d77ee65a4115d983ae19d574486afda97b7d",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.7/nino12.json": "9777895ac64d794f1a414024a1b67cfc226f19718a044eb2157ea1caf068f985",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.7/nino4.json": "fd28c88dceb40724fec3be5551afe2ba3d44f9ed8f89ca4f6353bb4765e7441b",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.7/wtio.json": "ac64a84780621fb6784fc55bf7ccb627dac304e78fff1d5bcd9399a5358c6562",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.7/setio.json": "c8674b8c271f61f0957a33530d7703cf0ccd9914851b67d42226dfbdd1c38164",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.7/tna.json": "54df2af38cc0f580a3355e9ec0a1ee62ce55ca2547edb38add258e093e4302b9",
+    "results/rp1_three_adapted_v4/weekly/science/scpw_a0.7/tsa.json": "dcd988782c24423ce7339ee4e83552ba9fe25c18dccf5f696ac81e06665216c8",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b32/nino34.json": "9f809833e6eedea5b7882b8bd55c1f89af5e9c1dbc260e554daad3caabe8c63d",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b32/nino12.json": "06207cee0d2e903c35a27897bc5193589a40dbedda46d011a14f70e417a4f19e",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b32/nino4.json": "20f04b35e4d3d2d7871ccb39ff567dd8763da1e2672a3f34cf85547fc9fd4a06",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b32/wtio.json": "73a9d6ffcbfebeea9ed3117b4f6e56ed87b6a608f4f9a5146d3f857d90425e77",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b32/setio.json": "e5e95d2ebb1d9a805a7c99ab8398b4c907625ddee27683a296cb8c3489c90c3e",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b32/tna.json": "fd1713fa2912079c519b6cc7f450aa764d0a87e1bf8d44a2311378348370cade",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b32/tsa.json": "d363921141e7ac7bc451be1a74ee6596b5a39ea97086f5ae7054af26774e23ed",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b48/nino34.json": "09469b50ef60ff21303f529d33a3d1e15db51f0d2fabcb043261d9f98e98d556",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b48/nino12.json": "b2a3eb05294eebf8a69b2474dca78146dd0823901f756a894a875eea6f557de7",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b48/nino4.json": "a7ccb698ac96979499b2835d3b95926b334714157cf92928d6f07b0e3ec8389b",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b48/wtio.json": "b88d0294616274f0b65a36fdd9de2547709979e588b21e59490d6b43b9c3a70a",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b48/setio.json": "9f7dbde2e81c865b6bfeee7fd3a195b46d5b25915b013711df059c3fc4634a42",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b48/tna.json": "432e79faa641527f8814b08ff38bb195487dc610780485f9cb570cd63c4c68a5",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b48/tsa.json": "54e81e707f69369dc3859b2481c4ce86187ddf56621ac0cce3a774cf05e895c1",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b64/nino34.json": "87a7a701bb7b06184337f36fe2bbfdfb9c625aaa3e3e76aa615de0b6e51b2011",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b64/nino12.json": "b2f8dbd30670f279c0dcc74c28a33114858e2b8117a111bdcf08b8590496b2a0",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b64/nino4.json": "f63414e73d9e1583c29979ea2d0cdc77ec41df545773d7c7a2cd7a8f4a2a38a0",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b64/wtio.json": "b20d77c9af071941af723c5e0c5db629d21d26f806aef53115af4410647a3e57",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b64/setio.json": "d6851d6b10237858e22587dfcab88c0dbfef064dcf5ec11bbdc6c9bb0f6509d1",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b64/tna.json": "a0c4acb3c8b20df9471dd94f4317f7137e4edbec7b1db65fb4b5eb2ff9e782a9",
+    "results/rp1_three_adapted_v4/weekly/science/gahsw_b64/tsa.json": "a7e9d5c8ec07a184385dd90fb178132b520111b6f4278b1af6cf365de32272c3",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g5/nino34.json": "b6faa610cc871a84160df92de295b79dfde479d5f8fb4e6ce129474cd6ec1dcc",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g5/nino12.json": "f0d41c65c7053444b234c0c54c0059ba76c7375ecb1e5d5c68c16828157fd63c",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g5/nino4.json": "ca885d7c116aed05eab9e663260f620a6a27bc684d2c91aac160eb0baf7881ee",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g5/wtio.json": "80cd6d93af05fe6048514bc8e241c0fa01b88205a8b4da9529dc894301d062d3",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g5/setio.json": "15352bb7ca489416c72be776b043cdfb3fe40f849fb9eca0418e7c0f99267d07",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g5/tna.json": "2062931f1bc78d162496499d99d9936b466d6a5ac6d35018b3c8540a51089bb8",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g5/tsa.json": "e9c6affc6ca5b6a9844853adf6505e13918c0e8b147a57c89c525dfeccc514b3",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g11/nino34.json": "aa6cecf0ddf4b3726d574cff54dcfb728f9b2353b8c35624fdc5be4274a03586",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g11/nino12.json": "790b203c81aca6e573883203918dbb2501ffd00ec03e8eb8ccbcbe7402fec562",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g11/nino4.json": "239f2abcad4713dfdaa43ac4136bde9ffc037d60c8efddb41bff2c498a28226b",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g11/wtio.json": "29c393355fb60a79f9725c3483343e468fd644cdff753e52b06bb37ba0a8d715",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g11/setio.json": "605b0a0c2be71b544e134c773d777a8c5d315ea56d5f84dd6bb63aed863bd100",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g11/tna.json": "4c091dcdd9bc99e4b7ea4a07cec9e5c483610e694ac283dd50b81b397c75ad8e",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g11/tsa.json": "7c7774a29a29f5e2ed44e31360cb5574ab3452940c9bc7bee61065be08494342",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g23/nino34.json": "4549ff194d627d253f4ae0002186937c90b3e0fd919fddc7587a933e25bf6bfd",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g23/nino12.json": "9fd2481c97884f439452a82b15d64b3382c35d247715fdee67a4755eaa455be3",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g23/nino4.json": "010b9b30850e99786ea519fd0bc1382fa3b0ebbe629b255d947615921337db26",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g23/wtio.json": "c1359936a613cc21e1bc11cf899f3d95f86b3b0559603d0ea608da5a0ad7e76e",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g23/setio.json": "08dea20e842bbd66b9ec9febd21809311da3375568f7cc4b070de9eb5ba1833c",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g23/tna.json": "e16e918ead0fa3f94a24a29d50bcf5738cac9ab2d9592fb154c6448d6c56143e",
+    "results/rp1_three_adapted_v4/weekly/science/farfoura_g23/tsa.json": "4f56680cff32143c6344c3744a8c7616a147a8d898332c0bdd5df4ce5f9502d1"
+  },
+  "script_sha256": "7d3d75e90fcd85ad830447e9aba49ed96e8c1d02dca1e3b383d00c373dcd4c38",
+  "frozen_definition_config": "configs/rp1/rp1_event_state_completion_v1.json",
+  "selection": "All 72 existing full-period candidates; preserve detection failures. No result-based exclusion.",
+  "grid_primary": "Direct SST minus frozen climatology, direct sum of four trailing anomalies, strict > frozen q90.",
+  "DMI_context": "Original outside marked period; report all 364 and fully dependent interior 350 weeks (exclude first/last 7).",
+  "reused_tasks": [
+    "regional_weekly_warm",
+    "nino34_weekly_proxy"
+  ],
+  "recomputed_tasks": [
+    "relative_nino_persistence",
+    "IOD_persistence",
+    "grid_weekly_warm"
+  ],
+  "new_continuous_metrics": false,
+  "RP2": false,
+  "detection": "Reuse recorded fixed-threshold detections; this run provides no new FPR or embedding-key evidence."
+}

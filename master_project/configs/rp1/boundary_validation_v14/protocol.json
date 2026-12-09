@@ -1,0 +1,87 @@
+{
+  "id": "rp1_boundary_validation_v14",
+  "created_utc": "2026-10-19T09:45:28.800802+00:00",
+  "main_panel_methods": 23,
+  "basis": "Retain every v13 method/result. Target repetitions and controls according to documented v13 evidence gaps; no test-set novelty claim.",
+  "daily": {
+    "datasets": [
+      "daily_2024",
+      "daily_2025"
+    ],
+    "points": [
+      "ak_0",
+      "nshgw_0",
+      "sdhsw_0",
+      "hgw_0"
+    ],
+    "repeats": 30,
+    "rationale": "Independent keys/messages on each already-examined annual input;30 gives one-sided95% zero-failure bound about9.5%, only conditional on that input/configuration. Old3 not pooled.",
+    "budget": "Frozen v13 parameters and thresholds; no retuning or repetitions added until success"
+  },
+  "weekly": {
+    "dataset": "weekly_2019",
+    "points": [
+      "dwt_0",
+      "qim_0",
+      "st_0",
+      "pkf_0"
+    ],
+    "repeats": 10,
+    "coverage": [
+      {
+        "year": 2014,
+        "weeks": 52,
+        "missing": 0
+      },
+      {
+        "year": 2015,
+        "weeks": 52,
+        "missing": 0
+      },
+      {
+        "year": 2016,
+        "weeks": 52,
+        "missing": 0
+      },
+      {
+        "year": 2017,
+        "weeks": 53,
+        "missing": 0
+      },
+      {
+        "year": 2018,
+        "weeks": 52,
+        "missing": 0
+      },
+      {
+        "year": 2019,
+        "weeks": 52,
+        "missing": 0
+      }
+    ],
+    "selection": "Latest2014-2019 year with complete existing verified pointwise uncertainty; input completeness only, before v14 embeddings.",
+    "scope": "New evaluation of v13 configurations on an historically used year;10 repeats descriptive, not certification. Do not replace unknown2022 judgments."
+  },
+  "negative_controls": "Every artifact: Original with correct key;wrong one-bit claim for payload methods;paired Original/marked wrong-key or wrong-reference family. Thresholds frozen from v13.",
+  "location_controls": {
+    "source": "v13 r0,r1,r2 for four daily points in both test years",
+    "variants": [
+      "restore_MHW_threshold_crossings",
+      "restore_DHW_changed_output_windows",
+      "shift_delta_plus91_days",
+      "shift_delta_minus91_days"
+    ],
+    "meaning": "Mechanism interventions, not additional baselines or successful watermark products;retest detector and constraints;time shifts preserve exact signed native delta histogram per cell."
+  },
+  "source_sha256": {
+    "scripts/rp1/boundary_validation_v14.py": "923fcc14d3dfa54d1b88fe4828b1de298268c7842066c5cdc71e170452c04426",
+    "configs/rp1/grouped_budget_v13/protocol.json": "872111518d21cd5ad4a48422a7ffe25438ce28d9d4ff75a1ff99bb13d7b59f22",
+    "results/rp1_grouped_budget_v13/selection.json": "dad4de6084af48fd7eb94d65a446a71412e3ae0c60872ec56334b886cb4e24c1",
+    "results/rp1_grouped_budget_v13/verification.json": "6ff10e5c8baeb29c19093947f4e5ef15a281da600e80a13e3ae9287bbe23ce63",
+    "results/rp1_grouped_budget_v13/delivery_manifest.json": "73e33311ffaf004aa6c471e5ac9311e8a1b49db85036b47ede4b8ab944812add",
+    "results/rp1_native_precision_v9/weekly/sigma_C.npy": "3d4374fe61a42404946542c09b9375fd82412087a22619c77a3fc85a7db45042",
+    "results/rp1_original_weekly_baselines_v4/evaluation_reference.npz": "a87645aec2d9d49cafe16505777805b8e3845bb7583d6dff758414875ddd2044"
+  },
+  "retention": "Native sparse candidates,metrics,changes,detector records retained;full event catalogs retained for first repeat only;others reconstructible with recorded catalog hash.",
+  "actual_use_status": "not_evaluated_no_sourced_operational_requirement"
+}

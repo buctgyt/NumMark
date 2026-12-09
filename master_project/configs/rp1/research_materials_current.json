@@ -1,0 +1,47 @@
+{
+  "status": "organized_for_user_selection",
+  "entry": "reports/rp1_experiment_inventory_20261123_v1/实验完成情况与待选结果.html",
+  "workbook": "reports/rp1_experiment_inventory_20261123_v1/实验台账与待选汇报材料.xlsx",
+  "unfinished_work": "reports/rp1_experiment_inventory_20261123_v1/未完成工作清单.csv",
+  "materials": "reports/rp1_experiment_inventory_20261123_v1/已完成结果与待选材料.csv",
+  "verification": "reports/rp1_experiment_inventory_20261123_v1/verification.json",
+  "policy": "已完成结果先单独整理，用户后续选择部分用于报告；不自动将新结果加入中期报告正文。",
+  "report_modified": false,
+  "new_experiments": 0,
+  "overview_draft": {
+    "entry": "reports/rp1_overview_draft_20261123_v1/总体评价概览表初稿.html",
+    "workbook": "reports/rp1_overview_draft_20261123_v1/总体评价概览表初稿.xlsx",
+    "in_midterm_report": false,
+    "purpose": "供用户选择正文展示范围，不增加实验进度或完成状态栏目"
+  },
+  "latest_midterm_revision": {
+    "pdf": "reports/midterm_20261123_v36/高郁滔_中期报告_研究概况修订版.pdf",
+    "latex": "reports/midterm_20261123_v36/中期报告_研究概况修订版_LaTeX.zip",
+    "revision_review": "reports/midterm_20261123_v36/修改说明.txt",
+    "tables": "reports/midterm_20261123_v33/基准资源统计与算法适配表.xlsx",
+    "scope": "1.1末句聚焦参数敏感性分析与系统开发测试；其余内容不变，22页。",
+    "verification": "reports/midterm_20261123_v36/核验记录.json",
+    "figure": "reports/midterm_20261123_v33/基准资源构成图.pdf",
+    "figure_sources": "reports/midterm_20261123_v33/配图来源.json",
+    "evidence": "reports/midterm_20261123_v32/基准资源核对依据.json",
+    "fourth_section": "沿用v19用户三个时间段",
+    "new_experiments": 0,
+    "consistency_evidence": "reports/midterm_20261123_v32/一致性核对依据.json",
+    "bit32_results": "reports/midterm_20261123_v32/32位配置_已有多攻击平均误码率.csv",
+    "overview_evidence": "reports/midterm_20261123_v32/总体概览_核对依据.json",
+    "overview_table": "reports/midterm_20261123_v32/总体结果概览.csv",
+    "paired_seed_report": "reports/rp1_paired_seed_check_20261123_v1/summary.json",
+    "paired_seed_verification": "reports/rp1_paired_seed_check_20261123_v1/verification.json",
+    "new_experiment_unit": "本轮无新增实验；复用已有训练种子验证",
+    "bit32_attack_details": "reports/midterm_20261123_v32/32位逐攻击BER.csv",
+    "bit32_summary": "reports/midterm_20261123_v32/32位水印攻击结果汇总.csv",
+    "bit32_summary_evidence": "reports/midterm_20261123_v32/32位汇总核对依据.json",
+    "algorithm_audit": "reports/midterm_20261123_v33/水印算法机制与适配核查.html"
+  },
+  "curated_overview_in_report": {
+    "in_midterm_report": true,
+    "scope": "alpha=0.01、64位；分类S1、预测S2、周海温S1及日海温四海区S3。保护结果按明确条件逐项列出，鲁棒性采用完整攻击集合mBER；32位与无失真配置另行说明。",
+    "evidence": "reports/midterm_20261123_v18/主表数值依据.json",
+    "no_progress_status_columns": true
+  }
+}

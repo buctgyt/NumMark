@@ -1,0 +1,9 @@
+{
+  "Zhao2024-RSD-adapted": {
+    "display_name": "基于鲁棒孤子分布的零水印方案（数值适配）",
+    "paper_method_name": "Robust Soliton Distribution-Based Zero-Watermark Scheme for Semi-Structured Power Data",
+    "paper_locator": "Section 3, PDF page 4",
+    "doi": "10.3390/electronics13030655",
+    "note": "RSD abbreviates Robust Soliton Distribution, not a separately named full algorithm. Stable experiment ID retained for joins and reproducibility."
+  }
+}

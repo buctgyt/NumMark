@@ -1,0 +1,20 @@
+NumMark — official dataset sources
+
+HTRU2 (UCI, dataset 372)
+https://archive.ics.uci.edu/dataset/372/htru2
+
+Dry Bean (UCI, dataset 602)
+https://archive.ics.uci.edu/dataset/602/dry+bean+dataset
+
+Electricity Hourly (Monash Forecasting Archive, version 3)
+https://zenodo.org/records/4656140
+
+Tourism Monthly (Monash Forecasting Archive, version 3, 366 monthly series)
+https://zenodo.org/records/4656096
+
+Weekly SST (NOAA PSL, 1-degree OI SST v2; reconstruction)
+https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.html
+
+Daily SST (NOAA NCEI, 0.25-degree OISST v2.1 AVHRR; marine heatwave identification)
+https://www.ncei.noaa.gov/products/optimum-interpolation-sst
+https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr/

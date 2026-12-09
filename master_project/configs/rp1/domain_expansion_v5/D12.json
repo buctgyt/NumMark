@@ -1,0 +1,882 @@
+{
+  "version": "domain-expansion-v5",
+  "dataset": "D12",
+  "methods": [
+    "HGW",
+    "Medical-CP",
+    "ST-Mark",
+    "DEM-DCT",
+    "Physics-aware",
+    "Energy-frequency-NN"
+  ],
+  "phases": {
+    "development": {
+      "dataset": "D12",
+      "phase": "development",
+      "shape": [
+        2048,
+        8
+      ],
+      "support_samples": 2048,
+      "support_cells": 16384,
+      "phase_eligible_samples": 6523,
+      "clean_task": {
+        "accuracy": 0.8736777556339108,
+        "macro_f1": 0.4657999853397993,
+        "balanced_accuracy_present_classes": 0.45482778091473747,
+        "classes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "support": [
+          5116,
+          5,
+          20,
+          1012,
+          368,
+          1,
+          1
+        ],
+        "f1_per_class": [
+          0.9277359688095023,
+          0.0,
+          0.0,
+          0.36450079239302696,
+          0.9683631361760661,
+          0.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            5116,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            0,
+            0,
+            2,
+            6,
+            0,
+            0
+          ],
+          [
+            782,
+            0,
+            0,
+            230,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            16,
+            352,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "macro_policy": "all training classes; absent classes get F1=0"
+      },
+      "represented_task": {
+        "accuracy": 0.8736777556339108,
+        "macro_f1": 0.4657999853397993,
+        "balanced_accuracy_present_classes": 0.45482778091473747,
+        "classes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "support": [
+          5116,
+          5,
+          20,
+          1012,
+          368,
+          1,
+          1
+        ],
+        "f1_per_class": [
+          0.9277359688095023,
+          0.0,
+          0.0,
+          0.36450079239302696,
+          0.9683631361760661,
+          0.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            5116,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            0,
+            0,
+            2,
+            6,
+            0,
+            0
+          ],
+          [
+            782,
+            0,
+            0,
+            230,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            16,
+            352,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "macro_policy": "all training classes; absent classes get F1=0"
+      },
+      "controls_sha256": "8248a061d6919a3413426c51b9bd6d7a9934fe988a275a0efe93529ff1dfb5b0",
+      "prepared_sha256": "d5263e86b794afc828d699d274b4ba12b89c470fb1cc4a3c0d95745faa6dc2ef",
+      "representation": {
+        "columns": [
+          "feature_2",
+          "feature_3",
+          "feature_4",
+          "feature_5",
+          "feature_6",
+          "feature_7",
+          "feature_8",
+          "feature_9"
+        ],
+        "quantum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "training_std": [
+          64.71405779086939,
+          8.901297385499737,
+          41.038086200357576,
+          21.723958391892396,
+          147.3940419644301,
+          13.12692345262359,
+          21.477178743860616,
+          25.60732635823464
+        ],
+        "integer_fields": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "nonnegative_fields": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "physical_budget": [
+          0.647140577908694,
+          0.08901297385499737,
+          0.41038086200357576,
+          0.21723958391892395,
+          1.4739404196443011,
+          0.1312692345262359,
+          0.21477178743860617,
+          0.2560732635823464
+        ],
+        "budget_ticks": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    },
+    "calibration": {
+      "dataset": "D12",
+      "phase": "calibration",
+      "shape": [
+        2048,
+        8
+      ],
+      "support_samples": 2048,
+      "support_cells": 16384,
+      "phase_eligible_samples": 6526,
+      "clean_task": {
+        "accuracy": 0.8769537235672694,
+        "macro_f1": 0.44178239810186276,
+        "balanced_accuracy_present_classes": 0.4562088142587887,
+        "classes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "support": [
+          5116,
+          6,
+          20,
+          1012,
+          369,
+          1,
+          2
+        ],
+        "f1_per_class": [
+          0.9297336605763112,
+          0.0,
+          0.0,
+          0.40307692307692305,
+          0.9596662030598053,
+          0.0,
+          0.8
+        ],
+        "confusion_matrix": [
+          [
+            5114,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            4,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            16,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            750,
+            0,
+            0,
+            262,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            24,
+            345,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "macro_policy": "all training classes; absent classes get F1=0"
+      },
+      "represented_task": {
+        "accuracy": 0.8769537235672694,
+        "macro_f1": 0.44178239810186276,
+        "balanced_accuracy_present_classes": 0.4562088142587887,
+        "classes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "support": [
+          5116,
+          6,
+          20,
+          1012,
+          369,
+          1,
+          2
+        ],
+        "f1_per_class": [
+          0.9297336605763112,
+          0.0,
+          0.0,
+          0.40307692307692305,
+          0.9596662030598053,
+          0.0,
+          0.8
+        ],
+        "confusion_matrix": [
+          [
+            5114,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            4,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            16,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            750,
+            0,
+            0,
+            262,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            24,
+            345,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "macro_policy": "all training classes; absent classes get F1=0"
+      },
+      "controls_sha256": "78174e7aa9a760f45cc5c0fcd6bde7eee029256edc7ce0caa3aa2e5ef5dce979",
+      "prepared_sha256": "d5263e86b794afc828d699d274b4ba12b89c470fb1cc4a3c0d95745faa6dc2ef",
+      "representation": {
+        "columns": [
+          "feature_2",
+          "feature_3",
+          "feature_4",
+          "feature_5",
+          "feature_6",
+          "feature_7",
+          "feature_8",
+          "feature_9"
+        ],
+        "quantum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "training_std": [
+          64.71405779086939,
+          8.901297385499737,
+          41.038086200357576,
+          21.723958391892396,
+          147.3940419644301,
+          13.12692345262359,
+          21.477178743860616,
+          25.60732635823464
+        ],
+        "integer_fields": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "nonnegative_fields": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "physical_budget": [
+          0.647140577908694,
+          0.08901297385499737,
+          0.41038086200357576,
+          0.21723958391892395,
+          1.4739404196443011,
+          0.1312692345262359,
+          0.21477178743860617,
+          0.2560732635823464
+        ],
+        "budget_ticks": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    },
+    "validation": {
+      "dataset": "D12",
+      "phase": "validation",
+      "shape": [
+        2048,
+        8
+      ],
+      "support_samples": 2048,
+      "support_cells": 16384,
+      "phase_eligible_samples": 14500,
+      "clean_task": {
+        "accuracy": 0.8801379310344828,
+        "macro_f1": 0.32550289267469357,
+        "balanced_accuracy_present_classes": 0.31262141884795686,
+        "classes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "support": [
+          11478,
+          13,
+          39,
+          2155,
+          809,
+          4,
+          2
+        ],
+        "f1_per_class": [
+          0.9318661685885984,
+          0.0,
+          0.0,
+          0.38252569750367105,
+          0.9641283826305853,
+          0.0,
+          0.0
+        ],
+        "confusion_matrix": [
+          [
+            11475,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            9,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            26,
+            0,
+            0,
+            0,
+            13,
+            0,
+            0
+          ],
+          [
+            1634,
+            0,
+            0,
+            521,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            42,
+            766,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "macro_policy": "all training classes; absent classes get F1=0"
+      },
+      "represented_task": {
+        "accuracy": 0.8801379310344828,
+        "macro_f1": 0.32550289267469357,
+        "balanced_accuracy_present_classes": 0.31262141884795686,
+        "classes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "support": [
+          11478,
+          13,
+          39,
+          2155,
+          809,
+          4,
+          2
+        ],
+        "f1_per_class": [
+          0.9318661685885984,
+          0.0,
+          0.0,
+          0.38252569750367105,
+          0.9641283826305853,
+          0.0,
+          0.0
+        ],
+        "confusion_matrix": [
+          [
+            11475,
+            0,
+            0,
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            9,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            26,
+            0,
+            0,
+            0,
+            13,
+            0,
+            0
+          ],
+          [
+            1634,
+            0,
+            0,
+            521,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            42,
+            766,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "macro_policy": "all training classes; absent classes get F1=0"
+      },
+      "controls_sha256": "76a35d92e2637803b4c7940c98ee5d6c5fd0464472624396750dd28c743925f8",
+      "prepared_sha256": "d5263e86b794afc828d699d274b4ba12b89c470fb1cc4a3c0d95745faa6dc2ef",
+      "representation": {
+        "columns": [
+          "feature_2",
+          "feature_3",
+          "feature_4",
+          "feature_5",
+          "feature_6",
+          "feature_7",
+          "feature_8",
+          "feature_9"
+        ],
+        "quantum": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "training_std": [
+          64.71405779086939,
+          8.901297385499737,
+          41.038086200357576,
+          21.723958391892396,
+          147.3940419644301,
+          13.12692345262359,
+          21.477178743860616,
+          25.60732635823464
+        ],
+        "integer_fields": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "nonnegative_fields": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "physical_budget": [
+          0.647140577908694,
+          0.08901297385499737,
+          0.41038086200357576,
+          0.21723958391892395,
+          1.4739404196443011,
+          0.1312692345262359,
+          0.21477178743860617,
+          0.2560732635823464
+        ],
+        "budget_ticks": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    }
+  },
+  "budget_ticks": 10,
+  "physical_budget_fraction": 0.01,
+  "repeats": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "negative_families": {
+    "calibration": 99,
+    "validation": 199
+  },
+  "false_rate_target": 0.05,
+  "seed": "rp1-domain-expansion-v5",
+  "scope": "Per-dataset engineering budget, frozen models and actual task definitions; prior306 rows keep protocol identity; no pooled universal ranking",
+  "files": {
+    "data/derived/numerical_expansion_v1/shuttle/model.npz": "1ab9c60801075a5bb014f4e631f4c0e1a1dca6235f8a87544848046638feed53",
+    "data/derived/numerical_expansion_v1/shuttle/prepared.npz": "d5263e86b794afc828d699d274b4ba12b89c470fb1cc4a3c0d95745faa6dc2ef",
+    "data/derived/numerical_expansion_v1/shuttle/metadata.json": "4e66ac71d9d19343cf9f4ea8991bd4e57b51cee8805ebecc103bacca332f1a10"
+  }
+}

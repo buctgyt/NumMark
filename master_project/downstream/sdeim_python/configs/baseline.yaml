@@ -1,0 +1,46 @@
+seed: 2
+data:
+  train: /home/gaoyutao/OISSTv2/data/processed/oisst_train_original.nc
+  test: /home/gaoyutao/OISSTv2/data/processed/oisst_test_original.nc
+  mask: /home/gaoyutao/OISSTv2/data/lsmask.nc
+  sst_variable: sst
+  mask_variable: mask
+  ocean_value: 1
+  train_snapshots: 1670
+  test_snapshots: 57
+  ocean_points: 44219
+  flatten_order: matlab_lon_lat_column_major
+model:
+  modes: 300
+  sensors: 100
+  burn_in: 50
+pod:
+  method: exact_scipy_svd_gesdd_economy
+  dtype: float64
+rc:
+  reservoir_size: 100
+  leak_rate: 1.0
+  density: 0.4
+  spectral_radius: 0.9
+  regularization: 1.0e-8
+  normalize: false
+lstm:
+  input_size: 100
+  hidden_size: 300
+  output_size: 200
+  layers: 1
+  epochs: 300
+  learning_rate: 0.01
+  drop_period: 50
+  drop_factor: 0.1
+  weight_decay: 1.0e-4
+  normalize: true
+  std_ddof: 1
+  early_stopping: false
+  dtype: float32
+  torch_threads: 32
+official:
+  root: /home/gaoyutao/OISSTv2/downstream/sdeim_python/official_matlab/SST_SDEIM_Data_Code
+artifacts: /home/gaoyutao/OISSTv2/downstream/sdeim_python/artifacts/original
+results: /home/gaoyutao/OISSTv2/downstream/sdeim_python/results
+

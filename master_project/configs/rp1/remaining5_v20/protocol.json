@@ -1,0 +1,92 @@
+{
+  "id": "rp1_remaining5_v20",
+  "created_utc": "2026-10-20T15:18:35.749762+00:00",
+  "authorization": "Continue five not-yet-implemented entries; OISST adaptations permitted.",
+  "scope": "First daily pilot for S07 and companion-supported S10 DWT branch; not full main-panel promotion.",
+  "methods": [
+    "DEM-DCT-accuracy-OISST-adapted",
+    "NearLossless-DWT-companion-OISST-adapted"
+  ],
+  "controls": [
+    "NearLossless-DWT-unclipped-control"
+  ],
+  "budgets": [
+    {
+      "id": "B1",
+      "rms_C": 0.001,
+      "max_C": 0.01
+    },
+    {
+      "id": "B2",
+      "rms_C": 0.01,
+      "max_C": 0.05
+    },
+    {
+      "id": "B3",
+      "rms_C": 0.05,
+      "max_C": 0.1
+    }
+  ],
+  "datasets": [
+    "daily_2020",
+    "daily_2024",
+    "daily_2025"
+  ],
+  "periods": "2020 development-era data; 2024/2025 retrospective transfer, already used in previous research. No untouched-test claim.",
+  "repeats": 3,
+  "wrong_key_families_first_repeat": 20,
+  "wrong_key_families_later_repeat": 1,
+  "calibration": {
+    "dataset": "daily_2009",
+    "keys": 40,
+    "method": "NearLossless-DWT-companion-OISST-adapted",
+    "threshold": "max(3.719016, nextafter(max original-key normalized correlations, +inf)); frozen before marked runs",
+    "interpretation": "Pilot calibration only; 40 draws do not certify a population false-positive rate."
+  },
+  "selection": "All three predeclared settings kept; no tuning or selection on scientific outcomes or detection results.",
+  "source_support": {
+    "S07": "https://www.dqxxkx.cn/EN/PDF/23351",
+    "S10_companion": "https://doi.org/10.1109/IGARSS.2002.1026144",
+    "S10_carrier": "https://doi.org/10.1109/83.918570",
+    "S10_target_journal_unresolved": "https://doi.org/10.1117/1.1496787"
+  },
+  "DEM": {
+    "bits": 16,
+    "block": 8,
+    "zigzag_start_one_based": 8,
+    "coefficients": 16,
+    "access": "original array plus selected block/date positions; no original-free claim",
+    "retained": "additive DCT; inverse-transform RMS/peak analytic strength; original-reference extraction",
+    "adapted": "SST gradient/variance feature proxy instead of DEM terrain/visual exclusion; constant coefficient weights instead of Watson; bipolar coding and HMAC permutation/whitening; native quantization",
+    "strength": "alpha=min(1, max_C/max_abs(epsilon), rms_C/RMS(epsilon)); epsilon=idct(.1 C signed message); no post-quantization repair"
+  },
+  "near_lossless": {
+    "bits": 0,
+    "function": "keyed presence",
+    "block": 8,
+    "retained": "additive detail-band PN carrier; spatial residual clipping; blind correlation",
+    "adapted": "one-level Haar on complete native spatial blocks; uniform strength instead of HVS; HMAC carrier; separate empirical calibration; no DFT branch",
+    "amplitude": "1.1*rms_C/sqrt(.75); no use of measured scientific outcomes",
+    "control": "same data/key/carrier/amplitude before spatial clipping",
+    "source_identity": "Family adaptation based on 2002 IGARSS companion; not full Optical Engineering 2002 reproduction."
+  },
+  "science": "Existing fixed daily MHW/DHW climatologies, full-year score with unchanged contextual years; compare on all 932/422 original scoring cells, disclose marked-block coverage.",
+  "native": "native int16 and source scale; save sparse candidate and reload before every detection/science evaluation; evaluator never clips",
+  "inference": "Three embeddings per fixed dataset/configuration. Counts/ranges only; no security, robustness or operational usability certification.",
+  "not_evaluated": [
+    "weekly fixed reconstruction",
+    "attack robustness",
+    "operational tolerance",
+    "S10 DFT"
+  ],
+  "source_sha256": {
+    "scripts/rp1/remaining5_v20.py": "37c5af01e8fd1ba028ee29c9e52c09e9e1e1fdad27f5cd73cb98e0d7c94ece0b",
+    "src/watermark/literature_v20.py": "c80782d83c5c14cc0d0e5bd69580bcbafbb5daceba804f58f80f8e4d86f3cfd5",
+    "tests/test_literature_v20.py": "65e21d593b20758d648ab267c1652291039176a84319bc4938e5beeec3727086",
+    "results/rp1_remaining5_v20/sources/S07_pdf.pdf": "d0e6acbecc8b26483fd5cf404d2b881a535a3a2474e0e2df3b863f821660051c",
+    "scripts/rp1/grouped_budget_v13.py": "10742493d9c8499bc90a700a84b0149d9f6d78a42daeb31eeaef934681a21eb8",
+    "scripts/rp1/run_expanded_panel_v9.py": "4a5857e7eb5c6d33e25a89b2bbb47b88d726119944b9911abb5fa9eec60d5e46",
+    "scripts/rp1/daily_mhw_dhw_v1.py": "242cf5b937edefb1343310077d881e2809caf7886e828206ef4a76596a151eaf",
+    "scripts/rp1/run_core_evaluation_v1.py": "e16a74a0a8b258bb02535cc6eaa4a8dc05117f8adb97baca27813a6b49b2854f"
+  }
+}

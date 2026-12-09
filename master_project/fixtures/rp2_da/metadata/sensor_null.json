@@ -1,0 +1,51 @@
+{
+  "schema_id": "rp2_da.ablation_manifest",
+  "schema_version": "1.0.0",
+  "lock_id": "RP2_PreImplementation_Lock_v1.81",
+  "semantic_owner": "RP2-fixture-test",
+  "phase": "phase1",
+  "precision": "float64",
+  "public_permission": "metadata_only",
+  "private_permission": "forbidden",
+  "lock": {
+    "lock_id": "RP2_PreImplementation_Lock_v1.81",
+    "lock_sha256": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999",
+    "authority": "RP2_PreImplementation_Lock_v1.81",
+    "phase": "phase1"
+  },
+  "profile": "SENSOR_NULL",
+  "purpose": "observation pathway control",
+  "parent_profile": "FULL_RP2_DA",
+  "representation_enabled": true,
+  "task_enabled": true,
+  "sensor_null": true,
+  "sensor_null_constraint": "S^TΔ=0",
+  "sensor_null_hard": true,
+  "sensor_null_soft_penalty": false,
+  "shared_fields": [
+    "support",
+    "key",
+    "payload",
+    "seed",
+    "host_block",
+    "budget",
+    "evaluation_protocol"
+  ],
+  "exception_fields": [],
+  "ranking_allowed": false,
+  "support_id": "OISST_WEEKLY_SST_LOCKED",
+  "key_id": "embed_001",
+  "payload_id": "OISSTV21",
+  "seed_set_id": "primary_70_89",
+  "host_block_id": "confirmation_b31",
+  "budget_id": "RMS_0.001941739_MAX_0.01",
+  "evaluation_protocol_id": "LOCKED_LSTM_SDEIM_V1",
+  "task_objective_id": "RP2_TASK_OBJECTIVE_V1",
+  "task_active_terms": [
+    "L_Y",
+    "L_Q",
+    "L_J"
+  ],
+  "regeneration_allowed": false,
+  "test_access": "forbidden"
+}

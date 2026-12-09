@@ -1,0 +1,390 @@
+{
+  "version": "domain-expansion-v5",
+  "dataset": "D15",
+  "methods": [
+    "HGW",
+    "Medical-CP",
+    "ST-Mark",
+    "DEM-DCT",
+    "Physics-aware",
+    "Energy-frequency-NN"
+  ],
+  "phases": {
+    "development": {
+      "dataset": "D15",
+      "phase": "development",
+      "shape": [
+        168,
+        60,
+        4
+      ],
+      "support_samples": 168,
+      "support_cells": 40320,
+      "phase_eligible_samples": 168,
+      "clean_task": {
+        "n": 168,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "balanced_accuracy": 1.0,
+        "classes": [
+          3,
+          20,
+          100
+        ],
+        "confusion_matrix": [
+          [
+            57,
+            0,
+            0
+          ],
+          [
+            0,
+            56,
+            0
+          ],
+          [
+            0,
+            0,
+            55
+          ]
+        ],
+        "changed_input_fraction": 0.0
+      },
+      "represented_task": {
+        "n": 168,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "balanced_accuracy": 1.0,
+        "classes": [
+          3,
+          20,
+          100
+        ],
+        "confusion_matrix": [
+          [
+            57,
+            0,
+            0
+          ],
+          [
+            0,
+            56,
+            0
+          ],
+          [
+            0,
+            0,
+            55
+          ]
+        ],
+        "changed_input_fraction": 1.0
+      },
+      "controls_sha256": "91db165abb252ac6745cdd7279c58ce0526edc8ff87ab0d4b774a4d560516b32",
+      "prepared_sha256": "2ef74be4f41e6d8cb0cafaa37ad34962b9ac06e79902025bc173ff9338bc3eed",
+      "representation": {
+        "columns": [
+          "TS1",
+          "TS2",
+          "TS3",
+          "TS4"
+        ],
+        "quantum": [
+          0.007740587479042078,
+          0.007199750464192079,
+          0.007203037060890324,
+          0.007861938696933192
+        ],
+        "training_std": [
+          7.740587479042078,
+          7.199750464192079,
+          7.203037060890324,
+          7.861938696933192
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "nonnegative_fields": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "physical_budget": [
+          0.07740587479042078,
+          0.0719975046419208,
+          0.07203037060890324,
+          0.07861938696933192
+        ],
+        "budget_ticks": [
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    },
+    "calibration": {
+      "dataset": "D15",
+      "phase": "calibration",
+      "shape": [
+        90,
+        60,
+        4
+      ],
+      "support_samples": 90,
+      "support_cells": 21600,
+      "phase_eligible_samples": 90,
+      "clean_task": {
+        "n": 90,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "balanced_accuracy": 1.0,
+        "classes": [
+          3,
+          20,
+          100
+        ],
+        "confusion_matrix": [
+          [
+            35,
+            0,
+            0
+          ],
+          [
+            0,
+            24,
+            0
+          ],
+          [
+            0,
+            0,
+            31
+          ]
+        ],
+        "changed_input_fraction": 0.0
+      },
+      "represented_task": {
+        "n": 90,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "balanced_accuracy": 1.0,
+        "classes": [
+          3,
+          20,
+          100
+        ],
+        "confusion_matrix": [
+          [
+            35,
+            0,
+            0
+          ],
+          [
+            0,
+            24,
+            0
+          ],
+          [
+            0,
+            0,
+            31
+          ]
+        ],
+        "changed_input_fraction": 1.0
+      },
+      "controls_sha256": "024935530b02ef91aaf80f63fc5a1ed6fe3c02ea55201fb0d6c6d8beb19c8ba1",
+      "prepared_sha256": "2ef74be4f41e6d8cb0cafaa37ad34962b9ac06e79902025bc173ff9338bc3eed",
+      "representation": {
+        "columns": [
+          "TS1",
+          "TS2",
+          "TS3",
+          "TS4"
+        ],
+        "quantum": [
+          0.007740587479042078,
+          0.007199750464192079,
+          0.007203037060890324,
+          0.007861938696933192
+        ],
+        "training_std": [
+          7.740587479042078,
+          7.199750464192079,
+          7.203037060890324,
+          7.861938696933192
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "nonnegative_fields": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "physical_budget": [
+          0.07740587479042078,
+          0.0719975046419208,
+          0.07203037060890324,
+          0.07861938696933192
+        ],
+        "budget_ticks": [
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    },
+    "validation": {
+      "dataset": "D15",
+      "phase": "validation",
+      "shape": [
+        169,
+        60,
+        4
+      ],
+      "support_samples": 169,
+      "support_cells": 40560,
+      "phase_eligible_samples": 169,
+      "clean_task": {
+        "n": 169,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "balanced_accuracy": 1.0,
+        "classes": [
+          3,
+          20,
+          100
+        ],
+        "confusion_matrix": [
+          [
+            59,
+            0,
+            0
+          ],
+          [
+            0,
+            56,
+            0
+          ],
+          [
+            0,
+            0,
+            54
+          ]
+        ],
+        "changed_input_fraction": 0.0
+      },
+      "represented_task": {
+        "n": 169,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "balanced_accuracy": 1.0,
+        "classes": [
+          3,
+          20,
+          100
+        ],
+        "confusion_matrix": [
+          [
+            59,
+            0,
+            0
+          ],
+          [
+            0,
+            56,
+            0
+          ],
+          [
+            0,
+            0,
+            54
+          ]
+        ],
+        "changed_input_fraction": 1.0
+      },
+      "controls_sha256": "2c5b23c216dbad9fce33cdb32229668bfd8eeed874590e1171634165954b8102",
+      "prepared_sha256": "2ef74be4f41e6d8cb0cafaa37ad34962b9ac06e79902025bc173ff9338bc3eed",
+      "representation": {
+        "columns": [
+          "TS1",
+          "TS2",
+          "TS3",
+          "TS4"
+        ],
+        "quantum": [
+          0.007740587479042078,
+          0.007199750464192079,
+          0.007203037060890324,
+          0.007861938696933192
+        ],
+        "training_std": [
+          7.740587479042078,
+          7.199750464192079,
+          7.203037060890324,
+          7.861938696933192
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "nonnegative_fields": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "physical_budget": [
+          0.07740587479042078,
+          0.0719975046419208,
+          0.07203037060890324,
+          0.07861938696933192
+        ],
+        "budget_ticks": [
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    }
+  },
+  "budget_ticks": 10,
+  "physical_budget_fraction": 0.01,
+  "repeats": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "negative_families": {
+    "calibration": 99,
+    "validation": 199
+  },
+  "false_rate_target": 0.05,
+  "seed": "rp1-domain-expansion-v5",
+  "scope": "Per-dataset engineering budget, frozen models and actual task definitions; prior306 rows keep protocol identity; no pooled universal ranking",
+  "files": {
+    "data/derived/numerical_expansion_v1/hydraulic/model.npz": "a1b327f289b27f892542f8a5b8a1999356b729be20bcf02c508fc71d37b39251",
+    "data/derived/numerical_expansion_v1/hydraulic/baseline_predictions.npz": "2479e258294b70b4f99918c6c0fb1d9c9b824b9aa4c89df78bcd654c6318beee",
+    "data/derived/numerical_expansion_v1/hydraulic/model_protocol.json": "563b06fed6c1ed3aef6851a889b4f1d5a5909dc39d1d49fa7124705bce8eb47b",
+    "data/derived/numerical_expansion_v1/hydraulic/prepared.npz": "2ef74be4f41e6d8cb0cafaa37ad34962b9ac06e79902025bc173ff9338bc3eed",
+    "data/derived/numerical_expansion_v1/hydraulic/metadata.json": "2a8b95db24ab1acf39bc64cfa7ac25a4ad82af63545f05bafc087dc9fd91c8a7",
+    "data/derived/numerical_expansion_v1/hydraulic/baseline.json": "641c0163858402c1298e07d731a5f668ec8b29943350e3151fb6bdcf05973543"
+  }
+}

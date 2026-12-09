@@ -1,0 +1,63 @@
+{
+  "created_utc": "2026-10-17T03:55:46.665657+00:00",
+  "scope": "Current retained configs/scripts/results metadata, existing daily extraction, historical weekly preflight and RP2 records; not an audit of deleted or external artifacts",
+  "search_command": [
+    "rg",
+    "-l",
+    "\"202[23]-[01][0-9]-[0-3][0-9]\"",
+    "results",
+    "configs",
+    "scripts",
+    "--glob",
+    "*.json",
+    "--glob",
+    "*.py",
+    "--glob",
+    "!**/sources/**",
+    "--glob",
+    "!**/presence_validation_v4/**",
+    "--glob",
+    "!**/run_presence_validation_v4.py"
+  ],
+  "search_matches": [
+    "configs/rp2_events/block_confirmation_v1.json",
+    "results/preflight_v1.25/preflight_summary.json",
+    "results/rp1_multitask_v2/RP1_SUPPLEMENT_20261009/per_artifact_results.json",
+    "results/oisst_v21_import_v1/sst_use_review/publisher_comparison.json",
+    "results/preflight/preflight_summary.json"
+  ],
+  "source_sha256": {
+    "configs/rp2_events/block_confirmation_v1.json": "600e9388644e32892087ce1be903e1ca5b305cdc4bbb77f9c0aa316918b0b381",
+    "results/preflight_v1.25/preflight_summary.json": "fe6905df6ee9c3ceb32ca35e30474e6a6ffb1522fc2def6b40f22a7d887a59c3",
+    "results/preflight/preflight_summary.json": "8d752f2641a2ce39a9371ff4fa54070181d99d955beed91b29714be4911ff959",
+    "results/rp1_multitask_v2/RP1_SUPPLEMENT_20261009/per_artifact_results.json": "30ac15246e3d70d6f60fa93211134eb388c403ddaa65015a53a8924594eeef9a",
+    "results/rp1_multitask_v2/RP1_SUPPLEMENT_20261009/seasonal_correction.json": "bd9e9b33496f0fd5269f7104cf4178f0533dc9f4fc147635e5318300ec881cf9",
+    "results/oisst_v21_import_v1/sst_use_review/publisher_comparison.json": "8eccec00fd3420e24852ab6ca41c7d8801efdb60c988060b726dc2cbcd461630",
+    "docs/OISST_v2.1_Daily_Import_Check_v1.0.md": "5b31edb7be99f29571425395d303e3192714e02fb2acfc8f661bcfa1521ea444",
+    "results/rp1_daily_mhw_dhw_v1/extraction.json": "2d25035e21a5f14d7f266b2c38943bd089be89b6ac5e4598d355cd0c4499e64b"
+  },
+  "findings": [
+    {
+      "source": "configs/rp2_events/block_confirmation_v1.json",
+      "finding": "Explicit historical note: weekly RP2 used part of 2022/2023; those years were excluded from RP2 block confirmation."
+    },
+    {
+      "source": "results/preflight_v1.25/preflight_summary.json",
+      "finding": "2022-01-02 to 2023-01-29 is a recorded weekly test period; preflight itself says embedding/detection not called."
+    },
+    {
+      "source": "results/rp1_multitask_v2/RP1_SUPPLEMENT_20261009/per_artifact_results.json",
+      "finding": "DJF2022 labels refer to missing expected Jan-Feb2022 weeks and four observed December2021 weeks; not evidence of 2022 daily scoring."
+    },
+    {
+      "source": "results/rp1_daily_mhw_dhw_v1/extraction.json",
+      "finding": "Current daily extraction ends 2021-12-31."
+    },
+    {
+      "source": "results/oisst_v21_import_v1/sst_use_review/publisher_comparison.json",
+      "finding": "Daily raw data underwent import and quality review; 2023-07-28 publisher comparison previously inspected."
+    }
+  ],
+  "decision": "Keep prespecified 2022 year. New daily evaluation on this product/grid, with historical cross-product/time contact disclosed. Do not claim completely untouched or globally independent holdout.",
+  "not_proven": "Absence of every possible earlier 2022 analysis is not established."
+}

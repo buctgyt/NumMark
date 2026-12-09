@@ -1,0 +1,119 @@
+{
+  "status": "COMPLETE",
+  "phase": "RP1 detector calibration and regional/seasonal/event evaluation",
+  "rp2_started": false,
+  "source_parameter_registry": "configs/rp1/rp1_baseline_parameter_registry_v3.json",
+  "original_points": 64,
+  "calibrated_points": 52,
+  "nondetectable_points_retained": 12,
+  "calibration_draws": 20,
+  "validation_draws": 60,
+  "statistical_unit": "one draw across all 52 points and both null classes",
+  "conditional_false_acceptance": {
+    "k": 0,
+    "n": 60,
+    "upper95": 0.04870291331009749,
+    "target": 0.05,
+    "meets_conditional_target": true
+  },
+  "scientific_window": {
+    "indices": [
+      1253,
+      1409
+    ],
+    "weeks": 156,
+    "complete_seasons": 11,
+    "Original_warm_weeks": 53,
+    "Original_non_event_weeks": 103,
+    "complete_warm_events": 1,
+    "region": "Nino3.4"
+  },
+  "methods": {
+    "AK": {
+      "points": 19,
+      "validated": 19,
+      "selected": 19,
+      "science_eligible": 19,
+      "regional": 19,
+      "seasonal": 19,
+      "event": 19
+    },
+    "ST-Mark": {
+      "points": 8,
+      "validated": 8,
+      "selected": 8,
+      "science_eligible": 8,
+      "regional": 7,
+      "seasonal": 8,
+      "event": 8
+    },
+    "HGW-OISST-adapted": {
+      "points": 6,
+      "validated": 6,
+      "selected": 6,
+      "science_eligible": 6,
+      "regional": 6,
+      "seasonal": 6,
+      "event": 6
+    },
+    "SRP-WM": {
+      "points": 8,
+      "validated": 3,
+      "selected": 3,
+      "science_eligible": 3,
+      "regional": 3,
+      "seasonal": 3,
+      "event": 3
+    },
+    "SS": {
+      "points": 7,
+      "validated": 0,
+      "selected": 0,
+      "science_eligible": 0,
+      "regional": 0,
+      "seasonal": 0,
+      "event": 0
+    },
+    "QIM": {
+      "points": 8,
+      "validated": 8,
+      "selected": 8,
+      "science_eligible": 8,
+      "regional": 8,
+      "seasonal": 8,
+      "event": 8
+    },
+    "TemporalDWT-QIM": {
+      "points": 8,
+      "validated": 8,
+      "selected": 8,
+      "science_eligible": 8,
+      "regional": 8,
+      "seasonal": 8,
+      "event": 8
+    }
+  },
+  "scientific_failure_points": [
+    "p027"
+  ],
+  "ST_rule_label": "ST-Mark + exact 216-bit identity verification; native NC retained separately",
+  "SRP_source_rule": "last 676-week saved candidate, slice last 156 weeks; historical LSTM evaluated a different saved version",
+  "new_LSTM_evaluation": false,
+  "attacks_or_rounding": false,
+  "old_spatial_budget_gate": false,
+  "limitations": [
+    "fixed payload and one embedding key",
+    "conditional sampled negative distribution",
+    "single region and single full event",
+    "retrospective Original climatology contains evaluation years",
+    "SRP detection host length differs from other methods"
+  ],
+  "outputs": {
+    "detection_summary.json": "results/rp1_detection_science_v3/detection_summary.json",
+    "scientific_summary.json": "results/rp1_detection_science_v3/scientific_summary.json",
+    "all_parameter_results.csv": "results/rp1_detection_science_v3/all_parameter_results.csv",
+    "result_overview.json": "results/rp1_detection_science_v3/result_overview.json",
+    "final_verification.json": "results/rp1_detection_science_v3/final_verification.json"
+  },
+  "report": "docs/RP1_Detection_and_Scientific_Results_v3.0.md"
+}

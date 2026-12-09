@@ -1,0 +1,151 @@
+{
+  "dataset": "D07",
+  "method": "Energy-frequency-NN",
+  "budget_ticks": 10,
+  "physical_sd_fraction": 0.01,
+  "length": 8,
+  "information_bits": 16,
+  "training_steps": 1200,
+  "selection": "one structure-based profile fixed from development input, not validation outcomes",
+  "phases": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "null_families": {
+    "calibration": 39,
+    "validation": 59
+  },
+  "threshold": "nextafter(maximum of all calibration wrong-key, unmarked, other-data scores)",
+  "representation": {
+    "columns": [
+      "velocity_x",
+      "velocity_y"
+    ],
+    "quantum": [
+      0.0003180123048817142,
+      0.0002863157491078603
+    ],
+    "training_std": [
+      0.3180123048817142,
+      0.2863157491078603
+    ],
+    "integer_fields": [
+      false,
+      false
+    ],
+    "nonnegative_fields": [
+      false,
+      false
+    ],
+    "physical_budget": [
+      0.003180123048817142,
+      0.002863157491078603
+    ],
+    "budget_ticks": [
+      10.0,
+      10.0
+    ],
+    "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+    "fit_source": "training numeric inputs only",
+    "boundary_policy": "clamp to feasible integer ticks, before clean control and after embedding",
+    "lower_ticks": [
+      null,
+      null
+    ],
+    "upper_ticks": [
+      null,
+      null
+    ]
+  },
+  "source_prepared": "data/derived/legacy_uniform_v4/D07/prepared.npz",
+  "source_prepared_sha256": "224a53cff61d480d31248e4e20fa15444818b6ffc9d566014d572e3a0984bb26",
+  "metadata_sha256": "135eaf2fabb2fa6c5c85c06be04f5e759d2324c6df48cb338c53138a5d28b93c",
+  "model_sources": {},
+  "code_sha256": {
+    "scripts/rp1/interface_expansion_v1.py": "6cdbb2168a0c65de471f2f6ed00f3ddbc5671170a182187bdab9d9de195b148d",
+    "src/watermark/benchmark/interface_expansion_v1.py": "fdd33f9a3481cf37912ac7fe8e4b14ff22f94c0454f3c9737d7570f4e3278562",
+    "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+    "scripts/rp1/domain_expansion_v5.py": "8b52182af3969a991b8a0c3a984bbf98dfca9c3f951538248e016dd3cafe2c03"
+  },
+  "score_scope": "correct credential detection; incomplete messages allowed; negatives retained separately",
+  "task_scope": "existing fixed model/definition; validation only; no task retraining",
+  "development_revisions": [
+    {
+      "configuration_sha256": "91c87ff05150152aa53feba9d92adf83d0c0c82f8a81e14f5d6965ff87d9790f",
+      "code_sha256": {
+        "scripts/rp1/interface_expansion_v1.py": "82e01b35f77282fcb55b53edd612e4d777af7bdcb73723d7d99c5da5bab24b95",
+        "src/watermark/benchmark/interface_expansion_v1.py": "3fc67a85ab5ed0ef45163c9ec38e72eaf7a72ca363445a735783932e122549d6",
+        "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+        "scripts/rp1/domain_expansion_v5.py": "8b52182af3969a991b8a0c3a984bbf98dfca9c3f951538248e016dd3cafe2c03"
+      },
+      "parameters": {
+        "dataset": "D07",
+        "method": "Energy-frequency-NN",
+        "budget_ticks": 10,
+        "physical_sd_fraction": 0.01,
+        "length": 8,
+        "information_bits": 16,
+        "training_steps": 1200,
+        "selection": "one structure-based profile fixed from development input, not validation outcomes",
+        "phases": {
+          "development": 1,
+          "calibration": 3,
+          "validation": 3
+        },
+        "null_families": {
+          "calibration": 39,
+          "validation": 59
+        },
+        "threshold": "nextafter(maximum of all calibration wrong-key, unmarked, other-data scores)",
+        "representation": {
+          "columns": [
+            "velocity_x",
+            "velocity_y"
+          ],
+          "quantum": [
+            0.0003180123048817142,
+            0.0002863157491078603
+          ],
+          "training_std": [
+            0.3180123048817142,
+            0.2863157491078603
+          ],
+          "integer_fields": [
+            false,
+            false
+          ],
+          "nonnegative_fields": [
+            false,
+            false
+          ],
+          "physical_budget": [
+            0.003180123048817142,
+            0.002863157491078603
+          ],
+          "budget_ticks": [
+            10.0,
+            10.0
+          ],
+          "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+          "fit_source": "training numeric inputs only",
+          "boundary_policy": "clamp to feasible integer ticks, before clean control and after embedding",
+          "lower_ticks": [
+            null,
+            null
+          ],
+          "upper_ticks": [
+            null,
+            null
+          ]
+        },
+        "source_prepared": "data/derived/legacy_uniform_v4/D07/prepared.npz",
+        "source_prepared_sha256": "224a53cff61d480d31248e4e20fa15444818b6ffc9d566014d572e3a0984bb26",
+        "metadata_sha256": "135eaf2fabb2fa6c5c85c06be04f5e759d2324c6df48cb338c53138a5d28b93c",
+        "model_sources": {},
+        "score_scope": "correct credential detection; incomplete messages allowed; negatives retained separately",
+        "task_scope": "existing fixed model/definition; validation only; no task retraining"
+      }
+    }
+  ]
+}

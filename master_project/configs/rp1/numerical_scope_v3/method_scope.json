@@ -1,0 +1,394 @@
+{
+  "schema_version": "numerical-scope-v3",
+  "date": "2026-10-23",
+  "authority": "User authorizes four numerical embedding adaptations and numerical zero-watermark track; generated/image/audio/video/model watermark exclusion remains.",
+  "preserve_historical_artifacts": true,
+  "new_batch_implementation_allowlist": [
+    "AK",
+    "B2Mark",
+    "DEM-DCT",
+    "Dataset-DWT",
+    "Energy-frequency-NN",
+    "Farfoura-PEE",
+    "GAHSW",
+    "HGW",
+    "Medical-CP",
+    "NSHGW",
+    "Ontology-guided",
+    "PKF",
+    "QIM",
+    "RCV",
+    "SCPW",
+    "SDHSW",
+    "ST-Mark",
+    "Shehab",
+    "Sion",
+    "TabularMark",
+    "WATERMILL",
+    "SelfID",
+    "MomentCorr",
+    "SensorStream",
+    "ECGMetadata"
+  ],
+  "in_scope_identity_pending": [
+    "Biomedical-SVDD",
+    "GADEW"
+  ],
+  "excluded_methods": [
+    "MIC",
+    "MUSE",
+    "NearLossless-DWT",
+    "Physics-aware",
+    "TAB-DRW",
+    "TabWak",
+    "TableMark",
+    "TimeWak",
+    "WGTD"
+  ],
+  "methods": [
+    {
+      "literature_id": "N01",
+      "method": "AK",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "原论文对数值关系表执行密钥选择和低位修改，属于数值数据水印。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://www.vldb.org/conf/2002/S05P03.pdf",
+      "paper_title": "Watermarking Relational Databases"
+    },
+    {
+      "literature_id": "N02",
+      "method": "QIM",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "一般数值向量的信息嵌入机制；原文同时讨论多媒体通信，当前仅保留标量量化机制参照。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://dsp-group.mit.edu/wp-content/uploads/2024/11/QuantizationIndexMod.pdf",
+      "paper_title": "Quantization Index Modulation: A Class of Provably Good Methods for Digital Watermarking and Information Embedding"
+    },
+    {
+      "literature_id": "N03",
+      "method": "Sion",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "数值关系数据的分组统计水印；不是图像统计水印。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://sigmod.org/publications/discs/2004/out/p_rightsprotectioramis9.htm",
+      "paper_title": "Rights Protection for Relational Data"
+    },
+    {
+      "literature_id": "N04",
+      "method": "Shehab",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "关系数据库受约束优化水印，嵌入对象是数值记录。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://docs.lib.purdue.edu/ccpubs/175/",
+      "paper_title": "Watermarking Relational Databases Using Optimization-Based Techniques"
+    },
+    {
+      "literature_id": "N05",
+      "method": "WATERMILL",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "数据库查询约束下的指纹方案，属于数值表格方法。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://www.researchgate.net/publication/3297880_WATERMILL_An_optimized_fingerprinting_system_for_databases_under_constraints",
+      "paper_title": "WATERMILL: An Optimized Fingerprinting System for Databases under Constraints"
+    },
+    {
+      "literature_id": "N06",
+      "method": "GADEW",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "数值关系数据库的遗传搜索与差分扩展；文献范围明确。",
+      "implementation_status": "pending_mechanism_identity",
+      "primary_source": "https://www.sciencedirect.com/science/article/abs/pii/S0164121213001428",
+      "paper_title": "Genetic algorithm and difference expansion based reversible watermarking for relational databases"
+    },
+    {
+      "literature_id": "N07",
+      "method": "Farfoura-PEE",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "关系数据库预测误差扩展方案，处理数值属性。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://doi.org/10.1016/j.eswa.2011.09.005",
+      "paper_title": "A blind reversible method for watermarking relational databases based on a time-stamping protocol"
+    },
+    {
+      "literature_id": "N08",
+      "method": "GAHSW",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "关系数据库的直方图平移与搜索，不因机制源于其他领域而排除。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://www.researchgate.net/publication/326073099_A_New_Robust_Approach_for_Reversible_Database_Watermarking_With_Distortion_Control",
+      "paper_title": "A New Robust Approach for Reversible Database Watermarking with Distortion Control"
+    },
+    {
+      "literature_id": "N09",
+      "method": "HGW",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "整数关系数据库的可逆水印；属于数值范围。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://doi.org/10.3934/mbe.2019200",
+      "paper_title": "A reversible database watermarking method with low distortion"
+    },
+    {
+      "literature_id": "N10",
+      "method": "NSHGW",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "关系数据库的非冗余直方图空隙平移方案。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://journals.sagepub.com/doi/abs/10.1177/1550147720921769",
+      "paper_title": "A reversible database watermarking method non-redundancy shifting-based histogram gaps"
+    },
+    {
+      "literature_id": "N11",
+      "method": "SDHSW",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "关系数据库的预测与双层直方图水印。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://link.springer.com/article/10.1007/s10791-026-09981-3",
+      "paper_title": "An improved robust reversible database watermarking scheme"
+    },
+    {
+      "literature_id": "N12",
+      "method": "RCV",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "面向时间序列数据库，回归与补偿用于保持数值统计量。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://justc.ustc.edu.cn/article/doi/10.52396/JUSTC-2023-0091",
+      "paper_title": "A statistical characteristics preserving watermarking scheme for time series databases"
+    },
+    {
+      "literature_id": "N13",
+      "method": "SCPW",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "面向数值关系数据库的统计保持方案。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://doi.org/10.1109/TKDE.2023.3324932",
+      "paper_title": "A Robust Database Watermarking Scheme That Preserves Statistical Characteristics"
+    },
+    {
+      "literature_id": "N14",
+      "method": "Ontology-guided",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "带语义关系约束的数值数据库水印。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://www.imt-atlantique.fr/sites/default/files/users/user1013/2015_paper_ontology.pdf",
+      "paper_title": "Robust Watermarking of Relational Databases with Ontology-Guided Distortion Control"
+    },
+    {
+      "literature_id": "N15",
+      "method": "TabularMark",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "原文研究表格数据水印及机器学习效用。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://haochengxia.com/publication/ccs24-TabularMark.pdf",
+      "paper_title": "TabularMark: Watermarking Tabular Datasets for Machine Learning"
+    },
+    {
+      "literature_id": "N16",
+      "method": "B2Mark",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "原文面向表格数据的盲检测与买方追踪。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://github.com/yihzheng258/B2Mark",
+      "paper_title": "B2Mark: A Blind and Buyer-Traceable Watermarking Scheme for Tabular Datasets"
+    },
+    {
+      "literature_id": "N17",
+      "method": "PKF",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "面向多属性表格数据的无主键检测；不是图像频域方案。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://doi.org/10.1145/3820040",
+      "paper_title": "Blind Watermarking for Tabular Datasets in Machine Learning: A Primary Key-Free Method"
+    },
+    {
+      "literature_id": "N18",
+      "method": "TAB-DRW",
+      "decision": "exclude",
+      "scope_group": "generated_data",
+      "reason": "原论文合成表格对象；用户确认后编辑适配也退出",
+      "implementation_status": "historical_only",
+      "primary_source": "https://arxiv.org/html/2511.21600v2",
+      "paper_title": "Robust Spectral Watermark for Synthetic Tabular Data"
+    },
+    {
+      "literature_id": "S01",
+      "method": "ST-Mark",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "直接研究海洋物理量时空数据的水印。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://www.mdpi.com/2076-3417/16/16/8009",
+      "paper_title": "ST-Mark: A Spatiotemporal Feature-Based Watermarking Method for Marine Data"
+    },
+    {
+      "literature_id": "S02",
+      "method": "Physics-aware",
+      "decision": "exclude",
+      "scope_group": "image_watermark",
+      "reason": "科学场图像表述；用户确认按原论文对象严格排除",
+      "implementation_status": "historical_only",
+      "primary_source": "https://arxiv.org/html/2506.12032v1",
+      "paper_title": "Embedding Trust at Scale: Physics-Aware Neural Watermarking for Secure and Verifiable Data Pipelines"
+    },
+    {
+      "literature_id": "S03",
+      "method": "Energy-frequency-NN",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "面向负荷/光伏数值时间序列的数据水印；神经网络是嵌入/检测器。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://arxiv.org/pdf/2511.07802v2",
+      "paper_title": "Deep-Learning-based Frequency-Domain Watermarking for Energy System Time Series Data Asset Protection"
+    },
+    {
+      "literature_id": "S04",
+      "method": "Dataset-DWT",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "2025原论文明确将已有DWT思想适配为时间序列数据水印；不是直接引入其音频来源算法。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://research.tudelft.nl/en/publications/dataset-watermarking-using-the-discrete-wavelet-transform/",
+      "paper_title": "Dataset Watermarking Using the Discrete Wavelet Transform"
+    },
+    {
+      "literature_id": "S05",
+      "method": "Biomedical-SVDD",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "2017原论文针对EEG数值时间序列；学习器负责检测数据中的水印。",
+      "implementation_status": "pending_mechanism_identity",
+      "primary_source": "https://researchprofiles.canberra.edu.au/en/publications/an-intelligent-learning-based-watermarking-scheme-for-outsourced-/",
+      "paper_title": "An intelligent learning-based watermarking scheme for outsourced biomedical time series data"
+    },
+    {
+      "literature_id": "S06",
+      "method": "Medical-CP",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "关系型医疗数值记录的信息保持与分类效用水印。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://arxiv.org/abs/1801.09741",
+      "paper_title": "An Optimized Information-Preserving Relational Database Watermarking Scheme for Ownership Protection of Medical Data"
+    },
+    {
+      "literature_id": "S07",
+      "method": "DEM-DCT",
+      "decision": "include",
+      "scope_group": "direct_numeric_embedding",
+      "reason": "原文直接研究高程数值与等高线精度；使用DCT/视觉权重不使其变成普通图像水印。",
+      "implementation_status": "existing_v5_panel",
+      "primary_source": "https://www.dqxxkx.cn/CN/Y2008/V10/I2/214",
+      "paper_title": "Copyright Protection of DEM by Means of DCT-based Digital Watermarking"
+    },
+    {
+      "literature_id": "S08",
+      "method": "MIC",
+      "decision": "exclude",
+      "scope_group": "image_watermark",
+      "reason": "遥感影像水印",
+      "implementation_status": "historical_only",
+      "primary_source": "https://iris.polito.it/handle/11583/1413857",
+      "paper_title": "Minimum-impact-on-classifier (MIC) watermarking for protection of remote sensing imagery"
+    },
+    {
+      "literature_id": "S09",
+      "method": "TIN-DEM-zero",
+      "decision": "include_zero_scope",
+      "scope_group": "zero_watermark",
+      "reason": "User reopens numerical zero watermarking; current OISST geometry profile remains historical boundary evidence.",
+      "implementation_status": "historical_boundary_profile",
+      "primary_source": "https://www.mdpi.com/2220-9964/10/8/559",
+      "paper_title": "Zero Watermarking for the TIN DEM Data Based on the Edge Length"
+    },
+    {
+      "literature_id": "S10",
+      "method": "NearLossless-DWT",
+      "decision": "exclude",
+      "scope_group": "image_watermark",
+      "reason": "遥感影像水印",
+      "implementation_status": "historical_only",
+      "primary_source": "https://usiena-air.unisi.it/handle/11365/7454",
+      "paper_title": "Watermarking techniques for electronic delivery of remote sensing images"
+    },
+    {
+      "literature_id": "G01",
+      "method": "WGTD",
+      "decision": "exclude",
+      "scope_group": "generated_data",
+      "reason": "原论文生成表格对象；用户确认后编辑适配也退出",
+      "implementation_status": "historical_only",
+      "primary_source": "https://arxiv.org/html/2405.14018v1",
+      "paper_title": "Watermarking Generative Tabular Data"
+    },
+    {
+      "literature_id": "G02",
+      "method": "TabWak",
+      "decision": "exclude",
+      "scope_group": "generated_data",
+      "reason": "生成表格水印",
+      "implementation_status": "historical_only",
+      "primary_source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/67ea314d1df751bbf99ab664ae3049a5-Paper-Conference.pdf",
+      "paper_title": "TabWak: A Watermark for Tabular Diffusion Models"
+    },
+    {
+      "literature_id": "G03",
+      "method": "MUSE",
+      "decision": "exclude",
+      "scope_group": "generated_data",
+      "reason": "生成候选选样水印",
+      "implementation_status": "historical_only",
+      "primary_source": "https://arxiv.org/html/2505.24267v1",
+      "paper_title": "MUSE: Model-Agnostic Tabular Watermarking via Multi-Sample Selection"
+    },
+    {
+      "literature_id": "G04",
+      "method": "TableMark",
+      "decision": "exclude",
+      "scope_group": "generated_data",
+      "reason": "合成表格水印",
+      "implementation_status": "historical_only",
+      "primary_source": "https://arxiv.org/html/2603.13722v1",
+      "paper_title": "TableMark: A Multi-bit Watermark for Synthetic Tabular Data"
+    },
+    {
+      "literature_id": "G05",
+      "method": "TimeWak",
+      "decision": "exclude",
+      "scope_group": "generated_data",
+      "reason": "生成序列水印",
+      "implementation_status": "historical_only",
+      "primary_source": "https://soizhiwen.com/timewak/",
+      "paper_title": "TimeWak: Temporal Chained-Hashing Watermark for Time Series Data"
+    }
+  ],
+  "enforcement": "New batches must load this allowlist; frozen historical runners/configurations are not rewritten.",
+  "zero_watermark_allowlist": [
+    "Camara2014-adapted"
+  ],
+  "zero_reference_controls": [
+    "CanonicalHash"
+  ],
+  "zero_pending": {
+    "PhiMark": "full mechanism pending"
+  },
+  "zero_historical_boundary_profiles": [
+    "TIN-DEM-zero"
+  ],
+  "comparison_policy": "Embedding and zero-watermark groups have separate protocols and counts; historical21x20 coverage is not automatically expanded to25x20."
+}

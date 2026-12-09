@@ -1,0 +1,93 @@
+{
+  "version": "literature-adaptation-v8",
+  "date": "2026-10-23",
+  "panel": {
+    "SelfID": [
+      "D04",
+      "D08",
+      "D09",
+      "D10",
+      "D19"
+    ],
+    "MomentCorr": [
+      "D08",
+      "D10",
+      "D19"
+    ],
+    "SensorStream": [
+      "D09",
+      "D10",
+      "D19"
+    ],
+    "ECGMetadata": [
+      "D20"
+    ]
+  },
+  "repeats": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "null_families": {
+    "development": 0,
+    "calibration": 39,
+    "validation": 59
+  },
+  "budget_ticks": 10,
+  "physical_budget_sd_fraction": 0.01,
+  "support": "first512 phase rows; first64 complete scientific windows; first32 registered PTB windows; disjoint next equally sized data control",
+  "comparison": "new first-round adapted profiles, not automatically pooled with old21",
+  "calibration": "nextafter(max calibration unmarked, other-data and wrong-key/message scores); validation never selects threshold",
+  "task": "existing frozen models and scientific definitions; all-phase and directly affected prediction change reported",
+  "code_sha256": {
+    "scripts/rp1/literature_adaptation_v8.py": "027a32ad2919a93c40ba12d2a53c5d8d809dc6d569311c27cb9f439d728eb328",
+    "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+    "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+    "tests/test_literature_adapters_v8.py": "e8a9aa591ce39d25f466e59c72c696966f86efaa760d99befed5376831e2e9f3",
+    "configs/rp1/literature_adaptation_v8/method_contracts.json": "95cc8f4adfe0abf3b379d7f6ee2221898817bf4989cace5db2353f7d667abd38",
+    "scripts/rp1/domain_expansion_v5.py": "8b52182af3969a991b8a0c3a984bbf98dfca9c3f951538248e016dd3cafe2c03",
+    "scripts/rp1/legacy_uniform_v4.py": "b71169e0731a00e45c4274b61c4e26a08ef2fe9a6dbc65ee05d8e4cbf07e77d2",
+    "scripts/rp1/scientific_expansion_v3.py": "7531596dcbb5276b7c671851bca89e02e5b7dda1d433f7a7a66e35116d68ca9c",
+    "scripts/rp1/prepare_legacy_tables_v4.py": "dfd9fa3cd70a13df36e0347710b13fcf19bea716200c939835cb9b9839ccfe27",
+    "scripts/rp1/prepare_legacy_series_v4.py": "44b7525fc74c13dcb18fd585a88b657d99c8964c7770db2dfd8534e23d168b2c",
+    "scripts/rp1/prepare_legacy_grids_v4.py": "0a2a7fb6f7e8526bcafc23784a9819b4c7b9b5efee004eef54cec223b447c6dd",
+    "scripts/rp1/prepare_camels_v3.py": "376ac784cba050eb9d114ed64a98204e83a3fece9c81ebbc66ef14a9f243c4aa",
+    "scripts/rp1/prepare_ptbxl_v3.py": "f4523ed77bbbf8e454ecfb9a5f6e594e3ad8e985ba59efcbfd0738a2df1661c3"
+  },
+  "input_sha256": {
+    "data/derived/legacy_uniform_v4/D04/model.npz": "2a44d19ff1fb5e1fee4ee4a36c7f420f1c8d32b2224be878135ac8713318ec8a",
+    "data/derived/legacy_uniform_v4/D04/prepared.npz": "c1a9c45700f6feaf28e77b69b532ffb3b74b9ea6d387b1504980fc9b1deedce0",
+    "data/derived/legacy_uniform_v4/D04/metadata.json": "9459b3276eebd2004ee4cefcca7bd39fe005fc15c93bee6ddfe04f225cf89fa4",
+    "data/derived/legacy_uniform_v4/D08/model.npz": "b5c264a428e60732c2148c767937607604d411b12d274673f70555a1a8866720",
+    "data/derived/legacy_uniform_v4/D08/baseline_predictions.npz": "e61c9fa6873497b7f25cbc0756c853f9bae1977a0586b5fb82db80361fd6f3e6",
+    "data/derived/legacy_uniform_v4/D08/prepared.npz": "de1d2aa4db0c77870b6eb509eca6cdc6ffda4bca2abf1c920b695daa360e100d",
+    "data/derived/legacy_uniform_v4/D08/metadata.json": "2db9abbbdcf12b238d5aaa93f8f44865acd6b0d1b9bddd2693d6eea28c3833ac",
+    "data/derived/legacy_uniform_v4/D09/model.npz": "9567b26e18a2b31253cefd8853e8fa112fbada0037fa22fba3f34ba35e7fa780",
+    "data/derived/legacy_uniform_v4/D09/prepared.npz": "03392ba0b7c38acaaacb95e62d6e1c5bc9fb80d3d6e55b64cb3580e5cb19d01f",
+    "data/derived/legacy_uniform_v4/D09/metadata.json": "a39b7fd4b9a5205b2ce2798e579ed870d63e18f894c9f4f8453e6a479e95189b",
+    "data/derived/legacy_uniform_v4/D10/model.npz": "4e83893924afba50f262d120e32ef2d6f195b7fabf2659bb22f50c0479cab746",
+    "data/derived/legacy_uniform_v4/D10/prepared.npz": "c8491f4e4ff75178c3207e0399ccb10e05052d927c2f4cad5d9f57772b12a1e3",
+    "data/derived/legacy_uniform_v4/D10/metadata.json": "22445654107e74a8e866e8afaa51933cfc385fd5211cb6007a1de78ba9468ce4",
+    "data/derived/scientific_expansion_v3/D19/model.npz": "104116cf656bd1da9342fa2ac1577d1ebd9c9979c98aa26865d9c6baf8896b2b",
+    "data/derived/scientific_expansion_v3/D19/prepared.npz": "890aa9a82c419998a7dc1e42d5f7fc477e91d03b8e14778bfbcdc89fb8a35b2d",
+    "data/derived/scientific_expansion_v3/D19/metadata.json": "30e5ffb2628b16b55078f12f63905f67f07e70cb405d94735fbffd0291be78df",
+    "data/derived/scientific_expansion_v3/D20/model.npz": "cbf8e4baf9f4a82ef1bd6869cf0b3acf5d58ab83e43ef485c26cf17e99f62912",
+    "data/derived/scientific_expansion_v3/D20/prepared.npz": "85cf453300db3ca5655bc020caac7dda0f01fb57a616c13bbdadc934d301d5ea",
+    "data/derived/scientific_expansion_v3/D20/metadata.json": "9580d765631aba471e0234ac9147782217431832d0b329f69e2e9c2d7ae8f60b"
+  },
+  "zero": {
+    "method": "Camara2014-adapted",
+    "reference": "CanonicalHash",
+    "datasets": [
+      "D08",
+      "D10",
+      "D19"
+    ],
+    "purpose": "fragile integrity authentication, not robust ownership",
+    "groups": "key-sorted square blocks <=4 columns; exact rational determinants",
+    "registry": "frozen certificate hash stored outside method; local trusted-registry emulation, not deployed CA",
+    "phi_mark": "mechanism_material_pending",
+    "tin": "historical boundary evidence only"
+  },
+  "old_v5_sha256": "221de8b45c3c8c7b6eda632ed348a10e0fa138c5065fe77b0cadf29130fcc43f"
+}

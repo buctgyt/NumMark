@@ -1,0 +1,145 @@
+{
+  "version": "1.0",
+  "method": "PhiMark-source-v1",
+  "status": "prepared_not_dataset_admitted",
+  "authorization": "完成PhiMark接入准备；源码、输入规则、独立提取接口和合成验证；不运行Dry Bean/HTRU2新实验",
+  "source_commit": "b007f0b761ff2d54cafe9ae1985677dcde915c5c",
+  "source_url": "https://github.com/jecopeng/PhiMark",
+  "paper_doi": "10.1016/j.ipm.2026.104782",
+  "paper_fulltext_obtained": false,
+  "evidence_level": "publisher_abstract_and_section_excerpts_plus_pinned_public_source",
+  "output": "reports/rp1_phimark_preparation_20261115",
+  "repeats": 1,
+  "extra_ecc_crc": false,
+  "information_bits": 32,
+  "input": {
+    "type": "finite numeric matrix; explicit unique column names",
+    "format": "float64 .17g; signed zero becomes 0 in hashing only; UTF-8",
+    "missing": "reject NaN/Inf; no imputation",
+    "columns": "all predeclared candidate columns; source GA may reject an unsuitable column; record each decision",
+    "row_identity": "not used",
+    "label": "excluded",
+    "numeric_modification": "none",
+    "precision_conversion": "none; string formatting for hashing only",
+    "categorical_or_image_conversion": false
+  },
+  "native_rules": {
+    "hash": "MD5 bytes converted individually to unpadded lowercase hex, then parsed as positive integer; preserved from Util.java",
+    "partition": "h=H(value+SK1); select if h mod e=0; group=H(SK1+decimal(h)) mod m",
+    "mask": "position=H(SK2+decimal(H(value+SK2))) mod L; set position to 1",
+    "binding": "verification=mask XOR message; each partition stores L bits",
+    "recovery": "received mask XOR verification, majority over surviving partitions",
+    "tie": "1, including zero surviving partitions",
+    "empty_partitions": "retain; count explicitly; empty mask implies verification equals message",
+    "missing_columns": "skip that registered column and its codes, as native Data constructor",
+    "missing_bits": "count actual missing output as BER errors using unchanged project scorer"
+  },
+  "ga": {
+    "library": "Jenetics 4.3.0",
+    "seed": 20261114,
+    "column_seed": "seed + fixed candidate-column index",
+    "executor": "serial Runnable::run",
+    "population_size": 50,
+    "max_generations": 100000,
+    "m_bounds": [
+      1,
+      1000
+    ],
+    "e_bounds": [
+      1,
+      100
+    ],
+    "upper_bounds_exclusive": true,
+    "objective": "abs(unique_value_count - m*e*L*ln(2))",
+    "stop": "original Limits.byFitnessThreshold(unique_value_count*0.025), then 100000-generation cap",
+    "admissible_column": "best objective <= unique_value_count*0.025",
+    "selection": "TournamentSelector(3) for survivors and offspring",
+    "alterers": "SinglePointCrossover(0.2), Mutator(0.15)",
+    "offspring_fraction": 0.6,
+    "maximum_phenotype_age": 70,
+    "source_corrections": [
+      "fixed seed and serial executor",
+      "independent per-column search with explicit names; avoid stale indices in native list deletion"
+    ],
+    "no_BER_driven_reselection": true,
+    "no_retry": true
+  },
+  "auxiliary": {
+    "receiver": [
+      "version/source/input encoding",
+      "message length",
+      "column names with m/e",
+      "verification codes packed as hex"
+    ],
+    "private_credentials": [
+      "SK1",
+      "SK2"
+    ],
+    "scorer_only": [
+      "original message bits"
+    ],
+    "original_values_saved": false,
+    "net_code_bytes": "L*sum(m)/8",
+    "physical_size": "actual UTF-8 JSON file bytes; hex expansion and metadata included",
+    "message_storage": "no direct message field in receiver certificate; native empty-mask leakage retained and reported",
+    "integrity": "external artifact SHA256 manifest; no appended message code"
+  },
+  "k1_prepared_profile": {
+    "datasets": {
+      "dry_bean": {
+        "config": "configs/rp1/k1_dry_bean_task_v1.json",
+        "mutable_indices": [
+          1,
+          7,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "htru2": {
+        "config": "configs/rp1/k1_htru2_task_v1.json",
+        "mutable_indices": [
+          0,
+          2,
+          3,
+          4,
+          6,
+          7
+        ]
+      }
+    },
+    "message": "first4 bytes of SHA256(UTF-8 K1-utility-20261114/message), MSB first",
+    "root_key": "SHA256(UTF-8字符串 K1-utility-20261114/key)全部32字节；公开实验固定密钥",
+    "key_derivation": "SK1/SK2 are lowercase hex SHA256(root_key_bytes + /PhiMark/ + SK1 or SK2)",
+    "registration_conditions": "one registration per dataset and stage, four planned; no alpha repetitions",
+    "S1": "register unchanged test features; original classifiers/preprocessors fixed; reuse original predictions after BER and identity checks",
+    "S2": "register unchanged train features; reuse saved original models and predictions after BER and identity checks; no new classifier training",
+    "distortion_budget": 0,
+    "mutable_values": 0,
+    "dataset_execution_enabled": false,
+    "admission": "not added to registry; current entry rejects unknown method"
+  },
+  "synthetic": {
+    "rows": 2048,
+    "columns": [
+      "A",
+      "B"
+    ],
+    "data_rule": "A=i/8-128; B=((i*13)%1536)/4-100; i=0..2047",
+    "message_hex": "a791c5e0",
+    "key1": "PhiMark-preparation-v1/SK1",
+    "key2": "PhiMark-preparation-v1/SK2",
+    "ga_seed": 20261114,
+    "runs": 1,
+    "attack_experiments": 0,
+    "classification_fits": 0
+  },
+  "pending_before_dataset_admission": [
+    "obtain full paper or explicitly accept fixed-source reproduction as implementation basis",
+    "review code/paper mapping for unpadded MD5 conversion and parameters",
+    "freeze the concrete four K1 registration conditions in the unique registry before dataset execution"
+  ]
+}

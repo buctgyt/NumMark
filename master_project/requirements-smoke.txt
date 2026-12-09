@@ -1,0 +1,3 @@
+# Python 3.10. Only the BER example and the two synthetic test modules in README.
+numpy==1.26.4
+scipy==1.13.1

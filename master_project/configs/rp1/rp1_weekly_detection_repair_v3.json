@@ -1,0 +1,112 @@
+{
+  "points": [
+    {
+      "point_id": "ss_0.3",
+      "method": "SS",
+      "parameters": {
+        "strength": 0.3
+      }
+    },
+    {
+      "point_id": "ss_1.0",
+      "method": "SS",
+      "parameters": {
+        "strength": 1.0
+      }
+    },
+    {
+      "point_id": "ss_3.0",
+      "method": "SS",
+      "parameters": {
+        "strength": 3.0
+      }
+    },
+    {
+      "point_id": "pkf_0.001",
+      "method": "PKF-adapted",
+      "parameters": {
+        "amplitude": 0.001,
+        "width": 0.05
+      }
+    },
+    {
+      "point_id": "pkf_0.01",
+      "method": "PKF-adapted",
+      "parameters": {
+        "amplitude": 0.01,
+        "width": 0.05
+      }
+    },
+    {
+      "point_id": "pkf_0.1",
+      "method": "PKF-adapted",
+      "parameters": {
+        "amplitude": 0.1,
+        "width": 0.05
+      }
+    },
+    {
+      "point_id": "pkf_0.3",
+      "method": "PKF-adapted",
+      "parameters": {
+        "amplitude": 0.3,
+        "width": 0.05
+      }
+    },
+    {
+      "point_id": "pkf_1.0",
+      "method": "PKF-adapted",
+      "parameters": {
+        "amplitude": 1.0,
+        "width": 0.05
+      }
+    },
+    {
+      "point_id": "pkf_3.0",
+      "method": "PKF-adapted",
+      "parameters": {
+        "amplitude": 3.0,
+        "width": 0.05
+      }
+    }
+  ],
+  "hosts": [
+    [
+      1253,
+      1305
+    ],
+    [
+      1305,
+      1357
+    ],
+    [
+      1357,
+      1409
+    ],
+    [
+      1409,
+      1461
+    ],
+    [
+      1461,
+      1513
+    ],
+    [
+      1513,
+      1565
+    ],
+    [
+      1565,
+      1617
+    ]
+  ],
+  "script_sha256": "d98cd2c741c77b578d535361c3876ef62592990990dd803ff1d1053593f195c1",
+  "implementation_sha256": {
+    "scripts/rp1/expanded_methods_v5.py": "971a41b830984eb86fc275dcd40ae049b1aa6f74dcf7a7c9fcc07567747d1aa0",
+    "SciWaterBench/owb/methods.py": "1496a850a0a276c7c61d18155a244fff562dd0f8508e5775619f292f26d8613d"
+  },
+  "detection": "Correct-key Original plus20 calibration key families, disjoint60 validation families; SS exact payload andCRC required; PKF keyed frequency score. One embedding key.",
+  "rationale": "SS earlier7 amplitudes<=.1 failed; test .3,1,3. PKF retain .001,.01,.1 and extend .3,1,3 at unchanged width .05; no host normalization or posthoc selection.",
+  "science": "All saved candidates, irrespective of detection, same seven regions and five weekly events",
+  "RP2": false
+}

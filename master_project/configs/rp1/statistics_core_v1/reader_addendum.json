@@ -1,0 +1,11 @@
+{
+  "reason": "Support original Fortran-order NPY arrays via native NumPy reader; formulas and all source data unchanged",
+  "old_script_sha256": "4b22a3f140eedb040060dbbafe649e60fb1da3cff2cec3d9e6215e7dfad60e98",
+  "new_script_sha256": "c3f7f9f6bc1eb03cd6b115990e75c86112a4fd3d4c3fdf990afda9d0fea572b8",
+  "pre_revision_protocol_sha256": "01b16a671b3e81a65fb1a25fe941ea736ee06f45ea770459bff31c28e0a9188d",
+  "interrupted_after": [
+    "D01",
+    "D03"
+  ],
+  "no_embedding_training_or_attacks": true
+}

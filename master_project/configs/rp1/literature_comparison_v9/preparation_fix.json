@@ -1,0 +1,1 @@
+{"stage":"before any new embedding", "error":"local variable previous shadowed imported module", "fix":"rename module alias priorrun", "old_protocol":"protocol_preparation_attempt1.json"}

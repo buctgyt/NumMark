@@ -1,0 +1,89 @@
+{
+  "version": "1.0",
+  "scope": "用途影响与指定结果保持；使用保存结果，不运行实验",
+  "application": "本轮新增判定规则，对历史保存结果作事后归类；不改变历史实验参数、准入或评分。",
+  "metric_ids": [
+    "U05",
+    "U06",
+    "U07",
+    "U08",
+    "U11a",
+    "U11b"
+  ],
+  "classification": {
+    "rule_id": "classification_decision_preservation",
+    "metric": "U08",
+    "unit": "一条固定评价样本的预测类别",
+    "pass": "changed_count == 0 and compared_count == expected_count and ids_and_labels_aligned",
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "S1": "原始模型、预处理和评价样本固定；比较原始输入与水印输入的标签。",
+    "S2": "固定原始训练模型与已完成的水印训练模型；比较同一干净评价集上的标签，不重新训练。",
+    "limits": "分类标签一致不要求概率值相同；不替代模型原始有效性检查或实际业务准入。"
+  },
+  "marine_heatwave": {
+    "rule_id": "mhw_day_preservation",
+    "metric": "U08",
+    "unit": "一个固定海洋格点的一天",
+    "pass": "changed_grid_days == 0 and compared_grid_days == expected_grid_days",
+    "score_years": [
+      2013,
+      2020
+    ],
+    "reference_years": [
+      1982,
+      2011
+    ],
+    "membership": "使用作者程序合并后的事件区间，包含合并的短间隔。",
+    "limits": "仅判定热浪成员日保持，不代表事件强度等连续量全部保持。"
+  },
+  "states": [
+    "满足指定保持要求",
+    "发生变化",
+    "不纳入用途",
+    "证据不足，未判定",
+    "未设合格线"
+  ],
+  "gate": "沿用已完成条件的无攻击BER=0、字段与预算通过及原生嵌入完整性门槛；未通过条件不作用途判断。",
+  "rounding": "始终使用整数改变计数；禁止依据显示为0.000%的舍入值判定通过。",
+  "continuous_tasks": "预测与重建保留原始及水印RMSE、相对增加率和已有输出变化RMSE；不设事后合格阈值。",
+  "comparison": "按数据集、作用阶段、算法具体版本、强度和模型分别判断；不跨版本或跨消息长度拼接保护与用途。",
+  "zero_watermark": "数值、标签与顺序不变且原流程固定时，复用原始用途证据；不计新增预测，不纳入修改型数量。",
+  "literature": [
+    {
+      "title": "Right-Protected Data Publishing with Provable Distance-Based Mining",
+      "url": "https://web.mit.edu/szoumpou/www/watermarking.pdf",
+      "role": "文献以最近邻或最小生成树保持作为用途约束；支持指定结果保持的思路，不直接规定本项目分类阈值。"
+    },
+    {
+      "title": "Toward Quantity-of-Interest Preserving Lossy Compression for Scientific Data",
+      "url": "https://www.vldb.org/pvldb/vol16/p697-liang.pdf",
+      "role": "科学数据压缩中的下游量保持依据；不提供通用F1或RMSE合格线。"
+    },
+    {
+      "title": "A hierarchical approach to defining marine heatwaves",
+      "url": "https://passage.phys.ocean.dal.ca/~olivere/docs/Hobdayetal_2016_PO_HierarchMHWDefn.pdf",
+      "role": "规定热浪阈值、持续时间和间隔合并；零改变是本项目的严格保持要求，不是该论文规定的水印容差。"
+    },
+    {
+      "title": "NOAA OISST官方说明",
+      "url": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst",
+      "role": "长期逐日网格海温的数据来源与版本依据。"
+    }
+  ],
+  "domain_selection": {
+    "domain": "海洋领域案例",
+    "reasons": [
+      "有真实领域用途与公开识别规则",
+      "阈值与连续时间条件能检验小数值扰动是否改变事件判定",
+      "长期公开数据、固定气候参照和作者代码可复现"
+    ],
+    "coverage": "选择依据是研究问题与任务机制；不将海洋案例等同于所有科学领域的代表性验证。",
+    "regions": "沿用四个已测区域作为案例，不声称覆盖全球海洋；本轮未补充四区域代表性论证。"
+  },
+  "new_experiments": 0,
+  "new_training": 0,
+  "new_predictions": 0
+}

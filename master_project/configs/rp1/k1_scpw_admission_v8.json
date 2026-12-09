@@ -1,0 +1,32 @@
+{
+  "SCPW-k1-v8": {
+    "id": "SCPW-k1-v8",
+    "aliases": [],
+    "status": "admitted",
+    "canonical_method": "SCPW",
+    "reason": "用户授权的SCPW真实分类数据实验：两套真实属性对、digits_only、固定精度、原生GA80×200及高斯采样，单条件一次；任意原生嵌入未完成或BER/约束不通过均跳过用途。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "source": "scripts/rp1/k1_scpw_adapter_v8.py",
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "原生分组逐位投票最终信息位；平票保持原生随机0/1。提取不读取真实消息。"
+    },
+    "approved_source_sha256": {
+      "scripts/rp1/k1_scpw_adapter_v8.py": "4887051d239e4d3574d407bb402f9a048ba72e31a9b516a83a28060c6de3a578",
+      "scripts/rp1/scpw_fast_v8.c": "4333e9d26907b24ae92a3fae6104bd21a596f4f0f6e5769cd59aac0b97d10152",
+      "scripts/rp1/scpw_fast_v8.so": "1671a7fcab2b6e92baeaf6ca55bcb8b1835028875e24704907a6287caa25c6b9",
+      "scripts/rp1/run_k1_scpw_v8.py": "016d20906625d8970d3470874d8ee756916349f537e31322f86528d027d55274",
+      "configs/rp1/k1_scpw_v8.json": "4bb52a5cc1def8f3bd61e03887c805d246f5f259a246a33c66d871281fc8481c",
+      "src/watermark/benchmark/scpw_paper_v1.py": "e5a82d14727e2dcfec50d2bbedf45a0250f85dd07e83961653fc14bd8fb46ead",
+      "src/watermark/benchmark/paper_ga_v1.py": "50153337d87d74ab232bc10315ef12924b3723115422b480ed95226befa0e386"
+    }
+  }
+}

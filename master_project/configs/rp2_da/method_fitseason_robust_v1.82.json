@@ -1,0 +1,92 @@
+{
+  "schema_id": "rp2_da.method",
+  "schema_version": "1.1.0",
+  "lock_id": "RP2_PreImplementation_Lock_v1.82",
+  "semantic_owner": "RP2-scientific-definition",
+  "phase": "candidate_design",
+  "precision": "float64",
+  "method_id": "RP2-DA-OISST-FITSEASON-ROBUST-v1.82",
+  "public_profile": "RP2_DA_FITSEASON_ROBUST",
+  "workflow_id": "OISST_LSTM_SDEIM_LOCKED",
+  "scientific_scope": "OISST weekly SST under the fixed LSTM-SDEIM workflow",
+  "primary_endpoint": "paired S-DEIM mean reconstruction-error equivalence",
+  "dimensions": {
+    "N": 44219,
+    "M_fit_data": 1253,
+    "M_fit_pair": 1248,
+    "M_eval": 364,
+    "P_fit": 624,
+    "P_eval": 182,
+    "k": 300,
+    "r": 100,
+    "dictionary": 480
+  },
+  "profiles": [
+    "FULL_RP2_A",
+    "TASK_OFF_A",
+    "V2_ONLY_A",
+    "SENSOR_NULL_A"
+  ],
+  "payload_inheritance": {
+    "source": "V1-compatible",
+    "payload_id": "OISSTV21",
+    "coded_bits": 240,
+    "blind_detection": true,
+    "key_panel": {
+      "embedding_key_ids": "embed_001..embed_020",
+      "wrong_key_ids": "wrong_001..wrong_020",
+      "metadata_only": true,
+      "raw_key_material_written": false
+    }
+  },
+  "fit_only_contract": {
+    "fit_data_indices": [0, 1253],
+    "fit_pair_indices": [0, 1248],
+    "fit_remainder_indices": [1248, 1253],
+    "eval_indices": [1253, 1617],
+    "test_access": false,
+    "seasonal_template": "mean of 24 complete fit 52-week blocks of fit-only POD time rows V_F",
+    "seasonal_pair_basis": "SVD of J_52.T @ V_template; smallest q reaching 95% fit-only energy; q<=26",
+    "eval_extension": "repeat frozen fit seasonal pair basis over seven eval blocks",
+    "iso_week_used": false
+  },
+  "representation": {
+    "spatial_basis": "fit-only U300 and area-weighted Q_s",
+    "temporal_fit_basis": "Q_tau_fit = kron(ones(24)/sqrt(24), F), F=left singular vectors",
+    "temporal_eval_basis": "Q_tau_eval = kron(ones(7)/sqrt(7), F), F=left singular vectors",
+    "seasonal_rank_max": 26,
+    "hard_constraints": ["detection", "representation", "physical_perturbation"]
+  },
+  "task_objective": {
+    "type": "teacher_robust_epigraph",
+    "teacher_seeds": [90, 91, 92, 93, 94],
+    "formula": "min_z,t L_Y(D_fit z) + L_Q(D_fit z) + t + lambda_E E_fit(z), subject to t >= L_J,s(z) for every teacher s",
+    "task_terms": ["L_Y", "L_Q", "L_J_worst_case", "L_E"],
+    "weights": {"lambda_Y": "1", "lambda_Q": "1", "lambda_J": "1", "lambda_E": "1e-2"},
+    "denominators": {
+      "L_Y": "r * M_fit_data",
+      "L_Q": "||X_fit||_F^2",
+      "L_J_s": "||X_fit||_F^2",
+      "L_E": "N * M_fit_data * physical_rms_cap^2"
+    },
+    "physical_rms_cap_celsius": 0.00105,
+    "task_as_hard_constraint": false,
+    "sensor_null": "S.T D_fit z = 0 and S.T D_eval z = 0 in SENSOR_NULL_A; control only",
+    "evaluation_seed_slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "equivalence_margin": 0.005
+  },
+  "physical_budget": {
+    "rms_celsius": 0.00105,
+    "max_abs_celsius": 0.01,
+    "readback_precision": "float64",
+    "source": "RP1 T1 scientific gate; v1.81 historical 0.001941739 is not a scientific pass threshold"
+  },
+  "status": {
+    "candidate_generated": false,
+    "solver_executed": false,
+    "embedding": false,
+    "detection": false,
+    "downstream_evaluation": false,
+    "scientific_claim": "none"
+  }
+}

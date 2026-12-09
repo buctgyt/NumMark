@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "date": "2026-11-14",
+  "authorization": "用户明确要求推进Dry Bean和HTRU2的水印用途实验；S1、S2均执行。",
+  "output": "reports/rp1_k1_watermark_utility_20261114",
+  "original_results": "reports/rp1_k1_baselines_20261114",
+  "datasets": {
+    "dry_bean": {"config": "configs/rp1/k1_dry_bean_task_v1.json", "mutable_indices": [1,7,10,11,12,13,14,15]},
+    "htru2": {"config": "configs/rp1/k1_htru2_task_v1.json", "mutable_indices": [0,2,3,4,6,7]}
+  },
+  "field_selection": "首批修改连续特征：Dry Bean选择不涉及整数、轴长大小及[0,1]硬约束的8列，保留正值约束；HTRU2修改两组均值、偏度和超额峰度，保留两列标准差。由字段约束选列，不按标签、模型重要性或用途成绩选列。派生量不重算，记录公式残差。",
+  "methods": ["QIM-raw64", "Li-T-lattice64"],
+  "budget_sd_fractions": [0.001,0.01,0.05],
+  "budget": "每个候选修改单元相对原始值的绝对变化≤alpha×原始train该列标准差(ddof=0)；包括表示转换。三个alpha为本项目预定强度，不是领域合格线；全部保留，不按用途成绩选强度。",
+  "message": "SHA256(UTF-8字符串 K1-utility-20261114/message)前8字节，64个原始信息位，按高位到低位读取",
+  "key": "SHA256(UTF-8字符串 K1-utility-20261114/key)全部32字节；公开实验固定密钥",
+  "seed": 20261114,
+  "attack": "无攻击；不开展容量、保留比例或攻击实验",
+  "repeats": 1,
+  "extra_ecc_crc": false,
+  "QIM-raw64": {
+    "identity": "标量二陪集QIM的64位无编码适配",
+    "quantum": "q_j=alpha×原始train标准差_j；两陪集周期2q，抖动2q×HMAC均匀数",
+    "mapping": "在登记列的全部记录单元中按HMAC排序取64个不同单元，每个单元只承载一位；单元顺序固定，不增加重复编码。",
+    "decoder": "两个陪集的最近距离，等距或非有限值输出擦除(-1)；不接收原始数值或消息。",
+    "source": "baselines_paper/Quantization Index Modulation - A Class of Provably Good Methods for Digital Watermarking and Information Embedding.pdf",
+    "reused_formula": "SciWaterBench/owb/methods.py:quantize；独立轻量接口避免导入旧CRC与repeat3包装"
+  },
+  "Li-T-lattice64": {
+    "identity": "现有Li-T核心的连续表格固定精度适配",
+    "implementation": "src/watermark/benchmark/classic_numeric_v1.py:LiFingerprint",
+    "parameters": {"variant":"T","gamma":1,"xi":1,"information_bits":64},
+    "quantum": "q_j=alpha×原始train标准差_j/1.5；先四舍六入五成双到整数格，再改一个LSB，含转换的变化上界1.5q。",
+    "mapping": "稳定公开行号作为主键；每行在登记列中选一个单元，原实现的消息位分配、掩码与多数投票保持不变。",
+    "control": "相同q仅进行整数格转换，不嵌入水印；S1固定原模型预测，S2用转换后的train训练一次。",
+    "source": "baselines_paper/Constructing a Virtual Primary Key for Fingerprinting Relational Data.pdf",
+    "adaptation": "沿用本地SHA256、signed-int64和给定64位消息实现；连续数值的精度转换是本项目适配。"
+  },
+  "stages": {
+    "S1": "只修改test特征，原始模型和预处理器固定；比较原始/水印test的宏F1、准确率和预测类别变化比例。",
+    "S2": "只修改train特征，使用原始标签、已选参数和种子训练一次；StandardScaler只在本分支train拟合，统一在干净test评分。"
+  },
+  "metrics": "U05/U11a=100×(原始宏F1−水印宏F1)，百分点；准确率同式；U08=100×预测类别不同数/评价总数，仅S1。Li-T另报表示转换分数及从表示转换到水印的增量。负下降保留。",
+  "constraints": "沿用任务配置所有硬约束；未登记列、标签、行身份及划分不变。保存并重新加载CSV后评分与提取。超预算或违反约束保留产物和错误，不修复、不生成合格用途结论。",
+  "selection": "第一批仅两种已接通逐位提取的实现；不据此给水印算法总体排名。QIM修改64个单元，Li-T每行选择一个单元，两者覆盖密度不同，报告实际修改量与失真。",
+  "execution": "复用原始模型与划分，不重选参数、不重跑原始候选；每个条件一次。保存started标记，异常及中断不自动重试。每个条件子进程上限600秒，线程数1。"
+}

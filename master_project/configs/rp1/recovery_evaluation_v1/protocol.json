@@ -1,0 +1,21 @@
+{
+  "selection_sha256": "00de6f5e1e2843145d5ffbb5ed2c62d28d93f245253614a81f5e532387b420a9",
+  "scope": "529 compatible message-method pairs; all 3 existing products, no new keys/messages/search",
+  "task": "frozen original models and immutable targets; full original validation scoring, independent of expanded embedding support",
+  "controls": "raw; unchanged-input export through frozen numeric representation/export; saved watermarked product",
+  "comparisons": [
+    "representation",
+    "watermark",
+    "total"
+  ],
+  "reuse": "content-addressed evaluation cache; unchanged arrays share results; historical marked results used only with matching scope and controls",
+  "science": "12 existing science datasets; exact existing formulas, no new application thresholds",
+  "no_search": true,
+  "cost": "serial fresh-process fixed-input groups D24/D14/D04; native selected parameters fixed",
+  "robustness": "D24 only; original records as attack unit; 5 attacks and 5 strengths, 30 attack seeds, all fixed registered credentials; missing receiver support NA",
+  "no_predictive_model_training": true,
+  "no_utility_or_robustness_embedding": true,
+  "clustering_evaluation": "RNA-Seq paired re-clustering uses the existing five fixed initializations; this is evaluation, not predictive model training or model selection.",
+  "cost_embedding_calls": 141,
+  "reused_cost_timing_records": 6
+}

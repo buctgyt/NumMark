@@ -1,0 +1,13 @@
+{
+  "dataset": "D18",
+  "block": "2020",
+  "function": "message_recovery",
+  "message_bits": 64,
+  "candidate_methods": [
+    "HGW",
+    "NSHGW"
+  ],
+  "objectives": [
+    "task_harm_percent"
+  ]
+}

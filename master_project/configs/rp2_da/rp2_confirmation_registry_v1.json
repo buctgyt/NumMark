@@ -1,0 +1,73 @@
+{
+  "schema_id": "rp2_da.confirmation_registry",
+  "schema_version": "1.0.0",
+  "status": "DESIGN_REGISTERED_BEFORE_INDEPENDENT_CONFIRMATION",
+  "scientific_scope": "OISST weekly SST under the locked OISST_LSTM_SDEIM workflow",
+  "rp1_dependency": {
+    "freeze_record": "results/rp1_confirmation_v2/RP1_FREEZE_RECORD_v1.json",
+    "frozen_conclusion": "The RP1 claim that no method satisfies all locked requirements is not supported within the registered scope.",
+    "positive_baselines": [
+      {
+        "method_id": "AK",
+        "role": "RP1_positive_baseline",
+        "status": "satisfies_all_registered_RP1_tasks",
+        "source_table": "results/rp1_confirmation_v2/RP1_CONFIRMATION_FINAL_TABLE.json",
+        "native_artifacts": "results/rp1_confirmation_v2/artifacts/block_* (method rows in per_artifact_and_block.json)"
+      },
+      {
+        "method_id": "HGW-OISST-adapted",
+        "role": "RP1_positive_baseline",
+        "status": "satisfies_all_registered_RP1_tasks",
+        "source_table": "results/rp1_confirmation_v2/RP1_CONFIRMATION_FINAL_TABLE.json",
+        "native_artifacts": "results/rp1_confirmation_v2/artifacts/block_* (method rows in per_artifact_and_block.json)"
+      }
+    ],
+    "use_rule": "AK and HGW are positive reference baselines only; their RP1 artifacts are not relabeled as RP2 candidates and are not re-optimized."
+  },
+  "rp2_candidate": {
+    "method_id": "RP2-DA-OISST-CANONICAL-v1.81",
+    "profile": "FULL_RP2_DA",
+    "design_source": "configs/rp2_da/method.yaml",
+    "lock": "docs/RP2_PreImplementation_Lock_v1.81.md",
+    "novel_component": "construction-time downstream objective L_Y + L_Q + L_J under detection, representation and physical hard constraints",
+    "workflow": "OISST_LSTM_SDEIM_LOCKED",
+    "primary_endpoint": "paired S-DEIM mean reconstruction-error equivalence",
+    "comparators": ["V1_HISTORICAL_REFERENCE", "V2_ONLY", "TASK_OFF", "SENSOR_NULL", "FULL_RP2_DA"],
+    "dimensions": {"N": 44219, "M": 1670, "P": 832, "k": 300, "r": 100, "dictionary": 480},
+    "physical_budget": {"rms_celsius": 0.001941739, "max_abs_celsius": 0.01},
+    "primary_seed_slots": [70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89],
+    "fixed_teacher_seeds": [90, 91, 92, 93, 94],
+    "equivalence_margin": 0.005,
+    "test_access": false,
+    "independent_scope": {
+      "fit_indices": [0, 1253],
+      "eval_indices": [1253, 1617],
+      "eval_weeks": 364,
+      "complete_seasons": 27,
+      "test_access": false,
+      "candidate_must_be_fit_only": true
+    }
+  },
+  "existing_pilot": {
+    "campaign": "RP2_PHASE7_COMMON_FAMILY_20261008",
+    "status": "PILOT_COMPLETE_WITH_EVIDENCE_LIMITS",
+    "full_and_taskoff_feasibility": "verified",
+    "independent_confirmation": false,
+    "task_incremental_benefit": "unproven",
+    "source_report": "results/rp2_da/phase7_common_family_v1/RP2_PHASE7_COMMON_FAMILY_20261008/phase7_report.md"
+  },
+  "confirmation_plan": {
+    "phase": "independent_confirmation",
+    "required_profiles": ["FULL_RP2_DA", "TASK_OFF", "V2_ONLY", "SENSOR_NULL"],
+    "shared_fields": ["support", "key", "payload", "seed", "host_block", "budget", "evaluation_protocol"],
+    "success_requirements": [
+      "all pre-test detection, representation, physical and serialization gates pass",
+      "20 paired model-seed slots are complete for Original and each eligible profile",
+      "paired mean reconstruction-error 90% CI lies within [-0.005, +0.005]",
+      "Full minus Task-off contrast is reported separately as the task-aware incremental estimand",
+      "no composite score and no universal ranking"
+    ],
+    "failure_policy": "retain failed and missing rows with explicit reasons; do not retune, rescale, change key, change budget or merge historical seeds"
+  },
+  "claim_boundary": "No RP2 effectiveness or superiority claim is allowed until the independent confirmation profiles and paired endpoint are complete."
+}

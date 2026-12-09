@@ -1,0 +1,767 @@
+{
+  "Sion-k1-v7": {
+    "id": "Sion-k1-v7",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "完整原生恢复后的原始信息位；提取不读取真值"
+    },
+    "source": "scripts/rp1/k1_remaining_adapters_v7.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_remaining_adapters_v7.py": "b6b3cf1e8dd3f4b27c3cea2e0342bae2b3814a81a962adc20f35bdacac132177",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+      "results/rp1_three_adapted_v4/adapted_hash_v4.so": "4fe91453da1f27b9de1e065df910aed110617b02afc7163dcffa4c6e36241868",
+      "src/watermark/benchmark/common.py": "49fdbdbacec9612ca74d894664b5466395dcba2e46aabf506c00257d079a2ed9",
+      "src/watermark/benchmark/coverage_methods.py": "73d9526736ed726f86902447439ac121c3b6fc51c03873098b40fa1854594ce2",
+      "src/watermark/benchmark/coverage2_methods.py": "4707e0f20534ca9c258a7a2b329b2e0cdb13d5500d7621e4f178dd1078641c75",
+      "src/watermark/benchmark/coverage3_methods.py": "a510f9481ab60fd62c659b3d23150ef6d9577a881924e9c5c933ff361e477f5f",
+      "src/watermark/benchmark/coverage4_methods.py": "32ed95cdc95793ffe48f0a16c4cb847dadf075690a377a73342372886c5f881f",
+      "src/watermark/benchmark/domain_methods_v5.py": "0a4decf7ec628dc44bee97e1746255878b1d3122dfb06cec6fa0d07013dd934c",
+      "src/watermark/benchmark/recovery_foundations_v1.py": "0d38f240e2e5aa2aa56b89f6b082ddaf6fd669e551e5f7f4ed24befa5fd503b5",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+      "src/watermark/benchmark/zero_numeric_v2.py": "58503919806c1e84a975c3b1a17797123f16ecffb47a5128b272692aecef6d72",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "src/watermark/benchmark/zero_rsd_v1.py": "6740600acb0a2ee7034803ab475eb19b488fbd3c3f481a9277e0859c34f6ce31",
+      "src/watermark/literature_v9.py": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9",
+      "src/watermark/literature_v11.py": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4",
+      "src/watermark/literature_v12.py": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c",
+      "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+      "SciWaterBench/shehab_v083/__init__.py": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72",
+      "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+      "SciWaterBench/shehab_v083/audit.py": "413370b4369456250d4d9eeb061c024cfa4c8f6e88559df76597d83e71360aaa",
+      "SciWaterBench/shehab_v083/replay.py": "2e4b21aeb5f9be71b0f26437a512762211cdf85ef9d472f401c2c52a953dbcc4"
+    },
+    "approval_scope": "512个最多16单元同字段组；秩边距搜索16轮，每单元原生上限10格；显式分组上限。",
+    "runner": "scripts/rp1/run_k1_remaining_v7.py",
+    "canonical_method": "Sion"
+  },
+  "Shehab-k1-v7": {
+    "id": "Shehab-k1-v7",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "完整原生恢复后的原始信息位；提取不读取真值"
+    },
+    "source": "scripts/rp1/k1_remaining_adapters_v7.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_remaining_adapters_v7.py": "b6b3cf1e8dd3f4b27c3cea2e0342bae2b3814a81a962adc20f35bdacac132177",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+      "results/rp1_three_adapted_v4/adapted_hash_v4.so": "4fe91453da1f27b9de1e065df910aed110617b02afc7163dcffa4c6e36241868",
+      "src/watermark/benchmark/common.py": "49fdbdbacec9612ca74d894664b5466395dcba2e46aabf506c00257d079a2ed9",
+      "src/watermark/benchmark/coverage_methods.py": "73d9526736ed726f86902447439ac121c3b6fc51c03873098b40fa1854594ce2",
+      "src/watermark/benchmark/coverage2_methods.py": "4707e0f20534ca9c258a7a2b329b2e0cdb13d5500d7621e4f178dd1078641c75",
+      "src/watermark/benchmark/coverage3_methods.py": "a510f9481ab60fd62c659b3d23150ef6d9577a881924e9c5c933ff361e477f5f",
+      "src/watermark/benchmark/coverage4_methods.py": "32ed95cdc95793ffe48f0a16c4cb847dadf075690a377a73342372886c5f881f",
+      "src/watermark/benchmark/domain_methods_v5.py": "0a4decf7ec628dc44bee97e1746255878b1d3122dfb06cec6fa0d07013dd934c",
+      "src/watermark/benchmark/recovery_foundations_v1.py": "0d38f240e2e5aa2aa56b89f6b082ddaf6fd669e551e5f7f4ed24befa5fd503b5",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+      "src/watermark/benchmark/zero_numeric_v2.py": "58503919806c1e84a975c3b1a17797123f16ecffb47a5128b272692aecef6d72",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "src/watermark/benchmark/zero_rsd_v1.py": "6740600acb0a2ee7034803ab475eb19b488fbd3c3f481a9277e0859c34f6ce31",
+      "src/watermark/literature_v9.py": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9",
+      "src/watermark/literature_v11.py": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4",
+      "src/watermark/literature_v12.py": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c",
+      "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+      "SciWaterBench/shehab_v083/__init__.py": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72",
+      "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+      "SciWaterBench/shehab_v083/audit.py": "413370b4369456250d4d9eeb061c024cfa4c8f6e88559df76597d83e71360aaa",
+      "SciWaterBench/shehab_v083/replay.py": "2e4b21aeb5f9be71b0f26437a512762211cdf85ef9d472f401c2c52a953dbcc4"
+    },
+    "approval_scope": "连续数值；第一候选字段；全部记录，128分区，每区至少10条；sigmoid斜率8、64轮搜索；预算直接进入优化边界。",
+    "runner": "scripts/rp1/run_k1_remaining_v7.py",
+    "canonical_method": "Shehab"
+  },
+  "WATERMILL-k1-v7": {
+    "id": "WATERMILL-k1-v7",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "完整原生恢复后的原始信息位；提取不读取真值"
+    },
+    "source": "scripts/rp1/k1_remaining_adapters_v7.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_remaining_adapters_v7.py": "b6b3cf1e8dd3f4b27c3cea2e0342bae2b3814a81a962adc20f35bdacac132177",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+      "results/rp1_three_adapted_v4/adapted_hash_v4.so": "4fe91453da1f27b9de1e065df910aed110617b02afc7163dcffa4c6e36241868",
+      "src/watermark/benchmark/common.py": "49fdbdbacec9612ca74d894664b5466395dcba2e46aabf506c00257d079a2ed9",
+      "src/watermark/benchmark/coverage_methods.py": "73d9526736ed726f86902447439ac121c3b6fc51c03873098b40fa1854594ce2",
+      "src/watermark/benchmark/coverage2_methods.py": "4707e0f20534ca9c258a7a2b329b2e0cdb13d5500d7621e4f178dd1078641c75",
+      "src/watermark/benchmark/coverage3_methods.py": "a510f9481ab60fd62c659b3d23150ef6d9577a881924e9c5c933ff361e477f5f",
+      "src/watermark/benchmark/coverage4_methods.py": "32ed95cdc95793ffe48f0a16c4cb847dadf075690a377a73342372886c5f881f",
+      "src/watermark/benchmark/domain_methods_v5.py": "0a4decf7ec628dc44bee97e1746255878b1d3122dfb06cec6fa0d07013dd934c",
+      "src/watermark/benchmark/recovery_foundations_v1.py": "0d38f240e2e5aa2aa56b89f6b082ddaf6fd669e551e5f7f4ed24befa5fd503b5",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+      "src/watermark/benchmark/zero_numeric_v2.py": "58503919806c1e84a975c3b1a17797123f16ecffb47a5128b272692aecef6d72",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "src/watermark/benchmark/zero_rsd_v1.py": "6740600acb0a2ee7034803ab475eb19b488fbd3c3f481a9277e0859c34f6ce31",
+      "src/watermark/literature_v9.py": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9",
+      "src/watermark/literature_v11.py": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4",
+      "src/watermark/literature_v12.py": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c",
+      "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+      "SciWaterBench/shehab_v083/__init__.py": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72",
+      "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+      "SciWaterBench/shehab_v083/audit.py": "413370b4369456250d4d9eeb061c024cfa4c8f6e88559df76597d83e71360aaa",
+      "SciWaterBench/shehab_v083/replay.py": "2e4b21aeb5f9be71b0f26437a512762211cdf85ef9d472f401c2c52a953dbcc4"
+    },
+    "approval_scope": "Pairing分支；每列最多128对，相反最低位配对翻转；列和保持；平衡密钥消息映射；保存配对表。",
+    "runner": "scripts/rp1/run_k1_remaining_v7.py",
+    "canonical_method": "WATERMILL"
+  },
+  "Farfoura-PEE-k1-v7": {
+    "id": "Farfoura-PEE-k1-v7",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "完整原生恢复后的原始信息位；提取不读取真值"
+    },
+    "source": "scripts/rp1/k1_remaining_adapters_v7.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_remaining_adapters_v7.py": "b6b3cf1e8dd3f4b27c3cea2e0342bae2b3814a81a962adc20f35bdacac132177",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+      "results/rp1_three_adapted_v4/adapted_hash_v4.so": "4fe91453da1f27b9de1e065df910aed110617b02afc7163dcffa4c6e36241868",
+      "src/watermark/benchmark/common.py": "49fdbdbacec9612ca74d894664b5466395dcba2e46aabf506c00257d079a2ed9",
+      "src/watermark/benchmark/coverage_methods.py": "73d9526736ed726f86902447439ac121c3b6fc51c03873098b40fa1854594ce2",
+      "src/watermark/benchmark/coverage2_methods.py": "4707e0f20534ca9c258a7a2b329b2e0cdb13d5500d7621e4f178dd1078641c75",
+      "src/watermark/benchmark/coverage3_methods.py": "a510f9481ab60fd62c659b3d23150ef6d9577a881924e9c5c933ff361e477f5f",
+      "src/watermark/benchmark/coverage4_methods.py": "32ed95cdc95793ffe48f0a16c4cb847dadf075690a377a73342372886c5f881f",
+      "src/watermark/benchmark/domain_methods_v5.py": "0a4decf7ec628dc44bee97e1746255878b1d3122dfb06cec6fa0d07013dd934c",
+      "src/watermark/benchmark/recovery_foundations_v1.py": "0d38f240e2e5aa2aa56b89f6b082ddaf6fd669e551e5f7f4ed24befa5fd503b5",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+      "src/watermark/benchmark/zero_numeric_v2.py": "58503919806c1e84a975c3b1a17797123f16ecffb47a5128b272692aecef6d72",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "src/watermark/benchmark/zero_rsd_v1.py": "6740600acb0a2ee7034803ab475eb19b488fbd3c3f481a9277e0859c34f6ce31",
+      "src/watermark/literature_v9.py": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9",
+      "src/watermark/literature_v11.py": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4",
+      "src/watermark/literature_v12.py": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c",
+      "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+      "SciWaterBench/shehab_v083/__init__.py": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72",
+      "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+      "SciWaterBench/shehab_v083/audit.py": "413370b4369456250d4d9eeb061c024cfa4c8f6e88559df76597d83e71360aaa",
+      "SciWaterBench/shehab_v083/replay.py": "2e4b21aeb5f9be71b0f26437a512762211cdf85ef9d472f401c2c52a953dbcc4"
+    },
+    "approval_scope": "有符号整数格的末两位作为小数段，散列预测；两种消息位均满足10格预算才入选；保存资格位置。",
+    "runner": "scripts/rp1/run_k1_remaining_v7.py",
+    "canonical_method": "Farfoura-PEE"
+  },
+  "GAHSW-k1-v7": {
+    "id": "GAHSW-k1-v7",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "完整原生恢复后的原始信息位；提取不读取真值"
+    },
+    "source": "scripts/rp1/k1_remaining_adapters_v7.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_remaining_adapters_v7.py": "b6b3cf1e8dd3f4b27c3cea2e0342bae2b3814a81a962adc20f35bdacac132177",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+      "results/rp1_three_adapted_v4/adapted_hash_v4.so": "4fe91453da1f27b9de1e065df910aed110617b02afc7163dcffa4c6e36241868",
+      "src/watermark/benchmark/common.py": "49fdbdbacec9612ca74d894664b5466395dcba2e46aabf506c00257d079a2ed9",
+      "src/watermark/benchmark/coverage_methods.py": "73d9526736ed726f86902447439ac121c3b6fc51c03873098b40fa1854594ce2",
+      "src/watermark/benchmark/coverage2_methods.py": "4707e0f20534ca9c258a7a2b329b2e0cdb13d5500d7621e4f178dd1078641c75",
+      "src/watermark/benchmark/coverage3_methods.py": "a510f9481ab60fd62c659b3d23150ef6d9577a881924e9c5c933ff361e477f5f",
+      "src/watermark/benchmark/coverage4_methods.py": "32ed95cdc95793ffe48f0a16c4cb847dadf075690a377a73342372886c5f881f",
+      "src/watermark/benchmark/domain_methods_v5.py": "0a4decf7ec628dc44bee97e1746255878b1d3122dfb06cec6fa0d07013dd934c",
+      "src/watermark/benchmark/recovery_foundations_v1.py": "0d38f240e2e5aa2aa56b89f6b082ddaf6fd669e551e5f7f4ed24befa5fd503b5",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+      "src/watermark/benchmark/zero_numeric_v2.py": "58503919806c1e84a975c3b1a17797123f16ecffb47a5128b272692aecef6d72",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "src/watermark/benchmark/zero_rsd_v1.py": "6740600acb0a2ee7034803ab475eb19b488fbd3c3f481a9277e0859c34f6ce31",
+      "src/watermark/literature_v9.py": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9",
+      "src/watermark/literature_v11.py": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4",
+      "src/watermark/literature_v12.py": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c",
+      "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+      "SciWaterBench/shehab_v083/__init__.py": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72",
+      "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+      "SciWaterBench/shehab_v083/audit.py": "413370b4369456250d4d9eeb061c024cfa4c8f6e88559df76597d83e71360aaa",
+      "SciWaterBench/shehab_v083/replay.py": "2e4b21aeb5f9be71b0f26437a512762211cdf85ef9d472f401c2c52a953dbcc4"
+    },
+    "approval_scope": "同一记录内按字段固定次序两两配对；每对均执行选列、极值避让、直方图和GA；GA为12个体8代、至多8192条固定适应度样本；保存选列与skip。",
+    "runner": "scripts/rp1/run_k1_remaining_v7.py",
+    "canonical_method": "GAHSW"
+  },
+  "HGW-k1-v7": {
+    "id": "HGW-k1-v7",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "完整原生恢复后的原始信息位；提取不读取真值"
+    },
+    "source": "scripts/rp1/k1_remaining_adapters_v7.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_remaining_adapters_v7.py": "b6b3cf1e8dd3f4b27c3cea2e0342bae2b3814a81a962adc20f35bdacac132177",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+      "results/rp1_three_adapted_v4/adapted_hash_v4.so": "4fe91453da1f27b9de1e065df910aed110617b02afc7163dcffa4c6e36241868",
+      "src/watermark/benchmark/common.py": "49fdbdbacec9612ca74d894664b5466395dcba2e46aabf506c00257d079a2ed9",
+      "src/watermark/benchmark/coverage_methods.py": "73d9526736ed726f86902447439ac121c3b6fc51c03873098b40fa1854594ce2",
+      "src/watermark/benchmark/coverage2_methods.py": "4707e0f20534ca9c258a7a2b329b2e0cdb13d5500d7621e4f178dd1078641c75",
+      "src/watermark/benchmark/coverage3_methods.py": "a510f9481ab60fd62c659b3d23150ef6d9577a881924e9c5c933ff361e477f5f",
+      "src/watermark/benchmark/coverage4_methods.py": "32ed95cdc95793ffe48f0a16c4cb847dadf075690a377a73342372886c5f881f",
+      "src/watermark/benchmark/domain_methods_v5.py": "0a4decf7ec628dc44bee97e1746255878b1d3122dfb06cec6fa0d07013dd934c",
+      "src/watermark/benchmark/recovery_foundations_v1.py": "0d38f240e2e5aa2aa56b89f6b082ddaf6fd669e551e5f7f4ed24befa5fd503b5",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+      "src/watermark/benchmark/zero_numeric_v2.py": "58503919806c1e84a975c3b1a17797123f16ecffb47a5128b272692aecef6d72",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "src/watermark/benchmark/zero_rsd_v1.py": "6740600acb0a2ee7034803ab475eb19b488fbd3c3f481a9277e0859c34f6ce31",
+      "src/watermark/literature_v9.py": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9",
+      "src/watermark/literature_v11.py": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4",
+      "src/watermark/literature_v12.py": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c",
+      "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+      "SciWaterBench/shehab_v083/__init__.py": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72",
+      "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+      "SciWaterBench/shehab_v083/audit.py": "413370b4369456250d4d9eeb061c024cfa4c8f6e88559df76597d83e71360aaa",
+      "SciWaterBench/shehab_v083/replay.py": "2e4b21aeb5f9be71b0f26437a512762211cdf85ef9d472f401c2c52a953dbcc4"
+    },
+    "approval_scope": "全部候选单元，不设16384上限；稳定记录ID+字段生成PK；64组，profile A；稀疏直方图与原密集参数搜索等价；保存预测器与峰空位。",
+    "runner": "scripts/rp1/run_k1_remaining_v7.py",
+    "canonical_method": "HGW"
+  },
+  "NSHGW-k1-v7": {
+    "id": "NSHGW-k1-v7",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "完整原生恢复后的原始信息位；提取不读取真值"
+    },
+    "source": "scripts/rp1/k1_remaining_adapters_v7.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_remaining_adapters_v7.py": "b6b3cf1e8dd3f4b27c3cea2e0342bae2b3814a81a962adc20f35bdacac132177",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+      "results/rp1_three_adapted_v4/adapted_hash_v4.so": "4fe91453da1f27b9de1e065df910aed110617b02afc7163dcffa4c6e36241868",
+      "src/watermark/benchmark/common.py": "49fdbdbacec9612ca74d894664b5466395dcba2e46aabf506c00257d079a2ed9",
+      "src/watermark/benchmark/coverage_methods.py": "73d9526736ed726f86902447439ac121c3b6fc51c03873098b40fa1854594ce2",
+      "src/watermark/benchmark/coverage2_methods.py": "4707e0f20534ca9c258a7a2b329b2e0cdb13d5500d7621e4f178dd1078641c75",
+      "src/watermark/benchmark/coverage3_methods.py": "a510f9481ab60fd62c659b3d23150ef6d9577a881924e9c5c933ff361e477f5f",
+      "src/watermark/benchmark/coverage4_methods.py": "32ed95cdc95793ffe48f0a16c4cb847dadf075690a377a73342372886c5f881f",
+      "src/watermark/benchmark/domain_methods_v5.py": "0a4decf7ec628dc44bee97e1746255878b1d3122dfb06cec6fa0d07013dd934c",
+      "src/watermark/benchmark/recovery_foundations_v1.py": "0d38f240e2e5aa2aa56b89f6b082ddaf6fd669e551e5f7f4ed24befa5fd503b5",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+      "src/watermark/benchmark/zero_numeric_v2.py": "58503919806c1e84a975c3b1a17797123f16ecffb47a5128b272692aecef6d72",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "src/watermark/benchmark/zero_rsd_v1.py": "6740600acb0a2ee7034803ab475eb19b488fbd3c3f481a9277e0859c34f6ce31",
+      "src/watermark/literature_v9.py": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9",
+      "src/watermark/literature_v11.py": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4",
+      "src/watermark/literature_v12.py": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c",
+      "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+      "SciWaterBench/shehab_v083/__init__.py": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72",
+      "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+      "SciWaterBench/shehab_v083/audit.py": "413370b4369456250d4d9eeb061c024cfa4c8f6e88559df76597d83e71360aaa",
+      "SciWaterBench/shehab_v083/replay.py": "2e4b21aeb5f9be71b0f26437a512762211cdf85ef9d472f401c2c52a953dbcc4"
+    },
+    "approval_scope": "全部候选单元平衡分64组；全局中点预测、相邻空bin；不做外部裁剪。",
+    "runner": "scripts/rp1/run_k1_remaining_v7.py",
+    "canonical_method": "NSHGW"
+  },
+  "SDHSW-k1-v7": {
+    "id": "SDHSW-k1-v7",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "完整原生恢复后的原始信息位；提取不读取真值"
+    },
+    "source": "scripts/rp1/k1_remaining_adapters_v7.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_remaining_adapters_v7.py": "b6b3cf1e8dd3f4b27c3cea2e0342bae2b3814a81a962adc20f35bdacac132177",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+      "results/rp1_three_adapted_v4/adapted_hash_v4.so": "4fe91453da1f27b9de1e065df910aed110617b02afc7163dcffa4c6e36241868",
+      "src/watermark/benchmark/common.py": "49fdbdbacec9612ca74d894664b5466395dcba2e46aabf506c00257d079a2ed9",
+      "src/watermark/benchmark/coverage_methods.py": "73d9526736ed726f86902447439ac121c3b6fc51c03873098b40fa1854594ce2",
+      "src/watermark/benchmark/coverage2_methods.py": "4707e0f20534ca9c258a7a2b329b2e0cdb13d5500d7621e4f178dd1078641c75",
+      "src/watermark/benchmark/coverage3_methods.py": "a510f9481ab60fd62c659b3d23150ef6d9577a881924e9c5c933ff361e477f5f",
+      "src/watermark/benchmark/coverage4_methods.py": "32ed95cdc95793ffe48f0a16c4cb847dadf075690a377a73342372886c5f881f",
+      "src/watermark/benchmark/domain_methods_v5.py": "0a4decf7ec628dc44bee97e1746255878b1d3122dfb06cec6fa0d07013dd934c",
+      "src/watermark/benchmark/recovery_foundations_v1.py": "0d38f240e2e5aa2aa56b89f6b082ddaf6fd669e551e5f7f4ed24befa5fd503b5",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+      "src/watermark/benchmark/zero_numeric_v2.py": "58503919806c1e84a975c3b1a17797123f16ecffb47a5128b272692aecef6d72",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "src/watermark/benchmark/zero_rsd_v1.py": "6740600acb0a2ee7034803ab475eb19b488fbd3c3f481a9277e0859c34f6ce31",
+      "src/watermark/literature_v9.py": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9",
+      "src/watermark/literature_v11.py": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4",
+      "src/watermark/literature_v12.py": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c",
+      "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+      "SciWaterBench/shehab_v083/__init__.py": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72",
+      "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+      "SciWaterBench/shehab_v083/audit.py": "413370b4369456250d4d9eeb061c024cfa4c8f6e88559df76597d83e71360aaa",
+      "SciWaterBench/shehab_v083/replay.py": "2e4b21aeb5f9be71b0f26437a512762211cdf85ef9d472f401c2c52a953dbcc4"
+    },
+    "approval_scope": "按稳定ID排序与固定字段序构成表；相邻两行两列构成方形预测，4组两层，最低峰频数2；奇数尾行保持；双层逆序恢复。相邻关系是表的组织规则，不解释为物理邻接。",
+    "runner": "scripts/rp1/run_k1_remaining_v7.py",
+    "canonical_method": "SDHSW"
+  },
+  "Medical-CP-k1-v7": {
+    "id": "Medical-CP-k1-v7",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "完整原生恢复后的原始信息位；提取不读取真值"
+    },
+    "source": "scripts/rp1/k1_remaining_adapters_v7.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_remaining_adapters_v7.py": "b6b3cf1e8dd3f4b27c3cea2e0342bae2b3814a81a962adc20f35bdacac132177",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+      "results/rp1_three_adapted_v4/adapted_hash_v4.so": "4fe91453da1f27b9de1e065df910aed110617b02afc7163dcffa4c6e36241868",
+      "src/watermark/benchmark/common.py": "49fdbdbacec9612ca74d894664b5466395dcba2e46aabf506c00257d079a2ed9",
+      "src/watermark/benchmark/coverage_methods.py": "73d9526736ed726f86902447439ac121c3b6fc51c03873098b40fa1854594ce2",
+      "src/watermark/benchmark/coverage2_methods.py": "4707e0f20534ca9c258a7a2b329b2e0cdb13d5500d7621e4f178dd1078641c75",
+      "src/watermark/benchmark/coverage3_methods.py": "a510f9481ab60fd62c659b3d23150ef6d9577a881924e9c5c933ff361e477f5f",
+      "src/watermark/benchmark/coverage4_methods.py": "32ed95cdc95793ffe48f0a16c4cb847dadf075690a377a73342372886c5f881f",
+      "src/watermark/benchmark/domain_methods_v5.py": "0a4decf7ec628dc44bee97e1746255878b1d3122dfb06cec6fa0d07013dd934c",
+      "src/watermark/benchmark/recovery_foundations_v1.py": "0d38f240e2e5aa2aa56b89f6b082ddaf6fd669e551e5f7f4ed24befa5fd503b5",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+      "src/watermark/benchmark/zero_numeric_v2.py": "58503919806c1e84a975c3b1a17797123f16ecffb47a5128b272692aecef6d72",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "src/watermark/benchmark/zero_rsd_v1.py": "6740600acb0a2ee7034803ab475eb19b488fbd3c3f481a9277e0859c34f6ce31",
+      "src/watermark/literature_v9.py": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9",
+      "src/watermark/literature_v11.py": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4",
+      "src/watermark/literature_v12.py": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c",
+      "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+      "SciWaterBench/shehab_v083/__init__.py": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72",
+      "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+      "SciWaterBench/shehab_v083/audit.py": "413370b4369456250d4d9eeb061c024cfa4c8f6e88559df76597d83e71360aaa",
+      "SciWaterBench/shehab_v083/replay.py": "2e4b21aeb5f9be71b0f26437a512762211cdf85ef9d472f401c2c52a953dbcc4"
+    },
+    "approval_scope": "仅用原始train的数值和标签拟合IG与PSO；每数据集强度拟合一次并供S1/S2复用；16粒子24轮，固定512条训练样本；保存原值等价beta/eta辅助信息。",
+    "runner": "scripts/rp1/run_k1_remaining_v7.py",
+    "canonical_method": "Medical-CP"
+  },
+  "Hu2009-k1-v7": {
+    "id": "Hu2009-k1-v7",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "paper_bits",
+      "reviewed": true,
+      "meaning": "完整原生恢复后的原始信息位；提取不读取真值"
+    },
+    "source": "scripts/rp1/k1_remaining_adapters_v7.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_remaining_adapters_v7.py": "b6b3cf1e8dd3f4b27c3cea2e0342bae2b3814a81a962adc20f35bdacac132177",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+      "results/rp1_three_adapted_v4/adapted_hash_v4.so": "4fe91453da1f27b9de1e065df910aed110617b02afc7163dcffa4c6e36241868",
+      "src/watermark/benchmark/common.py": "49fdbdbacec9612ca74d894664b5466395dcba2e46aabf506c00257d079a2ed9",
+      "src/watermark/benchmark/coverage_methods.py": "73d9526736ed726f86902447439ac121c3b6fc51c03873098b40fa1854594ce2",
+      "src/watermark/benchmark/coverage2_methods.py": "4707e0f20534ca9c258a7a2b329b2e0cdb13d5500d7621e4f178dd1078641c75",
+      "src/watermark/benchmark/coverage3_methods.py": "a510f9481ab60fd62c659b3d23150ef6d9577a881924e9c5c933ff361e477f5f",
+      "src/watermark/benchmark/coverage4_methods.py": "32ed95cdc95793ffe48f0a16c4cb847dadf075690a377a73342372886c5f881f",
+      "src/watermark/benchmark/domain_methods_v5.py": "0a4decf7ec628dc44bee97e1746255878b1d3122dfb06cec6fa0d07013dd934c",
+      "src/watermark/benchmark/recovery_foundations_v1.py": "0d38f240e2e5aa2aa56b89f6b082ddaf6fd669e551e5f7f4ed24befa5fd503b5",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+      "src/watermark/benchmark/zero_numeric_v2.py": "58503919806c1e84a975c3b1a17797123f16ecffb47a5128b272692aecef6d72",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "src/watermark/benchmark/zero_rsd_v1.py": "6740600acb0a2ee7034803ab475eb19b488fbd3c3f481a9277e0859c34f6ce31",
+      "src/watermark/literature_v9.py": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9",
+      "src/watermark/literature_v11.py": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4",
+      "src/watermark/literature_v12.py": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c",
+      "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+      "SciWaterBench/shehab_v083/__init__.py": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72",
+      "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+      "SciWaterBench/shehab_v083/audit.py": "413370b4369456250d4d9eeb061c024cfa4c8f6e88559df76597d83e71360aaa",
+      "SciWaterBench/shehab_v083/replay.py": "2e4b21aeb5f9be71b0f26437a512762211cdf85ef9d472f401c2c52a953dbcc4"
+    },
+    "approval_scope": "原文可逆密钥流XOR分支，epsilon3，原生平票编码空间取0；取最终解密信息位。",
+    "runner": "scripts/rp1/run_k1_remaining_v7.py",
+    "canonical_method": "Hu2009"
+  },
+  "Zhou2007-k1-v7": {
+    "id": "Zhou2007-k1-v7",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "paper_bits",
+      "reviewed": true,
+      "meaning": "完整原生恢复后的原始信息位；提取不读取真值"
+    },
+    "source": "scripts/rp1/k1_remaining_adapters_v7.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_remaining_adapters_v7.py": "b6b3cf1e8dd3f4b27c3cea2e0342bae2b3814a81a962adc20f35bdacac132177",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+      "results/rp1_three_adapted_v4/adapted_hash_v4.so": "4fe91453da1f27b9de1e065df910aed110617b02afc7163dcffa4c6e36241868",
+      "src/watermark/benchmark/common.py": "49fdbdbacec9612ca74d894664b5466395dcba2e46aabf506c00257d079a2ed9",
+      "src/watermark/benchmark/coverage_methods.py": "73d9526736ed726f86902447439ac121c3b6fc51c03873098b40fa1854594ce2",
+      "src/watermark/benchmark/coverage2_methods.py": "4707e0f20534ca9c258a7a2b329b2e0cdb13d5500d7621e4f178dd1078641c75",
+      "src/watermark/benchmark/coverage3_methods.py": "a510f9481ab60fd62c659b3d23150ef6d9577a881924e9c5c933ff361e477f5f",
+      "src/watermark/benchmark/coverage4_methods.py": "32ed95cdc95793ffe48f0a16c4cb847dadf075690a377a73342372886c5f881f",
+      "src/watermark/benchmark/domain_methods_v5.py": "0a4decf7ec628dc44bee97e1746255878b1d3122dfb06cec6fa0d07013dd934c",
+      "src/watermark/benchmark/recovery_foundations_v1.py": "0d38f240e2e5aa2aa56b89f6b082ddaf6fd669e551e5f7f4ed24befa5fd503b5",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+      "src/watermark/benchmark/zero_numeric_v2.py": "58503919806c1e84a975c3b1a17797123f16ecffb47a5128b272692aecef6d72",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "src/watermark/benchmark/zero_rsd_v1.py": "6740600acb0a2ee7034803ab475eb19b488fbd3c3f481a9277e0859c34f6ce31",
+      "src/watermark/literature_v9.py": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9",
+      "src/watermark/literature_v11.py": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4",
+      "src/watermark/literature_v12.py": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c",
+      "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+      "SciWaterBench/shehab_v083/__init__.py": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72",
+      "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+      "SciWaterBench/shehab_v083/audit.py": "413370b4369456250d4d9eeb061c024cfa4c8f6e88559df76597d83e71360aaa",
+      "SciWaterBench/shehab_v083/replay.py": "2e4b21aeb5f9be71b0f26437a512762211cdf85ef9d472f401c2c52a953dbcc4"
+    },
+    "approval_scope": "原生BCH(7,4)，64信息位编码为112位；BMP头与密钥凭据；完整BCH解码后保留孤立像素滤除。",
+    "runner": "scripts/rp1/run_k1_remaining_v7.py",
+    "canonical_method": "Zhou2007"
+  },
+  "Sardroudi2010-k1-v7": {
+    "id": "Sardroudi2010-k1-v7",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "paper_bits",
+      "reviewed": true,
+      "meaning": "完整原生恢复后的原始信息位；提取不读取真值"
+    },
+    "source": "scripts/rp1/k1_remaining_adapters_v7.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_remaining_adapters_v7.py": "b6b3cf1e8dd3f4b27c3cea2e0342bae2b3814a81a962adc20f35bdacac132177",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+      "results/rp1_three_adapted_v4/adapted_hash_v4.so": "4fe91453da1f27b9de1e065df910aed110617b02afc7163dcffa4c6e36241868",
+      "src/watermark/benchmark/common.py": "49fdbdbacec9612ca74d894664b5466395dcba2e46aabf506c00257d079a2ed9",
+      "src/watermark/benchmark/coverage_methods.py": "73d9526736ed726f86902447439ac121c3b6fc51c03873098b40fa1854594ce2",
+      "src/watermark/benchmark/coverage2_methods.py": "4707e0f20534ca9c258a7a2b329b2e0cdb13d5500d7621e4f178dd1078641c75",
+      "src/watermark/benchmark/coverage3_methods.py": "a510f9481ab60fd62c659b3d23150ef6d9577a881924e9c5c933ff361e477f5f",
+      "src/watermark/benchmark/coverage4_methods.py": "32ed95cdc95793ffe48f0a16c4cb847dadf075690a377a73342372886c5f881f",
+      "src/watermark/benchmark/domain_methods_v5.py": "0a4decf7ec628dc44bee97e1746255878b1d3122dfb06cec6fa0d07013dd934c",
+      "src/watermark/benchmark/recovery_foundations_v1.py": "0d38f240e2e5aa2aa56b89f6b082ddaf6fd669e551e5f7f4ed24befa5fd503b5",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+      "src/watermark/benchmark/zero_numeric_v2.py": "58503919806c1e84a975c3b1a17797123f16ecffb47a5128b272692aecef6d72",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "src/watermark/benchmark/zero_rsd_v1.py": "6740600acb0a2ee7034803ab475eb19b488fbd3c3f481a9277e0859c34f6ce31",
+      "src/watermark/literature_v9.py": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9",
+      "src/watermark/literature_v11.py": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4",
+      "src/watermark/literature_v12.py": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c",
+      "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+      "SciWaterBench/shehab_v083/__init__.py": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72",
+      "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+      "SciWaterBench/shehab_v083/audit.py": "413370b4369456250d4d9eeb061c024cfa4c8f6e88559df76597d83e71360aaa",
+      "SciWaterBench/shehab_v083/replay.py": "2e4b21aeb5f9be71b0f26437a512762211cdf85ef9d472f401c2c52a953dbcc4"
+    },
+    "approval_scope": "MSB3/LSB3，低位补偿；保留缺位邻域恢复、对称恢复和孤立像素滤除。固定随机消息不按图像先验另行设计。",
+    "runner": "scripts/rp1/run_k1_remaining_v7.py",
+    "canonical_method": "Sardroudi2010"
+  },
+  "SelfID-k1-v7": {
+    "id": "SelfID-k1-v7",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 32,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "完整原生恢复后的原始信息位；提取不读取真值"
+    },
+    "source": "scripts/rp1/k1_remaining_adapters_v7.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_remaining_adapters_v7.py": "b6b3cf1e8dd3f4b27c3cea2e0342bae2b3814a81a962adc20f35bdacac132177",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+      "results/rp1_three_adapted_v4/adapted_hash_v4.so": "4fe91453da1f27b9de1e065df910aed110617b02afc7163dcffa4c6e36241868",
+      "src/watermark/benchmark/common.py": "49fdbdbacec9612ca74d894664b5466395dcba2e46aabf506c00257d079a2ed9",
+      "src/watermark/benchmark/coverage_methods.py": "73d9526736ed726f86902447439ac121c3b6fc51c03873098b40fa1854594ce2",
+      "src/watermark/benchmark/coverage2_methods.py": "4707e0f20534ca9c258a7a2b329b2e0cdb13d5500d7621e4f178dd1078641c75",
+      "src/watermark/benchmark/coverage3_methods.py": "a510f9481ab60fd62c659b3d23150ef6d9577a881924e9c5c933ff361e477f5f",
+      "src/watermark/benchmark/coverage4_methods.py": "32ed95cdc95793ffe48f0a16c4cb847dadf075690a377a73342372886c5f881f",
+      "src/watermark/benchmark/domain_methods_v5.py": "0a4decf7ec628dc44bee97e1746255878b1d3122dfb06cec6fa0d07013dd934c",
+      "src/watermark/benchmark/recovery_foundations_v1.py": "0d38f240e2e5aa2aa56b89f6b082ddaf6fd669e551e5f7f4ed24befa5fd503b5",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+      "src/watermark/benchmark/zero_numeric_v2.py": "58503919806c1e84a975c3b1a17797123f16ecffb47a5128b272692aecef6d72",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "src/watermark/benchmark/zero_rsd_v1.py": "6740600acb0a2ee7034803ab475eb19b488fbd3c3f481a9277e0859c34f6ce31",
+      "src/watermark/literature_v9.py": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9",
+      "src/watermark/literature_v11.py": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4",
+      "src/watermark/literature_v12.py": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c",
+      "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+      "SciWaterBench/shehab_v083/__init__.py": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72",
+      "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+      "SciWaterBench/shehab_v083/audit.py": "413370b4369456250d4d9eeb061c024cfa4c8f6e88559df76597d83e71360aaa",
+      "SciWaterBench/shehab_v083/replay.py": "2e4b21aeb5f9be71b0f26437a512762211cdf85ef9d472f401c2c52a953dbcc4"
+    },
+    "approval_scope": "32原始信息位取固定消息前4字节；3个低位含原生参数校验、消息校验和消息片；提取先恢复消息再检查候选，不读取真值。",
+    "runner": "scripts/rp1/run_k1_remaining_v7.py",
+    "canonical_method": "SelfID"
+  },
+  "CuiXu2020-k1-v7": {
+    "id": "CuiXu2020-k1-v7",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 32,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "完整原生恢复后的原始信息位；提取不读取真值"
+    },
+    "source": "scripts/rp1/k1_remaining_adapters_v7.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_remaining_adapters_v7.py": "b6b3cf1e8dd3f4b27c3cea2e0342bae2b3814a81a962adc20f35bdacac132177",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+      "results/rp1_three_adapted_v4/adapted_hash_v4.so": "4fe91453da1f27b9de1e065df910aed110617b02afc7163dcffa4c6e36241868",
+      "src/watermark/benchmark/common.py": "49fdbdbacec9612ca74d894664b5466395dcba2e46aabf506c00257d079a2ed9",
+      "src/watermark/benchmark/coverage_methods.py": "73d9526736ed726f86902447439ac121c3b6fc51c03873098b40fa1854594ce2",
+      "src/watermark/benchmark/coverage2_methods.py": "4707e0f20534ca9c258a7a2b329b2e0cdb13d5500d7621e4f178dd1078641c75",
+      "src/watermark/benchmark/coverage3_methods.py": "a510f9481ab60fd62c659b3d23150ef6d9577a881924e9c5c933ff361e477f5f",
+      "src/watermark/benchmark/coverage4_methods.py": "32ed95cdc95793ffe48f0a16c4cb847dadf075690a377a73342372886c5f881f",
+      "src/watermark/benchmark/domain_methods_v5.py": "0a4decf7ec628dc44bee97e1746255878b1d3122dfb06cec6fa0d07013dd934c",
+      "src/watermark/benchmark/recovery_foundations_v1.py": "0d38f240e2e5aa2aa56b89f6b082ddaf6fd669e551e5f7f4ed24befa5fd503b5",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+      "src/watermark/benchmark/zero_numeric_v2.py": "58503919806c1e84a975c3b1a17797123f16ecffb47a5128b272692aecef6d72",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "src/watermark/benchmark/zero_rsd_v1.py": "6740600acb0a2ee7034803ab475eb19b488fbd3c3f481a9277e0859c34f6ce31",
+      "src/watermark/literature_v9.py": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9",
+      "src/watermark/literature_v11.py": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4",
+      "src/watermark/literature_v12.py": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c",
+      "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+      "SciWaterBench/shehab_v083/__init__.py": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72",
+      "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+      "SciWaterBench/shehab_v083/audit.py": "413370b4369456250d4d9eeb061c024cfa4c8f6e88559df76597d83e71360aaa",
+      "SciWaterBench/shehab_v083/replay.py": "2e4b21aeb5f9be71b0f26437a512762211cdf85ef9d472f401c2c52a953dbcc4"
+    },
+    "approval_scope": "零水印：数值特征位与32位消息异或后注册；独立恢复。数值不变，每数据集阶段只注册一次，不按alpha重复。",
+    "runner": "scripts/rp1/run_k1_remaining_v7.py",
+    "canonical_method": "CuiXu2020"
+  },
+  "Zhao2024-RSD-k1-v7": {
+    "id": "Zhao2024-RSD-k1-v7",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "完成原生输出、辅助依赖与数值映射登记及合成接口检查；按固定参数执行，BER和载体检查决定是否进入用途评价。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 32,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "完整原生恢复后的原始信息位；提取不读取真值"
+    },
+    "source": "scripts/rp1/k1_remaining_adapters_v7.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_remaining_adapters_v7.py": "b6b3cf1e8dd3f4b27c3cea2e0342bae2b3814a81a962adc20f35bdacac132177",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "scripts/rp1/three_adapted_methods_v4.py": "09dfa23d570e8cbc04c7f7865ebee1a64f7d27ff6b5f144b524b831d0ad0b24f",
+      "results/rp1_three_adapted_v4/adapted_hash_v4.so": "4fe91453da1f27b9de1e065df910aed110617b02afc7163dcffa4c6e36241868",
+      "src/watermark/benchmark/common.py": "49fdbdbacec9612ca74d894664b5466395dcba2e46aabf506c00257d079a2ed9",
+      "src/watermark/benchmark/coverage_methods.py": "73d9526736ed726f86902447439ac121c3b6fc51c03873098b40fa1854594ce2",
+      "src/watermark/benchmark/coverage2_methods.py": "4707e0f20534ca9c258a7a2b329b2e0cdb13d5500d7621e4f178dd1078641c75",
+      "src/watermark/benchmark/coverage3_methods.py": "a510f9481ab60fd62c659b3d23150ef6d9577a881924e9c5c933ff361e477f5f",
+      "src/watermark/benchmark/coverage4_methods.py": "32ed95cdc95793ffe48f0a16c4cb847dadf075690a377a73342372886c5f881f",
+      "src/watermark/benchmark/domain_methods_v5.py": "0a4decf7ec628dc44bee97e1746255878b1d3122dfb06cec6fa0d07013dd934c",
+      "src/watermark/benchmark/recovery_foundations_v1.py": "0d38f240e2e5aa2aa56b89f6b082ddaf6fd669e551e5f7f4ed24befa5fd503b5",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/literature_adapters_v8.py": "114d71b30e9cc94de7df2eea34671783f63d213a4f793a4d3d6be6e8f754e7d2",
+      "src/watermark/benchmark/zero_numeric_v2.py": "58503919806c1e84a975c3b1a17797123f16ecffb47a5128b272692aecef6d72",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "src/watermark/benchmark/zero_rsd_v1.py": "6740600acb0a2ee7034803ab475eb19b488fbd3c3f481a9277e0859c34f6ce31",
+      "src/watermark/literature_v9.py": "b4583e75d26e7bb1b4fce6eb899d0f6f85fbf9a1f0c500bfefe8a83e535b02d9",
+      "src/watermark/literature_v11.py": "5ddca9fd9abd188026eb4f963789c618d5dde03cbd263123f6b82254b76210d4",
+      "src/watermark/literature_v12.py": "44e943abf75e61082b606e08e6ff9f56e4c6d26ca3ca45275382b3f19470ce0c",
+      "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+      "SciWaterBench/shehab_v083/__init__.py": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72",
+      "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+      "SciWaterBench/shehab_v083/audit.py": "413370b4369456250d4d9eeb061c024cfa4c8f6e88559df76597d83e71360aaa",
+      "SciWaterBench/shehab_v083/replay.py": "2e4b21aeb5f9be71b0f26437a512762211cdf85ef9d472f401c2c52a953dbcc4"
+    },
+    "approval_scope": "零水印：保留原生鲁棒孤子分布和循环编码；32信息位；辅助证书含原值等价数值字符。数值不变，每数据集阶段一次。",
+    "runner": "scripts/rp1/run_k1_remaining_v7.py",
+    "canonical_method": "Zhao2024-RSD"
+  }
+}

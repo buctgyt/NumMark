@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "basis": "docs/Watermark_System_Design_v2.0.md",
+  "confirmed": [
+    "Research evaluation before embedding and independent verification",
+    "RP1 scope: 23 observational, 4 generative, 1 zero-watermark and 5 evidence-pending identities",
+    "Detection, scientific effects and downstream tasks retain their own evidence",
+    "Local command entry, JSON/CSV evidence and browsable report first"
+  ],
+  "operational_requirements": {
+    "status": "not_confirmed",
+    "business_assessment": "not_evaluated",
+    "blocks_S0_to_S3_measurement": false
+  },
+  "next_acceptance": [
+    {
+      "id": "S2-daily",
+      "work": "Resolve one registered daily input, native mapping, dates, mask and full context; replay MHW/DHW against frozen outputs",
+      "must_check": ["frozen references", "84-day DHW context", "MHW censored events", "same artifact identity", "units and support sets"],
+      "status": "completed_registered_representative",
+      "case": "daily_2024_ak_r000",
+      "evidence": "reports/system_maintenance/s2_v1/acceptance.json"
+    },
+    {
+      "id": "S2-weekly",
+      "work": "Replay a registered weekly input through a frozen reconstruction model with the same mask and scoring target",
+      "must_check": ["model hash", "training history", "common scoring target", "CUDA for neural inference", "no silent retraining or CPU fallback"],
+      "status": "completed_registered_representative",
+      "case": "weekly_2019_qim_r000",
+      "evidence": "reports/system_maintenance/s2_v1/acceptance.json"
+    },
+    {
+      "id": "S2-generation",
+      "work": "Replay one registered marked/unmarked pair's distribution metrics and compare frozen outputs",
+      "must_check": ["v15/v16 paired array hashes", "no shuffled-row pairing", "TimeWak joint-table denominator", "TableMark shared variants"],
+      "status": "completed_registered_representative",
+      "case": "generation_muse_site2_m4_r0000",
+      "evidence": "reports/system_maintenance/s2_v1/acceptance.json",
+      "scope": "MUSE retained pair only; TimeWak and TableMark shared identities remain historical S0/S1 evidence, not executable S2 coverage"
+    },
+    {
+      "id": "S3",
+      "work": "Add full-window cases and same-artifact detection/science/downstream reports after typed adapters are verified",
+      "status": "pending"
+    },
+    {
+      "id": "S4",
+      "work": "Connect representative presence and message methods, saved-file readback and independent detector contexts; then extend per capability",
+      "status": "pending"
+    },
+    {
+      "id": "S5",
+      "work": "Confirm principal user flow before implementing interactive UI",
+      "status": "pending"
+    }
+  ],
+  "research_gaps_not_solved_by_system_import": [
+    "Natural unmarked-versus-unmarked generation variability",
+    "Generator representation and temporal quality diagnostics",
+    "Core mechanism evidence for the remaining five literature candidates",
+    "Operational tolerance sources and applicability ranges"
+  ]
+}

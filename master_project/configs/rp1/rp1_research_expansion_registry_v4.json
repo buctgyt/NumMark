@@ -1,0 +1,531 @@
+{
+  "schema_version": "rp1_research_expansion_v4.0",
+  "created_at_utc": "2026-10-12T03:04:35.807399+00:00",
+  "status": "research_completed_and_12_point_method_pilot_completed; additional_scientific_tasks_proposed",
+  "RP2": false,
+  "historical_policy": "preserve existing results and thresholds; no old perturbation budget for method inclusion",
+  "method_count": 16,
+  "methods_with_v3_or_v4_runs": 11,
+  "parameter_records_across_versions": 87,
+  "warning": "Counts combine different experiment coverage; not 87 fully evaluated or independent comparisons",
+  "methods": [
+    {
+      "method_id": "AK",
+      "identity": "external_algorithm_reimplementation_with_OISST_mapping",
+      "status": "prior_v3_experiments_preserved",
+      "new_pilot_points": null
+    },
+    {
+      "method_id": "ST-Mark",
+      "identity": "external_published_code_variant_with_known_paper_differences",
+      "status": "prior_v3_experiments_preserved",
+      "new_pilot_points": null
+    },
+    {
+      "method_id": "HGW-OISST-adapted",
+      "identity": "external_mechanism_structural_adaptation_profile_B",
+      "status": "prior_v3_experiments_preserved",
+      "new_pilot_points": null
+    },
+    {
+      "method_id": "SRP-WM",
+      "identity": "project_internal_preexisting_method_not_external_baseline",
+      "status": "prior_v3_experiments_preserved",
+      "new_pilot_points": null
+    },
+    {
+      "method_id": "SS",
+      "identity": "benchmark_reference_not_external_paper_reproduction",
+      "status": "prior_v3_experiments_preserved",
+      "new_pilot_points": null
+    },
+    {
+      "method_id": "QIM",
+      "identity": "benchmark_reference_not_external_paper_reproduction",
+      "status": "prior_v3_experiments_preserved",
+      "new_pilot_points": null
+    },
+    {
+      "method_id": "TemporalDWT-QIM",
+      "identity": "benchmark_reference_not_STMark_or_audio_paper_reproduction",
+      "status": "prior_v3_experiments_preserved",
+      "new_pilot_points": null
+    },
+    {
+      "method_id": "TabularMark",
+      "identity": "external_paper_priority_reproduction",
+      "status": "prior_v3_experiments_preserved",
+      "new_pilot_points": null
+    },
+    {
+      "method_id": "SCPW",
+      "identity": "external_paper_priority_source_recovery",
+      "status": "source_or_adaptation_research_no_new_OISST_result",
+      "new_pilot_points": 0
+    },
+    {
+      "method_id": "RCV",
+      "identity": "external_paper_new_candidate",
+      "status": "new_adapted_52_week_pilot_complete",
+      "new_pilot_points": 4
+    },
+    {
+      "method_id": "WGTD",
+      "identity": "historical_OISST_adaptation",
+      "status": "new_adapted_52_week_pilot_complete",
+      "new_pilot_points": 4
+    },
+    {
+      "method_id": "Shehab",
+      "identity": "historical_evidence_consistent_reimplementation",
+      "status": "new_adapted_52_week_pilot_complete",
+      "new_pilot_points": 4
+    },
+    {
+      "method_id": "Farfoura-PEE",
+      "identity": "external_paper_pending_adaptation",
+      "status": "source_or_adaptation_research_no_new_OISST_result",
+      "new_pilot_points": 0
+    },
+    {
+      "method_id": "GAHSW",
+      "identity": "external_paper_pending_adaptation",
+      "status": "source_or_adaptation_research_no_new_OISST_result",
+      "new_pilot_points": 0
+    },
+    {
+      "method_id": "PKF",
+      "identity": "external_paper_host_mismatch",
+      "status": "source_or_adaptation_research_no_new_OISST_result",
+      "new_pilot_points": 0
+    },
+    {
+      "method_id": "B2Mark",
+      "identity": "external published method, author code obtained; numerical multi-bit OISST adaptation pending",
+      "status": "new_candidate_source_review",
+      "new_pilot_points": 0,
+      "source_ids": [
+        "b2mark",
+        "b2mark_code"
+      ]
+    }
+  ],
+  "method_pilot_registry": "configs/rp1/rp1_method_expansion_registry_v4.json",
+  "method_pilot_summary": "results/rp1_method_expansion_v4/verification.json",
+  "metrics": [
+    {
+      "metric_id": "relative_nino34",
+      "name": "相对 Niño3.4 与持续状态",
+      "dataset_branch": "weekly",
+      "source_ids": [
+        "cpc_roni"
+      ],
+      "priority": 1,
+      "status": "proposed_not_executed",
+      "watermark_acceptance_tolerance": null,
+      "authority_defines_watermark_safety": false
+    },
+    {
+      "metric_id": "dmi_persistence",
+      "name": "DMI 持续事件",
+      "dataset_branch": "weekly",
+      "source_ids": [
+        "bom_indices"
+      ],
+      "priority": 1,
+      "status": "proposed_not_executed",
+      "watermark_acceptance_tolerance": null,
+      "authority_defines_watermark_safety": false
+    },
+    {
+      "metric_id": "tni",
+      "name": "太平洋东西温差",
+      "dataset_branch": "weekly_to_monthly_approximation",
+      "source_ids": [
+        "psl_indices"
+      ],
+      "priority": 2,
+      "status": "proposed_not_executed",
+      "watermark_acceptance_tolerance": null,
+      "authority_defines_watermark_safety": false
+    },
+    {
+      "metric_id": "pdo",
+      "name": "北太平洋主成分模式",
+      "dataset_branch": "weekly_to_monthly_approximation",
+      "source_ids": [
+        "psl_indices"
+      ],
+      "priority": 1,
+      "status": "proposed_not_executed",
+      "watermark_acceptance_tolerance": null,
+      "authority_defines_watermark_safety": false
+    },
+    {
+      "metric_id": "atlantic_contrasts",
+      "name": "ATL3/热带南北温差/相对MDR",
+      "dataset_branch": "weekly",
+      "source_ids": [
+        "atlantic"
+      ],
+      "priority": 2,
+      "status": "proposed_not_executed",
+      "watermark_acceptance_tolerance": null,
+      "authority_defines_watermark_safety": false
+    },
+    {
+      "metric_id": "sst_trend",
+      "name": "长期 SST 趋势",
+      "dataset_branch": "long_record",
+      "source_ids": [
+        "jma_trend",
+        "copernicus_trend"
+      ],
+      "priority": 2,
+      "status": "proposed_not_executed",
+      "watermark_acceptance_tolerance": null,
+      "authority_defines_watermark_safety": false
+    },
+    {
+      "metric_id": "weekly_extreme_area",
+      "name": "格点周暖异常面积与完整事件",
+      "dataset_branch": "weekly",
+      "source_ids": [],
+      "priority": 1,
+      "status": "proposed_not_executed",
+      "watermark_acceptance_tolerance": null,
+      "authority_defines_watermark_safety": false
+    },
+    {
+      "metric_id": "mhw_daily",
+      "name": "日海洋热浪起止/强度/类别/面积",
+      "dataset_branch": "daily_v21",
+      "source_ids": [
+        "hobday2016",
+        "ghrsst_mhw",
+        "hobday_categories"
+      ],
+      "priority": 1,
+      "status": "proposed_not_executed",
+      "watermark_acceptance_tolerance": null,
+      "authority_defines_watermark_safety": false
+    },
+    {
+      "metric_id": "coral_heat_stress",
+      "name": "HotSpot/DHW 热应激",
+      "dataset_branch": "daily_v21",
+      "source_ids": [
+        "crw"
+      ],
+      "priority": 2,
+      "status": "proposed_not_executed",
+      "watermark_acceptance_tolerance": null,
+      "authority_defines_watermark_safety": false
+    },
+    {
+      "metric_id": "fronts",
+      "name": "大尺度锋面位置/强度",
+      "dataset_branch": "daily_v21",
+      "source_ids": [
+        "front1992"
+      ],
+      "priority": 2,
+      "status": "proposed_not_executed",
+      "watermark_acceptance_tolerance": null,
+      "authority_defines_watermark_safety": false
+    },
+    {
+      "metric_id": "temporal_structure",
+      "name": "季节振幅/滞后相关/频率能量",
+      "dataset_branch": "weekly",
+      "source_ids": [],
+      "priority": 1,
+      "status": "proposed_not_executed",
+      "watermark_acceptance_tolerance": null,
+      "authority_defines_watermark_safety": false
+    },
+    {
+      "metric_id": "local_perturbation",
+      "name": "误差高分位/空间块/被修改值RMS",
+      "dataset_branch": "weekly_and_daily",
+      "source_ids": [],
+      "priority": 1,
+      "status": "proposed_not_executed",
+      "watermark_acceptance_tolerance": null,
+      "authority_defines_watermark_safety": false
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "weekly_forecast",
+      "name": "海温多步预测",
+      "dataset_branch": "weekly",
+      "source_ids": [
+        "gmnn2023"
+      ],
+      "priority": 1,
+      "adaptation": "transfer from published OISST forecasting; 1/4/8 week horizons are study choices",
+      "status": "proposed_not_trained_or_evaluated",
+      "acceptance_tolerance": null,
+      "common_outputs": [
+        "error_against_Original_target",
+        "output_change_relative_to_Original_input",
+        "paired_uncertainty"
+      ],
+      "chronological_split": "must be fixed before training"
+    },
+    {
+      "task_id": "variable_sensor_forecast",
+      "name": "时变稀疏观测预测",
+      "dataset_branch": "weekly",
+      "source_ids": [
+        "dsovt2024",
+        "dsovt_code"
+      ],
+      "priority": 1,
+      "adaptation": "same type of 1 degree weekly data; new chronological split required",
+      "status": "proposed_not_trained_or_evaluated",
+      "acceptance_tolerance": null,
+      "common_outputs": [
+        "error_against_Original_target",
+        "output_change_relative_to_Original_input",
+        "paired_uncertainty"
+      ],
+      "chronological_split": "must be fixed before training"
+    },
+    {
+      "task_id": "missing_block_reconstruction",
+      "name": "缺测/连续空间块重建",
+      "dataset_branch": "weekly",
+      "source_ids": [
+        "dineof2006"
+      ],
+      "priority": 1,
+      "adaptation": "OISST already gap-filled; synthetic observation masking, not recovery of raw satellite truth",
+      "status": "proposed_not_trained_or_evaluated",
+      "acceptance_tolerance": null,
+      "common_outputs": [
+        "error_against_Original_target",
+        "output_change_relative_to_Original_input",
+        "paired_uncertainty"
+      ],
+      "chronological_split": "must be fixed before training"
+    },
+    {
+      "task_id": "enso_dmi_forecast",
+      "name": "ENSO/DMI 指数预测",
+      "dataset_branch": "weekly_to_monthly_approximation",
+      "source_ids": [
+        "enso_cnn2019",
+        "bom_indices"
+      ],
+      "priority": 2,
+      "adaptation": "SST-only adaptation, not exact Ham multi-input reproduction",
+      "status": "proposed_not_trained_or_evaluated",
+      "acceptance_tolerance": null,
+      "common_outputs": [
+        "error_against_Original_target",
+        "output_change_relative_to_Original_input",
+        "paired_uncertainty"
+      ],
+      "chronological_split": "must be fixed before training"
+    },
+    {
+      "task_id": "daily_mhw_identification",
+      "name": "标准日尺度海洋热浪识别",
+      "dataset_branch": "daily_v21",
+      "source_ids": [
+        "hobday2016"
+      ],
+      "priority": 1,
+      "adaptation": "daily definition applied to OISST",
+      "status": "proposed_not_trained_or_evaluated",
+      "acceptance_tolerance": null,
+      "common_outputs": [
+        "error_against_Original_target",
+        "output_change_relative_to_Original_input",
+        "paired_uncertainty"
+      ],
+      "chronological_split": "must be fixed before training"
+    },
+    {
+      "task_id": "mhw_forecasting",
+      "name": "海洋热浪预报",
+      "dataset_branch": "daily_v21_or_explicit_monthly",
+      "source_ids": [
+        "mhw_forecast2022"
+      ],
+      "priority": 2,
+      "adaptation": "Jacox main experiment monthly; daily 5-day forecasting needs separate definition",
+      "status": "proposed_not_trained_or_evaluated",
+      "acceptance_tolerance": null,
+      "common_outputs": [
+        "error_against_Original_target",
+        "output_change_relative_to_Original_input",
+        "paired_uncertainty"
+      ],
+      "chronological_split": "must be fixed before training"
+    },
+    {
+      "task_id": "coral_classification",
+      "name": "热应激级别识别",
+      "dataset_branch": "daily_v21",
+      "source_ids": [
+        "crw"
+      ],
+      "priority": 2,
+      "adaptation": "OISST-derived index, not official CoralTemp bleaching alert",
+      "status": "proposed_not_trained_or_evaluated",
+      "acceptance_tolerance": null,
+      "common_outputs": [
+        "error_against_Original_target",
+        "output_change_relative_to_Original_input",
+        "paired_uncertainty"
+      ],
+      "chronological_split": "must be fixed before training"
+    },
+    {
+      "task_id": "spatial_analysis",
+      "name": "锋面/EOF空间分析",
+      "dataset_branch": "weekly_or_daily",
+      "source_ids": [
+        "front1992",
+        "psl_indices"
+      ],
+      "priority": 2,
+      "adaptation": "grid-scale limits; EOF fit on Original training data only",
+      "status": "proposed_not_trained_or_evaluated",
+      "acceptance_tolerance": null,
+      "common_outputs": [
+        "error_against_Original_target",
+        "output_change_relative_to_Original_input",
+        "paired_uncertainty"
+      ],
+      "chronological_split": "must be fixed before training"
+    }
+  ],
+  "sources": {
+    "noaa_oisst": {
+      "url": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "cpc_roni": {
+      "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/pdf/roni-info-may-2026.pdf",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "bom_indices": {
+      "url": "https://www.bom.gov.au/climate/enso/indices.shtml",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "psl_indices": {
+      "url": "https://www.psl.noaa.gov/enso/dashboard.html",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "atlantic": {
+      "url": "https://www.cpc.ncep.noaa.gov/products/international/ocean_monitoring/atlantic/AO_monitoring_fcsts/description.html",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "jma_trend": {
+      "url": "https://www.data.jma.go.jp/kaiyou/english/long_term_sst_global/glb_warm_e.html",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "copernicus_trend": {
+      "url": "https://data.marine.copernicus.eu/product/GLOBAL_OMI_TEMPSAL_sst_trend/description",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "hobday2016": {
+      "url": "https://passage.phys.ocean.dal.ca/~olivere/docs/Hobdayetal_2016_PO_HierarchMHWDefn.pdf",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "ghrsst_mhw": {
+      "url": "https://ghrsst.org/ghrsst-news/marine-heatwaves/",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "hobday_categories": {
+      "url": "https://tos.org/oceanography/article/categorizing-and-naming-marine-heatwaves",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "crw": {
+      "url": "https://www.coralreefwatch.noaa.gov/product/5km/methodology.php",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "gmnn2023": {
+      "url": "https://www.mdpi.com/2072-4292/15/14/3539",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "dsovt2024": {
+      "url": "https://arxiv.org/abs/2409.00458",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "dsovt_code": {
+      "url": "https://github.com/EdWangLoDaSc/DSOVT",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "dineof2006": {
+      "url": "https://os.copernicus.org/articles/2/183/2006/",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "enso_cnn2019": {
+      "url": "https://www.nature.com/articles/s41586-019-1559-7",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "mhw_forecast2022": {
+      "url": "https://www.nature.com/articles/s41586-022-04573-9",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "front1992": {
+      "url": "https://journals.ametsoc.org/view/journals/atot/9/1/1520-0426_1992_009_0067_edafsi_2_0_co_2.xml",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "thermal_displacement2020": {
+      "url": "https://www.nature.com/articles/s41586-020-2534-z",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "rcv": {
+      "url": "https://justc.ustc.edu.cn/article/pdf/preview/JUSTC-2023-0091.pdf",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "wgtd": {
+      "url": "https://arxiv.org/html/2405.14018v1",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "b2mark": {
+      "url": "https://doi.org/10.1145/3749158",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "b2mark_code": {
+      "url": "https://github.com/yihzheng258/B2Mark",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "pkf2026": {
+      "url": "https://doi.org/10.1145/3820040",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "pkf_code": {
+      "url": "https://github.com/Watermarkist/pk_free_watermark",
+      "kind": "primary_paper_author_or_institution"
+    },
+    "scpw": {
+      "url": "https://doi.org/10.1109/TKDE.2023.3324932",
+      "kind": "primary_paper_author_or_institution"
+    }
+  },
+  "downloaded_code_manifest": "results/rp1_research_expansion_v4/sources/source_files.json",
+  "dataset_policy": {
+    "weekly": "retain current 1 degree weekly OI.v2",
+    "daily": "separate 0.25 degree daily v2.1 regional branch; not yet downloaded",
+    "weekly_is_daily_average": false,
+    "all_future_fitting": "training and validation periods only",
+    "current_reused_evaluation": "2014-2020 is exploratory; not unseen independent confirmation"
+  },
+  "proposed_execution_order": [
+    "extend 9 detectable new pilot points to existing 364-week science comparison",
+    "B2Mark numerical and PKF paired-real-SST adaptation",
+    "Original weekly forecasting and missing-block baselines before watermarked comparison",
+    "regional daily v2.1 standard MHW and heat-stress branch"
+  ],
+  "reports": [
+    "docs/RP1_Method_Expansion_Progress_v4.0.md",
+    "docs/RP1_Scientific_Metrics_and_Downstream_Expansion_v4.0.md"
+  ]
+}

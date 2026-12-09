@@ -1,0 +1,71 @@
+{
+  "id": "rp1_full_task_extension_v21",
+  "created_utc": "2026-10-20T15:43:39.237817+00:00",
+  "authorization": "Complete full-task comparison of the two new baselines; advance mechanism checks for remaining three.",
+  "methods": [
+    "DEM-DCT-accuracy-OISST-adapted",
+    "NearLossless-DWT-companion-OISST-adapted"
+  ],
+  "budgets": [
+    {
+      "id": "B1",
+      "rms_C": 0.001,
+      "max_C": 0.01
+    },
+    {
+      "id": "B2",
+      "rms_C": 0.01,
+      "max_C": 0.05
+    },
+    {
+      "id": "B3",
+      "rms_C": 0.05,
+      "max_C": 0.1
+    }
+  ],
+  "datasets": [
+    "weekly_2020",
+    "weekly_2022",
+    "weekly_2019"
+  ],
+  "repeats": 3,
+  "selection": "All three frozen v20 strengths retained without tuning on weekly results.",
+  "calibration": {
+    "dataset": "weekly_cal",
+    "keys": 40,
+    "rule": "max(3.719016, nextafter(max Original correlation, +inf)); frozen before any embedding",
+    "interpretation": "Empirical calibration, not certified population false-positive rate"
+  },
+  "periods": "Previously studied periods; independent embedding keys, not untouched test years. weekly_2020 inherits 2019-12-29 through 2020-12-20.",
+  "daily": "Link 54 baseline products from v20 with corrected identity checks; controls remain separate. No regenerated daily products.",
+  "weekly": "54 new native products; all 216 evaluations use original fixed POD x 3 masks and fixed LSTM seed 0; no training.",
+  "scoring": "Original model supports plus v19 shared hidden supports and full-field sensitivity; full-field includes observed positions.",
+  "uncertainty": "weekly_2019 uses v14 verified sigma aligned to reference dates; other years use current v13 source loader.",
+  "negative_controls": "Original; paired marked/Original wrong keys: 20 families at repeat 0, one family at repeats 1/2; DEM wrong one-bit claim. Rolled Original diagnostic is not a negative identity control.",
+  "interpretation": "Observed identity/input gate and measured research budgets remain separate; scientific equality and tolerance sensitivity are research requirements, not operational usability.",
+  "adaptation": "Unchanged v20 SST-feature/unit-weight DEM-DCT (16 bits, Original reference) and companion-supported simplified spatial Haar near-lossless (keyed presence, 0 decoded bits).",
+  "not_claimed": [
+    "complete original-paper reproduction",
+    "attack robustness",
+    "operational suitability",
+    "statistically established low false-positive rate",
+    "equal payload or auxiliary-information cost"
+  ],
+  "source_sha256": {
+    "scripts/rp1/full_task_extension_v21.py": "a99ed68568043a4465e7a51db092277ecce62eef1b210634390ece44edf049d7",
+    "src/watermark/literature_v20.py": "c80782d83c5c14cc0d0e5bd69580bcbafbb5daceba804f58f80f8e4d86f3cfd5",
+    "scripts/rp1/remaining5_v20.py": "37c5af01e8fd1ba028ee29c9e52c09e9e1e1fdad27f5cd73cb98e0d7c94ece0b",
+    "scripts/rp1/grouped_budget_v13.py": "10742493d9c8499bc90a700a84b0149d9f6d78a42daeb31eeaef934681a21eb8",
+    "scripts/rp1/boundary_validation_v14.py": "923fcc14d3dfa54d1b88fe4828b1de298268c7842066c5cdc71e170452c04426",
+    "scripts/rp1/reconstruct_grouped_budget_v13.py": "c95ed1b42e94b8b10a50eb67b5dfdc6f43d5f48f90d54631df00cb12aa11a428",
+    "scripts/rp1/run_expanded_panel_v9.py": "4a5857e7eb5c6d33e25a89b2bbb47b88d726119944b9911abb5fa9eec60d5e46",
+    "configs/rp1/grouped_budget_v13/protocol.json": "872111518d21cd5ad4a48422a7ffe25438ce28d9d4ff75a1ff99bb13d7b59f22",
+    "results/rp1_original_weekly_baselines_v4/representation.npz": "169fe7ac5d6c1b6f639dbc18ee7d12adf74b6a4de36a34adcb809e4f720c14e2",
+    "results/rp1_original_weekly_baselines_v4/reconstruction_model.npz": "e58b79f37273f22fc49e4e68661883aee9961b165b6407551ddb00bd686acf15",
+    "results/rp1_original_weekly_baselines_v4/missing_masks.npz": "bf401e117542716ee75e431299d0de7494bcc487166d61334b002bd20c866e6c",
+    "results/rp1_confirmation_v2/sdeim/paired_original/seed_0/trained_lstm.pt": "02d193c42b4d4e86f02ea85e0d5b0fd793875a56e4e5a9dde11b981c4c78f4c8",
+    "results/rp1_remaining5_v20/use_comparison.csv": "474e1586b89814e6515052fbdb4f765b07c1d133cf84b2feea02a61d8aa1f061",
+    "results/rp1_remaining5_v20/delivery_manifest.json": "760f2113357409ebe53a04ba8e2879da7913e6dbc0d7de531b84b5e415f4c099",
+    "results/rp1_boundary_validation_v14/all_trials.csv": "b523ef89ea97f4ca5cfea90032c2685adaa1a0aff92c191cf47101d42516aef3"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "rp1_core_evaluation_v1",
+  "created": "2026-10-17",
+  "purpose": "conditional suitability for registered scientific uses",
+  "methods": "configs/rp1/core_evaluation_v1/methods.json",
+  "tasks": "configs/rp1/core_evaluation_v1/tasks.json",
+  "source_sha256": {
+    "configs/rp1/rp1_daily_mhw_dhw_v1.json": "087b55f2dd1b7ac35562268dc423bcf7162327176dfe3f1073a3a7ef3dc6130c",
+    "results/rp1_native_precision_v9/detection_summary.csv": "3249a42b6b6b1ede1fd8568e386d1c147328544c7d157d0182a1b848bd52acfa",
+    "results/rp1_native_precision_v9/scientific_results.csv": "6ae134d554e6ede034e789fc876202395b1656e4c583bf3804440a633312d32a",
+    "results/rp1_native_precision_v9/selection.json": "22c194027d7025652fda675e0f08c9ca3f76e3ca62daa94ab4b1e7e12b73eabd",
+    "results/rp1_native_precision_v9/weekly/results.csv": "aa983af0003239bd4c5478479888b22042af5f36b1a39876a8c56a6289ed0627",
+    "results/rp1_native_precision_v9/weekly/all_task_results.csv": "271979751d4f54cf541d262c2b96f46ab7fd7c36d7939028917c81c4de7a2361",
+    "results/rp1_native_precision_v9/detection/thresholds.json": "d1e0094959bd023d0daf42474a57b2d60b5374a5706b8b2f29d4e6b6b425776a",
+    "results/rp1_native_precision_v9/detection300/summary.json": "3df7b799b9bd8c862d78cb76abc74beb97655edc04929a7048fd6112e8a34e29",
+    "results/rp1_gpu_completion_v7/lstm/metrics.csv": "c2139992db6ac3309aa95b1f4007a525680719b368447d3158c31e7d2fb48dc4",
+    "results/rp1_common_completion_v6/cpu_downstream/metrics.csv": "d8962761eabc537364c5eff7e210bca4cc1cfb5214fa04c965e9292291991eab",
+    "results/rp1_daily_mhw_dhw_v1/extraction.json": "2d25035e21a5f14d7f266b2c38943bd089be89b6ac5e4598d355cd0c4499e64b",
+    "results/rp1_daily_mhw_dhw_v1/mhw_climatology.npz": "a371ac4cefab268b633d021446a74378c0d56976c00455ee3d1dd1f1fba64411",
+    "results/rp1_daily_mhw_dhw_v1/dhw_climatology.npz": "01804fdd9bd13d73bbe835d1d3f0a6ffa37584f11963c25cd31d68668438ae7e",
+    "results/rp1_original_weekly_baselines_v4/evaluation_reference.npz": "a87645aec2d9d49cafe16505777805b8e3845bb7583d6dff758414875ddd2044",
+    "results/rp1_original_weekly_baselines_v4/representation.npz": "169fe7ac5d6c1b6f639dbc18ee7d12adf74b6a4de36a34adcb809e4f720c14e2",
+    "results/rp1_original_weekly_baselines_v4/reconstruction_model.npz": "e58b79f37273f22fc49e4e68661883aee9961b165b6407551ddb00bd686acf15",
+    "results/rp1_original_weekly_baselines_v4/missing_masks.npz": "bf401e117542716ee75e431299d0de7494bcc487166d61334b002bd20c866e6c",
+    "results/rp1_confirmation_v2/sdeim/manifest.json": "8d93302b61b2bf8967542389f014f876d9bbfe79e5c70011d1e5d6b9a259ded0",
+    "scripts/rp1/daily_mhw_dhw_v1.py": "242cf5b937edefb1343310077d881e2809caf7886e828206ef4a76596a151eaf",
+    "scripts/rp1/comparable_best_v8.py": "6b9e8a4066bc2be8c2b6dcaf99e24736871d7c976bd66df7adad3a1a3fae988f",
+    "scripts/rp1/evaluate_independent_sdeim_v1.py": "a2e5aebaa2b62f651bd6bd18e9c636d9042663dedfadf16cf185e1b26dbd199e",
+    "scripts/rp1/build_original_weekly_baselines_v4.py": "1f63f442939eb940b7f28377e6ff4748d872dc34c86eb34f0e824d8385d03051",
+    "configs/rp1/core_evaluation_v1/tasks.json": "153db0f01528567b7543ba981931e534db7bf9d6a8c615cd928d8065f2a9db14",
+    "configs/rp1/core_evaluation_v1/methods.json": "d546bdea9de08ba7bf96d7a72370f8932e305ff410baee77ca1e20e5d347dbe6"
+  },
+  "daily": {
+    "eligibility_source": "results/rp1_native_precision_v9/detection_summary.csv",
+    "selection": "all rows with eligible=True; no new outcome-driven parameter selection",
+    "host_dates": [
+      "2013-01-01",
+      "2021-12-31"
+    ],
+    "periods": [
+      {
+        "id": "selection",
+        "first": "2014-01-01",
+        "last": "2020-12-31"
+      },
+      {
+        "id": "temporal_check",
+        "first": "2021-01-01",
+        "last": "2021-12-24"
+      }
+    ],
+    "expected_configurations": 29
+  },
+  "weekly": {
+    "selection": "all v9 eligible=True rows",
+    "expected_configurations": 16,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "POD_masks": "all nine existing fixed masks"
+  },
+  "detection": {
+    "mode": "import saved evidence; bind candidate hashes and retain original calibration/null scope",
+    "fresh_false_positive_trials": false
+  },
+  "cases": {
+    "MHW_point": "ak_gamma10001",
+    "DHW_point": "hgw_128",
+    "preservation_point": "ak_gamma10001",
+    "rule": "first changed MHW in temporal_check; first changed DHW daily level in selection; for preservation choose modified selection cell-day with unchanged MHW and minimum Original threshold margin",
+    "status": "exploratory known cases, not independently selected validation",
+    "output": "entire saved single-cell host, local per-date restoration counterfactuals and censored event flags"
+  },
+  "replay_checks": {
+    "daily_counts": "exact",
+    "climate_atol": 1e-10,
+    "DHW_atol": 1e-10,
+    "LSTM_metric_atol": 1e-05,
+    "POD_metric_atol": 1e-09,
+    "meaning": "numerical replay tolerances, never scientific acceptability margins"
+  },
+  "verdict_policy": {
+    "scientific_tolerance": null,
+    "strict_label_preservation": "explicit research requirement only",
+    "overall": "failure of known required item -> not_met; otherwise missing basis -> insufficient; all required items supported -> met"
+  },
+  "independence": "existing hosts/configurations; replication not new independent evidence",
+  "output_policy": "fresh output directory only; never overwrite history",
+  "neural_CPU_fallback": false
+}

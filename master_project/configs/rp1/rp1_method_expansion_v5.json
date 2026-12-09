@@ -1,0 +1,82 @@
+{
+  "points": [
+    {
+      "id": "b2_100",
+      "method": "B2Mark-numeric-presence-adapted",
+      "k": 100,
+      "g": 10,
+      "bounds": [
+        -3.0,
+        45.0
+      ]
+    },
+    {
+      "id": "b2_1000",
+      "method": "B2Mark-numeric-presence-adapted",
+      "k": 1000,
+      "g": 10,
+      "bounds": [
+        -3.0,
+        45.0
+      ]
+    },
+    {
+      "id": "b2_10000",
+      "method": "B2Mark-numeric-presence-adapted",
+      "k": 10000,
+      "g": 10,
+      "bounds": [
+        -3.0,
+        45.0
+      ]
+    },
+    {
+      "id": "pkf_0.001",
+      "method": "PKF-paired-SST-adapted",
+      "amplitude_C": 0.001,
+      "width_C": 0.05
+    },
+    {
+      "id": "pkf_0.01",
+      "method": "PKF-paired-SST-adapted",
+      "amplitude_C": 0.01,
+      "width_C": 0.05
+    },
+    {
+      "id": "pkf_0.1",
+      "method": "PKF-paired-SST-adapted",
+      "amplitude_C": 0.1,
+      "width_C": 0.05
+    }
+  ],
+  "host_indices": [
+    1253,
+    1305
+  ],
+  "created_utc": "2026-10-12T05:17:08.953240+00:00",
+  "sources": {
+    "results/rp1_research_expansion_v4/sources/pkf/README.md": "e1aeea448e3d4ef03d4367bc99d857fb470d4305fa34a94300d16a2c46882eab",
+    "results/rp1_research_expansion_v4/sources/pkf/core/embed_watermark.py": "28f9e9e0bded383a00afa2a0945ae33f1727965bff5cb15eed8831d9fd52f803",
+    "results/rp1_research_expansion_v4/sources/pkf/core/extract_watermark.py": "898db5cdc917c277f50435aeaaa4ed9eef8756b24286308e4071b42133c436a3",
+    "results/rp1_research_expansion_v4/sources/pkf/utils/avg_unique.py": "0af2a3d66c8b34fb88a92230c1cb3bdbd5baf05fb5cb46a9ffd5144cbaf8561c",
+    "results/rp1_research_expansion_v4/sources/pkf/utils/ans_sine_signal.py": "ec300816dd6a8ba0a4870e1e41be58d665f2cad2e644cf7f24d2fd947ffa097b",
+    "results/rp1_research_expansion_v4/sources/b2mark/README.md": "40d56434d076562082715a42bb7c923edbb7826cb527f983b85ba2b8e24057b3",
+    "results/rp1_research_expansion_v4/sources/b2mark/experiments/detectability/watermarking_schemes/B2Mark_synthetic.py": "2780269221559c9369db1dfa2471d03f381840da98745bb602ff3639b05bee67",
+    "results/rp1_research_expansion_v4/sources/b2mark/experiments/tracing_buyers/BER_and_false_positive/watermarking_schemes/B2Mark.py": "4ca4574ddc708042b6c7cd9da0070481366187c61862b976a3f81ebb8fe66882",
+    "results/rp1_research_expansion_v4/sources/b2mark/experiments/tracing_buyers/BER_and_false_positive/watermarking_schemes/SCPW.py": "60079d629981efbdfc7656f60912f30bc93379623ff41fff43331ab4afc9d894",
+    "results/rp1_research_expansion_v4/sources/b2mark/experiments/tracing_buyers/BER_and_false_positive/watermarking_schemes/GAHSW.py": "fa50d0f4b7ee6f315faae39826d45b38881c5bcde8e49b0a3b470fdd0017e475"
+  },
+  "scripts": {
+    "scripts/rp1/run_method_expansion_v5.py": "c665086e415257db17b397f0ca949856cad80e9a8ad3945b7d44b79dda364daa",
+    "scripts/rp1/expanded_methods_v5.py": "971a41b830984eb86fc275dcd40ae049b1aa6f74dcf7a7c9fcc07567747d1aa0"
+  },
+  "B2": "Author numeric presence mechanism only, not buyer tracing/multi-bit. Public range [-3,45] C; lat/lon first-two-digit row selection. Domain RNG and replacement RNG derived from key; no shared global RNG. Metadata unchanged.",
+  "PKF": "Actual successive SST weeks form 2D record. Fixed orthogonal projection/bin/sine formulas from author TKDD code. Numpy floating-mean single-frequency Lomb-Scargle PSD replaces astropy calculation; analytic white-noise FAP not used. Pair alignment still requires original coordinates/time.",
+  "calibration": "20 disjoint wrong-key families, every Original and marked file; B2 threshold max(.95,nextafter(max_null)); PKF max(1e-12,nextafter(max_null)) separately per configuration",
+  "validation": "60 further disjoint wrong-key families; conditional single host and embedding key; not global FPR",
+  "detection": "presence only, no payload BER; strict score > max null via nextafter threshold and >= decision",
+  "parameter_meaning": "exploration choices, not paper defaults or scientific tolerances",
+  "RP2": false,
+  "science": false,
+  "downstream": false
+}

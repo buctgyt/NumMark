@@ -1,0 +1,15 @@
+{
+  "version": "numerical-tabular-preparation-v1",
+  "seed": 20261022,
+  "datasets": [
+    {"id": "D11", "slug": "online_shoppers", "uci_id": 468, "archive_stem": "online+shoppers+purchasing+intention+dataset", "task": "classification", "grouping": "identical complete input records", "split_fractions": [0.6, 0.15, 0.1, 0.15]},
+    {"id": "D12", "slug": "shuttle", "uci_id": 148, "archive_stem": "statlog+shuttle", "task": "classification", "grouping": "identical nine input values; official test takes precedence", "split_fractions": [0.7, 0.15, 0.15]},
+    {"id": "D13", "slug": "concrete", "uci_id": 165, "archive_stem": "concrete+compressive+strength", "task": "regression", "grouping": "seven ingredient quantities; all ages of identical recipe remain together", "split_fractions": [0.6, 0.15, 0.1, 0.15]}
+  ],
+  "model": {"name": "standardized_ridge", "alpha": 1.0, "intercept_penalty": 0.0, "selection": "fixed before evaluation; no validation or calibration selection", "classification": "least squares one-hot targets followed by argmax"},
+  "primary_mode": "inference-mark: frozen model fitted on clean training data, marked validation inputs",
+  "secondary_mode": "train-mark: refit preprocessing and ridge on marked training inputs, shared clean validation inputs",
+  "license": "CC BY 4.0, attributed per dataset",
+  "scope": "numerical records only; no image/audio/video/model watermarking",
+  "readiness": "data_and_unmarked_task_baseline; watermark calibration and comparison not executed"
+}

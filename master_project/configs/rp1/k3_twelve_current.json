@@ -1,0 +1,5 @@
+{
+  "status": "completed",
+  "config": "configs/rp1/k3_twelve_v1.json",
+  "report": "reports/rp1_k3_twelve_20261117_v1/海温重建_20种算法结果.html"
+}

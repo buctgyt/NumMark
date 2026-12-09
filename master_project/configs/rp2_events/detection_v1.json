@@ -1,0 +1,15 @@
+{
+  "id": "rp2_events_detection_v1",
+  "candidate_experiment": "rp2_events_pilot_v1",
+  "reason": "The pilot floor of 0.1 rejected all nine saved candidates despite correct message recovery. Preserve that result; estimate a new threshold from negatives only, without regenerating hosts.",
+  "statistic": "mean absolute 240 coded-bit scores from final saved data",
+  "threshold": "next representable float above the maximum negative statistic over 20 new calibration wrong-key families and three Original/correct-key pairs; no positive score used",
+  "acceptance": "CRC passes AND statistic >= calibrated threshold; no expected payload input",
+  "calibration_families": 20,
+  "validation_families": 300,
+  "family_scope": "union of Original and all 9 fixed pilot hosts",
+  "conditional_upper95_target": 0.01,
+  "key_domain": "RP2-events-detection-v1/{calibration|validation}/{index}",
+  "pilot_30_families_reused": false,
+  "claims": "Conditional wrong-key result for fixed 2014 hosts; not independent scientific confirmation, unknown-host generalization, or an ownership security guarantee."
+}

@@ -1,0 +1,215 @@
+{
+  "id": "rp1_message_boundary_v6",
+  "identity": "Prospective new messages/keys on previously examined 2022 daily host; local implementation scope",
+  "created_utc": "2026-10-17T10:35:48.272776+00:00",
+  "repeats": 30,
+  "configurations": [
+    {
+      "id": "hgw_128",
+      "method": "HGW-OISST-adapted",
+      "payload_bits": 128,
+      "profile": "A",
+      "detection_threshold": 0.5859375000000001
+    },
+    {
+      "id": "nqim_0.006",
+      "method": "QIM",
+      "strength": 0.006,
+      "detection_threshold": 0.9
+    }
+  ],
+  "requirements": [
+    {
+      "id": "MHW_MEMBERS",
+      "domain": "MHW",
+      "branch": "daily",
+      "label": "逐日MHW成员严格保持",
+      "operator": "all_zero",
+      "fields": [
+        "MHW_changes"
+      ],
+      "scope_limit": "Only membership, not event intensity or full catalogue"
+    },
+    {
+      "id": "MHW_STRUCTURE",
+      "domain": "MHW",
+      "branch": "daily",
+      "label": "完整事件对应结构保持",
+      "operator": "all_zero",
+      "fields": [
+        "new",
+        "disappeared",
+        "original_split",
+        "candidate_merged"
+      ],
+      "scope_limit": "No addition/loss/split/merge among uncensored overlapping events; timing/intensity may differ"
+    },
+    {
+      "id": "MHW_TIMING",
+      "domain": "MHW",
+      "branch": "daily",
+      "label": "完整事件结构及起止保持",
+      "operator": "all_zero",
+      "fields": [
+        "new",
+        "disappeared",
+        "original_split",
+        "candidate_merged",
+        "one_to_one_boundary_changed"
+      ],
+      "scope_limit": "Timing includes full boundaries of events overlapping period; not all intensity values"
+    },
+    {
+      "id": "MHW_CATEGORY",
+      "domain": "MHW",
+      "branch": "daily",
+      "label": "完整事件对应结构及类别保持",
+      "operator": "all_zero",
+      "fields": [
+        "new",
+        "disappeared",
+        "original_split",
+        "candidate_merged",
+        "one_to_one_category_changed"
+      ],
+      "scope_limit": "Event-level category, not daily category; timing/intensity may differ"
+    },
+    {
+      "id": "DHW_LEVELS",
+      "domain": "DHW",
+      "branch": "daily",
+      "label": "日及七日热应激等级保持",
+      "operator": "all_zero",
+      "fields": [
+        "DHW_changes",
+        "DHW7_changes"
+      ],
+      "scope_limit": "Named level outputs only; continuous DHW can change"
+    },
+    {
+      "id": "DHW_GE4",
+      "domain": "DHW",
+      "branch": "daily",
+      "label": "DHW≥4格点日集合保持",
+      "operator": "all_zero",
+      "fields": [
+        "DHW_ge4_changes"
+      ],
+      "scope_limit": "Only this binary threshold decision; not all heat-stress levels or ecology"
+    },
+    {
+      "id": "DHW_GE8",
+      "domain": "DHW",
+      "branch": "daily",
+      "label": "DHW≥8格点日集合保持",
+      "operator": "all_zero",
+      "fields": [
+        "DHW_ge8_changes"
+      ],
+      "scope_limit": "Only this binary threshold decision; no implication for DHW≥4 or general usability"
+    },
+    {
+      "id": "DHW_JOINT",
+      "domain": "DHW",
+      "branch": "daily",
+      "label": "DHW≥4与≥8两类集合同时保持",
+      "operator": "all_zero",
+      "fields": [
+        "DHW_ge4_changes",
+        "DHW_ge8_changes"
+      ],
+      "scope_limit": "Prespecified union; not daily/seven-day alert levels or ecological effects"
+    }
+  ],
+  "host_reference": "results/rp1_presence_validation_v4",
+  "score_dates": [
+    "2022-01-01",
+    "2022-12-31"
+  ],
+  "context_dates": [
+    "2021-01-01",
+    "2023-12-31"
+  ],
+  "source_sha256": {
+    "SciWaterBench/baselines_v07/__init__.py": "fff7d6c82edc1c65d0adfbdeee1d050ab9de83093bba4dfec4a5b3c71cd91b99",
+    "SciWaterBench/baselines_v07/methods.py": "bcdd8a1f7f3b9fb1f9ba947b93d105abfbf32bb6586b3f061d52ba7a6d053fc9",
+    "SciWaterBench/baselines_v07/native.so": "2549bff4d86bb62e52221c80912406c6283988340427ab440d93092570e7d077",
+    "SciWaterBench/owb/__init__.py": "5c1f8af2d3187e9c4ae3ede1bfee31d9c5995aa788d5d5fdbc47b804629cb806",
+    "SciWaterBench/owb/common.py": "c8e7a09177cfe1fa4dd3295e80d83432048117f61de28fb997417bcb261aad3e",
+    "SciWaterBench/owb/data.py": "bab7826d87ce4a6c7aca250c9e93fac748591a50df95b4f39930cf2ead59d9ed",
+    "SciWaterBench/owb/fast_hash.so": "38927b4f47df6ee37ac427d7b753744bd2dd179a51319b7ee628f3e795ebbdb6",
+    "SciWaterBench/owb/keys.py": "f6ad3b52a344bee9882220fc2c6d0c8132e4a32bf3cea9e405fa3a7823429215",
+    "SciWaterBench/owb/methods.py": "1496a850a0a276c7c61d18155a244fff562dd0f8508e5775619f292f26d8613d",
+    "SciWaterBench/owb/payload.py": "c20c8e92f625d507b3e06c522d9b085ec540f6f421b4f425ac280271b0f51b8a",
+    "SciWaterBench/owb/read_guard.so": "3f5bcff77eb1d935cdb705d92ed886f5b205c9b5d4921c12967972d822abf97e",
+    "SciWaterBench/reproduction_phase1/stmark_phase1.py": "9727c2a6a5c7f3b7f7ac84e5892729eeeab16c00aaa4e28f7e4ca7ce3f8a30f8",
+    "SciWaterBench/shehab_v083/__init__.py": "2689a7d3dd0b7074fbba3934a00d1f080cece9522fa2d7b27caf3358cf8d7b72",
+    "SciWaterBench/shehab_v083/method.py": "e62654f0a99154b4126c41f602152c27f5fdf9d7550878ece45c07ba98922764",
+    "configs/rp1/targeted_validation_v2/protocol.json": "53ce26f75ed089fcb49e0fce7750ad210f161deb105a3401984aa9d7a35d348c",
+    "configs/rp1/use_case_evaluation_v3/requirements.json": "377f25c6e7848b68a857a8cbcda8e18edbe04b71b974be1f5e52fc80014d314a",
+    "docs/RP1_Message_Boundary_and_Sensitivity_Protocol_v6.0.md": "2cac1583099123a6a202f0c54c8f68202602e880ccd97d02fbc194038b0f2864",
+    "downstream/sdeim_python/src/sdeim/__init__.py": "efef5ba4663c75f697be4bdff710195289b4eca926f2b3e021e13cf18b31d836",
+    "downstream/sdeim_python/src/sdeim/data.py": "b16863fd9061269fef5065c5603f5859e791669af70951c88033d6145ed48f8c",
+    "downstream/sdeim_python/src/sdeim/kernel.py": "f77964a7b8ccaf3c6b49e2538c1f184d0eef50da2f7353fb07b2bed761caf636",
+    "downstream/sdeim_python/src/sdeim/lstm.py": "0eac1137a272e72f068ae39a4b8ac229ad58d4b33384f95a9953204beea5d3cc",
+    "downstream/sdeim_python/src/sdeim/metrics.py": "83e3715a698dee8f84ed27d8587fb35efec42063ffb03c84b941d7b0c96b2d60",
+    "downstream/sdeim_python/src/sdeim/reconstruct.py": "75e21fb989a8c1b07dee2986716bf68261c4e55733b6bcfc47675a83399ab288",
+    "downstream/sdeim_python/src/sdeim/sensors.py": "d5a54219bd97dd4d614bd4591cd6d0e9ba0522ca78a55a0122eff299dcaae0e5",
+    "downstream/sdeim_python/src/sdeim/utils.py": "04b417ea44432951c15e092cbef66d4892449fa5a555ddd9b47460c997c42930",
+    "results/rp1_daily_mhw_dhw_v1/coordinates.npz": "6d48cdf3c25de924063c75a688602699804d499582797c87c029e600f31d5858",
+    "results/rp1_daily_mhw_dhw_v1/dhw_climatology.npz": "01804fdd9bd13d73bbe835d1d3f0a6ffa37584f11963c25cd31d68668438ae7e",
+    "results/rp1_daily_mhw_dhw_v1/mhw_climatology.npz": "a371ac4cefab268b633d021446a74378c0d56976c00455ee3d1dd1f1fba64411",
+    "results/rp1_presence_validation_v4/data/dates.npy": "f0b8fddd171f3774d2e15f4e28d45ccdfbc1a89b6de2afceb93c2c34fc379ad9",
+    "results/rp1_presence_validation_v4/data/err_packed.npy": "a2d8e5638d1c3d134aa710f8979dc273dd4646b333620944e9a6ae6b29f70d8c",
+    "results/rp1_presence_validation_v4/data/extraction.json": "ec7988bf6ed5b5d5825db010fffd0fca109b39e68c203582d2c4d2d7ce8d171c",
+    "results/rp1_presence_validation_v4/data/original_packed.npy": "dac4ce8a5f8eb0363571e51403f30bbacbd73007c008b1d2b1b21574211463b9",
+    "results/rp1_presence_validation_v4/data/raw_sources.jsonl": "d36b7544fc683316373f58e3e7d8247425c2c77a1d0c950181201286d716ee30",
+    "results/rp1_presence_validation_v4/prior_use_audit.json": "757c74ba012743e6e2820398f10e17579e426741e211cdbe68d9b45b6f1ded6d",
+    "results/rp1_presence_validation_v4/protocol.json": "3b55d049aaf395b73731f291d1547957307eb7931e8f029d815808e0c13fc697",
+    "results/rp1_presence_validation_v4/reference/arrays.npz": "47a74c1aeaa1b5d31c4b21479911bd94204faddc47960c15641c617dcf42f5c6",
+    "results/rp1_presence_validation_v4/reference/events.json": "c48a7771f07b8c07d293663f936029554480c0972c582fa9e9979754d2aacea3",
+    "results/rp1_presence_validation_v4/reference/reference.json": "5356daa815d1e1c370a4af2f218694a92eff8409679959489342108050ebea53",
+    "results/rp1_presence_validation_v4/reference/support.csv": "154b20d290eedd6b3345c740f76b1d0896d63cb7a1bb3b38c9a9b7d2375e605f",
+    "results/rp1_presence_validation_v4/validation.json": "cb389cb98cb2a5f8ddcba6e07897d8f3948f0b4e83cb6ea6f30f91593c3198f1",
+    "results/rp1_presence_validation_v4/verification.json": "73b44b9116fc74dd75a7a744bcc6443d235ec9d70c97ac000c9a46956d81fcb0",
+    "scripts/rp1/build_original_weekly_baselines_v4.py": "1f63f442939eb940b7f28377e6ff4748d872dc34c86eb34f0e824d8385d03051",
+    "scripts/rp1/calibrate_detection_v3.py": "bdd485cacc9121552c77ea9cf59194514c1cd2feeeef46158d44ae735a11a3b7",
+    "scripts/rp1/comparable_best_v8.py": "6b9e8a4066bc2be8c2b6dcaf99e24736871d7c976bd66df7adad3a1a3fae988f",
+    "scripts/rp1/daily_mhw_dhw_v1.py": "242cf5b937edefb1343310077d881e2809caf7886e828206ef4a76596a151eaf",
+    "scripts/rp1/daily_remaining_v2.py": "d907acbead789fa21898c737c46249d8702f832a8102aeb72b660ab9eb9aea68",
+    "scripts/rp1/evaluate_independent_sdeim_v1.py": "a2e5aebaa2b62f651bd6bd18e9c636d9042663dedfadf16cf185e1b26dbd199e",
+    "scripts/rp1/evaluate_use_cases_v3.py": "d121b38869351a8c3c303ff10d8a96b118f3655cda06a4fc67ebca2c81e22cc5",
+    "scripts/rp1/expanded_methods_v4.py": "4526074381ea56c6cf755b84854598e1c910831caf5b1e8ff663a8a84e5faa2f",
+    "scripts/rp1/expanded_methods_v5.py": "971a41b830984eb86fc275dcd40ae049b1aa6f74dcf7a7c9fcc07567747d1aa0",
+    "scripts/rp1/prepare_daily_mhw_dhw_v1.py": "666dcaa1ef01efa1f23955b557a1086a3ef3671973f6d217e0babf9622bce396",
+    "scripts/rp1/run_core_evaluation_v1.py": "e16a74a0a8b258bb02535cc6eaa4a8dc05117f8adb97baca27813a6b49b2854f",
+    "scripts/rp1/run_daily_watermarks_v1.py": "2a23c675ed33904d27b28a44908391d14dac4ec87c361af05522cf1e5239be19",
+    "scripts/rp1/run_message_boundary_v6.py": "342811ffa64bed009b52d87d5db9a213dfcfb3fa4207969f2e570d77e1b7f62f",
+    "scripts/rp1/run_presence_validation_v4.py": "61dd790ee918a115692a9ac51c04b6c2e530d028face65ba7fb41cfa0ff59d35",
+    "scripts/rp1/run_targeted_validation_v2.py": "e4d583158a5c20e6de2425e96974f0ea2870dfe3ea7f1f71ddbb953ac7d777cb",
+    "scripts/rp1/scan_baseline_parameters_v3.py": "ca032bcaaafac2a37948519ce51eb0b49dc0c6188dc4ceccc0205f298f4cbf6e",
+    "scripts/rp1/tabularmark_v3.py": "809626daa32e1a28c868a81b254a62d16136f95b1203ab8d78f411d21120622c",
+    "src/watermark/__init__.py": "93294b4c309fcc2cdd6fa9e92eef8fa57bce9a5d97f82bfcaefc768122ae912d",
+    "src/watermark/benchmark_contract/__init__.py": "b3acb11e2fe2ae6abf94c34b8005114f9d49a874226c3a649a9aa1a407be8639",
+    "src/watermark/benchmark_contract/keys.py": "5f77a19b5e88e21509ee646ec64ed35f9a309c2280f0ad14d8067c8c1681024b",
+    "src/watermark/carrier.py": "f671c2e8a2c890e2153c25c5995eac01db856b3fe6b7ac1420c22e173904e253",
+    "src/watermark/data.py": "29633f7abc8a78f60f42beef8839e15d31292d821ff51c9d1ab584985584f0a8",
+    "src/watermark/detect.py": "cf86105b8e5a245c98497c209cabcc17473ab29cffb2e8df65ddfc70b4ea0443",
+    "src/watermark/hgw_adapter/__init__.py": "d6647c8168657aed23b3feef83851ceec015c9233068afab2e7fd78f427a5717",
+    "src/watermark/hgw_adapter/core.py": "24e857b1efff8cf143bf0755d2fd0abcf09e7fc5e0cebf8e42e1fc01d2b23343",
+    "src/watermark/payload.py": "bc3245e48cf6129cd9f213e1ec361ae8282d1cfaad48539dfd6ef4d3f48e8ccd",
+    "tests/test_message_boundary_v6.py": "435c11479fa62c0fc1c22dd243fff6c430168118396f5b7ffb1fc4770d99ffaf",
+    "tests/test_presence_validation_v4.py": "a98f528e8379d233c31d0acc88cd8a855dbfc3d12b9f5e38385af36d1b355745",
+    "tests/test_targeted_validation_v2.py": "9b20a7cdc167c0e00ff0e7f0d39766d9c92cdafcd41b230a225b04e68f85972c",
+    "v2_srp_watermark/src/srpwm/__init__.py": "c93b7aa39f53b290d282979e6e3935f1161344e225ccfed023ad016d42ef23db",
+    "v2_srp_watermark/src/srpwm/core.py": "ec0b3dca3b78766b22aeb09587b8a54f9969b82632cadae589c516034c1b1765"
+  },
+  "actual_use": {
+    "status": "not_evaluated_no_sourced_requirement",
+    "blocks_core_experiment": false
+  },
+  "null_family": "Any acceptance over two configurations: correct-key Original, one-bit wrong claim, paired wrong-key Original and marked; one family per repeat",
+  "statistical_unit": "complete fresh key/message embedding conditional on fixed host; paired methods not independent",
+  "frozen_detection_thresholds": true,
+  "root_key_reference": "keys/watermark_v1.key"
+}

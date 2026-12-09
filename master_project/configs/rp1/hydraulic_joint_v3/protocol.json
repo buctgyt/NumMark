@@ -1,0 +1,45 @@
+{
+  "dataset": "D15",
+  "methods": [
+    "AK",
+    "QIM",
+    "Dataset-DWT",
+    "Energy-frequency-NN",
+    "Li2005-adapted"
+  ],
+  "attacks": [
+    "update",
+    "zero"
+  ],
+  "levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.5
+  ],
+  "repeats": 3,
+  "selection": "Unmarked-control mean loss crossings at 5/20 percentage points, union across two supports and two attacks, plus0.01%; selection is diagnostic, not an application tolerance.",
+  "candidate_grid": [
+    0,
+    0.01,
+    0.05,
+    0.1,
+    0.5,
+    1,
+    3,
+    5,
+    10
+  ],
+  "source_files": {
+    "scripts/rp1/hydraulic_joint_v3.py": "08aa12d18236cc6a52913658f2a78be12c8ae963846b64b159ab9238ac6f14c6",
+    "configs/rp1/hydraulic_attacks_v2/protocol.json": "0156b1e04d95eb86aed78946688b91e1cf5e1437c18ae7d3e03f17521ef2e529",
+    "scripts/rp1/hydraulic_attacks_v2.py": "ff53ce770016254c2e6b4f412896edb4c811963674cc4b72b7d49246e8428562",
+    "results/rp1_hydraulic_joint_v3/control_audit.json": "797881475c25d5e2db297374867e9c282b6a956a337bbc8dcb911df7cd3a34b7"
+  },
+  "parent_protocol": "configs/rp1/hydraulic_attacks_v2/protocol.json",
+  "inherited": "v2 same-cell masks, same-field training draws, frozen thresholds,59 wrongcredential families, fixed original model, old candidates; no changed algorithm or retraining.",
+  "groups": "169 cycles AK/QIM/DWT/Energy and64 cycles Li; not a matched-support ranking.64cycle subset lacks class100.",
+  "scope": "Exploratory within-data supplement,3 paired repeats; no independent-dataset or population robustness claim.",
+  "new_embeddings": 0,
+  "zero_robustness": false
+}

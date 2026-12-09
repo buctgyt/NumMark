@@ -1,0 +1,26 @@
+{
+  "parent_protocol_sha256": "95f33388092b114111c296e18e2ac58a9d6a71cdd864e411bfa4ce3675b222ec",
+  "datasets": [
+    "D01",
+    "D11",
+    "D12",
+    "D14",
+    "D15"
+  ],
+  "reason": "five development task summaries assumed 2D probabilities; actual outputs are 1D probabilities or class labels",
+  "change": "class flips use >=0.5 only for D01 fixed logistic; other four compare returned class labels",
+  "unchanged": "data, support, model, embedding, projection, keys, payload, detector, null families, threshold protocol",
+  "code_sha256": "a1ad82fc8df61b34c183bb6b0ba77456ecba21cf7fe00427fe0467811a98af8f",
+  "partial_artifacts_before_recovery": {
+    "results/rp1_coverage_scale_v1/coverage/D01/Li2005-adapted/shared/development/r0/side.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "results/rp1_coverage_scale_v1/coverage/D01/Li2005-adapted/shared/development/r0/candidate.npz": "58f0d4a11fb315bbf1bac564485dca4cef17f9a1b103229911a6ca3e443f2de4",
+    "results/rp1_coverage_scale_v1/coverage/D11/Li2005-adapted/shared/development/r0/side.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "results/rp1_coverage_scale_v1/coverage/D11/Li2005-adapted/shared/development/r0/candidate.npz": "636d415e393c75bfbd72ea501a13678f4d5b1dfaa7ff9e7bfaa93f7ccdf78ede",
+    "results/rp1_coverage_scale_v1/coverage/D12/Li2005-adapted/shared/development/r0/side.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "results/rp1_coverage_scale_v1/coverage/D12/Li2005-adapted/shared/development/r0/candidate.npz": "b064858defda8792eaba85c2212330538840b9581c0e8fc769a31301be6696da",
+    "results/rp1_coverage_scale_v1/coverage/D14/Li2005-adapted/shared/development/r0/side.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "results/rp1_coverage_scale_v1/coverage/D14/Li2005-adapted/shared/development/r0/candidate.npz": "1dee0f0923db60f7ad434769bd1f5ac0e07aca70f29d48e4e474cc9a9b2c7e2a",
+    "results/rp1_coverage_scale_v1/coverage/D15/Li2005-adapted/shared/development/r0/side.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "results/rp1_coverage_scale_v1/coverage/D15/Li2005-adapted/shared/development/r0/candidate.npz": "8bab80b4f488c8796eb40116e2098bb09d78a76ac63577ad5afd67708109b72a"
+  }
+}

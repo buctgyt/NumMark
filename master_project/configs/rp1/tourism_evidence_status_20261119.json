@@ -1,0 +1,22 @@
+{
+  "decision_source": "User: 旧的Tourism＋DeepAR继续作为补充结果；开始验证新的Tourism＋ETS",
+  "Tourism_DeepAR": {
+    "status": "supplementary",
+    "preserve_all_results": true,
+    "main_conclusion_support": false,
+    "reason": "原始平均RMSE高于季节性参照，尚未解释与论文的差距"
+  },
+  "Tourism_ETS": {
+    "status": "utility_completed",
+    "configuration": "configs/rp1/tourism_ets_baseline_v1.json",
+    "output": "reports/rp1_tourism_ets_baseline_20261119_v1",
+    "watermark_experiments_authorized": true,
+    "report": "reports/rp1_tourism_ets_baseline_20261119_v1/Tourism_ETS原始基线验证.html",
+    "paper_match_2dp": true,
+    "mean_rmse": 2542.9620715769743,
+    "watermark_experiments_completed": 30,
+    "utility_configuration": "configs/rp1/tourism_ets_utility_v1.json",
+    "utility_report": "reports/rp1_tourism_ets_utility_20261119_v1/Tourism_ETS两种水印用途实验.html"
+  },
+  "presentation_note": "既有PPT与冻结表格本轮不改写；下次生成主实验展示时应采用本决策。"
+}

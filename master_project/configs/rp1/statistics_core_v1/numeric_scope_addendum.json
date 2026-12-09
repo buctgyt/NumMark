@@ -1,0 +1,11 @@
+{
+  "reason": "Task eligible masks exclude valid numerical lag-context records in D09,D10,D16. Full numerical statistics use all split=3 records; task scoring count retained separately. No training/development records included.",
+  "previous_script_sha256": "c3f7f9f6bc1eb03cd6b115990e75c86112a4fd3d4c3fdf990afda9d0fea572b8",
+  "new_script_sha256": "6509dd5317948af234dae08bf97ffc4a92ad1eae2b7bbda4ddf419a85ff4e3ae",
+  "previous_protocol_sha256": "b8ae78e93942a68b3f9325ddc33764db2528316bb979fa9f632d6bc8fcc59774",
+  "context_counts": {
+    "D09": 655,
+    "D10": 4054,
+    "D16": 6
+  }
+}

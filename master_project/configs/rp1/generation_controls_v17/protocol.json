@@ -1,0 +1,117 @@
+{
+  "version": 17,
+  "created_utc": "2026-10-20T07:01:23.703153+00:00",
+  "scope": "New independent UNMARKED draws only;existing U/M/detection immutable;no training or new marked embedding.",
+  "design": {
+    "triplet": "Existing paired U,M and new independently sampled unmarked C;U-C and M-C share the same independent reference C.",
+    "counts": 4712,
+    "by_method": {
+      "MUSE": 2400,
+      "TableMark": 512,
+      "TabWak": 1200,
+      "TimeWak": 600
+    },
+    "conditional_models": "Fixed v14 models;single neural training seed;original480days/2025score/nativeint16.",
+    "TableMark": "C uses the SAME fixed unmarked cluster histogram and independent conditional RNG;not free-mixture C. Identity0 retained;15-ID restriction is a subset,not new experiment.",
+    "comparisons": [
+      "UM_shared",
+      "UU_independent",
+      "MU_independent"
+    ],
+    "primary": "Per-table difference D(M,C)-D(U,C) for frozen MHW/DHW required tolerances. Distances use identical sample sizes and independent couplings to C. Also keep original shared-randomness D(U,M).",
+    "warning": "Not D(U,M)-D(U,C) as a causal correction;negative excess does not imply scientific benefit or equivalence. C does not create additional M-U signed-mean evidence."
+  },
+  "metrics": [
+    "MHW_days",
+    "MHW_starts",
+    "MHW_complete_mean_duration_days",
+    "MHW_category_max",
+    "MHW_cumulative_anomaly_C_days",
+    "MHW_censored_event_count",
+    "MHW_relevant_event_count",
+    "DHW_ge4_days",
+    "DHW_ge8_days",
+    "DHW_max_C_weeks",
+    "DHW_mean_C_weeks",
+    "SST_mean_C",
+    "SST_std_C",
+    "daily_change_RMS_C",
+    "residual_lag1_corr",
+    "invalid_value_fraction"
+  ],
+  "science_protocol": "configs/rp1/generation_usefulness_v16/protocol.json",
+  "sample_size": {
+    "full_rows": {
+      "MUSE": 512,
+      "TableMark": 512,
+      "TabWak": 512,
+      "TimeWak": 128
+    },
+    "fractions": [
+      1.0,
+      0.25
+    ],
+    "rule": "Native-table full metrics plus nested random quarter-row subsets of sequence-level annual metrics. Same row indices for U/M;independent indices for C;TimeWak same indices across sites.",
+    "metrics": [
+      "MHW_days",
+      "DHW_ge4_days",
+      "DHW_ge8_days",
+      "DHW_max_C_weeks"
+    ],
+    "limits": "Subtable sensitivity,not new generation at smaller n or new detector validation;TableMark subsets do not preserve full-table fixed histogram. No subset daily-prevalence claims."
+  },
+  "statistics": {
+    "repetition": "One triplet per v15 primary table;TimeWak sites and TableMark registry variants not extra independent trials.",
+    "bootstrap": 1000,
+    "seed": 17041,
+    "method": "Paired triplet bootstrap,TableMark stratified within identity (4 tables each);pointwise descriptive95%,no equivalence or simultaneous guarantee.",
+    "primary_outputs": "Means,median/q95 distances,paired excess mean and interval;all strata retained;no significance filtering or threshold retuning.",
+    "sample_size_justification": "Full census of available frozen holdout,one fresh C per pair balances three comparisons and avoids outcome selection;precision reported not preclaimed."
+  },
+  "tolerances": {
+    "days": [
+      0.0,
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      20.0,
+      50.0
+    ],
+    "peak": [
+      0.0,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "identity": "Existing hypothetical research scenarios;natural variation is not an authorized scientific tolerance."
+  },
+  "retention": "Hash-readback all new C;retain first/last per original stratum44 native arrays,all compact science arrays and per-triplet stats;other C regenerate by frozen RNG/model.",
+  "literature_scope": "No new source or cross-domain claim;all definitions/imported conclusions retain cited original protocols.",
+  "source_sha256": {
+    "scripts/rp1/generation_controls_v17.py": "3c51230af9359da1ea781403fce0d02536ff78c6b04cff03a9430bc1880da8d7",
+    "scripts/rp1/generation_usefulness_v16.py": "0870773daa895cfc46bf1ef2591868e186333d78fa77417a0d4504549764ff2f",
+    "configs/rp1/generation_usefulness_v16/protocol.json": "4b3efafe84b65bf2d6e898cbb7d18daba595e401bb563042887123e5bebca1eb",
+    "results/rp1_generation_usefulness_v16/delivery_manifest.json": "8d3ed1339320a32e013819af5d2e245daa72825cb471ecd2bca46290b924ed32",
+    "results/rp1_generation_controls_v17/selection.json": "fb44723d022ad426cb5657cc8b528f078cfd1cefee5822dc099c1a5a7c9dde84",
+    "reports/system_design_20261020/change_record.json": "ed8b62ce0b55615858aa5140e0de32b67389a8968162d6036d7e1fad151a0eb1",
+    "results/rp1_boundary_validation_v14/main23_boundaries.csv": "fc3763cb207157d9d108683812143c7b3eca25d38119ae643099521f732bfd32",
+    "results/rp1_boundary_validation_v14/all_trials.csv": "b523ef89ea97f4ca5cfea90032c2685adaa1a0aff92c191cf47101d42516aef3",
+    "results/rp1_boundary_validation_v14/purpose_comparison.csv": "cf614ff34bdb2fd82f9bfc2366398f4dd3427f71ab0615482f616f9c116d1ea7",
+    "results/rp1_boundary_validation_v14/reconstruction_all.csv": "880e2a5b2bf0c27d5e5abda09420e05ad3256054cef31f6e6e08116ebaa0a866",
+    "results/rp1_boundary_validation_v14/repeat_summary.csv": "0e542364bf86aa4dfb52d8ab3a320ae3898143e1bbab55cb57daa7ba41eb0d89",
+    "results/rp1_boundary_validation_v14/controls_comparison.csv": "05443c27922c3059dcae72ec58bf40e268bde62b2ff2c7a460466b5499b89c47",
+    "results/rp1_boundary_validation_v14/mechanism_point_cases.csv": "30d958254f0691d18689b935975c352fd89da43c384e0db561971a94cf6cca34",
+    "results/rp1_boundary_validation_v14/literature_progress.csv": "4990a0e2767bcfeee7995f1d8c8b1740618c902a521a993a1b2b2110eee41b72",
+    "results/rp1_boundary_validation_v14/new_reconstruction_tolerance.csv": "9e8c68f7e9220429f8a3556511c93e7dc6a6a3e1c0bc7d265063c30e54356b70",
+    "configs/rp1/grouped_budget_v13/protocol.json": "872111518d21cd5ad4a48422a7ffe25438ce28d9d4ff75a1ff99bb13d7b59f22",
+    "results/rp1_detection_audit_v15/capabilities.csv": "d958822d4e2ccd35300da5b8f244697c5f720b691acf05e4530a73f016f4f248",
+    "results/rp1_generation_usefulness_v16/use_comparison.csv": "acb34a4a3ef48c004f76bb780e306a08d35ff27b8e87a0955cd2664c2ee87e69",
+    "results/rp1_generation_usefulness_v16/quality_context.csv": "81432ad91ee993c73f467a15fa9cd814bbfa7ee5880783c24130b089f1574b47"
+  }
+}

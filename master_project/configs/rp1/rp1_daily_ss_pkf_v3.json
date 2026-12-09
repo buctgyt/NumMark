@@ -1,0 +1,117 @@
+{
+  "points": [
+    {
+      "id": "ss_0.1",
+      "method": "SS",
+      "strength": 0.1
+    },
+    {
+      "id": "ss_0.3",
+      "method": "SS",
+      "strength": 0.3
+    },
+    {
+      "id": "ss_1.0",
+      "method": "SS",
+      "strength": 1.0
+    },
+    {
+      "id": "ss_3.0",
+      "method": "SS",
+      "strength": 3.0
+    },
+    {
+      "id": "pkf_0.001",
+      "method": "PKF-adapted",
+      "amplitude": 0.001,
+      "width": 0.05
+    },
+    {
+      "id": "pkf_0.01",
+      "method": "PKF-adapted",
+      "amplitude": 0.01,
+      "width": 0.05
+    },
+    {
+      "id": "pkf_0.1",
+      "method": "PKF-adapted",
+      "amplitude": 0.1,
+      "width": 0.05
+    },
+    {
+      "id": "pkf_0.3",
+      "method": "PKF-adapted",
+      "amplitude": 0.3,
+      "width": 0.05
+    },
+    {
+      "id": "pkf_1.0",
+      "method": "PKF-adapted",
+      "amplitude": 1.0,
+      "width": 0.05
+    },
+    {
+      "id": "pkf_3.0",
+      "method": "PKF-adapted",
+      "amplitude": 3.0,
+      "width": 0.05
+    }
+  ],
+  "regions": [
+    {
+      "id": "NE_Pacific",
+      "name": "东北太平洋",
+      "bounds": [
+        42,
+        46,
+        211,
+        215
+      ],
+      "dhw": false
+    },
+    {
+      "id": "West_Mediterranean",
+      "name": "西地中海",
+      "bounds": [
+        38,
+        42,
+        3,
+        7
+      ],
+      "dhw": false
+    },
+    {
+      "id": "GBR_nearby",
+      "name": "大堡礁邻近海域",
+      "bounds": [
+        -20,
+        -16,
+        145,
+        149
+      ],
+      "dhw": true
+    },
+    {
+      "id": "Caribbean",
+      "name": "加勒比海",
+      "bounds": [
+        16,
+        20,
+        292,
+        296
+      ],
+      "dhw": true
+    }
+  ],
+  "evaluation_dates": [
+    "2014-01-01",
+    "2020-12-31"
+  ],
+  "reference_config": "configs/rp1/rp1_daily_mhw_dhw_v1.json",
+  "reference_sha256": "087b55f2dd1b7ac35562268dc423bcf7162327176dfe3f1073a3a7ef3dc6130c",
+  "script_sha256": "4a17df7c3e8cb2e31e4fdb9c7cbfa451ecd4671409b3aaa5030536d68730bbfa",
+  "definition": "SS unchanged balanced spread-spectrum with240coded bits; PKF genuine adjacent daily SST pairs, same fixed width .05, final unpaired day unchanged; annual hosts2013-2021.",
+  "interpretation": "Amplitude grid is a mechanism experiment, not a scientific safety tolerance. All candidates enter MHW/DHW irrespective of detector result.",
+  "detection": "One embedding key; correct-key Original plus20 calibration/60 independent validation key families across9annual hosts.",
+  "RP2": false
+}

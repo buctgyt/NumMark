@@ -1,0 +1,135 @@
+{
+  "version": 16,
+  "created_utc": "2026-10-19T15:17:52.477648+00:00",
+  "selection": "All4712v15holdout pairs;calibration excluded;all22method/site/settings;detection failures retained.",
+  "identity": "Retrospective science on existing independent-v15 draws,not new independent embeddings. Hashes join scientific results to the SAME detected native arrays.",
+  "data": {
+    "dates": [
+      "2024-10-09",
+      "2026-01-31"
+    ],
+    "year": 2025,
+    "scored_days": 365,
+    "preceding_days": 84,
+    "following_days": 31,
+    "single_site_rows": 512,
+    "joint_TimeWak_rows": 128,
+    "sites": [
+      119,
+      390,
+      602,
+      807
+    ],
+    "DHW_sites": [
+      2,
+      3
+    ],
+    "site_pairs": 6512
+  },
+  "methods": "Frozen v14 generative adaptations;v15 thresholds/registry variants unchanged;no fitting or threshold updates.",
+  "scientific_definitions": {
+    "MHW": "Frozen Hobday-style seasonal90thpercentile,5days,merge gaps<=2days;1982-2011 climatology. Membership/intensity scored only within year. Event starts counted in year;complete durations include entire overlapping event;censoring and undefined durations explicit.",
+    "DHW": "Frozen OISST-adapted MMM;HotSpot>=1C accumulated across84days dividedby7;4/8Cweeks state and annual maximum. Tropical sites2/3 only;not official CoralTemp or observed coral damage.",
+    "metrics": [
+      "MHW_days",
+      "MHW_starts",
+      "MHW_complete_mean_duration_days",
+      "MHW_category_max",
+      "MHW_cumulative_anomaly_C_days",
+      "MHW_censored_event_count",
+      "MHW_relevant_event_count",
+      "DHW_ge4_days",
+      "DHW_ge8_days",
+      "DHW_max_C_weeks",
+      "DHW_mean_C_weeks",
+      "SST_mean_C",
+      "SST_std_C",
+      "daily_change_RMS_C",
+      "residual_lag1_corr",
+      "invalid_value_fraction"
+    ],
+    "day_normalization": "Annual member/state days and cumulative intensity normalized to365days for historical leap years;actual durations unchanged.",
+    "quality": "Annual SST mean/std;365 trailing daily differences (Jan1 usesDec31);lag1 correlation of fixed-climatology anomalies;monthly ensemble means;pre-existing -3..45C broad numeric screen,not scientific acceptance."
+  },
+  "comparison": "Per-table marked-minus-unmarked means,empirical W1,KS distance,quantiles10/50/90/95;daily membership/state probability curve L1 in days. No shuffled synthetic row RMSE or observed-event identity-preservation claim.",
+  "requirements": {
+    "MHW_distribution": "W1(annual member days) AND L1(daily membership probability) each<=chosen days tolerance",
+    "DHW_states": "W1(days>=4),W1(days>=8),L1(daily probability>=4),L1(daily probability>=8) all<=chosen days tolerance",
+    "DHW_peak": "W1(annual maximumDHW)<=chosen Cweeks tolerance",
+    "day_tolerances": [
+      0.0,
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      20.0,
+      50.0
+    ],
+    "peak_tolerances": [
+      0.0,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "origin": "Pre-analysis hypothetical research scenarios;not domain-authorized usability limits. Zero is exact empirical-distribution equality,not required faithful baseline reproduction.",
+    "joint": "eligible identity AND positive detection AND no tested negative acceptance AND stated scientific scenario;configuration-level1%falseaccept evidence separately retained. No generator-quality or business acceptance invented."
+  },
+  "references": {
+    "historical_years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020
+    ],
+    "current_year": 2025,
+    "meaning": "Nine actual annual sequences with complete context,after generator training/diagnostic validation;historically used project data,not unseen samples. Real2025 is a separate single realization. Climate drift/autocorrelation prevents interpreting historical differences as pure generator error or operational quality thresholds."
+  },
+  "statistics": {
+    "unit": "One generated table per stratum;TimeWak four sites share a table ID and cannot multiply n;TableMark16/15variants share data.",
+    "bootstrap_repetitions": 1000,
+    "seed": 16041,
+    "rule": "Paired table-difference bootstrap;TableMark resample4keys within each eligible identity then average identities;pointwise95%descriptive intervals,no simultaneous equivalence certification.",
+    "no_significance_filter": true,
+    "selection_history": "v15detection already known;allscience included independent of those outcomes."
+  },
+  "retention": "Do not duplicate native products. Load retained v15 arrays,otherwise deterministically regenerate and match both native hashes. Store compact per-sequence metrics/daily prevalence and per-table summaries. Case plots selected after analysis,explicitly illustrative.",
+  "sources": {
+    "MHW": "https://www.marineheatwaves.org/mhw-overview.html",
+    "DHW": "https://coralreefwatch.noaa.gov/product/5km/methodology.php"
+  },
+  "source_sha256": {
+    "scripts/rp1/generation_usefulness_v16.py": "0870773daa895cfc46bf1ef2591868e186333d78fa77417a0d4504549764ff2f",
+    "scripts/rp1/detection_audit_v15.py": "d1c79b34841fe6c439b5c51169fd695586943b67bc9f8125269d98a239bb8a6b",
+    "scripts/rp1/generation_adapters_v14.py": "2592bdd6562b4daea88008e234a112719c989a3e05a0ca2b260cb2b887fc0556",
+    "scripts/rp1/daily_mhw_dhw_v1.py": "242cf5b937edefb1343310077d881e2809caf7886e828206ef4a76596a151eaf",
+    "scripts/rp1/latent_diffusion_v14.py": "a4931c926dfd742a915d67834323e5d0fbc85eac8e4352c78186b473410864cf",
+    "scripts/rp1/timewak_adapter_v14.py": "36770519040a70bed8886d50eda2115d2e694e96ad2a2ec37c8422dc5bfaa90d",
+    "configs/rp1/detection_audit_v15/protocol.json": "53a2497888c6016f0256e1d8967f11d3bcaf7c42b6e446af8d4f126c99ed083b",
+    "results/rp1_detection_audit_v15/delivery_manifest.json": "5a6a453cae6d3a5ac26b72d06e91df54e612c9c537149bd330571227287b2db6",
+    "results/rp1_detection_audit_v15/detection_intervals.csv": "f015969d1adf9a9bfc125baba41ff2f55e39f94f9be411f35bba636d3b00e1d8",
+    "results/rp1_detection_audit_v15/capabilities.csv": "d958822d4e2ccd35300da5b8f244697c5f720b691acf05e4530a73f016f4f248",
+    "results/rp1_generation_usefulness_v16/selection.json": "5163a6e8fe92cb70ab9d112fc83b386fa51c1fd839c9a21e4c379d6907309969",
+    "results/rp1_daily_mhw_dhw_v1/original_packed.npy": "d46426fd35054552c91db318a7592a2c07ffe8358cb7f69a8553ddb490753e5d",
+    "results/rp1_daily_mhw_dhw_v1/dates.npy": "00f8781b27eafae4fafca249623bafe286646eab7469e97a96365e94ddf473c6",
+    "results/rp1_daily_mhw_dhw_v1/coordinates.npz": "6d48cdf3c25de924063c75a688602699804d499582797c87c029e600f31d5858",
+    "results/rp1_daily_mhw_dhw_v1/extraction.json": "2d25035e21a5f14d7f266b2c38943bd089be89b6ac5e4598d355cd0c4499e64b",
+    "results/rp1_daily_mhw_dhw_v1/mhw_climatology.npz": "a371ac4cefab268b633d021446a74378c0d56976c00455ee3d1dd1f1fba64411",
+    "results/rp1_daily_mhw_dhw_v1/dhw_climatology.npz": "01804fdd9bd13d73bbe835d1d3f0a6ffa37584f11963c25cd31d68668438ae7e",
+    "results/rp1_grouped_budget_v13/data/daily_2024/dates.npy": "65bee0a134c2141c88ae6eae1bbd60e5b9d2b34e1e9a047695c5647dd7161876",
+    "results/rp1_grouped_budget_v13/data/daily_2024/original.npy": "3fd9f29be4c9a70096475fd64401f7cc2cf2c7408d4cebef34140832ed0d386a",
+    "results/rp1_grouped_budget_v13/data/daily_2025/dates.npy": "3682c46e530076599006fd7f150079b0b00c6857f60178ef65eaf35a96fe0ad3",
+    "results/rp1_grouped_budget_v13/data/daily_2025/original.npy": "98c7b8bab9fe62745c0824c81fdd3ebb41b9f044e4c257ce5df9b959f3b1c43c",
+    "results/rp1_grouped_budget_v13/data/daily_2026/dates.npy": "b18b3c53045c2c079246fa49ad309ed7da94293d0f92fb72c8d694ff60bf37ee",
+    "results/rp1_grouped_budget_v13/data/daily_2026/original.npy": "a59a1509cfaa2867033c5022a35a5ff26a370281de21fe5c4dacbea0ea75f755"
+  }
+}

@@ -1,0 +1,621 @@
+{
+  "version": "domain-expansion-v5",
+  "dataset": "D20",
+  "methods": [
+    "HGW",
+    "Medical-CP",
+    "ST-Mark",
+    "DEM-DCT",
+    "Physics-aware",
+    "Energy-frequency-NN"
+  ],
+  "phases": {
+    "development": {
+      "dataset": "D20",
+      "phase": "development",
+      "shape": [
+        256,
+        1000,
+        12
+      ],
+      "support_samples": 256,
+      "support_cells": 3072000,
+      "phase_eligible_samples": 2129,
+      "clean_task": {
+        "samples": 2129,
+        "macro_auroc": 0.8881845930839984,
+        "macro_f1": 0.6883164040976383,
+        "micro_f1": 0.7169284467713787,
+        "exact_match": 0.5086895255988727,
+        "brier": 0.1043589267849284,
+        "per_class": {
+          "NORM": {
+            "auroc": 0.9137355190551486,
+            "f1": 0.8159831756046267,
+            "positives": 932,
+            "predicted_positives": 970
+          },
+          "MI": {
+            "auroc": 0.870046193855306,
+            "f1": 0.6637781629116117,
+            "positives": 538,
+            "predicted_positives": 616
+          },
+          "STTC": {
+            "auroc": 0.8859500548120128,
+            "f1": 0.6856127886323268,
+            "positives": 514,
+            "predicted_positives": 612
+          },
+          "CD": {
+            "auroc": 0.8838011730758725,
+            "f1": 0.7015810276679841,
+            "positives": 492,
+            "predicted_positives": 520
+          },
+          "HYP": {
+            "auroc": 0.8873900246216526,
+            "f1": 0.5746268656716418,
+            "positives": 268,
+            "predicted_positives": 268
+          }
+        }
+      },
+      "represented_task": {
+        "samples": 2129,
+        "macro_auroc": 0.8881845930839984,
+        "macro_f1": 0.6883164040976383,
+        "micro_f1": 0.7169284467713787,
+        "exact_match": 0.5086895255988727,
+        "brier": 0.1043589267849284,
+        "per_class": {
+          "NORM": {
+            "auroc": 0.9137355190551486,
+            "f1": 0.8159831756046267,
+            "positives": 932,
+            "predicted_positives": 970
+          },
+          "MI": {
+            "auroc": 0.870046193855306,
+            "f1": 0.6637781629116117,
+            "positives": 538,
+            "predicted_positives": 616
+          },
+          "STTC": {
+            "auroc": 0.8859500548120128,
+            "f1": 0.6856127886323268,
+            "positives": 514,
+            "predicted_positives": 612
+          },
+          "CD": {
+            "auroc": 0.8838011730758725,
+            "f1": 0.7015810276679841,
+            "positives": 492,
+            "predicted_positives": 520
+          },
+          "HYP": {
+            "auroc": 0.8873900246216526,
+            "f1": 0.5746268656716418,
+            "positives": 268,
+            "predicted_positives": 268
+          }
+        }
+      },
+      "controls_sha256": "d96a85abc1f76741a13f6c0f4ddc18410184e45e6a366097a879670c8f89d23a",
+      "prepared_sha256": "85cf453300db3ca5655bc020caac7dda0f01fb57a616c13bbdadc934d301d5ea",
+      "representation": {
+        "columns": [
+          "I",
+          "II",
+          "III",
+          "AVR",
+          "AVL",
+          "AVF",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6"
+        ],
+        "quantum": [
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "training_std": [
+          0.16107514893262115,
+          0.15965131852529982,
+          0.16098996586044642,
+          0.13871310650970964,
+          0.13984637619990029,
+          0.13850368823268755,
+          0.2335947865508343,
+          0.3339088760335394,
+          0.32868380559503946,
+          0.2928534078862846,
+          0.2723298359749788,
+          0.287141095476519
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nonnegative_fields": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "physical_budget": [
+          0.0016107514893262116,
+          0.0015965131852529982,
+          0.0016098996586044643,
+          0.0013871310650970963,
+          0.001398463761999003,
+          0.0013850368823268755,
+          0.002335947865508343,
+          0.003339088760335394,
+          0.0032868380559503948,
+          0.0029285340788628464,
+          0.002723298359749788,
+          0.00287141095476519
+        ],
+        "budget_ticks": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          2.0,
+          3.0,
+          3.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    },
+    "calibration": {
+      "dataset": "D20",
+      "phase": "calibration",
+      "shape": [
+        256,
+        1000,
+        12
+      ],
+      "support_samples": 256,
+      "support_cells": 3072000,
+      "phase_eligible_samples": 2146,
+      "clean_task": {
+        "samples": 2146,
+        "macro_auroc": 0.8727169160903412,
+        "macro_f1": 0.6678946856170002,
+        "micro_f1": 0.7000523468853603,
+        "exact_match": 0.48881640260950604,
+        "brier": 0.11082218846176857,
+        "per_class": {
+          "NORM": {
+            "auroc": 0.9002615603061355,
+            "f1": 0.8093346573982125,
+            "positives": 955,
+            "predicted_positives": 1059
+          },
+          "MI": {
+            "auroc": 0.8479821041464877,
+            "f1": 0.6067827681026581,
+            "positives": 540,
+            "predicted_positives": 551
+          },
+          "STTC": {
+            "auroc": 0.8781815372513766,
+            "f1": 0.6660808435852372,
+            "positives": 528,
+            "predicted_positives": 610
+          },
+          "CD": {
+            "auroc": 0.8674742580254391,
+            "f1": 0.6835699797160243,
+            "positives": 495,
+            "predicted_positives": 491
+          },
+          "HYP": {
+            "auroc": 0.8696851207222672,
+            "f1": 0.5737051792828686,
+            "positives": 268,
+            "predicted_positives": 234
+          }
+        }
+      },
+      "represented_task": {
+        "samples": 2146,
+        "macro_auroc": 0.8727169160903412,
+        "macro_f1": 0.6678946856170002,
+        "micro_f1": 0.7000523468853603,
+        "exact_match": 0.48881640260950604,
+        "brier": 0.11082218846176857,
+        "per_class": {
+          "NORM": {
+            "auroc": 0.9002615603061355,
+            "f1": 0.8093346573982125,
+            "positives": 955,
+            "predicted_positives": 1059
+          },
+          "MI": {
+            "auroc": 0.8479821041464877,
+            "f1": 0.6067827681026581,
+            "positives": 540,
+            "predicted_positives": 551
+          },
+          "STTC": {
+            "auroc": 0.8781815372513766,
+            "f1": 0.6660808435852372,
+            "positives": 528,
+            "predicted_positives": 610
+          },
+          "CD": {
+            "auroc": 0.8674742580254391,
+            "f1": 0.6835699797160243,
+            "positives": 495,
+            "predicted_positives": 491
+          },
+          "HYP": {
+            "auroc": 0.8696851207222672,
+            "f1": 0.5737051792828686,
+            "positives": 268,
+            "predicted_positives": 234
+          }
+        }
+      },
+      "controls_sha256": "3597720c941902ac208946e94ac180bfa333d34af374ee8cb66177c2e1cca8fa",
+      "prepared_sha256": "85cf453300db3ca5655bc020caac7dda0f01fb57a616c13bbdadc934d301d5ea",
+      "representation": {
+        "columns": [
+          "I",
+          "II",
+          "III",
+          "AVR",
+          "AVL",
+          "AVF",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6"
+        ],
+        "quantum": [
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "training_std": [
+          0.16107514893262115,
+          0.15965131852529982,
+          0.16098996586044642,
+          0.13871310650970964,
+          0.13984637619990029,
+          0.13850368823268755,
+          0.2335947865508343,
+          0.3339088760335394,
+          0.32868380559503946,
+          0.2928534078862846,
+          0.2723298359749788,
+          0.287141095476519
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nonnegative_fields": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "physical_budget": [
+          0.0016107514893262116,
+          0.0015965131852529982,
+          0.0016098996586044643,
+          0.0013871310650970963,
+          0.001398463761999003,
+          0.0013850368823268755,
+          0.002335947865508343,
+          0.003339088760335394,
+          0.0032868380559503948,
+          0.0029285340788628464,
+          0.002723298359749788,
+          0.00287141095476519
+        ],
+        "budget_ticks": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          2.0,
+          3.0,
+          3.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    },
+    "validation": {
+      "dataset": "D20",
+      "phase": "validation",
+      "shape": [
+        256,
+        1000,
+        12
+      ],
+      "support_samples": 256,
+      "support_cells": 3072000,
+      "phase_eligible_samples": 2158,
+      "clean_task": {
+        "samples": 2158,
+        "macro_auroc": 0.8680820298997809,
+        "macro_f1": 0.6615802843405694,
+        "micro_f1": 0.6933425319075543,
+        "exact_match": 0.484708063021316,
+        "brier": 0.11228341058477341,
+        "per_class": {
+          "NORM": {
+            "auroc": 0.8901775744383182,
+            "f1": 0.8003885381253035,
+            "positives": 963,
+            "predicted_positives": 1096
+          },
+          "MI": {
+            "auroc": 0.8351729986431479,
+            "f1": 0.5970425138632163,
+            "positives": 550,
+            "predicted_positives": 532
+          },
+          "STTC": {
+            "auroc": 0.8892818073415041,
+            "f1": 0.6738738738738739,
+            "positives": 521,
+            "predicted_positives": 589
+          },
+          "CD": {
+            "auroc": 0.854427477582392,
+            "f1": 0.6601941747572816,
+            "positives": 496,
+            "predicted_positives": 534
+          },
+          "HYP": {
+            "auroc": 0.871350291493542,
+            "f1": 0.5764023210831721,
+            "positives": 262,
+            "predicted_positives": 255
+          }
+        }
+      },
+      "represented_task": {
+        "samples": 2158,
+        "macro_auroc": 0.8680820298997809,
+        "macro_f1": 0.6615802843405694,
+        "micro_f1": 0.6933425319075543,
+        "exact_match": 0.484708063021316,
+        "brier": 0.11228341058477341,
+        "per_class": {
+          "NORM": {
+            "auroc": 0.8901775744383182,
+            "f1": 0.8003885381253035,
+            "positives": 963,
+            "predicted_positives": 1096
+          },
+          "MI": {
+            "auroc": 0.8351729986431479,
+            "f1": 0.5970425138632163,
+            "positives": 550,
+            "predicted_positives": 532
+          },
+          "STTC": {
+            "auroc": 0.8892818073415041,
+            "f1": 0.6738738738738739,
+            "positives": 521,
+            "predicted_positives": 589
+          },
+          "CD": {
+            "auroc": 0.854427477582392,
+            "f1": 0.6601941747572816,
+            "positives": 496,
+            "predicted_positives": 534
+          },
+          "HYP": {
+            "auroc": 0.871350291493542,
+            "f1": 0.5764023210831721,
+            "positives": 262,
+            "predicted_positives": 255
+          }
+        }
+      },
+      "controls_sha256": "963017ab4b74789e514f7da6605b2f10fe34b2b3b2b44aef5c10d8c685b439ed",
+      "prepared_sha256": "85cf453300db3ca5655bc020caac7dda0f01fb57a616c13bbdadc934d301d5ea",
+      "representation": {
+        "columns": [
+          "I",
+          "II",
+          "III",
+          "AVR",
+          "AVL",
+          "AVF",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6"
+        ],
+        "quantum": [
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "training_std": [
+          0.16107514893262115,
+          0.15965131852529982,
+          0.16098996586044642,
+          0.13871310650970964,
+          0.13984637619990029,
+          0.13850368823268755,
+          0.2335947865508343,
+          0.3339088760335394,
+          0.32868380559503946,
+          0.2928534078862846,
+          0.2723298359749788,
+          0.287141095476519
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nonnegative_fields": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "physical_budget": [
+          0.0016107514893262116,
+          0.0015965131852529982,
+          0.0016098996586044643,
+          0.0013871310650970963,
+          0.001398463761999003,
+          0.0013850368823268755,
+          0.002335947865508343,
+          0.003339088760335394,
+          0.0032868380559503948,
+          0.0029285340788628464,
+          0.002723298359749788,
+          0.00287141095476519
+        ],
+        "budget_ticks": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          2.0,
+          3.0,
+          3.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only"
+      }
+    }
+  },
+  "budget_ticks": 10,
+  "physical_budget_fraction": 0.01,
+  "repeats": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "negative_families": {
+    "calibration": 99,
+    "validation": 199
+  },
+  "false_rate_target": 0.05,
+  "seed": "rp1-domain-expansion-v5",
+  "scope": "Per-dataset engineering budget, frozen models and actual task definitions; prior306 rows keep protocol identity; no pooled universal ranking",
+  "files": {
+    "data/derived/scientific_expansion_v3/D20/model.npz": "cbf8e4baf9f4a82ef1bd6869cf0b3acf5d58ab83e43ef485c26cf17e99f62912",
+    "data/derived/scientific_expansion_v3/D20/prepared.npz": "85cf453300db3ca5655bc020caac7dda0f01fb57a616c13bbdadc934d301d5ea",
+    "data/derived/scientific_expansion_v3/D20/metadata.json": "9580d765631aba471e0234ac9147782217431832d0b329f69e2e9c2d7ae8f60b"
+  }
+}

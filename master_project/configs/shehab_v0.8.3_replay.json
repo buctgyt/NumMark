@@ -1,0 +1,1 @@
+{"method":"Shehab","version":"v0.8.3","profile":"failure_replay","implementation_contract":"shehab_v083.method","replay_contract":"shehab_v083.replay:isolated","upgrade_allowed":false}

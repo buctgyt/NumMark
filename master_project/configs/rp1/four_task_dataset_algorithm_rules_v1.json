@@ -1,0 +1,519 @@
+{
+  "version": "v1.0",
+  "date": "2026-11-14",
+  "status": "source_and_protocol_selected_not_experimentally_validated",
+  "experiments_run": false,
+  "new_data_downloaded": false,
+  "independent_sources": 3,
+  "task_instances": 4,
+  "selected": [
+    {
+      "任务": "K1 已知类别识别",
+      "入选数据": "Dry Bean／UCI 602",
+      "数据结构与特征": "表格数据；整数像素计数＋连续几何测量；7类。",
+      "具体用途与参照": "根据种子几何测量识别品种；原始品种标签固定。",
+      "入选理由": "直接落实整数与连续量混合条件；类别有实际含义，无需把处理后的表达值解释成计数。",
+      "算法规则": "A1：多项逻辑回归＋直方图梯度提升树。",
+      "当前状态": "选入方案；官方来源与字段已核对，未下载，文件质量与原始模型质量待实施检查。"
+    },
+    {
+      "任务": "K2 未来数值预测",
+      "入选数据": "ElectricityLoadDiagrams20112014／UCI 321",
+      "数据结构与特征": "时间序列数据；多客户功率、周期性和幅值差异。",
+      "具体用途与参照": "最近168小时→下一小时平均功率；评价目标为原始未来值。",
+      "入选理由": "多个客户提供真实用电差异；以训练期规则选固定面板，不依赖水印结果。",
+      "算法规则": "A2：滞后Ridge＋滞后直方图梯度提升树；持久性及周周期参照。",
+      "当前状态": "选入方案；官方时间规则已核对，未下载；32客户面板和样本清单尚未生成。"
+    },
+    {
+      "任务": "K3 稀疏观测场重建",
+      "入选数据": "OISST v2.1／四个固定区域",
+      "数据结构与特征": "网格数据；原生0.25°海温场，含连续时间轴与海陆掩码。",
+      "具体用途与参照": "同一日部分格点→其他格点；完整原始OISST场作产品级恢复参照。",
+      "入选理由": "有长期完整场和真实空间坐标；重建目标明确。参照是分析产品，不称独立现场观测真值。",
+      "算法规则": "A3：空间线性插值＋POD重建；训练均值场参照。",
+      "当前状态": "选入方案；本地1982—2021年932格点原始提取产物哈希已复核；新重建任务未执行。"
+    },
+    {
+      "任务": "K4 海洋热浪识别",
+      "入选数据": "同一OISST来源／同四区域",
+      "数据结构与特征": "时间序列数据视图；逐格点完整日序列。",
+      "具体用途与参照": "固定气候参照与定义→热浪成员；对照原始程序输出。",
+      "入选理由": "同一数值资料进入不同实际流程；新增事件用途证据，不新增独立数据来源。",
+      "算法规则": "A4：Hobday定义与作者参考实现；不比较分类模型。",
+      "当前状态": "选入方案；长期参考期资料在本地；新评价期的程序一致性与原始事件检查待实施。"
+    }
+  ],
+  "candidates": [
+    {
+      "候选数据／用途": "Dry Bean／品种识别",
+      "决定": "主选 K1",
+      "比较后的理由": "同时含真实整数计数与连续测量；选择基本几何字段，避免衍生公式重复约束。",
+      "证据": "S01"
+    },
+    {
+      "候选数据／用途": "WDBC／良恶性分类",
+      "决定": "备选；本轮不增加实例",
+      "比较后的理由": "适合连续表格二分类，但没有整数计数；主选已承担分类，新增它主要增加医学领域与二分类条件。",
+      "证据": "S06"
+    },
+    {
+      "候选数据／用途": "Tabula Muris／细胞类型",
+      "决定": "暂不纳入",
+      "比较后的理由": "计数有意义，但需要个体、批次及注释来源核验；当前整数覆盖可由有明确几何语义的Dry Bean承担。",
+      "证据": "上一轮任务方案R10"
+    },
+    {
+      "候选数据／用途": "现有UCI RNA-Seq／肿瘤类别",
+      "决定": "不进入本轮核心；历史结果保留",
+      "比较后的理由": "是实值表达水平，不能填补整数计数覆盖；高维小样本属于后续扩展。",
+      "证据": "S07；data/derived/domain_expansion_v5/D21/metadata.json"
+    },
+    {
+      "候选数据／用途": "ElectricityLoadDiagrams／客户负荷",
+      "决定": "主选 K2",
+      "比较后的理由": "多客户与多年观测；明确处理启用前零值和夏令时，避免把文件无缺失当作时间语义无问题。",
+      "证据": "S02"
+    },
+    {
+      "候选数据／用途": "家庭用电D09／下一小时功率",
+      "决定": "备选；旧任务不直接迁入",
+      "比较后的理由": "单家庭覆盖较窄；现有整点一分钟值、旧量化与冻结模型不同于本轮小时平均功率任务。",
+      "证据": "S08；data/derived/legacy_uniform_v4/D09/metadata.json"
+    },
+    {
+      "候选数据／用途": "Appliances D16／下一10分钟能耗",
+      "决定": "暂不纳入",
+      "比较后的理由": "单住宅、约4.5个月；作为更高频传感器扩展有价值，当前多客户年度覆盖优先。",
+      "证据": "data/derived/numerical_expansion_v1/appliances/metadata.json"
+    },
+    {
+      "候选数据／用途": "ETT／变压器油温",
+      "决定": "暂不纳入",
+      "比较后的理由": "油温是设备状态变量，不直接代表客户负荷；加入会增加新的具体用途。",
+      "证据": "S09"
+    },
+    {
+      "候选数据／用途": "OISST／当前缺测场重建",
+      "决定": "主选 K3",
+      "比较后的理由": "完整海温产品与空间坐标支持明确重建；采用独立时间段建立基底与评分。",
+      "证据": "S03、S04；本地extraction.json"
+    },
+    {
+      "候选数据／用途": "PDEBench D07／速度场重建",
+      "决定": "补充候选；本轮不作为主选",
+      "比较后的理由": "模拟场有独特价值；当前提取仅16条轨迹、每阶段4条，64×64来自512×512抽取，整文件校验缺失。保留为后续模拟场扩展。",
+      "证据": "S10；data/derived/legacy_uniform_v4/D07/metadata.json"
+    },
+    {
+      "候选数据／用途": "OISST／热浪识别",
+      "决定": "主选 K4",
+      "比较后的理由": "30年气候参照与日序列能够落实，领域定义明确；与K3分别评分。",
+      "证据": "S03、S05"
+    },
+    {
+      "候选数据／用途": "周平均OISST／热浪识别",
+      "决定": "不纳入 K4",
+      "比较后的理由": "无法按逐日持续时间和两日间隔规则识别事件；不能把周数据插值成日数据凑条件。",
+      "证据": "S05中的逐日输入要求"
+    }
+  ],
+  "task_cards": [
+    {
+      "任务": "K1",
+      "输入与水印位置": "使用Area、ConvexArea、Perimeter、MajorAxisLength、MinorAxisLength五列；前两列为整数计数。水印作用于此五列，模型使用同一五列；不输入其余11个衍生字段。",
+      "目标与保护字段": "品种标签、记录身份固定；数值为正，Area≤ConvexArea，MajorAxisLength≥MinorAxisLength。违反约束记录为违例，不事后修值掩盖。",
+      "划分与选择规则": "完全相同五列组成的重复组不跨集合；若同组标签冲突则先解决。固定种子20261114，按类分组作60/20/20训练/开发/评价划分；记录实际组数。",
+      "评分范围与指标引用": "固定七类；S1：U05宏F1下降、U08类别改变率；S2：U11a。逐类召回用于原始质量检查。",
+      "待实施检查": "下载版本/哈希、重复组及标签冲突、五列约束、原始两类模型质量。五列任务为本项目输入定义，不引用16特征论文分数作基线。"
+    },
+    {
+      "任务": "K2",
+      "输入与水印位置": "四个连续15分钟kW读数取均值，形成以区间结束时刻标记的小时平均功率载体；不称kWh。每客户最近168小时输入，所有模型共享该输入与时钟特征。",
+      "目标与保护字段": "未来小时功率的干净副本、客户标识和时间固定。历史输入在以后成为监督目标时仍使用干净标签副本；不随水印改变标签。",
+      "划分与选择规则": "训练2012-01-01至2013-06-30；开发2013-07-01至12-31；评价2014全年。目标归属决定划分，过去已观测历史可跨划分边界；禁止未来输入。客户面板规则见配置。",
+      "评分范围与指标引用": "每客户同一目标时刻；S1：U06、U07；S2：U11b。先逐客户报告kW与相对变化，不将大客户误差主导的混合RMSE作为唯一结论。",
+      "待实施检查": "季度记录对齐；启用前零值、夏令时异常日及168小时窗口掩码；实际客户ID；简单参照及原始模型质量。"
+    },
+    {
+      "任务": "K3",
+      "输入与水印位置": "按区域重排原始格点，保留原坐标；每隔一行一列的有效海点作为固定观测位置。水印只作用于进入重建的观测表，训练完整场及评价真值为独立干净副本。",
+      "目标与保护字段": "坐标、有效海点、观测掩码及完整原始场固定；模型不得读取评价期未观测值作为辅助信息。保留率以有效观测数/有效海点数记录，不硬写25%。",
+      "划分与选择规则": "1982—2005训练，2006—2011开发，2012—2021评价。各区域分别建基底，共用算法规则；同一天整场归同一阶段。",
+      "评分范围与指标引用": "仅非观测海点，逐区域以°C报告U06、U07；不能以已知观测位置降低总体误差。",
+      "待实施检查": "坐标回排、邻域与凸包边界、基底秩与病态矩阵检查；插值/POD原始误差对训练均值场。观测表嵌入是本项目场景定义。"
+    },
+    {
+      "任务": "K4",
+      "输入与水印位置": "逐日海温输入；固定1982—2011气候参照。2012—2021连续宿主序列上识别，2013—2020逐日评分；不按单年截断事件。",
+      "目标与保护字段": "气候参考量、海陆掩码、日期、事件定义及程序版本固定；输出为事件成员布尔值。",
+      "划分与选择规则": "无需监督训练；历史参考期不混入被修改输入。区域固定，不挑选水印后变化最大的日期或格点。",
+      "评分范围与指标引用": "全部预定有效格点×评分日；U08事件成员改变率，分子分母齐备。记录起止与宿主边界截尾供核验，不新增指标。",
+      "待实施检查": "作者代码与本地固定参考适配的一致性；NaN与闰日处理；事件存在及边界检查。已有年度窗口结果不能改名为本次连续期结果。"
+    }
+  ],
+  "algorithm_rules": [
+    {
+      "规则": "A1 分类",
+      "共同算法集合": "标准化多项逻辑回归；HistGradientBoostingClassifier。",
+      "代表作用": "线性判别与非线性阈值/交互关系；两家族都保留结果。",
+      "统一开发规则": "各家族仅在原始开发集按宏F1选择配置；同分取登记顺序靠前者。所有方法共享五列、标签与划分。",
+      "简单参照与原始质量": "多数类参照；所用家族须在开发集优于该参照且每类召回>0。评价集表现如实报告，不按评价集换模型。",
+      "水印对照": "S1固定原始模型与预处理；S2同配置原始/水印输入分别训练，原始已拟合模型复用。"
+    },
+    {
+      "规则": "A2 预测",
+      "共同算法集合": "标准化滞后Ridge；HistGradientBoostingRegressor。",
+      "代表作用": "相同历史窗口下比较线性关系与非线性关系；本轮不增加深度序列模型。",
+      "统一开发规则": "各客户、各家族在原始开发集按RMSE选择；同一搜索空间、预算与时钟特征。关闭树模型随机内部早停划分。",
+      "简单参照与原始质量": "持久性y(t)与一周前y(t+1−168h)；开发集须优于两者中误差更低者。未达标家族列不合格，不静默删除。",
+      "水印对照": "S1固定模型；S2每客户各分支一次，评价输入与标签均干净；不因水印换输入长度或再调参。"
+    },
+    {
+      "规则": "A3 重建",
+      "共同算法集合": "坐标线性插值（凸包外最近邻）；训练基底POD＋观测系数求解。",
+      "代表作用": "局部空间插值与数据驱动低维结构两种机制。插值无需训练模型，POD需训练场建立基底。",
+      "统一开发规则": "共享观测位置、参考场与评分掩码；仅POD在原始开发场按RMSE选秩和正则化；每区域相同网格。",
+      "简单参照与原始质量": "固定训练均值场；开发期需优于该参照。原始完整场是OISST产品参照，不验证实际传感器布点优劣。",
+      "水印对照": "固定插值几何、基底与均值；只改观测值。允许随输入重求系数，不重新训练基底或改变位置。"
+    },
+    {
+      "规则": "A4 事件",
+      "共同算法集合": "Hobday定义；marineHeatWaves参考实现及固定气候参照适配。",
+      "代表作用": "规范性领域程序；无需凑线性或树模型。",
+      "统一开发规则": "第90百分位；日历窗口±5日；31日平滑；至少5日；间隔≤2日合并。参数由定义给出，不按输出一致性调参。",
+      "简单参照与原始质量": "核验原始事件与固定参考计算；无监督准确率基线。缺少独立事件标签时结论为输出保持。",
+      "水印对照": "同一版本程序处理原始/水印序列；气候参照保持原始值，缺测不由程序静默替换。"
+    }
+  ],
+  "search_spaces": {
+    "A1_logistic": {
+      "C": [
+        0.1,
+        1,
+        10,
+        100
+      ],
+      "solver": "lbfgs",
+      "max_iter": 5000,
+      "tol": 1e-06,
+      "class_weight": null,
+      "standardize": "fit on training input only",
+      "note": "K1为七类；使用多项损失。按执行环境的固定API显式实现，不依赖版本默认值。"
+    },
+    "A1_hgb": {
+      "max_leaf_nodes": [
+        7,
+        15,
+        31
+      ],
+      "l2_regularization": [
+        0,
+        1
+      ],
+      "learning_rate": 0.1,
+      "max_iter": 200,
+      "min_samples_leaf": 20,
+      "early_stopping": false,
+      "random_state": 20261114
+    },
+    "A2_ridge": {
+      "alpha": [
+        0.1,
+        1,
+        10,
+        100
+      ],
+      "fit_intercept": true,
+      "solver": "svd",
+      "standardize": "per-client training inputs; zero scale -> 1"
+    },
+    "A2_hgb": {
+      "max_leaf_nodes": [
+        7,
+        15,
+        31
+      ],
+      "l2_regularization": [
+        0,
+        1
+      ],
+      "learning_rate": 0.1,
+      "max_iter": 200,
+      "min_samples_leaf": 20,
+      "early_stopping": false,
+      "loss": "squared_error",
+      "random_state": 20261114
+    },
+    "A3_pod": {
+      "rank": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "relative_ridge": [
+        1e-06,
+        0.0001,
+        0.01
+      ],
+      "basis": "center each cell by training time mean; deterministic SVD; raw physical SST units",
+      "solve": "A = observed rows of basis; lambda=relative_ridge*sigma_max(A)^2; solve min ||Aa-(x_obs-mean_obs)||^2+lambda||a||^2",
+      "invalid": "rank exceeds training matrix rank or number of observed positions, or sigma_max(A)=0 -> invalid configuration, report explicitly"
+    },
+    "A3_interpolation": {
+      "method": "linear",
+      "outside_convex_hull": "nearest",
+      "coordinates": "within each small region use longitude*cos(region-center latitude), latitude; fixed triangulation and nearest ties by source cell order"
+    },
+    "A4_mhw": {
+      "climatology_years": [
+        1982,
+        2011
+      ],
+      "percentile": 90,
+      "window_half_width_days": 5,
+      "smooth_days": 31,
+      "min_duration_days": 5,
+      "max_gap_days": 2,
+      "leap": "366 day calendar; interpolate Feb29 then smooth cyclically",
+      "missing": "reject missing eligible input; no interpolation or climatology fill",
+      "reference": "independent original climatology; alternateClimatology or verified equivalent adapter"
+    }
+  },
+  "general_rules": [
+    {
+      "主题": "三来源、四任务",
+      "规则": "Dry Bean、ElectricityLoadDiagrams和OISST是三个来源；K3/K4共用OISST，不能计为两套独立数据来源。地区和客户属于来源内部条件。"
+    },
+    {
+      "主题": "K3的方法属性",
+      "规则": "空间插值属于固定程序输入，POD属于固定重建模型输入；两者回答同一个观测场重建问题。固定观测布局是用途条件，不是研究内容一的裁剪攻击或最小可恢复比例测试。"
+    },
+    {
+      "主题": "数据入选与实验合格分开",
+      "规则": "本轮确定来源和任务配置。新数据文件核验、原始模型质量、实现一致性在实施阶段检查；本轮没有“新基线已通过”的结果。"
+    },
+    {
+      "主题": "先选配置，再看水印",
+      "规则": "只使用原始开发集；每家族选一配置，所有预定家族分别报告。测试集和水印结果均不得用于调参、挑模型或删样本。"
+    },
+    {
+      "主题": "一次条件，一次执行",
+      "规则": "固定随机配置20261114用于数据分组/模型；消息、密钥与水印配置执行前另行登记。同一配置不重复拟合、多种子或重复BER；不同超参数是开发候选，不是重复抽样。"
+    },
+    {
+      "主题": "S2训练细节",
+      "规则": "冻结划分、输入、标签、算法配置与预算；各分支从各自训练输入拟合预处理。干净原始已拟合分支复用；不再合并开发集重拟合，不改变训练样本量。"
+    },
+    {
+      "主题": "资源与搜索预算",
+      "规则": "K1：4线性＋6树配置；K2：每客户4＋6，最多32客户；K3：每区域最多12个POD配置，基底分解可复用。每配置一次；单进程上限8 GiB、单拟合30分钟，超限报告未完成，不偷偷缩样本或增加尝试。预算为本方案设计，耗时尚未测量。"
+    },
+    {
+      "主题": "不把弱基线当用途保持",
+      "规则": "原始开发质量不达标时记录原因；评价集性能退化或无效照实报告，不能重新选模型抹掉。最低有效性检查不等于领域可用性容差。"
+    },
+    {
+      "主题": "字段与载体",
+      "规则": "K1五列、K2小时表、K3观测位置表、K4日序列为四种明确载体。不得为了算法可用复制字段、改变整数语义或偷偷把另一载体结果合入。"
+    },
+    {
+      "主题": "误差与保存",
+      "规则": "数值比较从定义好的原始载体到嵌入后保存重读载体；记录格式、dtype、精度转换。BER、擦除与原论文ECC规则沿用metric_test_rules_v4_1.json。"
+    },
+    {
+      "主题": "版本引用",
+      "规则": "来源DOI/产品版本、文件哈希、字段与划分清单、程序commit及环境锁文件共同确定运行版本。当前默认Python环境缺少numpy/scipy/sklearn，本轮不安装；实施时锁定专用环境。在线stable文档不是环境锁文件。"
+    },
+    {
+      "主题": "历史结果",
+      "规则": "旧POD rank8、旧Ridge/ExtraTrees参数及年度热浪窗口保留原名原结果。共同规则下的配置需重新登记，不能仅改名称迁入。旧配置中重复种子、额外CRC等不沿用。"
+    },
+    {
+      "主题": "已知历史数据",
+      "规则": "OISST评价年份包含过去研究使用过的年份；本方案按新任务规则登记，不将其称为全新未见盲测资料。"
+    },
+    {
+      "主题": "结论层级",
+      "规则": "K1/K2/K3区分真实标签或产品参照下的质量变化与输出变化；K4只作固定程序输出比较。有来源的用途容差落实前，不给出“已满足实际用途”的验收结论。"
+    }
+  ],
+  "electricity_panel": {
+    "max_clients": 32,
+    "eligibility": "at least one positive original reading in 2011; positive mean over eligible training hours; no future-value eligibility filter",
+    "selection": "sort eligible clients by original training mean kW, tie by client ID; split ordered list into four near-equal groups; each group take first 8 under SHA256(\"K2-v1|\"+client_id); smaller groups keep all; no replacement from other groups",
+    "why": "covers training load scales while fixing a bounded panel before watermark; not a random repeated sample",
+    "zero_policy": "zeros before first positive source reading are inactive period; zeros after activation are retained unless documented DST artifact",
+    "dst": "mark the Portuguese March and October transition dates each year as source-clock artifacts; exclude any sample whose 168h history or next-hour target intersects a marked date; retain exclusion counts",
+    "scoring": "fixed client and target lists shared by all methods; changing inputs does not change eligibility",
+    "status": "rule fixed; client list not instantiated"
+  },
+  "regions": [
+    {
+      "id": "NE_Pacific",
+      "name": "东北太平洋",
+      "bounds": [
+        42,
+        46,
+        211,
+        215
+      ],
+      "dhw": false
+    },
+    {
+      "id": "West_Mediterranean",
+      "name": "西地中海",
+      "bounds": [
+        38,
+        42,
+        3,
+        7
+      ],
+      "dhw": false
+    },
+    {
+      "id": "GBR_nearby",
+      "name": "大堡礁邻近海域",
+      "bounds": [
+        -20,
+        -16,
+        145,
+        149
+      ],
+      "dhw": true
+    },
+    {
+      "id": "Caribbean",
+      "name": "加勒比海",
+      "bounds": [
+        16,
+        20,
+        292,
+        296
+      ],
+      "dhw": true
+    }
+  ],
+  "region_reason": "固定四个区域涵盖热带/中纬与不同有效海点几何；按原始坐标预设，全部有效点保留。区域研究盒不是全球代表性抽样，K3/K4不重复计来源。",
+  "sources": [
+    {
+      "编号": "S01",
+      "来源与核对内容": "UCI Dry Bean：13611粒、7类、16特征；Area/ConvexArea为像素计数；CC BY 4.0。",
+      "链接": "https://archive.ics.uci.edu/dataset/602/dry+bean+dataset"
+    },
+    {
+      "编号": "S02",
+      "来源与核对内容": "UCI ElectricityLoadDiagrams：370客户、15分钟kW、启用前零值、葡萄牙时标与夏令时处理；CC BY 4.0。",
+      "链接": "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014"
+    },
+    {
+      "编号": "S03",
+      "来源与核对内容": "NOAA OISST：0.25°逐日分析产品，v2.1及后续生产更新；产品版本与下载日期须登记。",
+      "链接": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst"
+    },
+    {
+      "编号": "S04",
+      "来源与核对内容": "Manohar等：稀疏观测重建及海温算例；固定空间基底的用途依据。",
+      "链接": "https://arxiv.org/pdf/1701.07569"
+    },
+    {
+      "编号": "S05",
+      "来源与核对内容": "marineHeatWaves作者实现：detect参数、alternateClimatology与事件合并规则。",
+      "链接": "https://github.com/ecjoliver/marineHeatWaves/blob/master/marineHeatWaves.py"
+    },
+    {
+      "编号": "S06",
+      "来源与核对内容": "UCI WDBC：569记录、30连续特征、二分类；CC BY 4.0。",
+      "链接": "https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic"
+    },
+    {
+      "编号": "S07",
+      "来源与核对内容": "UCI RNA-Seq：801记录、20531实值表达特征；并非原始整数计数表。",
+      "链接": "https://archive.ics.uci.edu/dataset/401/gene+expression+cancer+rna+seq"
+    },
+    {
+      "编号": "S08",
+      "来源与核对内容": "UCI家庭用电：分钟观测；不能把整点一分钟读数命名为小时均值。",
+      "链接": "https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption"
+    },
+    {
+      "编号": "S09",
+      "来源与核对内容": "ETT作者数据说明：变压器负荷与油温，油温预测用途区别于客户负荷预测。",
+      "链接": "https://github.com/zhouhaoyi/ETDataset"
+    },
+    {
+      "编号": "S10",
+      "来源与核对内容": "PDEBench数据仓库：模拟数据、HDF5组织与文件版本；CC BY 4.0。",
+      "链接": "https://darus.uni-stuttgart.de/dataset.xhtml?persistentId=doi:10.18419/darus-2986"
+    },
+    {
+      "编号": "S11",
+      "来源与核对内容": "scikit-learn逻辑回归：多类分类、正则化和优化设置。",
+      "链接": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html"
+    },
+    {
+      "编号": "S12",
+      "来源与核对内容": "scikit-learn Ridge：线性回归与L2正则化。",
+      "链接": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html"
+    },
+    {
+      "编号": "S13",
+      "来源与核对内容": "scikit-learn直方图提升树分类器：树规模、迭代次数、早停与正则化。",
+      "链接": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html"
+    },
+    {
+      "编号": "S14",
+      "来源与核对内容": "scikit-learn直方图提升树回归器：连续预测与早停选项。",
+      "链接": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html"
+    },
+    {
+      "编号": "S15",
+      "来源与核对内容": "SciPy griddata：线性插值；凸包外填充值与最近邻方式。",
+      "链接": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.griddata.html"
+    }
+  ],
+  "local_receipts": {
+    "results/rp1_daily_mhw_dhw_v1/original_packed.npy": {
+      "sha256": "d46426fd35054552c91db318a7592a2c07ffe8358cb7f69a8553ddb490753e5d",
+      "matches_receipt": true
+    },
+    "results/rp1_daily_mhw_dhw_v1/dates.npy": {
+      "sha256": "00f8781b27eafae4fafca249623bafe286646eab7469e97a96365e94ddf473c6",
+      "matches_receipt": true
+    },
+    "results/rp1_daily_mhw_dhw_v1/coordinates.npz": {
+      "sha256": "6d48cdf3c25de924063c75a688602699804d499582797c87c029e600f31d5858",
+      "matches_receipt": true
+    }
+  },
+  "protected_sha256": {
+    "configs/rp1/metric_test_rules_v4_1.json": "20e9654800e187ec5f971a253967c199eae800f3378e7bde7195790e6d69c291",
+    "configs/rp1/task_metric_registry_v4_2.json": "91986e5c3fbfb31d0f9fd33252d22c5fcbf34b3bdf9c5cac77f99d87f686d985",
+    "reports/rp1_metric_framework_20261112_v4/数据集与任务选取依据表.html": "45f58b1889943373d1849eb26ffd271f5451ef09cee69a73178524dc924c623a"
+  },
+  "source_manifest": "results/rp1_daily_mhw_dhw_v1/raw_sources.jsonl",
+  "methodology_provenance": "配置网格、划分、客户面板及五字段任务由本项目制定；引用文献支持数据语义与方法，不声称这些数值由论文规定。",
+  "next": [
+    {
+      "实施项": "新来源数据",
+      "本轮已经确定": "Dry Bean、ElectricityLoadDiagrams官方来源、许可和筛选理由。",
+      "尚待实施的具体产物": "官方文件下载回执、哈希、字段核对、K1分组清单、K2客户及时间掩码。"
+    },
+    {
+      "实施项": "OISST数据",
+      "本轮已经确定": "原始提取回执、数组和坐标哈希匹配；两项用途及新时间范围已明确。",
+      "尚待实施的具体产物": "K3网格回排与观测位置清单；K4固定参照与作者程序适配核验。"
+    },
+    {
+      "实施项": "共同算法",
+      "本轮已经确定": "家族、搜索空间、选择准则、预算、固定对照及不合格处理已登记。",
+      "尚待实施的具体产物": "程序commit、依赖锁文件；未来授权实施后产生原始开发与评价结果。"
+    },
+    {
+      "实施项": "正式指标表衔接",
+      "本轮已经确定": "K1 U05/U08/U11a；K2 U06/U07/U11b；K3 U06/U07；K4 U08。",
+      "尚待实施的具体产物": "形成实例产物后，将确切版本和有效样本数回填；指标数量不扩充。"
+    }
+  ]
+}

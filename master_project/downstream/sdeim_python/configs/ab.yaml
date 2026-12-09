@@ -1,0 +1,41 @@
+data:
+  original_train: /home/gaoyutao/OISSTv2/data/processed/oisst_train_original.nc
+  watermarked_train: /home/gaoyutao/OISSTv2/data/watermarked/oisst_train_watermarked_v1.nc
+  test: /home/gaoyutao/OISSTv2/data/processed/oisst_test_original.nc
+  mask: /home/gaoyutao/OISSTv2/data/lsmask.nc
+  sst_variable: sst
+  mask_variable: mask
+  ocean_value: 1
+model:
+  modes: 300
+  sensors: 100
+  burn_in: 50
+rc:
+  reservoir_size: 100
+  leak_rate: 1.0
+  density: 0.4
+  spectral_radius: 0.9
+  regularization: 1.0e-8
+lstm:
+  hidden_size: 300
+  epochs: 300
+  learning_rate: 0.01
+  drop_period: 50
+  drop_factor: 0.1
+  weight_decay: 1.0e-4
+  std_ddof: 1
+  torch_threads: 32
+seeds: [0, 1, 2, 3, 4]
+extended_seeds: [5, 6, 7, 8, 9]
+# Declared before examining the watermarked deterministic results. These are
+# implementation-integrity tripwires, not scientific equivalence margins.
+deterministic_gate:
+  max_absolute_linear_mean_re_change: 0.02
+  min_cpqr_sensor_overlap: 80
+  max_subspace_angle_degrees_at_300: 10.0
+paths:
+  original_artifacts: /home/gaoyutao/OISSTv2/downstream/sdeim_python/artifacts/original
+  watermarked_artifacts: /home/gaoyutao/OISSTv2/downstream/sdeim_python/artifacts/watermarked
+  paired_original_artifacts: /home/gaoyutao/OISSTv2/downstream/sdeim_python/artifacts/paired_original
+  results: /home/gaoyutao/OISSTv2/downstream/sdeim_python/results/ab_comparison
+  reports: /home/gaoyutao/OISSTv2/downstream/sdeim_python/reports/ab_comparison

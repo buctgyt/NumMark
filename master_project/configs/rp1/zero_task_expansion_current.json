@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "config": "configs/rp1/phimark_task_expansion_v1.json",
+  "entrypoint": "scripts/rp1/run_phimark_task_expansion_v1.py",
+  "output": "reports/rp1_phimark_task_expansion_20261117_v1",
+  "report": "reports/rp1_phimark_task_expansion_20261117_v1/零水印四数据集扩展结果.html",
+  "summary": "reports/rp1_phimark_task_expansion_20261117_v1/run_summary.json"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "v20_clipping_activation",
+  "created_utc": "2026-10-20T15:22:00.844834+00:00",
+  "motivation": "All original v20 clipped and unclipped saved products were identical; clipping was inactive. This new design follows that observation and is exploratory.",
+  "datasets": [
+    "daily_2020",
+    "daily_2024",
+    "daily_2025"
+  ],
+  "repeats": 3,
+  "rms_C": 0.05,
+  "max_C": 0.05,
+  "pairing": "Same key, carrier and amplitude as existing unclipped B3; only pre-quantization residual clipping changes.",
+  "control_root": "results/rp1_remaining5_v20/runs",
+  "detection": "Use already frozen 2009 threshold; original and wrong-key checks, no recalibration",
+  "science": "Same MHW/DHW implementation and full original scoring positions",
+  "source_sha256": {
+    "scripts/rp1/remaining5_clipping_v20.py": "8774447a567421dcac23cf720e16df645260e71268fca0b6193d7cb22d053997",
+    "src/watermark/literature_v20.py": "c80782d83c5c14cc0d0e5bd69580bcbafbb5daceba804f58f80f8e4d86f3cfd5",
+    "configs/rp1/remaining5_v20/protocol.json": "9d5e9b84e79370408bc91fe906753d88dec9ec830d3b0cdf376d5da709ca7494"
+  },
+  "interpretation": "Causal effect of clipping conditional on this carrier/input, no independently held-out validation claim."
+}

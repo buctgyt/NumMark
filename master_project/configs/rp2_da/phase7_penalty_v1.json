@@ -1,0 +1,180 @@
+{
+  "schema_version": "rp2_da_penalty_v1_execution_config",
+  "campaign_id": "RP2_PHASE7_COMMON_FAMILY_20261008",
+  "profile_id": "RP2-DA-PENALTY-v1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "scientific_scope": "OISST weekly SST under locked OISST_LSTM_SDEIM workflow",
+  "parent_history": {
+    "scientific_lock": "RP2_PreImplementation_Lock_v1.81",
+    "historical_candidates": [
+      "RP2_DA_PENALTY_FULL240_EMBED001_S70_V1",
+      "RP2_DA_PENALTY_TASKOFF_EMBED001_S70_V1"
+    ],
+    "relabeling": false
+  },
+  "test_access": false,
+  "new_training": false,
+  "fallback": false,
+  "retuning": false,
+  "rescale": false,
+  "arms": {
+    "full": {
+      "Y": 1.0,
+      "Q": 1.0,
+      "J": 1.0
+    },
+    "taskoff": {
+      "Y": 0.0,
+      "Q": 0.0,
+      "J": 0.0
+    }
+  },
+  "optimizer": {
+    "name": "SLSQP",
+    "maxiter": 500,
+    "ftol": 1e-12,
+    "initialization": "zeros(480)",
+    "attempts_per_arm": 1,
+    "lambda_E": 0.01,
+    "lambda_D": 1.0,
+    "eta": 0.05
+  },
+  "gates": {
+    "rms_cap": 0.001941739,
+    "max_abs_cap": 0.01,
+    "rms_readback_tolerance": 1e-08,
+    "representation": [
+      "Dproj<=1e-10",
+      "Dsv<=1e-8",
+      "Dspec<=5e-4",
+      "CPQR/kernel",
+      "dominant_order"
+    ],
+    "detection": [
+      "ID exact",
+      "CRC",
+      "coded BER=0",
+      "z>=5",
+      "strict nondegeneracy"
+    ],
+    "serialization": [
+      "float64",
+      "mask identity",
+      "coordinate/time identity"
+    ]
+  },
+  "endpoint": {
+    "score_indices": [
+      1618,
+      1669
+    ],
+    "teacher_seeds": [
+      90,
+      91,
+      92,
+      93,
+      94
+    ],
+    "independent_confirmation": false,
+    "target_role": "common Original Train-centered T",
+    "branch_refit_own_target": false,
+    "statistical_inference": null
+  },
+  "runtime": {
+    "python": "3.13.2",
+    "torch": "2.5.1+cu124",
+    "torch_cuda": "12.4",
+    "scipy": "1.18.1",
+    "gpu_uuid": "0d6ebb7c-6ea4-27f9-92b3-989e74d2f91c",
+    "gpu_index": 0,
+    "deterministic": true,
+    "threads": 1
+  },
+  "resources": {
+    "rss_bytes": 68719476736,
+    "wall_seconds_per_stage": 21600,
+    "processes": 1
+  },
+  "output": "results/rp2_da/phase7_common_family_v1/RP2_PHASE7_COMMON_FAMILY_20261008",
+  "sources": {
+    "prep": "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70",
+    "operator": "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/dictionary/taskoff_s70_v1/carrier_operator.npz",
+    "inverse": "artifacts/rp2_da/development/feasibility/RP2_DA_PENALTY_FULL240_EMBED001_S70_V1/energy_coordinate_inverse.npy",
+    "energy_gram": "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/objective/taskoff_s70_exact_gram_v1/gram_matrix.npy",
+    "gram_Y": "artifacts/rp2_da/development/feasibility/RP2_DA_PENALTY_FULL240_EMBED001_S70_V1/task_Gram_Y.npy",
+    "gram_Q": "artifacts/rp2_da/development/feasibility/RP2_DA_PENALTY_FULL240_EMBED001_S70_V1/task_Gram_Q.npy",
+    "gram_J": "artifacts/rp2_da/development/feasibility/RP2_DA_PENALTY_FULL240_EMBED001_S70_V1/task_Gram_J.npy",
+    "gram_validation": "artifacts/rp2_da/development/feasibility/RP2_DA_PENALTY_FULL240_EMBED001_S70_V1/task_objective_validation.json",
+    "affine_validation": "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/detection_soc_compressed/taskoff_s70_v1/equivalence_validation.json",
+    "R": "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/detection_soc_compressed/taskoff_s70_v1/R_all.npy",
+    "beta": "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/detection_soc_compressed/taskoff_s70_v1/beta_all.npy",
+    "bit_metadata": "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/detection_affine_map/taskoff_s70_v1/bit_metadata.json",
+    "train": "data/processed/oisst_train_original.nc"
+  },
+  "input_sha256": {
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/B.npy": "b936932383fa5c3fa8d2c7642c12a0871beef533a219d817e8c8c84c57256f9c",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/B_pseudoinverse.npy": "59ad2ef79d9db09b52f6d3caa6e5efd29bd9f397a63d284f9f93977ccfcb07bf",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/J.npy": "7f28e8bde9fd41a11180beea6c78b47b18551b4bc620df48dbde455070261362",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/JtV300.npy": "9f128350e0374ae23a3d11f897554545e25a6ed4f9e5487bc526abc879fa76b2",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/Q_s.npy": "4b9eac1ec92599dcb366da20a7a30ec4dfda57c3a637350488ba3f8f31b1556b",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/Q_tau.npy": "f9e8c04a87dd5f4d773d1c03b0b5ac05e1aff7f814e71bf558074395c0c2eaba",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/Sigma300.npy": "094397f4f11875e364a4e8a763dff05a45274b694e366d3139b45b0d85594891",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/U300.npy": "f12e1a99a785fb00bd31083fae62c96e602878b0132bed146154a7edf67fa068",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/V300.npy": "7bfed8fe717f682a036592b517644f1038739bd1edfcd8661cb7512a3f9f0fc3",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/Z.npy": "4e6d5fc324f758009ca4de8e02d7a444720b06d63b83a52314aec2613691d078",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/area_weights.npy": "e503e9e88a83db866bd2ec1a5cf008354995e344b8410d62a168c0bd2c2169e1",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/basis_provenance.json": "5155b86d925c765eb21e0a925e3ed98b91f92d31387464c587ddf790e7cd5042",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/input_mean.npy": "5c6da9045af61337e7c6c3866a3f9c571b72d221068dd5c77b39d56c3797239b",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/input_std.npy": "692bfa6f99791432b59d64aa14418e15effa990ec36035f1b112d772c9982455",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/lat.npy": "b03ad9677b2cefe27564b93557441dfa8113f207172abe67fe818285491b4760",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/lon.npy": "cf91912c3014e2ca0ea9fc1bb982ba49caebf0a845e3615293e35b5678687aef",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/normalization_provenance.json": "85f73ce12438ffb360472c16e8abcd1f2cc91f094e1f54603eaf0ecb9ec08765",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/ocean_indices.npy": "8d2547ff555a456644162ea3cf335c10e7745b4607cb3c0fb06ad0711530de8b",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/ocean_mask.npy": "fd318386865e180fc9747307c3a2cb0e601077fc5f00d8862d56f9920bbe69e7",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/pair_block_ids.npy": "f051c7c94f68600f9b00077b202ecb0288f60344d061892f473a0bf269bfb124",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/pair_global_ids.npy": "8d6404781c2cbbc6e6475e19fb5c4445af2add6c7d574d9a979f9d0bdc47bba4",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/pair_local_ids.npy": "c71e21839bf912a81bfe4f78042224449658cc08f96b437495d946a7b0c9a292",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/pair_weeks.npy": "269d8fa60593419a352536010a8f164bd07c822d6290befa5e5c7e24ac90c0ae",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/preparation_manifest.json": "d9b9fd2c88c8ba0d86a66c0f4ab30a34ba1b0306c847716462e90a0da13a474a",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/runtime_provenance.json": "60c67d178ba181e47956a37d1e76377697f0ef385783bb2f450d2e3b280f0ca0",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/sensor_indices.npy": "42c4313006c2726499b0df794987205ee545f02464394483d29d329c2eb74bf8",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/singular_values.npy": "3e4257a4446ed65faa7541607b63c480fa867c77e97577e4c1c8e2cb82eeb969",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/support_provenance.json": "8ecb3cfe7e61b58a5eba8dd99ad874e6276e4b22d7f960899079a08c1804f11c",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/target_mean.npy": "1c3c620491aba3df0c5a6b6a95150304003c9d920dff88e8ec013494facc14bd",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/target_std.npy": "3692b029f8492b2bea499d09cd5ad3829c1a620ff383e6b86fa90959dcbdc769",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/teacher_90.pt": "b746f33a36c063ba873095ed05d48dea53cb3ac3a87adc9534af39fb93738f94",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/teacher_91.pt": "1553de516006de115ac514423075ec735f5cb78245a15f87aabfb8794bde63df",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/teacher_92.pt": "323f4e469f0a6f1d996c110eca4d5e6f45d48ecb7fdd930829ff5db4f08f561e",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/teacher_93.pt": "ce5094808e6588cc689a9e26f97bc4eedde69ced1294916c794d104c6120685e",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/teacher_94.pt": "a29be6b1054f114482ae38817ebc64a5bfb41444603dd5fc978031242bc8df99",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/teacher_provenance.json": "769061a0446b2cba6a6fdee0e5f31493559aab3f071ae906455c3e37ce259b4f",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/time.npy": "a98e76ed79ce37f8af0b3a9e36b79fffb68ac64db6fedba787414ebcfce76bc9",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/time_bounds.npy": "91a80222956c073e7d42f80c4bd9c8d15c50ccf54e7177b4f35b93f39adb9b47",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/train_anomalies.npy": "7912eb7cca57ca2741c60bebef6f427b8f5a8a794fdcb4d75ffb66338de5a47e",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/train_kernel_targets.npy": "2e93fcda903ed296f871f7e84cf5a0ce0032c0f86b8fc2c49ddb61dfa9c172d8",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/train_mean.npy": "b8c7d5b18ae2f998b4a518b06167830c15a30e9749054429fed74694695f7f45",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/train_sensor_observations.npy": "87ca68ad3c4d5ecb87d67bd2ce21553d29bb7505f893ecb76b206261212a5fba",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/preparation/canonical_taskoff_s70/train_std.npy": "a7c62b0e7bedbe1316d9c0901d32a0c832d14199af387caecf29e0e9c81c1610",
+    "scripts/rp2_da/run_phase7_common_family_v1.py": "6d46a28590c6dc2d64b0377cbd66c9cfd0a212e76969469ce5cded8b0d94cdfb",
+    "src/watermark/rp2_da/preparation.py": "509321da3d0fee753bb1b4b3b8e17f63081ce03d755e14f33db87229fd57c142",
+    "src/watermark/rp2_da/phase2_guard.py": "e9b966d6b8337a9014142da7c48c9f15ac072662a6d867e9236379c1ddeeab9a",
+    "src/watermark/rp2_da/detection_penalty.py": "d1f9d3bd581f195ad47a326e8f380ca849de2d521dfa42e8de7080a62eabe92f",
+    "src/watermark/rp2_da/numerical_dictionary.py": "529fc92c179d6b27fd3a4f126d5772571574224d9926099a743cd83aa180e636",
+    "src/watermark/rp2_da/penalty_candidate_gates.py": "20b63c6a8abeff12f62a702c4b75fa2113d8f26fba4fd2538c13f7eb52aa2ce8",
+    "downstream/sdeim_python/src/sdeim/lstm.py": "0eac1137a272e72f068ae39a4b8ac229ad58d4b33384f95a9953204beea5d3cc",
+    "data/processed/oisst_train_original.nc": "e7fb6850e2e8ca4d71b6be289636eef2f3aed4af1dc6797b055ca133837e3ea5",
+    "keys/watermark_v1.key": "60c3909a235e250417931d7e07dcfec48bac04a111cdf2c6fe91210d279e64c0",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/dictionary/taskoff_s70_v1/carrier_operator.npz": "912cca541bc5b1a3c57343cc3cfd2cb208160438beafe236db513959ee946e9a",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/objective/taskoff_s70_exact_gram_v1/gram_matrix.npy": "8b1565dad7c09dfd7cac66ed39c7fb04674bba9a8324a2856cffb5671966c072",
+    "artifacts/rp2_da/development/feasibility/RP2_DA_PENALTY_FULL240_EMBED001_S70_V1/energy_coordinate_inverse.npy": "a12193f1a25116fc680831748977437d204d1a6385fbe6d6fc5bc7f8ee69bcf1",
+    "artifacts/rp2_da/development/feasibility/RP2_DA_PENALTY_FULL240_EMBED001_S70_V1/task_Gram_Y.npy": "03f9d2f5dc460e86448af74727646838e40121afb1403cd4570d70ce79d48271",
+    "artifacts/rp2_da/development/feasibility/RP2_DA_PENALTY_FULL240_EMBED001_S70_V1/task_Gram_Q.npy": "68c535f8afe7d691a4880504d0f4177e6cfe0d8ad1a7e3dfb40b965b8ee7f28d",
+    "artifacts/rp2_da/development/feasibility/RP2_DA_PENALTY_FULL240_EMBED001_S70_V1/task_Gram_J.npy": "af3c73888b9520111991f7efb1e5f446c249359f65a4f124f6944158eb2524aa",
+    "artifacts/rp2_da/development/feasibility/RP2_DA_PENALTY_FULL240_EMBED001_S70_V1/task_objective_validation.json": "78e2803ad883bfeac689a6386aacafa74b2126e5c11dd4a50e4753fe698b65dc",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/detection_soc_compressed/taskoff_s70_v1/equivalence_validation.json": "b31d9cf6dd9f8dfc47a914cb2e2573e6e0ddb02eb4ac42bea8391b2499aa07db",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/detection_soc_compressed/taskoff_s70_v1/R_all.npy": "2fa4851c1e47ee57f1ebb1d1c4779bbc6c629ae0ac40c552a46e4da475ce3b9d",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/detection_soc_compressed/taskoff_s70_v1/beta_all.npy": "5c2bcedae547f66b4572448ad488e71b13d6f713cc690cdd6ec567c17e3d5974",
+    "artifacts/rp2_da/development/feasibility/RP2_P2_CANONICAL_EMBED001_S70_TASKOFF/detection_affine_map/taskoff_s70_v1/bit_metadata.json": "c8a3e1c2fc4181565a1798af1f48ff1cb9840a1ae086463ea8599b31d115706c"
+  },
+  "claim_scope": "candidate-level construction feasibility and descriptive in-sample diagnostic only; no equivalence, superiority, causal or independent-confirmation claim"
+}

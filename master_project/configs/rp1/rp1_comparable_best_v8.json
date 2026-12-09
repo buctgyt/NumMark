@@ -1,0 +1,17 @@
+{
+  "id": "rp1_comparable_best_v8",
+  "scope": "13 active RP1 external-paper methods/adaptations; RP2 and excluded internal references remain outside execution",
+  "analysis_type": "Retrospective selection from existing scans, followed by a new 2021 scientific summary and fresh conditional detector validation; not a fully untouched independent campaign",
+  "selection_dates": ["2014-01-01", "2020-12-31"],
+  "confirmation_dates": ["2021-01-01", "2021-12-24"],
+  "confirmation_context_end": "2021-12-31",
+  "confirmation_boundary": "Seven trailing days reserved for the 5-day/2-day MHW definition. Complete-event comparisons exclude connected overlap components containing host-censored events; excluded counts reported. All scored label days retained.",
+  "daily_eligibility": "All 9 annual positives accepted, correct-key Original rejected, zero false-accepting families in 60 held-out null draws. This is a per-configuration conditional one-sided 95% upper bound <= 5%, not a universal FPR.",
+  "cohorts": "Message recovery grouped by actual payload length (32,48,64); 128-bit HGW repeats the 64-bit message and is a separate repetition profile. Public-reference ST16 is separate from secret-key Shehab16. Presence detection grouped by need for Original. All auxiliary metadata is disclosed; no unconditional overall ranking.",
+  "primary_daily_selection": "Within each method and cohort among eligible scanned configurations, minimize max(MHW changed cell-day fraction,DHW changed cell-day fraction); break ties by input RMS then point id. Selection is descriptive, not a scientific safety threshold.",
+  "sensitivity": "Retain within-method/cohort minima of each individual label fraction and input RMS, plus the nondominated set on these three quantities; report cohort-level Pareto comparisons. No new distortion cap or label tolerance.",
+  "main_message_cohort": {"payload_bits":64,"payload_hex":"4f49535354563231","methods":["QIM","HGW-OISST-adapted","RCV-adapted","GAHSW-OISST-adapted"],"host":"2021 annual file","new_null_families":300,"seed_domain":"RP1-comparable-best-v8/null","decision":"Existing frozen per-configuration detector threshold plus exact claimed message/CRC/coverage as applicable; count ANY false acceptance across 4 selected methods and both Original/wrong-key marked hosts in each family","conditional_target":0.01,"confidence":0.95,"positive_requirement":"All four saved 2021 candidates recover the registered 64-bit message; correct-key Original rejected"},
+  "weekly": "Separate retrospective analysis of 79 existing weekly configurations; never map daily point names onto weekly results. Reconcile source detection evidence, report its host coverage, and select per-task least output change among eligible settings within payload/cohort. Fixed model error change reported alongside output change. No new GPU inference or new training is necessary for this aggregation.",
+  "scientific_reference": "All existing Original climatologies and scientific definitions unchanged; no watermarked-reference refit",
+  "limits": ["One embedding key and fixed message", "2021 participated in earlier detector checks and stored scientific arrays, so this is new temporal scientific reporting, not globally untouched data", "Parameters only optimal within tested grid", "Daily and weekly use different products/regions; no concatenated all-task pass", "No attacks, rounding experiments, or claim of a universal scientific safety threshold"]
+}

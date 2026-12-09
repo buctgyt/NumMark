@@ -1,0 +1,15 @@
+{
+  "id": "rp2_events_block_detection_v2",
+  "candidate_config": "configs/rp2_events/block_controls_v1.json",
+  "candidate_results": "results/rp2_events_block_controls_v1",
+  "change": "Detection-only follow-up. Keep every saved candidate, payload, scientific result, parameter and query fixed. Require at least half of the 80 repetition triples to agree, in addition to CRC and observations in every coded group.",
+  "minimum_agreement": 0.5,
+  "calibration_families": 30,
+  "validation_families": 300,
+  "null_domain": "RP2-block-controls-detection-v2/{stage}/{index}",
+  "threshold_rule": "For each method, max(0.5, largest eligible CRC-valid agreement among new calibration wrong-key queries and correct-key Original + 1e-12). Use 0.5 if no eligible CRC-valid calibration negative exists. Freeze before the new validation.",
+  "reason_for_revision": "V1 calibration had no eligible CRC-valid negatives for some methods and assigned floor zero; its held-out results exposed familywise false accepts. V1 is retained and is now development evidence for this detector revision, never reused as held-out confirmation.",
+  "scope": "Fixed 66 candidates, 11 methods, 85 requests/year, 2 development years, 3 paired key/messages. The new 300 wrong-key roots are independent of both V1 calibration and validation domains. No independent scientific year, no noise attack, no ML expansion.",
+  "false_accept_target": "One-sided exact 95% upper bound <=0.01, both per-method and jointly over all requests/methods in a family.",
+  "novelty_claim": false
+}

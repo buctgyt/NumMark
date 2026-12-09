@@ -1,0 +1,14 @@
+{
+  "dataset": "D04",
+  "function": "message",
+  "allow_modify": true,
+  "information_bits": 64,
+  "max_ber": 0,
+  "operation": "none",
+  "maximum_side_json_bytes": 1024,
+  "task_limits": {
+    "mhw_fraction": 0.001,
+    "dhw_rmse": 0.01
+  },
+  "tolerance_source": "illustrative scenario, not a domain usability standard"
+}

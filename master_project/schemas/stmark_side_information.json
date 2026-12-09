@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "owb://schemas/stmark_native_side_information/v1.37",
+  "title": "ST-Mark native semi-blind side information",
+  "type": "object",
+  "required": ["phase_commit", "pa", "pb", "delta", "payload_length", "threshold_source", "key_identifier"],
+  "properties": {
+    "phase_commit": {"type": "string", "const": "18c628fe8771a3ade7e4381a25a607b3136679d8"},
+    "pa": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+    "pb": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+    "delta": {"type": "number", "exclusiveMinimum": 0},
+    "payload_length": {"type": "integer", "const": 216},
+    "threshold_source": {"type": "string"},
+    "calibration_metadata": {"type": "object"},
+    "key_identifier": {"type": "string"},
+    "grid_resolution": {"type": "number"},
+    "carrier_points": {"type": "array"}
+  },
+  "additionalProperties": false
+}

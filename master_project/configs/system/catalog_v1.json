@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "scope": "S0/S1 read-only historical evidence; no new evaluation or embedding",
+  "batches": [
+    {
+      "id": "v13",
+      "directory": "results/rp1_grouped_budget_v13",
+      "protocol": "configs/rp1/grouped_budget_v13/protocol.json",
+      "branch": "observational",
+      "tables": ["all_trials.csv", "budget_comparison.csv", "configuration_comparison.csv", "failure_reasons.csv", "grouped_budget_summary.csv", "information_and_model_costs.csv", "literature_progress.csv", "method_budget_decisions.csv", "purpose_comparison.csv", "reconstruction_all.csv", "selection.csv", "tolerance_sensitivity.csv"],
+      "documents": ["report.md", "input_manifest.json", "summary.json", "verification.json", "selection.json"]
+    },
+    {
+      "id": "v14",
+      "directory": "results/rp1_boundary_validation_v14",
+      "protocol": "configs/rp1/boundary_validation_v14/protocol.json",
+      "branch": "observational",
+      "tables": ["all_trials.csv", "controls_comparison.csv", "literature_progress.csv", "main23_boundaries.csv", "mechanism_point_cases.csv", "mechanism_trace_all23.csv", "new_reconstruction_tolerance.csv", "purpose_comparison.csv", "reconstruction_all.csv", "repeat_summary.csv", "verification_artifacts.csv"],
+      "documents": ["report.md", "verification.json"]
+    },
+    {
+      "id": "v15",
+      "directory": "results/rp1_detection_audit_v15",
+      "protocol": "configs/rp1/detection_audit_v15/protocol.json",
+      "branch": "generative",
+      "tables": ["capabilities.csv", "detection_intervals.csv", "identity_intervals.csv", "inversion_diagnostics.csv", "key_mechanism.csv", "method_counts.csv", "tablemark_registries.csv", "test_scores.csv", "thresholds.csv"],
+      "documents": ["report.md", "summary.json", "verification.json"]
+    },
+    {
+      "id": "v16",
+      "directory": "results/rp1_generation_usefulness_v16",
+      "protocol": "configs/rp1/generation_usefulness_v16/protocol.json",
+      "branch": "generative",
+      "tables": ["TimeWak_joint_requirements.csv", "TimeWak_joint_sensitivity.csv", "cases.csv", "detection_by_scientific_stratum.csv", "effects.csv", "joint_patterns.csv", "purpose_requirements.csv", "quality_context.csv", "tolerance_sensitivity.csv", "use_comparison.csv"],
+      "documents": ["report.md", "summary.json", "verification.json", "selection.json", "references.json"]
+    },
+    {
+      "id": "tin_v14",
+      "directory": "results/rp1_boundary_validation_v14/remaining10/TIN/numerical_audit",
+      "protocol": "results/rp1_boundary_validation_v14/remaining10/TIN/numerical_audit/protocol.json",
+      "branch": "zero_watermark",
+      "method": "TIN",
+      "tables": ["summary.csv", "detections.csv"],
+      "documents": ["calibration.json"]
+    }
+  ],
+  "identity_rules": {
+    "observational": "artifact_path identifies a historical draw; repeated v14 references to v13 are not new draws",
+    "generative": "source_result identifies a v15 pair; TimeWak sites and TableMark registry variants share that pair",
+    "content": "array hash identifies content, not an independent repeat",
+    "statistics": "retain original denominators and intervals; never estimate sample size by counting imported rows"
+  }
+}

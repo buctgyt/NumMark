@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rp2_da/representation.schema.json",
+  "title": "RP2 representation metadata schema",
+  "$comment": "Phase 1 declarative metadata only; no data, arrays, solver or model execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "rp2_da.representation"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "lock_id": {
+      "const": "RP2_PreImplementation_Lock_v1.81"
+    },
+    "semantic_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "const": "phase1"
+    },
+    "precision": {
+      "const": "float64"
+    },
+    "public_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "private_permission": {
+      "enum": [
+        "allowed",
+        "metadata_only",
+        "forbidden"
+      ]
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lock_id": {
+          "const": "RP2_PreImplementation_Lock_v1.81"
+        },
+        "lock_sha256": {
+          "const": "e2e351512b93cc73f0a62057523ace40e009a0cffe2c70cd752c347cc1336999"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "const": "phase1"
+        }
+      },
+      "required": [
+        "lock_id",
+        "lock_sha256",
+        "authority",
+        "phase"
+      ]
+    },
+    "spatial_basis_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "temporal_basis_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protected_subspace_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "hard_constraint_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "pattern": "^(detection|representation|physical_perturbation)$"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "gate_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "contains": {
+        "const": "Dproj"
+      },
+      "minItems": 3
+    },
+    "dominant_order_cutoff_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dominant_order_margin_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cpqr_rank_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluator_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 3
+    },
+    "certificate_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluation_enabled": {
+      "const": false
+    },
+    "test_access": {
+      "const": "forbidden"
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "lock_id",
+    "semantic_owner",
+    "phase",
+    "precision",
+    "public_permission",
+    "private_permission",
+    "lock",
+    "spatial_basis_id",
+    "temporal_basis_id",
+    "protected_subspace_ids",
+    "hard_constraint_ids",
+    "gate_ids",
+    "dominant_order_cutoff_reference",
+    "dominant_order_margin_reference",
+    "cpqr_rank_reference",
+    "evaluator_ids",
+    "certificate_type",
+    "evaluation_enabled",
+    "test_access"
+  ]
+}

@@ -1,0 +1,486 @@
+{
+  "version": "1.4",
+  "updated": "2026-11-23",
+  "title": "数值型数据水印研究术语表",
+  "scope": "项目写作约定；不声称全部表述均为行业统一术语。已有论文指标ID、接口字段和冻结协议不因本表变更。",
+  "maintenance": {
+    "canonical": "configs/rp1/research_terminology_v1.json",
+    "generator": "scripts/rp1/build_research_terminology_v1.py",
+    "readable": "docs/数值型数据水印研究术语表.html",
+    "rules": [
+      "用户可按术语名称或稳定编号提出修订。",
+      "更新主文件、版本记录并重新生成阅读版和CSV；保留术语编号。",
+      "同义词调整不改变指标公式；涉及定义变更时明确版本及适用范围，不追溯修改冻结结果。",
+      "论文、报告、PPT和回复优先采用本表术语；代码字段、原文引文和历史文件名保持原样。"
+    ]
+  },
+  "sources": [
+    "configs/rp1/metric_test_rules_v4_1.json",
+    "configs/rp1/htru2_mber_v1.json",
+    "configs/rp1/tourism_ets_utility_v1.json",
+    "configs/rp1/classification_nfr_v1.json",
+    "reports/rp1_results_parameters_20261122_v1/汇总数据.json",
+    "AGENTS.md"
+  ],
+  "entries": [
+    {
+      "id": "T001",
+      "category": "研究范围",
+      "preferred": "数据保护评价",
+      "english": "Data protection evaluation",
+      "definition": "评价水印消息恢复、攻击鲁棒性、已测消息容量与数据保留要求，并记录失真和计算、接收开销。具体结论限定到已测条件。",
+      "usage_note": "不等同于数据加密、隐私保护或全部安全属性已验证。"
+    },
+    {
+      "id": "T002",
+      "category": "研究范围",
+      "preferred": "数据用途评价",
+      "english": "Data utility evaluation",
+      "definition": "评价水印数据对既定任务的影响，包括任务性能与任务输出变化；数据统计量另列，不能替代任务评价。",
+      "usage_note": "避免笼统写“可用性很好”，应给出任务、指标及条件。"
+    },
+    {
+      "id": "T003",
+      "category": "研究范围",
+      "preferred": "用途影响评价",
+      "english": "Utility impact evaluation",
+      "definition": "在固定任务、对照和评分范围下，量化水印引起的任务性能或输出变化。本项目已有实验属于此类评价。",
+      "usage_note": "实验结果未设置业务阈值时，不写“满足业务要求”。"
+    },
+    {
+      "id": "T004",
+      "category": "研究范围",
+      "preferred": "用途合格判定",
+      "english": "Utility acceptance decision",
+      "definition": "按照事先给定的用途要求及容许误差，判断具体水印配置是否满足要求。",
+      "usage_note": "不根据已观察的结果事后设置合格阈值。"
+    },
+    {
+      "id": "T005",
+      "category": "研究范围",
+      "preferred": "实验条件",
+      "english": "Experimental condition",
+      "definition": "数据版本与划分、算法实现、消息、密钥、参数、用途阶段以及适用时的攻击类型和强度共同确定的测试单元。",
+      "usage_note": "不是随机重复试验；不同输出目录或版本号不能使相同条件成为新实验。"
+    },
+    {
+      "id": "T006",
+      "category": "研究范围",
+      "preferred": "评价范围",
+      "english": "Evaluation scope",
+      "definition": "明确纳入的数据集、具体实现、用途、参数范围和攻击条件，以及未测或排除的组合。",
+      "usage_note": "不把局部实验写成对所有数据、算法或参数的普遍结论。"
+    },
+    {
+      "id": "T007",
+      "category": "算法与流程",
+      "preferred": "水印消息",
+      "english": "Watermark message",
+      "definition": "希望从载体及声明的接收端信息中恢复的原始信息位序列。",
+      "usage_note": "消息原始信息位与编码后的码字位分别统计。"
+    },
+    {
+      "id": "T008",
+      "category": "算法与流程",
+      "preferred": "载体数据",
+      "english": "Host data / carrier data",
+      "definition": "用于水印嵌入或零水印注册的具体数据范围，可为表格字段、时序观测或网格观测。",
+      "usage_note": "登记了任务输入不等于登记了整个数据集。"
+    },
+    {
+      "id": "T009",
+      "category": "算法与流程",
+      "preferred": "水印嵌入",
+      "english": "Watermark embedding",
+      "definition": "按算法机制修改载体数值，使其承载指定水印消息。",
+      "usage_note": "零水印不修改发布数据，使用“零水印注册”。"
+    },
+    {
+      "id": "T010",
+      "category": "算法与流程",
+      "preferred": "零水印注册",
+      "english": "Zero-watermark registration",
+      "definition": "根据数据特征与消息构造登记信息，发布数据保持不变。",
+      "usage_note": "零水印是本项目无失真水印采用的登记机制，不作为与“失真水印”并列的类型标签；数值不变或无攻击BER=0不能单独证明数据鉴别能力或抗攻击能力。"
+    },
+    {
+      "id": "T011",
+      "category": "算法与流程",
+      "preferred": "水印提取",
+      "english": "Watermark extraction",
+      "definition": "根据接收数据和已声明的接收端信息，按原生恢复流程输出消息信息位。",
+      "usage_note": "不把读取原始消息称为提取；提取与BER评分分开。"
+    },
+    {
+      "id": "T012",
+      "category": "算法与流程",
+      "preferred": "原生恢复流程",
+      "english": "Native decoding / recovery procedure",
+      "definition": "当前算法实现包含的解码、纠错、组内汇聚及恢复步骤；应保留原论文设计并说明本地适配。",
+      "usage_note": "不得为改善BER而关闭恢复步骤，也不得把已判决位统一替换为擦除位。"
+    },
+    {
+      "id": "T013",
+      "category": "算法与流程",
+      "preferred": "接收端辅助信息",
+      "english": "Receiver-side information",
+      "definition": "接收端完成提取所需的登记码、稳定ID、参数、分组信息或其他声明材料。",
+      "usage_note": "分别说明内容和字节数；不能将含原值等价信息的文件称为无需原始数据依赖。"
+    },
+    {
+      "id": "T014",
+      "category": "算法与流程",
+      "preferred": "具体算法实现",
+      "english": "Algorithm implementation",
+      "definition": "带有版本、输入适配及恢复接口的可执行实现，是实验比较对象。",
+      "usage_note": "同一算法名在不同任务下可能对应不同适配，不直接合并为相同配置。"
+    },
+    {
+      "id": "T015",
+      "category": "算法与流程",
+      "preferred": "数值适配",
+      "english": "Numerical adaptation",
+      "definition": "为满足任务输入形式、字段约束和算法数值表示而登记的映射及处理规则。",
+      "usage_note": "实现原理原型或局部适配，不等于完整复现原论文全部实验。"
+    },
+    {
+      "id": "T016",
+      "category": "保护指标",
+      "preferred": "误码率BER",
+      "english": "Bit error rate",
+      "definition": "提取消息中与原始消息对应位置不同的信息位数，除以原始信息位总数；真正缺失的输出位按误码计。",
+      "usage_note": "无攻击和受攻击是同一BER指标的不同测试条件，指标表合并列示；分母不因擦除缩小，不表示消息完整恢复率或成功概率。"
+    },
+    {
+      "id": "T017",
+      "category": "保护指标",
+      "preferred": "无攻击BER",
+      "english": "Unattacked BER / clean BER",
+      "definition": "水印数据保存并重新读取后，未经攻击时的消息提取BER。",
+      "usage_note": "用于说明BER的测试条件，不单列为另一指标。BER非零表示当前配置未满足完整消息恢复要求；不据此判断原算法在其他条件下无效。本阶段不要求追加失败归因。"
+    },
+    {
+      "id": "T018",
+      "category": "保护指标",
+      "preferred": "攻击后BER",
+      "english": "BER under attack",
+      "definition": "对保存的水印数据施加已登记变换后，按原生流程提取并计算的BER。",
+      "usage_note": "用于说明BER的测试条件，不单列为另一指标；同时注明攻击类型、强度、作用单元和接收端信息。"
+    },
+    {
+      "id": "T019",
+      "category": "保护指标",
+      "preferred": "多攻击平均误码率（mBER）",
+      "english": "Mean BER across attack types",
+      "definition": "先对每类攻击的已登记强度档位求BER均值，再对攻击类别等权平均；无攻击基线不参与。",
+      "usage_note": "仅在攻击集合、强度和权重可比较时使用；不能解释为完整恢复概率。"
+    },
+    {
+      "id": "T020",
+      "category": "保护指标",
+      "preferred": "水印鲁棒性",
+      "english": "Watermark robustness",
+      "definition": "在明确攻击或数据变换条件下恢复消息的能力，本项目以攻击后BER及其曲线描述。",
+      "usage_note": "单类攻击结果不代替其他攻击结果，HTRU2结果不外推其他数据集。"
+    },
+    {
+      "id": "T021",
+      "category": "保护指标",
+      "preferred": "保护检查",
+      "english": "Pre-utility protection checks",
+      "definition": "用途评价前检查无攻击BER、字段和失真预算，以及适用算法的原生嵌入完整性。",
+      "usage_note": "这是流程检查的简称，不是整个数据保护评价的同义词。"
+    },
+    {
+      "id": "T022",
+      "category": "保护指标",
+      "preferred": "原生嵌入完整性",
+      "english": "Native embedding completeness",
+      "definition": "按当前登记实现，算法要求的嵌入过程是否完整完成；SCPW候选采样耗尽导致未完成时单独记录。",
+      "usage_note": "BER=0不自动表示原生嵌入完整。"
+    },
+    {
+      "id": "T023",
+      "category": "保护指标",
+      "preferred": "有效消息容量",
+      "english": "Effective message capacity",
+      "definition": "在已测消息长度范围内，满足预算、字段约束及无攻击BER=0的最大原始信息位数。",
+      "usage_note": "不将固定64位实验称为容量实验，不称为理论最大容量。"
+    },
+    {
+      "id": "T024",
+      "category": "保护指标",
+      "preferred": "最小已测数据保留比例",
+      "english": "Minimum tested retention ratio",
+      "definition": "在指定删除或截取方式和已测档位内，BER=0时实际保留数据单元数占原始单元数的最小比例。",
+      "usage_note": "随机删除与连续截取分别报告；不称为精确临界点。"
+    },
+    {
+      "id": "T025",
+      "category": "参数与失真",
+      "preferred": "失真预算",
+      "english": "Distortion budget",
+      "definition": "执行前登记的允许数值改动上限，包括指定的逐单元界限及适用的NRMSE上限。",
+      "usage_note": "预算上限不等于实际失真，也不自动等于用途合格阈值。"
+    },
+    {
+      "id": "T026",
+      "category": "参数与失真",
+      "preferred": "预算系数α",
+      "english": "Distortion-budget coefficient",
+      "definition": "本项目用α与固定原始参考标准差定义逐单元最大允许改动；部分批次显式登记NRMSE预算B=α。",
+      "usage_note": "历史批次未事前登记的NRMSE预算不追认为已登记；零水印无α强度网格。"
+    },
+    {
+      "id": "T027",
+      "category": "参数与失真",
+      "preferred": "量化步长",
+      "english": "Quantization step size",
+      "definition": "把连续数值映射到整数格或量化等级时使用的间隔，常记q；具体算法的误差上界需分别推导。",
+      "usage_note": "不将不同算法相同q或α解释为相同实际失真、冗余或鲁棒性。"
+    },
+    {
+      "id": "T028",
+      "category": "参数与失真",
+      "preferred": "NRMSE",
+      "english": "Normalized root mean squared error",
+      "definition": "以固定原始参考标准差归一化的输入改动均方根。字段、评分单元和聚合方式沿用对应冻结协议。",
+      "usage_note": "输入NRMSE与任务预测RMSE不同；历史不同评分范围的NRMSE不得直接合并。"
+    },
+    {
+      "id": "T029",
+      "category": "参数与失真",
+      "preferred": "表示转换对照",
+      "english": "Representation-conversion control",
+      "definition": "只执行数值表示转换、不嵌入消息的对照，用于分析转换与嵌入各自带来的影响。",
+      "usage_note": "总影响仍按原始数据与水印数据比较，不能扣除转换影响后冒充总影响。"
+    },
+    {
+      "id": "T030",
+      "category": "参数与失真",
+      "preferred": "载体覆盖",
+      "english": "Carrier coverage",
+      "definition": "算法使用的记录、字段或单元范围；需区分候选、实际入选和实际修改数量。",
+      "usage_note": "候选单元数不等于有效判决贡献数或独立冗余数。"
+    },
+    {
+      "id": "T031",
+      "category": "参数与失真",
+      "preferred": "消息恢复冗余",
+      "english": "Redundancy for message recovery",
+      "definition": "原生算法中支持恢复同一消息位的多处嵌入或编码信息；依算法说明结构和统计方式。",
+      "usage_note": "不把原生分组删去；也不添加项目额外重复编码来替代原机制。"
+    },
+    {
+      "id": "T032",
+      "category": "用途与指标",
+      "preferred": "模型输入用途（S1）",
+      "english": "Model-input use",
+      "definition": "固定原模型和规定的预处理，使用水印评价输入。ETS固定结构、参数和初始状态，仅用水印历史递推状态。",
+      "usage_note": "不能与重新训练模型混称。"
+    },
+    {
+      "id": "T033",
+      "category": "用途与指标",
+      "preferred": "训练用途（S2）",
+      "english": "Training-input use",
+      "definition": "使用水印训练数据按固定实验设置拟合模型，在干净评价条件下比较。ETS与DeepAR的训练观测和监督目标规则分别登记。",
+      "usage_note": "不能笼统声称所有模型都采用相同的输入与监督目标分离机制。"
+    },
+    {
+      "id": "T034",
+      "category": "用途与指标",
+      "preferred": "领域固定计算用途（S3）",
+      "english": "Fixed-domain computation",
+      "definition": "修改程序观测输入，领域程序参数和历史参照保持固定，比较计算结果。",
+      "usage_note": "对应DSIT论文fixed-domain computation；不再称程序输入用途，不为此场景虚构训练过程或独立真值。"
+    },
+    {
+      "id": "T035",
+      "category": "用途与指标",
+      "preferred": "任务性能",
+      "english": "Task performance",
+      "definition": "相对于固定真实标签或目标值计算的宏F1、准确率或RMSE等指标。",
+      "usage_note": "没有独立真值的事件识别不能仅凭原始输出计算正确率。"
+    },
+    {
+      "id": "T036",
+      "category": "用途与指标",
+      "preferred": "任务输出变化",
+      "english": "Task-output change",
+      "definition": "原始条件与水印条件在相同位置上的输出差异，如分类改变率、预测差RMSE或事件成员变化。",
+      "usage_note": "与任务误差分别报告；输出不同不必然表示性能下降。"
+    },
+    {
+      "id": "T037",
+      "category": "用途与指标",
+      "preferred": "宏F1下降",
+      "english": "Macro-F1 loss",
+      "definition": "100×（原始宏F1−水印宏F1），单位为百分点；负值表示该条件下宏F1提高。",
+      "usage_note": "百分点与百分比不混用；二分类也对两个类别的F1等权平均。"
+    },
+    {
+      "id": "T038",
+      "category": "用途与指标",
+      "preferred": "RMSE相对变化",
+      "english": "Relative RMSE change",
+      "definition": "100×（水印条件RMSE/原始条件RMSE−1），单位为%；正值表示误差增加。",
+      "usage_note": "预测按原协议逐序列评分再汇总，重建按固定未观测区域评分，不互换聚合方式。"
+    },
+    {
+      "id": "T039",
+      "category": "用途与指标",
+      "preferred": "输出变化RMSE",
+      "english": "RMSE between task outputs",
+      "definition": "原始与水印条件的连续输出之差的RMSE，单位与任务输出相同。",
+      "usage_note": "不称为对真实目标的预测误差。"
+    },
+    {
+      "id": "T040",
+      "category": "用途与指标",
+      "preferred": "负向翻转率（NFR）",
+      "english": "Negative flip rate",
+      "definition": "由原本预测正确变为错误的记录数，除以全部评价记录数，再乘100%。",
+      "usage_note": "本项目分母是全部评价记录，不是原本正确的记录；0不等于类别完全不变。"
+    },
+    {
+      "id": "T041",
+      "category": "用途与指标",
+      "preferred": "事件成员格点日改变率",
+      "english": "Event-membership change fraction",
+      "definition": "原始与水印条件下，海洋热浪事件成员身份不同的格点日数，占固定评价格点日总数的比例。",
+      "usage_note": "无独立事件真值时，称为事件结果变化，不称为事件识别错误率。"
+    },
+    {
+      "id": "T042",
+      "category": "状态与表述",
+      "preferred": "未测",
+      "english": "Not evaluated",
+      "definition": "当前评价范围内没有相应已完成实验记录。",
+      "usage_note": "不填0，不等同于不支持或失败。"
+    },
+    {
+      "id": "T043",
+      "category": "状态与表述",
+      "preferred": "本轮范围排除",
+      "english": "Excluded from the current scope",
+      "definition": "由于计算成本或适配范围等已登记决策，本轮不开展的组合。",
+      "usage_note": "不解释为理论不可用；不能自动恢复被用户暂停的实验。"
+    },
+    {
+      "id": "T044",
+      "category": "状态与表述",
+      "preferred": "工程预设",
+      "english": "Engineering preset",
+      "definition": "基于实现和资源安排在执行前固定的值，已有登记但未必完成参数敏感性验证。",
+      "usage_note": "不写为作者默认、实验最优或通用推荐值。"
+    },
+    {
+      "id": "T045",
+      "category": "状态与表述",
+      "preferred": "参数敏感性分析",
+      "english": "Parameter sensitivity analysis",
+      "definition": "在其他条件固定且候选范围事先登记时，比较参数变化对保护、用途或开销的影响。",
+      "usage_note": "不同参数条件各执行一次；不为结果稳定而增加重复随机种子。"
+    },
+    {
+      "id": "T046",
+      "category": "实验设计与表述",
+      "preferred": "实验设置",
+      "english": "Experimental setup",
+      "definition": "实验采用的数据、算法、参数、攻击方式、对照和评价指标等具体安排。",
+      "usage_note": "论文与PPT介绍实验细节时优先使用；不将所有实验安排笼统称为“协议”。"
+    },
+    {
+      "id": "T047",
+      "category": "实验设计与表述",
+      "preferred": "实验方案",
+      "english": "Experimental plan",
+      "definition": "实验目的、范围、步骤、设置与结果分析安排。",
+      "usage_note": "用于尚待实施的整体安排；评价流程称“评价流程”，比较约束称“统一比较条件”。"
+    },
+    {
+      "id": "T048",
+      "category": "实验设计与表述",
+      "preferred": "含水印数据份数",
+      "english": "Number of watermarked data instances",
+      "definition": "在指定统计范围内，已完成嵌入并保存、满足评价前置条件的不同数据产物数量。",
+      "usage_note": "不等于算法数量、样本条数或实验次数。同一算法处理训练集和测试集通常产生两份；同一份数据用于两个用途时去重。本轮187份限于α=0.01且通过前置检查的修改型水印结果。避免“修改型载体数”。"
+    },
+    {
+      "id": "T049",
+      "category": "实验设计与表述",
+      "preferred": "失真水印",
+      "english": "Distortion-based watermarking",
+      "definition": "通过改变载体数据值嵌入水印信息的水印类型。",
+      "usage_note": "本项目方法类型统一写“失真水印”，不再以“修改型水印算法”作为分类标签。可逆水印若发布时改变载体值，仍属于此类；可逆不等于无失真。"
+    },
+    {
+      "id": "T050",
+      "category": "实验设计与表述",
+      "preferred": "参照标准差",
+      "english": "Reference standard deviation",
+      "definition": "用于统一表示扰动幅度、在攻击前由指定原始数据范围计算并固定的标准差。",
+      "usage_note": "须说明参照数据及按字段、序列或格点计算；避免只写“冻结参照标准差”。"
+    },
+    {
+      "id": "T051",
+      "category": "实验设计与表述",
+      "preferred": "数值量化攻击",
+      "english": "Numerical quantization attack",
+      "definition": "将数据数值舍入到给定间隔的离散数值，用于评价降低数值精度后的水印提取表现。",
+      "usage_note": "区别于嵌入算法内部的量化步骤；正文先说明“降低数值精度”，舍入实现细节放实验设置。"
+    },
+    {
+      "id": "T052",
+      "category": "算法与流程",
+      "preferred": "无失真水印",
+      "english": "Distortion-free watermarking",
+      "definition": "在本项目中指不改变发布数据数值的水印类型；当前参评方法通过数据特征和外部登记信息关联水印消息。",
+      "usage_note": "与“失真水印”并列为类型标签。零水印描述当前方法的登记机制；不能将所有无失真水印概括为同一种零水印机制，也不与可逆水印混同。"
+    },
+    {
+      "id": "T053",
+      "category": "算法与流程",
+      "preferred": "水印算法",
+      "english": "Watermarking algorithm",
+      "definition": "用于水印嵌入、登记或提取的具体算法。",
+      "usage_note": "当“方法”特指水印算法时，明确写“水印算法”；评价方法、下游预测方法、数值计算方法及文献原题名保留各自称谓。"
+    },
+    {
+      "id": "T054",
+      "category": "实验设计与表述",
+      "preferred": "水印算法及其参数选择依据",
+      "english": "Evidence for watermarking algorithm and parameter selection",
+      "definition": "在给定数据、用途和保护要求下，用于筛选水印算法及其配置参数的评价证据。",
+      "usage_note": "替代含混的“方法与参数选择依据”；当前已测配置的筛选结论与尚待开展的参数选择研究分别说明。"
+    }
+  ],
+  "change_log": [
+    {
+      "date": "2026-11-22",
+      "version": "1.0",
+      "change": "按用户要求建立独立术语表；区分保护检查与数据保护评价、用途影响评价与用途合格判定。"
+    },
+    {
+      "version": "1.1",
+      "date": "2026-11-22",
+      "changes": "按用户反馈明确算法种数与含水印数据份数；区分实验方案、实验设置与评价流程；补充参照标准差和数值量化攻击。"
+    },
+    {
+      "version": "1.2",
+      "date": "2026-11-22",
+      "change": "按用户要求统一方法类型为失真水印和无失真水印；区分类型与零水印登记机制；明确无攻击误码的归因边界。"
+    },
+    {
+      "version": "1.3",
+      "date": "2026-11-22",
+      "change": "按用户要求合并BER指标表项，保留无攻击/攻击后作为条件说明；S3统一为领域固定计算用途，与DSIT一致；当前不追加失败归因。"
+    },
+    {
+      "version": "1.4",
+      "date": "2026-11-23",
+      "change": "按用户要求明确“水印算法”及“水印算法及其参数选择依据”；不替换评价方法、下游方法和文献原题名。"
+    }
+  ]
+}

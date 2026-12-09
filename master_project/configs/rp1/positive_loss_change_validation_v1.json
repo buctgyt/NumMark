@@ -1,0 +1,21 @@
+{
+  "status": "候选指标验证；不进入正式指标表或雷达图",
+  "working_name": "平均损失增加量（仅计增加部分）",
+  "previous_name": "单向用途损害",
+  "formula": "D_plus = weighted_mean(max(loss_watermarked - loss_original, 0))",
+  "counterpart": "D_minus = weighted_mean(max(loss_original - loss_watermarked, 0))",
+  "identity": "weighted_mean(loss_watermarked-loss_original) = D_plus-D_minus",
+  "classification": "每条记录使用0-1损失；记录等权；D_plus恰等于NFR，D_minus为由错变对比例。",
+  "forecasting": "每条序列逐点评价平方误差，除以该序列固定原始训练标准差的平方；先对预测位置平均，再对序列等权。",
+  "scale": "沿用已保存原始训练SD；核对S1/S2一致；非正或非有限SD中止，不加epsilon或静默剔除。",
+  "numerical_rule": "float64；以保存数组为准，增减计数按差值严格大于／小于0；不将舍入为0当作相等。",
+  "main_scope": "Dry Bean、HTRU2、Electricity、Tourism；S1/S2；alpha=0.01；全部已进入当前用途汇总的修改型结果。",
+  "exclusion": "alpha=0.05不混入；重建需另查逐位置结果，热浪缺独立真值，本轮不作损失增加评价；零水印不重复评分。",
+  "interpretation": "D_plus度量变差部分的幅度，D_minus度量改善；不定义业务合格阈值，不跨任务求总分。",
+  "aggregation_caution": "平方损失分解不等于宏F1或逐序列平均RMSE的分解；不同汇总量的变化方向可能不同。",
+  "claim": "分类为NFR的等价表达；预测为候选补充分析，不宣称数学定义首创或已证实统计稳定性。",
+  "new_training": 0,
+  "new_predictions": 0,
+  "new_embedding": 0,
+  "new_extraction": 0
+}

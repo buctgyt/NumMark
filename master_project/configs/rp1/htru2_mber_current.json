@@ -1,0 +1,5 @@
+{
+  "protocol": "configs/rp1/htru2_mber_v1.json",
+  "output": "reports/rp1_htru2_mber_20261118_v1",
+  "report": "reports/rp1_htru2_mber_20261118_v1/HTRU2_mBER结果.html"
+}

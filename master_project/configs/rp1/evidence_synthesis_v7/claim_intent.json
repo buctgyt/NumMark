@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "origin_skill": "academic-research-suite",
+  "mode": "scoped literature comparison and existing experimental evidence synthesis; inline",
+  "date": "2026-10-18",
+  "timezone": "America/New_York",
+  "claim_intent_manifests": [{
+    "manifest_version": "1.0",
+    "manifest_id": "rp1-v7-20261018-literature-intent",
+    "emitted_by": "synthesis_agent_inline",
+    "claims": [
+      {"claim_id":"L1","claim_text":"用途约束、小幅修改影响用途及方法比较已有先例，不能单独作为RP1首创性主张。","intended_evidence_kind":"literature","planned_refs":["watermill2008","rani2022"]},
+      {"claim_id":"L2","claim_text":"表格水印已评价下游ML效用、统计分布与检测权衡，但数据生成、训练与固定输入推理的作用环节不同。","intended_evidence_kind":"literature","planned_refs":["tabularmark2024","tabwak2025","muse2025v1","tabdrw2026v2","tablemark2026v1"]},
+      {"claim_id":"L3","claim_text":"科学水印、海洋变量保真与科学事件敏感性均有相关研究，RP1增量应绑定科学事件/重建协议、机制对照和条件选择证据。","intended_evidence_kind":"literature","planned_refs":["stmark2026","physics2025v1","chevillard2026","sdrbench2021v1"]},
+      {"claim_id":"L4","claim_text":"当前13方法范围应按机制和用途差异审查；后编辑TAB-DRW为适配核查候选，生成期方法不能直接冒充观测海温后编辑baseline。","intended_evidence_kind":"inference","planned_refs":["tabdrw2026v2","tabwak2025","muse2025v1","tablemark2026v1"]}
+    ],
+    "manifest_negative_constraints": [
+      {"constraint_id":"N1","rule":"不宣称首次、唯一、全面穷尽或已获会议接收；未报告不写成不存在。"},
+      {"constraint_id":"N2","rule":"不从误差、观测不确定度或统计显著性推导通用科学可用阈值。"},
+      {"constraint_id":"N3","rule":"不把本轮整合当作新嵌入、独立验证或跨领域验证；保留成品、条件和分母。"},
+      {"constraint_id":"N4","rule":"不推断用户已阅读来源；不自动扩大baseline集合或启动新训练。"}
+    ]
+  }],
+  "experiment_scope": "v4/v5/v6 frozen result joins; v1 capability and v2 mechanism evidence retained separately",
+  "new_embeddings": 0,
+  "human_read_status": "unknown"
+}

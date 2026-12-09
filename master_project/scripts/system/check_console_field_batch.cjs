@@ -1,0 +1,54 @@
+/* Field permissions/plan editing only; no embedding or attacks. */
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/tmp/datamark-browser/node_modules/playwright');
+const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict');
+const base=process.env.CONSOLE_FIELD_URL||'http://127.0.0.1:5189';
+const file=process.env.CONSOLE_UPLOAD_FILE||'local-inputs/input-1.csv';
+const out=path.resolve('reports/system_maintenance/console_field_batch_v4');
+(async()=>{
+ await fs.mkdir(out,{recursive:true});const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:1440,height:1000}}),checks=[],errors=[],requests=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({method:r.method(),url:r.url()}));
+ const pick=name=>page.getByLabel('勾选字段 '+name,{exact:true});
+ const permission=name=>page.getByLabel(name+' 修改权限',{exact:true});
+ const apply=()=>page.getByRole('button',{name:'应用批量设置',exact:true}).click();
+ const action=type=>page.getByLabel('字段批量操作',{exact:true}).selectOption(type);
+ try{
+  await page.goto(base+'/#new/data');await page.getByLabel('登记 CSV 文件',{exact:true}).setInputFiles(file);await page.getByTestId('field-constraints').waitFor();
+  await pick('T1').check();await pick('T2').check();assert.equal(await permission('T1').inputValue(),'unknown');
+  checks.push('field selection alone never grants modification permission');
+  await apply();assert.equal(await permission('T1').inputValue(),'allow');assert.equal(await permission('T2').inputValue(),'allow');assert.equal(await permission('date').inputValue(),'protect');assert.equal(await permission('Appliances').inputValue(),'protect');
+  assert((await page.getByTestId('candidate-setup-help').innerText()).includes('0 列权限待确认'));
+  checks.push('one bulk operation permits selected numeric fields and protects the remaining 27 columns');
+  await page.getByRole('button',{name:'撤销上次批量修改',exact:true}).click();assert.equal(await permission('T1').inputValue(),'unknown');assert.equal(await permission('date').inputValue(),'unknown');await apply();
+  checks.push('undo restores all previous field permissions');
+  await action('budget');await apply();await page.getByRole('alert').waitFor();assert.equal(await page.getByLabel('T1 单值预算',{exact:true}).inputValue(),'');
+  await page.getByLabel('批量单值预算',{exact:true}).fill('0.1');await apply();assert.equal(await page.getByLabel('T1 单值预算',{exact:true}).inputValue(),'0.1');assert.equal(await page.getByLabel('T2 单值预算',{exact:true}).inputValue(),'0.1');
+  checks.push('blank budget rejected; explicit budget applies to selected allowed fields only');
+  await page.getByLabel('T1 单值预算',{exact:true}).fill('0.2');assert(await page.getByRole('button',{name:'撤销上次批量修改',exact:true}).isDisabled());await page.getByLabel('T1 单值预算',{exact:true}).fill('0.1');
+  checks.push('subsequent individual edits are protected from stale bulk undo');
+  await page.getByLabel('搜索字段',{exact:true}).fill('RH_');assert((await page.locator('.field-selection-summary').innerText()).includes('当前隐藏的 2 列'));
+  await page.getByRole('button',{name:'清空勾选',exact:true}).click();await page.getByRole('button',{name:'勾选当前结果',exact:true}).click();await action('allow');await apply();
+  await action('budget');await page.getByLabel('批量单值预算',{exact:true}).fill('0.5');await apply();
+  assert.equal(await page.getByLabel('RH_1 单值预算',{exact:true}).inputValue(),'0.5');await page.getByLabel('搜索字段',{exact:true}).fill('');assert.equal(await permission('T1').inputValue(),'allow');assert.equal(await page.getByLabel('T1 单值预算',{exact:true}).inputValue(),'0.1');
+  checks.push('search selection is explicit; adding a second group preserves prior permissions and per-group budgets');
+  await page.getByRole('button',{name:'清空勾选',exact:true}).click();await pick('date').check();await action('allow');await apply();assert((await page.getByRole('alert').innerText()).includes('date'));assert.equal(await permission('date').inputValue(),'protect');
+  await action('role');await page.getByLabel('批量字段角色',{exact:true}).selectOption('time');await apply();assert.equal(await page.getByLabel('date 字段角色',{exact:true}).inputValue(),'time');
+  await action('only_allow');await apply();assert((await page.getByRole('alert').innerText()).includes('date'));assert.equal(await permission('T1').inputValue(),'allow');
+  checks.push('non-numeric/protected-role bulk allowance is rejected atomically; role assignment protects the field');
+  await page.getByRole('button',{name:'清空勾选',exact:true}).click();await action('budget');await page.getByLabel('字段显示范围',{exact:true}).selectOption('missing');assert.equal(await page.locator('.field-constraints-table tbody tr').count(),1);assert((await page.locator('.field-constraints-table').innerText()).includes('没有符合'));
+  await page.getByLabel('字段显示范围',{exact:true}).selectOption('all');await page.getByLabel('QIM 参数点',{exact:true}).fill('0.05, 0.1');
+  await page.getByTestId('field-constraints').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,'01_desktop_fields.png'),fullPage:true});
+  await page.getByRole('button',{name:'保存需求并生成候选',exact:true}).click();await page.getByRole('heading',{name:'方法前置检查',exact:true}).waitFor();
+  const id=await page.getByTestId('plan-id').innerText(),plan=await(await page.request.get(base+'/api/console/v1/plans/'+id)).json();
+  assert(plan.spec.fields.filter(f=>f.permission==='allow').every(f=>f.name==='T1'||f.name==='T2'||f.name.startsWith('RH_')));
+  assert(plan.candidates.some(c=>c.status==='pending_trial'));assert.equal(plan.spec.fields.find(f=>f.name==='date').role,'time');assert.equal(plan.spec.fields.find(f=>f.name==='Appliances').permission,'protect');
+  checks.push('saved backend plan contains exactly the selected constraints and produces QIM preflight candidates');
+  await page.getByRole('navigation').getByRole('button',{name:/数据与需求/}).click();await page.setViewportSize({width:390,height:844});await page.getByTestId('field-constraints').scrollIntoViewIfNeeded();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await page.screenshot({path:path.join(out,'02_mobile_fields.png'),fullPage:true});
+  await pick('T1').check();await action('protect');await apply();await page.getByRole('navigation').getByRole('button',{name:/方法选择/}).click();assert.equal(await page.getByTestId('execution-panel').count(),0);await page.getByRole('heading',{name:'需求已改变',exact:true}).waitFor();
+  checks.push('mobile editor fits the page; unsaved batch changes invalidate old candidate execution');
+  assert.deepEqual(errors,[]);assert(!requests.some(r=>r.method==='POST'&&(/\/executions$/.test(r.url)||/\/run$/.test(r.url))));
+  checks.push('no browser exceptions, watermark embedding or attack execution');
+  await fs.writeFile(path.join(out,'browser-acceptance.json'),JSON.stringify({status:'passed',checks,checked_at:new Date().toISOString(),dataset:plan.dataset,plan_id:id,illustrative_constraints_only:true,experiments_run:0},null,2)+'\n');
+  console.log(JSON.stringify({status:'passed',checks:checks.length,experiments_run:0}));
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)});

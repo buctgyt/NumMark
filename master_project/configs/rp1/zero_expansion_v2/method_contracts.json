@@ -1,0 +1,54 @@
+{
+  "KhanHusain2013-adapted": {
+    "doi": "10.1155/2013/796726",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3684121/",
+    "object": "numeric relational data",
+    "group": "fragile_integrity",
+    "source_locator": "section2.1 algorithms1-4,2.2 algorithms5-6",
+    "core": "digit,length,range histograms; compare registered features",
+    "adaptations": [
+      "shortest-roundtrip decimal expanded without exponent; signed logarithmic value ranges fixed before experiment",
+      "integer counts+totals encode exact relative frequencies",
+      "HMAC authenticates plaintext feature certificate instead of unspecified paper encryption; no confidentiality claim",
+      "no per-cell hash added; preserve histogram collisions; no attack-localization claim"
+    ],
+    "detector_inputs": [
+      "suspect table",
+      "feature certificate",
+      "key",
+      "frozen external certificate digest"
+    ],
+    "missing": "paper characterizes attacks from histograms; benchmark reports deltas only, not full attack classifier"
+  },
+  "CuiXu2020-adapted": {
+    "doi": "10.32604/jbd.2020.010590",
+    "url": "https://cdn.techscience.cn/uploads/attached/file/20200918/20200918024702_14075.pdf",
+    "object": "material-genome numerical composition tables",
+    "group": "robust_source_verification",
+    "source_locator": "sections3.2,4.1 algorithm and Table2,4.2 Eq1",
+    "core": "MD5(key,rowID,attribute,value) modulo32 groups; comparison to group mean; equal minimum group length; majority vote; XOR certificate; bit-agreement score",
+    "adaptations": [
+      "keyed one-attribute-per-row selection; paper does not specify exact selection rule",
+      "canonical JSON tag serialization; preserve MD5 core, not security recommendation",
+      "sort index modulo floor(M/L), per prose; pseudocode wording differs; deterministic hash tie-break",
+      "ties vote1; empty group feature0 with others first1; log minimum/empty group counts",
+      "32 experiment payload bits; per-dataset/support max-null calibration, not chosen on validation",
+      "512 row primary profile;64 row matched support diagnostic; no selection after outcomes"
+    ],
+    "detector_inputs": [
+      "suspect table",
+      "stable row IDs",
+      "column names",
+      "key",
+      "XOR certificate",
+      "candidate payload"
+    ],
+    "claims_not_supported": [
+      "paper exact replication",
+      "clinical/material performance certification",
+      "legal ownership",
+      "general false-positive-rate"
+    ],
+    "external_bits_not_embedded_capacity": true
+  }
+}

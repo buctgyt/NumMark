@@ -1,0 +1,85 @@
+{
+  "id": "rp2_sul_round1_v1",
+  "stage": "development_diagnosis_no_learning_or_independent_confirmation",
+  "years": [2014, 2020],
+  "regions": [2, 3],
+  "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "context": ["2013-01-01", "2021-12-31"],
+  "case_source": "configs/rp2_events/pilot_v1.json",
+  "cases": ["rp1_reference", "new_01", "new_02"],
+  "key_domain": "RP2-SUL-v1/embed/{case}/{year}",
+  "methods": ["random", "margin_rule", "static_sul", "greedy_sul"],
+  "encoder": {
+    "kind": "disjoint_group_parity",
+    "information_bits": 64,
+    "crc_bits": 16,
+    "repetition": 3,
+    "coded_bits": 240,
+    "construction_target": "all_240_coded_bits_correct_in_every_complete_region_month",
+    "mapping": "reuse_coordinate_maps: keyed double SHA256 of date/global-grid primary key modulo 240",
+    "block_order": "region ascending, month ascending, coded bit ascending",
+    "group_sweeps": 2,
+    "edit_space": [-1, 0, 1],
+    "max_edits_per_value": 1,
+    "release": "one annual host; two tropical regions each 12 complete months; crop only after save"
+  },
+  "science": {
+    "references": "frozen RP1 Original MHW and DHW climatologies; never refit",
+    "hard_constraints": ["native_int16_roundtrip", "strict_abs_tick_change_less_than_valid_original_err", "original_instantaneous_MHW_threshold_and_clipped_category", "original_HotSpot_branch", "all_complete_84day_DHW_bins"],
+    "window_guard_C_days": 1e-8,
+    "window_guard_rule": "unchanged window sums accepted, otherwise inherited interior guard; sufficient not necessary constraints",
+    "final_audit": "full original scientific pipeline on 2013-2021; MHW membership/category/full event structure; DHW daily/7day levels and ge4/ge8",
+    "SUL": {
+      "weights": [0.3333333333333333, 0.3333333333333333, 0.3333333333333333],
+      "regional": "area-weighted daily regional SST mean change RMS over all days of embedding year, divided by q",
+      "mhw": "equal average of event-mean-intensity-change RMS/q and event-peak-intensity-change RMS/q; all complete Original gridpoint events overlapping embedding year, full event durations",
+      "dhw": "DHW change RMS over all region cells and dates Jan1 through year-end+83d, divided by 12*q",
+      "q": "actual Original NetCDF SST scale_factor",
+      "region_aggregation": "equal mean of two region SULs; also report each region and all physical-unit components",
+      "zero_events": "component undefined; joint score not silently renormalized; fail scope check",
+      "interpretation": "dimensionless relative scientific utility loss, NOT a calibrated usability threshold; q and 12q are fixed perturbation scales, NOT safety tolerances",
+      "hard_failure": "SUL may be recorded diagnostically, but candidate is ineligible; no success-only averaging",
+      "weight_audit_only": [[0.6,0.2,0.2],[0.2,0.6,0.2],[0.2,0.2,0.6]],
+      "evaluation_tasks_not_in_SUL": ["HotSpot RMS/max", "MHW cumulative intensity changes", "local input RMS/max and changed fraction"]
+    }
+  },
+  "selection": {
+    "shared": "same candidates, message, mapping, directions, per-step window checks, group order, tie order and full-codeword target; keep failures",
+    "random": "first feasible action in fixed seeded permutation of candidate directions",
+    "margin_rule": "maximize minimum directional distance in native ticks to pointwise MHW/HotSpot boundaries and current affected DHW bin boundaries",
+    "static_sul": "minimize exact singleton SUL evaluated at Original, subject to current shared feasibility check",
+    "greedy_sul": "exhaustively score all currently feasible +/-1 actions in current parity group using exact incremental registered SUL; select smallest post-action score; not globally optimal",
+    "equal_edit_count": "successful complete codewords require exactly one changed value per initially mismatched disjoint parity group; lower bound only for this fixed mapping/edit space"
+  },
+  "diagnosis": {
+    "single_actions": "all physically and pointwise scientifically permitted +/-1 actions on both regions in both whole development years; mark Original single-window feasibility; store physical-only rejection counts",
+    "pairs_per_region_month": 12,
+    "pairs": "first 12 eligible adjacent-day same-cell pairs in day/cell order, both +/- and -/+ pointwise allowed; evaluate both orders, singleton versus pair, with shared full window feasibility; descriptive mechanism sample",
+    "seed": 20261013,
+    "summary": "stratify year/region/month/MHW membership/HotSpot activity; singleton percentile spread, margin-SUL Spearman, pair nonadditivity; no independent-gridpoint p-values"
+  },
+  "detector": {
+    "required_inputs": ["candidate integer SST", "candidate dates and global grid coordinates", "key", "public region-month geometry and coding rules"],
+    "forbidden_inputs": ["Original SST", "expected message", "chosen-edit map", "scientific labels", "selection model"],
+    "queries": "24 individual region-months + 8 region-quarters + 2 region-years + 1 both-regions-year = 35 per host",
+    "rule": "equal average of complete-block parity signs; majority-3 then CRC16; every coded group observed; fraction of unanimous nonzero triples >= calibrated shared floor",
+    "minimum_agreement": 0.5,
+    "calibration_families": 30,
+    "validation_families": 300,
+    "null_domain": "RP2-SUL-v1/null/{stage}/{index}/{year}",
+    "calibration": "one shared floor = max(0.5, max CRC-valid eligible wrong-key or correct-key-Original agreement + 1e-12); use no marked-positive scores; freeze before validation",
+    "family": "one independent wrong root-index jointly tests both years, all cases/methods and Original, all registered queries",
+    "conditional_familywise_upper95_target": 0.01,
+    "unsupported_crop_audit": "per host first-case January: each region first15days complete spatial extent and all January dates with first half sorted native cells; mark unsupported, no re-embedding, no claim of arbitrary cropping",
+    "no_reused_null_keys": true
+  },
+  "validation": {
+    "saved_hosts": "24 annual files; compare all final SUL components against direct full scientific recomputation and inspect every hard constraint",
+    "independent_decoder": "direct integer XOR and explicit CRC algorithm plus saved crop coordinate-based decoding",
+    "all_failures_retained": true,
+    "paired_unit": "year and paired key/message; 6 paired host cases, temporal/spatial dependence explicit",
+    "not_confirmatory": "2014/2020 and their climate context already used; 2024/2025 and other new data untouched"
+  },
+  "scope_limits": ["No learned selector is trained in this round", "No weekly SUL is evaluated in this round", "No global-optimality or novelty claim", "No fixed-model or retrained-model utility claim", "No noise/resampling robustness claim", "No arbitrary-crop guarantee"],
+  "hard_timeout_seconds": 7200
+}

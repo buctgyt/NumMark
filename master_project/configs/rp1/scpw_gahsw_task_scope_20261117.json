@@ -1,0 +1,80 @@
+{
+  "status": "stopped_by_user",
+  "decision_unix": 1794924459.7139497,
+  "authorization": "用户明确因计算成本先不跑，并将SCPW和GAHSW定义为不适配",
+  "methods": [
+    "SCPW",
+    "GAHSW"
+  ],
+  "datasets": [
+    "Electricity",
+    "Tourism",
+    "NOAA OI SST V2",
+    "NOAA OISST v2.1"
+  ],
+  "display_status": "本轮不适配",
+  "reason": "当前实验范围内的计算与适配成本取舍",
+  "scientific_meaning": "项目实施范围决定，不是算法理论上无法用于这些数据的结论",
+  "classification": "Dry Bean、HTRU2已完成结果继续保留",
+  "new_scope_results": "本轮已完成SCPW结果归档保留，不纳入这四套数据的当前正式算法比较",
+  "restart": "不自动重启；后续重新纳入须明确授权，不重跑已完成条件",
+  "service": "rp1-scpw-task-expansion-20261117-v1.service",
+  "service_state": "inactive/dead, MainPID=0",
+  "conditions": [
+    {
+      "condition": "tourism_S1",
+      "state": "completed",
+      "current_comparison": "excluded_by_scope_decision",
+      "saved_result": "reports/rp1_scpw_task_expansion_20261117_v1/conditions/tourism_S1/result.json"
+    },
+    {
+      "condition": "tourism_S2",
+      "state": "completed",
+      "current_comparison": "excluded_by_scope_decision",
+      "saved_result": "reports/rp1_scpw_task_expansion_20261117_v1/tourism_S2/conditions/SCPW-tourism-tasks-v1/a0.01/result.json"
+    },
+    {
+      "condition": "electricity_S1",
+      "state": "completed",
+      "current_comparison": "excluded_by_scope_decision",
+      "saved_result": "reports/rp1_scpw_task_expansion_20261117_v1/conditions/electricity_S1/result.json"
+    },
+    {
+      "condition": "electricity_S2",
+      "state": "interrupted_by_user",
+      "current_comparison": "excluded_by_scope_decision",
+      "saved_result": null
+    },
+    {
+      "condition": "weekly_S1",
+      "state": "not_started",
+      "current_comparison": "excluded_by_scope_decision",
+      "saved_result": null
+    },
+    {
+      "condition": "daily_NE_Pacific",
+      "state": "not_started",
+      "current_comparison": "excluded_by_scope_decision",
+      "saved_result": null
+    },
+    {
+      "condition": "daily_West_Mediterranean",
+      "state": "not_started",
+      "current_comparison": "excluded_by_scope_decision",
+      "saved_result": null
+    },
+    {
+      "condition": "daily_GBR_nearby",
+      "state": "not_started",
+      "current_comparison": "excluded_by_scope_decision",
+      "saved_result": null
+    },
+    {
+      "condition": "daily_Caribbean",
+      "state": "not_started",
+      "current_comparison": "excluded_by_scope_decision",
+      "saved_result": null
+    }
+  ],
+  "GAHSW": "配对审查保留，没有启动真实数据实验"
+}

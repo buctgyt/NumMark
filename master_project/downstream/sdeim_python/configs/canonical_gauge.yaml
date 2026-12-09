@@ -1,0 +1,47 @@
+study: canonical_null_space_gauge_mechanism
+seeds: [40, 41, 42, 43, 44]
+
+data:
+  test: /home/gaoyutao/OISSTv2/data/processed/oisst_test_original.nc
+  v2_candidate: /home/gaoyutao/OISSTv2/v2_srp_watermark/artifacts/oisst_train_watermarked_v2_srp.nc
+  sst_variable: sst
+
+branches:
+  original: /home/gaoyutao/OISSTv2/downstream/sdeim_python/artifacts/original
+  v2: /home/gaoyutao/OISSTv2/v2_srp_watermark/artifacts
+
+model:
+  modes: 300
+  sensors: 100
+  burn_in: 50
+
+lstm:
+  hidden_size: 300
+  epochs: 300
+  learning_rate: 0.01
+  drop_period: 50
+  drop_factor: 0.1
+  weight_decay: 1.0e-4
+  std_ddof: 1
+  torch_threads: 32
+
+validation:
+  float64_tolerance_eps_multiplier: 4096
+
+outputs:
+  artifacts: /home/gaoyutao/OISSTv2/downstream/sdeim_python/artifacts/canonical_gauge
+  results: /home/gaoyutao/OISSTv2/downstream/sdeim_python/results/canonical_gauge
+  report: /home/gaoyutao/OISSTv2/downstream/sdeim_python/reports/canonical_gauge.md
+
+frozen_sha256:
+  data/processed/oisst_test_original.nc: 26e1caba3f91d53aa1c83107fdde1194fc2ee0e8ba6d6edb6c575146bfb76b1b
+  downstream/sdeim_python/artifacts/original/train_anomalies.npy: 7912eb7cca57ca2741c60bebef6f427b8f5a8a794fdcb4d75ffb66338de5a47e
+  downstream/sdeim_python/artifacts/original/Phi_300.npy: c6524c74a75e2849d851e795c320245c14f9fdbf96bded56a706d7f575cde64f
+  downstream/sdeim_python/artifacts/original/cpqr_sensor_indices.npy: 42c4313006c2726499b0df794987205ee545f02464394483d29d329c2eb74bf8
+  v2_srp_watermark/artifacts/oisst_train_watermarked_v2_srp.nc: 11789e51f3ba86e366a4a7b89fd487ed2d272bfb6978938678ce37fdf1b3258f
+  v2_srp_watermark/artifacts/Phi_300.npy: 4299f1fa6c4163877e332d4da4eead446610aea192943c6fba94bf24cb17fb20
+  v2_srp_watermark/artifacts/cpqr_sensor_indices.npy: 42c4313006c2726499b0df794987205ee545f02464394483d29d329c2eb74bf8
+  downstream/sdeim_python/src/sdeim/canonical_gauge.py: 3872883a665ea1e27e9fbef6cf876117b2c7826615d7b1f01f4239ed4eefe32e
+  downstream/sdeim_python/src/sdeim/lstm.py: 0eac1137a272e72f068ae39a4b8ac229ad58d4b33384f95a9953204beea5d3cc
+  downstream/sdeim_python/src/sdeim/reconstruct.py: 75e21fb989a8c1b07dee2986716bf68261c4e55733b6bcfc47675a83399ab288
+  downstream/sdeim_python/results/v1_v2_lstm_ab/summary.json: bfd7cf28a05b0bd4fcf54bfdb21d2e4b78e5cac0b6595f3caae504466fcd9697

@@ -1,0 +1,21 @@
+{
+  "schema_version": "owb-mvp-0.2.1",
+  "authorization": "User explicitly selected 0.001 C operating point; not a scientific tolerance",
+  "target_rmse_C": 0.001,
+  "rmse_interval_C": [0.00095, 0.00105],
+  "max_abs_C": 0.01,
+  "sensitivity_budgets_not_run_C": [0.0005, 0.005],
+  "methods": ["NW", "SS", "QIM", "POD-REF", "V1", "SRP-WM"],
+  "protocol": "A_equal_distortion",
+  "transformation": "identity",
+  "development_keys": 1,
+  "wrong_key_smoke_checks": 1,
+  "wrong_key_count_reason": "Latest task requests A/B/C basic checks and prohibits 20-key evaluation; no 20-key panel",
+  "payload_hex": "4f57423200000001",
+  "search_exponents": [-6,-5,-4,-3,-2,-1,0,1,2,3,4,5],
+  "pod_rank": 300,
+  "sensor_count": 100,
+  "lstm_training": false,
+  "attacks_enabled": false,
+  "protocol_B_enabled": false
+}

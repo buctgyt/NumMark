@@ -1,0 +1,257 @@
+{
+  "version": "1.0",
+  "date": "2026-11-14",
+  "title": "新增分类数据集_任务实现审查",
+  "task_family": "K1 已知类别识别",
+  "experiments_authorized": false,
+  "experiments_run": false,
+  "raw_baselines_run": false,
+  "third_party_code_executed": false,
+  "material_passport": {
+    "type": "task_implementation_review",
+    "mode": "plan",
+    "scope": "公开数据文件与源码静态审查、固定划分准备",
+    "human_read_status": "not_attested"
+  },
+  "common_rules": "configs/rp1/classification_evaluation_coverage_v1.json",
+  "file_audit": "reports/rp1_task_protocol_audit_20261114_v2/审查证据/新增数据集/file_audit.json",
+  "lead": "建议将HTRU2和气体传感器数据纳入K1的实施准备。两者都有真实任务来源；官方文件已核验，划分已登记。统一用标准算法库实现分类，原始模型表现留待后续检查。",
+  "decisions": [
+    {
+      "数据集": "HTRU2：脉冲星候选识别",
+      "审查结论": "通过任务实现审查，建议纳入。补充二分类、少数类识别和天文测量数据。",
+      "实现选择": "用scikit-learn实现逻辑回归、HGB、RBF-SVM；作者GH-VFDT及Stuffed作为实现参考。"
+    },
+    {
+      "数据集": "气体传感器：气体类别识别",
+      "审查结论": "通过任务实现审查，建议纳入。补充128维传感器特征和跨时间批次用途。",
+      "实现选择": "沿用三类共同模型；自行编写批次读入、固定划分与评分适配，不直接运行论文实验脚本。"
+    }
+  ],
+  "current": "已检查两个官方数据包，保存哈希、类别数量和一次划分清单；已阅读作者源码。尚未训练模型、生成预测或运行水印实验。",
+  "next": "下一步补齐两套任务的模型参数表、输入约束和数据适配代码，先完成不训练模型的接口检查。原始用途有效性检查另行安排。",
+  "stages": [
+    {
+      "用途": "S1：已有模型读取水印数据",
+      "水印修改哪里": "只改评价集的数值特征。训练、开发数据和原始标签保持固定。",
+      "模型是否重训": "不重训；固定原始预处理器和模型。",
+      "怎么评价": "同一模型读取原始与水印评价输入，比较宏F1、准确率及预测类别改变率。"
+    },
+    {
+      "用途": "S2：用水印数据训练模型",
+      "水印修改哪里": "只改训练集的数值特征；训练标签保持原始值，开发与评价数据保持原始值。",
+      "模型是否重训": "需要；固定原始开发集选定的参数，每个水印条件训练一次。标准化也用本分支训练输入拟合。",
+      "怎么评价": "两分支在同一原始评价集上比较宏F1和准确率。"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "htru2",
+      "name": "HTRU2",
+      "admission": "implementation_review_passed_baseline_pending",
+      "structure": "表格数据",
+      "purpose": "输入候选射电信号的8项统计特征，输出脉冲星／非脉冲星标签，帮助筛选需进一步检查的候选记录。",
+      "unique_coverage": "相较Dry Bean，增加二分类、全连续特征、少数正类及天文来源。",
+      "data_checks": "17898条、8个特征、2类；负类16259、正类1639。CSV与ARFF逐行一致；无非有限数值、完整特征重复或冲突标签。",
+      "feature_order": [
+        "Profile_mean",
+        "Profile_stdev",
+        "Profile_skewness",
+        "Profile_kurtosis",
+        "DM_mean",
+        "DM_stdev",
+        "DM_skewness",
+        "DM_kurtosis"
+      ],
+      "field_resolution": "第3、7列是偏度，第4、8列是超额峰度。采用官方ARFF字段顺序，并用作者FeatureExtractor.py中3/7与4/8的定义交叉核对；Readme与网页文字列表中的顺序不采用。",
+      "identity": "UCI文件没有天体ID和位置；以CSV原始行号定位，以完整8特征识别重复组。结论针对这份候选记录表，无法核验同一天体是否跨集合出现。",
+      "split": "一次按类别分层、完整特征分组的60/20/20划分，固定种子20261114。训练10738条、开发3580条、评价3580条；三个集合均包含两类。已保存逐行清单。",
+      "split_origin": "项目规定，沿用已登记的分层分组方法；不是论文中200正类＋200负类训练、500次抽样的复现。保持发布数据的类别比例，不重采样平衡。",
+      "partition_counts": {
+        "train": {
+          "0": 9755,
+          "1": 983
+        },
+        "dev": {
+          "0": 3252,
+          "1": 328
+        },
+        "test": {
+          "0": 3252,
+          "1": 328
+        }
+      },
+      "manifest": {
+        "file": "htru2_split.csv",
+        "sha256": "b27b3e8c6325b2d2e0cf1bf7da409a07f871a38ff26ecfc611462a184c9f0e4c",
+        "rows": 17898
+      },
+      "scoring": "宏F1对0、1两类等权；同时给出准确率和正类Precision、Recall、F1。论文中的正类F-score不能直接当作本项目宏F1。",
+      "author_code": "原论文明确链接GH-VFDT；仓库提供Java/MOA分类器及训练、测试示例。作者Stuffed提供WEKA/MOA调用与静态评价封装。PulsarFeatureLab用于生成特征，不是分类训练器。",
+      "reuse_decision": "保留作者代码作来源与实现参照；主线采用共同的scikit-learn三模型。GH-VFDT能够按固定训练／评价文件运行，但加入它会新增模型族及Java依赖，本轮不加入。",
+      "model_relation": "原论文比较C4.5、MLP、Naïve Bayes、线性SVM和GH-VFDT；本项目LR/HGB/RBF-SVM是统一比较方案，RBF核也属于项目选择。",
+      "input_plan": "按原始列顺序保留全部8项浮点特征，在标准化前嵌入。标签和行号分离保存；LR/SVM只拟合训练集标准化，HGB用原始尺度。禁止按Readme文字重排列。",
+      "pending": "登记候选超参数、逐字段输入约束、保存重读规则和适配程序；随后才能检查原始模型的实际性能。",
+      "research_conclusion": "可评价水印对不均衡二分类用途的影响，并检查脉冲星类是否出现更多漏检或误报；当前未取得分类性能结果。"
+    },
+    {
+      "id": "gas_drift",
+      "name": "Gas Sensor Array Drift（UCI 224）",
+      "admission": "implementation_review_passed_baseline_pending",
+      "structure": "表格数据",
+      "purpose": "输入16个传感器形成的128项响应特征，识别六种气体，检查历史数据建立的分类器在后续采集批次中的使用表现。",
+      "unique_coverage": "相较Dry Bean与HTRU2，增加128维测量特征和按采集时间变化的输入分布。",
+      "data_checks": "官方当前ZIP含10个批次，共13910条；每行特征索引完整覆盖1—128，标签为1—6。无非有限数值、完整特征重复或跨批次重复。保存batch10哈希；其3600行均完整可解析。",
+      "feature_order": "按文件中的1—128索引读取；每个传感器占连续8列，依次为两项稳态特征、三个上升段EMA特征及三个下降段EMA特征。水印输入是提取后的数值表。",
+      "field_resolution": "采用UCI 224原始十批次文件，不混用带浓度标签的UCI 270。UCI记录batch10于2013年修正；本轮固定当前下载文件，不声称与未取得的旧版做过逐项对比。",
+      "identity": "以批次号＋文件行号定位记录；批次是时间分组，不是可任意打乱的独立抽样。原文件未给出更细的实验对象ID。",
+      "split": "批次1—5训练（3633条，月份1—16的已发布记录）；批次6开发（2300条，月份17—20）；批次7—10评价（7977条，月份21—36的已发布记录）。各集合均覆盖6类。",
+      "split_origin": "项目按连续历史块、随后开发块、未来评价块确定的一次时间划分。批次3—5缺类别6，批次6恢复六类且每类至少29条，因此用完整批次6选参；不把后期记录移入早期训练。此划分不是原论文的批次1训练或逐期更新协议。",
+      "partition_counts": {
+        "train": {
+          "1": 711,
+          "2": 1005,
+          "3": 431,
+          "4": 455,
+          "5": 952,
+          "6": 79
+        },
+        "dev": {
+          "1": 514,
+          "2": 574,
+          "3": 110,
+          "4": 29,
+          "5": 606,
+          "6": 467
+        },
+        "test": {
+          "1": 1340,
+          "2": 1347,
+          "3": 1100,
+          "4": 1452,
+          "5": 1451,
+          "6": 1287
+        }
+      },
+      "manifest": {
+        "file": "gas224_split.csv",
+        "sha256": "d6c44e236089e2b932b10ee8871fb1d48536c58f4e47d29bbc68a5b1c72ec2fb",
+        "rows": 13910
+      },
+      "scoring": "主结果在批次7—10合计7977条上计算六类宏F1与准确率，记录等权；另逐批报告相同指标和逐类结果。逐批结果用于识别漂移差异，不将四批分数再平均成另一主分数。四个评价批次均有六类。",
+      "author_code": "2012年原始数据论文的完整训练源码尚未确认；2026年Lin与Zhan论文明确链接gas-drift仓库。其脚本提供数据读入、神经网络及KD/DRCA实验，源码版本已固定。",
+      "reuse_decision": "沿用官方文件格式和早期训练、后期评价的任务思路。重新编写轻量适配层，调用共同标准算法；不复用该仓库全数据标准化、30次随机划分及评分默认值。",
+      "model_relation": "原数据说明提供SVM与十折选参设置；本项目用一次开发集选参，并比较LR/HGB/RBF-SVM，不复刻漂移补偿集成或知识蒸馏算法。",
+      "input_plan": "固定全部128项浮点特征；批次号、行号及标签不嵌入。在原始尺度嵌入，LR/SVM仅使用训练输入拟合标准化；开发与评价批次不参与拟合。保留负值，不按Dry Bean几何条件裁剪。",
+      "pending": "登记128维对应的候选超参数、字段输入约束和适配程序；原始检查必须同时展示整体与逐批表现，并重点记录训练中仅79条的类别6。",
+      "research_conclusion": "可在固定的跨时间批次用途下比较水印引起的额外性能变化。原始模型的漂移损失与水印前后差分别报告，不能把漂移本身归为水印损害。"
+    }
+  ],
+  "code_review": [
+    {
+      "代码": "GHVFDT",
+      "来源": "HTRU2原论文直接链接；Rob Lyon作者仓库",
+      "已核查内容": "Java分类器及ClassifierTest.java训练／测试入口；示例含作者本机路径，需适配。",
+      "本项目处理": "有作者分类源码。作为参照保留，本轮三模型主线不增加GH-VFDT。",
+      "repo": "scienceguyrob/GHVFDT",
+      "revision": "3569742d4c8daecbc4516b625fba4081a11185c1",
+      "locator": "GHVFDT/Java/src/cs/man/ac/uk/test/ClassifierTest.java#L44-L121"
+    },
+    {
+      "代码": "Stuffed",
+      "来源": "GHVFDT作者README链接的WEKA/MOA评价框架",
+      "已核查内容": "StandardAlgorithmTester提供buildClassifier训练和静态测试接口；并非已核验的HTRU2整套论文复现入口。",
+      "本项目处理": "参考接口划分；共同实现使用scikit-learn，避免额外维护Java工具链。",
+      "repo": "scienceguyrob/Stuffed",
+      "revision": "365b288294a38cd81e643eb91d9c62325b61dfcd",
+      "locator": "Stuffed/src/cs/man/ac/uk/classifiers/standard/StandardAlgorithmTester.java#L109-L147"
+    },
+    {
+      "代码": "PulsarFeatureLab",
+      "来源": "HTRU2官方说明引用的特征提取工具",
+      "已核查内容": "FeatureExtractor.py明确第3/7列偏度，第4/8列超额峰度；与ARFF一致。",
+      "本项目处理": "用于确认字段。直接使用发布的8列特征，不重新提取射电信号特征。",
+      "repo": "scienceguyrob/PulsarFeatureLab",
+      "revision": "be4d29b6fe169fc4b725db88bc6097395e307040",
+      "locator": "PulsarFeatureLab/Src/FeatureExtractor.py#L1542-L1563"
+    },
+    {
+      "代码": "gas-drift",
+      "来源": "Lin与Zhan（2026）论文Data Availability明确链接，MIT许可",
+      "已核查内容": "run_task1.py的99—104行将所有批次合并拟合StandardScaler；135行按experiment重复划分；149/164行F1使用zero_division=1。",
+      "本项目处理": "不直接运行。训练集单独拟合标准化、一次固定划分、固定六类且zero_division=0；评分实现自行编写。",
+      "repo": "abob7/gas-drift",
+      "revision": "c946ae6f7a840a7ca51a92320d797e36685dff9c",
+      "locator": "src/run_task1.py#L92-L164"
+    },
+    {
+      "代码": "pk_free_watermark",
+      "来源": "已调研的表格水印论文官方仓库",
+      "已核查内容": "当前目录主要提供水印嵌入、提取和攻击；dataset_utils.py是CSV读写，未定位到分类训练与评分入口。",
+      "本项目处理": "不能把水印算法源码视为已取得下游分类任务源码；本轮不从该库复用分类流程。",
+      "repo": "Watermarkist/pk_free_watermark",
+      "revision": "dbccb71a8e3fbdf14f4721f8bc01cb895231a058",
+      "locator": "utils/dataset_utils.py"
+    }
+  ],
+  "common_implementation": [
+    {
+      "事项": "共同算法",
+      "规定": "逻辑回归、HGB、RBF-SVM，调用标准库；自行实现读入、划分索引、水印接口与结果记录。三套数据沿用同类模型及相同选参原则。"
+    },
+    {
+      "事项": "参数与成本",
+      "规定": "本轮确定实现路线与划分，不把候选参数或耗时写成实测结果。下一步分别登记候选数、维数相关gamma、迭代上限、单线程预算及失败记录规则。"
+    },
+    {
+      "事项": "选参",
+      "规定": "只按原始开发集宏F1选参；各模型分别保留一个配置。固定划分及种子；不以水印效果挑模型，不做多种种子的重复实验。"
+    },
+    {
+      "事项": "原始用途有效性",
+      "规定": "后续检查原始宏F1是否高于训练多数类参照、各类召回是否大于0，保存逐类结果；气体数据另查每个评价批次。原始表现不足的模型单列，不用于支持有效用途得到保持。"
+    },
+    {
+      "事项": "结论范围",
+      "规定": "通过本轮审查表示任务来源、数据文件与实施路线已明确。原始性能、运行成本和水印影响仍待实验检验；当前不判定满足天文或气体监测业务门槛。"
+    }
+  ],
+  "sources": [
+    {
+      "编号": "H1",
+      "来源": "UCI HTRU2数据说明与原始数据包",
+      "链接": "https://archive.ics.uci.edu/dataset/372/htru2",
+      "用途": "标签、字段、记录数量和任务来源"
+    },
+    {
+      "编号": "H2",
+      "来源": "Lyon等，Fifty Years of Pulsar Candidate Selection，2016，§6.3—6.3.1",
+      "链接": "https://arxiv.org/html/1603.05166",
+      "用途": "作者算法源码链接、原始分类器、500次抽样与评分口径"
+    },
+    {
+      "编号": "G1",
+      "来源": "UCI Gas Sensor Array Drift，数据集224",
+      "链接": "https://archive.ics.uci.edu/dataset/224/gas+sensor+array+drift+dataset",
+      "用途": "128维编码、时间批次、修订记录与SVM参照设置"
+    },
+    {
+      "编号": "G2",
+      "来源": "Vergara等，Chemical gas sensor drift compensation using classifier ensembles，2012",
+      "链接": "https://doi.org/10.1016/j.snb.2012.01.074",
+      "用途": "真实气体分类与漂移研究用途；实现参数以UCI说明核对"
+    },
+    {
+      "编号": "G3",
+      "来源": "Lin与Zhan，Sensor-Drift Compensation in Electronic-Nose-Based Gas Recognition Using Knowledge Distillation，2026",
+      "链接": "https://www.mdpi.com/2227-9709/13/1/15",
+      "用途": "早期批次预测后续批次的用途及作者代码链接"
+    },
+    {
+      "编号": "M1",
+      "来源": "scikit-learn 1.6官方文档",
+      "链接": "https://scikit-learn.org/1.6/modules/classes.html",
+      "用途": "共同标准算法库；版本沿用已登记环境，尚未安装或运行"
+    }
+  ]
+}

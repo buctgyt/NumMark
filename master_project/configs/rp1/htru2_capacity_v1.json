@@ -1,0 +1,770 @@
+{
+  "version": "1.0",
+  "authorization": "用户明确要求补有效消息容量实验，先使用HTRU2；修改型，固定预算，无攻击，不训练。",
+  "output": "reports/rp1_htru2_capacity_20261115_v1",
+  "dataset": "htru2",
+  "stage": "S1",
+  "data": "reports/rp1_k1_baselines_20261114/htru2/data",
+  "task": "configs/rp1/k1_htru2_task_v1.json",
+  "alpha": 0.01,
+  "nrmse_budget": 0.01,
+  "mutable_indices": [
+    0,
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "seed": 20261114,
+  "repeats": 1,
+  "automatic_retry": false,
+  "extra_ecc_crc": false,
+  "workers": 4,
+  "timeout_seconds": 14400,
+  "length_grid": [
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "message": "SHA256(K1-utility-20261114/message)前8字节 + SHAKE256(K1-capacity-20261115/message-extension)的120字节；各长度取此前缀；前32/64位与历史完全一致。",
+  "key": "SHA256(K1-utility-20261114/key)；SCPW按原生GA每长度产生实际密钥并保存。",
+  "save_format": "float64 .17g CSV；Farfoura沿用npy；保存重读后提取一次",
+  "budget_rule": "MSE按全部8字段记录；NRMSE用冻结原始train正标准差字段等权；逐单元改动<=0.01*trainSD，常量/未登记字段不变，遵守HTRU2输入约束。",
+  "scope": "22种已测修改型；11种变长扫描，11种当前固定接口复用；3种零水印、旧Farfoura、GADEW及结构不适用方法不在本轮。",
+  "capacity_rule": "已登记长度中BER=0且预算、字段约束通过的最大原始信息位数；SCPW还要求原生嵌入全部完成。到最高档通过写至少L位；固定接口只报告已验证长度；无合格长度不写容量=0。",
+  "run_rule": "不遇首个误码停止；无攻击非零不进入下游任务，本轮没有下游任务；不按结果改参数。",
+  "methods": [
+    {
+      "method": "QIM-grouped64-v2",
+      "source_result": "reports/rp1_k1_qim_grouped_20261114_v2/htru2/QIM-grouped64-v2/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_qim_grouped_20261114_v2/htru2/QIM-grouped64-v2/a0.01/S1/watermarked/carrier.csv",
+      "source_side": null,
+      "original_length": 64,
+      "divisor": 1,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "既有schedule(length)按L均分候选单元，保留原归一化距离汇聚；只放开64位检查。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_qim_grouped_20261114_v2/htru2/QIM-grouped64-v2/a0.01/S1/result.json": "8a1d880c1006d99adaddbb7c5c75c018f6da577225d69cd18927eca3fd20633a",
+        "reports/rp1_k1_qim_grouped_20261114_v2/htru2/QIM-grouped64-v2/a0.01/S1/watermarked/carrier.csv": "51bc6e0bed63f9e3070aed30cbe701abef1d942c05b63af2c3415e1d2a7e8a21"
+      }
+    },
+    {
+      "method": "Li-T-lattice64",
+      "source_result": "reports/rp1_k1_watermark_utility_20261114/htru2/Li-T-lattice64/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_watermark_utility_20261114/htru2/Li-T-lattice64/a0.01/S1/watermarked/carrier.csv",
+      "source_side": null,
+      "original_length": 64,
+      "divisor": 1.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "原类按information_bits定位、分配票数与提取；设置为L，不改变gamma/xi。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_watermark_utility_20261114/htru2/Li-T-lattice64/a0.01/S1/result.json": "b73165c42dbe3d56caefe3d319e3714b37cc5add7f285ed8f88514e8ae998235",
+        "reports/rp1_k1_watermark_utility_20261114/htru2/Li-T-lattice64/a0.01/S1/watermarked/carrier.csv": "0b36c72cae2ad1b89f7312cf0bf41d5e2408b159950c236be79c833fe94b9051"
+      }
+    },
+    {
+      "method": "ATBaM-lattice64-v1",
+      "source_result": "reports/rp1_k1_extensions_20261115/htru2/ATBaM-lattice64-v1/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_extensions_20261115/htru2/ATBaM-lattice64-v1/a0.01/S1/watermarked/carrier.csv",
+      "source_side": null,
+      "original_length": 64,
+      "divisor": 4.5,
+      "mutable": [
+        0
+      ],
+      "native_output": "paper_bits",
+      "lengths": [
+        64
+      ],
+      "length_support": "current_interface_fixed",
+      "length_rule": "当前登记实现的消息结构与恢复数组固定为64位；本轮复用这一长度，不把实现限制称为论文算法容量上限。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_extensions_20261115/htru2/ATBaM-lattice64-v1/a0.01/S1/result.json": "5202ef197aab873230e9100e77b1754b01427a267bdd44ac540be8a6752c8263",
+        "reports/rp1_k1_extensions_20261115/htru2/ATBaM-lattice64-v1/a0.01/S1/watermarked/carrier.csv": "a1a7a30fcd9543a645bf6ec00a1755e48b3d6cf4770cb4f7526569db060a6894"
+      }
+    },
+    {
+      "method": "Li2005-lattice64-v1",
+      "source_result": "reports/rp1_k1_extensions_20261115/htru2/Li2005-lattice64-v1/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_extensions_20261115/htru2/Li2005-lattice64-v1/a0.01/S1/watermarked/carrier.csv",
+      "source_side": null,
+      "original_length": 64,
+      "divisor": 1.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "原类按information_bits定位和投票，原有外部消息接口保留；不调用64位buyer_code生成器。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_extensions_20261115/htru2/Li2005-lattice64-v1/a0.01/S1/result.json": "b14ec7aacf7ae1637aa231680701437f83c1b64b3e06ab502c9e28eabe71137c",
+        "reports/rp1_k1_extensions_20261115/htru2/Li2005-lattice64-v1/a0.01/S1/watermarked/carrier.csv": "d07d69dc6aa48f858b28d618e73f9673081bb6fe065a2b5d73f836d09821040b"
+      }
+    },
+    {
+      "method": "Zhang2011-lattice64-v1",
+      "source_result": "reports/rp1_k1_extensions_20261115_v5/htru2/Zhang2011-lattice64-v1/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_extensions_20261115_v5/htru2/Zhang2011-lattice64-v1/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_extensions_20261115_v5/htru2/Zhang2011-lattice64-v1/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 1.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "bits",
+      "lengths": [
+        64
+      ],
+      "length_support": "current_interface_fixed",
+      "length_rule": "当前登记实现的消息结构与恢复数组固定为64位；本轮复用这一长度，不把实现限制称为论文算法容量上限。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_extensions_20261115_v5/htru2/Zhang2011-lattice64-v1/a0.01/S1/result.json": "77d8388502239509ced804e622c972f3fcb6274322d96647189e7e934c3f084c",
+        "reports/rp1_k1_extensions_20261115_v5/htru2/Zhang2011-lattice64-v1/a0.01/S1/watermarked/carrier.csv": "33bae83fb2c8278bef9df74a54b494246b2bc1c7a588d953953f612c14ebdfed",
+        "reports/rp1_k1_extensions_20261115_v5/htru2/Zhang2011-lattice64-v1/a0.01/S1/extraction_side.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      }
+    },
+    {
+      "method": "Gort2017-lattice64-v1",
+      "source_result": "reports/rp1_k1_extensions_20261115_v5/htru2/Gort2017-lattice64-v1/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_extensions_20261115_v5/htru2/Gort2017-lattice64-v1/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_extensions_20261115_v5/htru2/Gort2017-lattice64-v1/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 4.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "bits",
+      "lengths": [
+        64
+      ],
+      "length_support": "current_interface_fixed",
+      "length_rule": "当前登记实现的消息结构与恢复数组固定为64位；本轮复用这一长度，不把实现限制称为论文算法容量上限。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_extensions_20261115_v5/htru2/Gort2017-lattice64-v1/a0.01/S1/result.json": "3d747ffb67a73f55472161a499fcdc956140c784d5c829c342a2698f06388882",
+        "reports/rp1_k1_extensions_20261115_v5/htru2/Gort2017-lattice64-v1/a0.01/S1/watermarked/carrier.csv": "c013aaaa8fb404c4be91e367c8dea2064f6b5842aede3a291897be499ffbd026",
+        "reports/rp1_k1_extensions_20261115_v5/htru2/Gort2017-lattice64-v1/a0.01/S1/extraction_side.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      }
+    },
+    {
+      "method": "Huang2009-lattice64-v1",
+      "source_result": "reports/rp1_k1_extensions_20261115_v5/htru2/Huang2009-lattice64-v1/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_extensions_20261115_v5/htru2/Huang2009-lattice64-v1/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_extensions_20261115_v5/htru2/Huang2009-lattice64-v1/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 1.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "bits",
+      "lengths": [
+        64
+      ],
+      "length_support": "current_interface_fixed",
+      "length_rule": "当前登记实现的消息结构与恢复数组固定为64位；本轮复用这一长度，不把实现限制称为论文算法容量上限。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_extensions_20261115_v5/htru2/Huang2009-lattice64-v1/a0.01/S1/result.json": "5ac0d88a7c2a5e2d614775c2c71162cb1d064a664545ac3505d11e5833f96c85",
+        "reports/rp1_k1_extensions_20261115_v5/htru2/Huang2009-lattice64-v1/a0.01/S1/watermarked/carrier.csv": "9ffecad3ec29e203633bc253fe5e0504a7ea991d5a3854219f057d307314d582",
+        "reports/rp1_k1_extensions_20261115_v5/htru2/Huang2009-lattice64-v1/a0.01/S1/extraction_side.json": "bd698803debdfab0e450149e7e68ed3bad2b1d2f70ec943b01c7494a87601150"
+      }
+    },
+    {
+      "method": "DCT2010-lattice64-v1",
+      "source_result": "reports/rp1_k1_extensions_20261115_v5/htru2/DCT2010-lattice64-v1/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_extensions_20261115_v5/htru2/DCT2010-lattice64-v1/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_extensions_20261115_v5/htru2/DCT2010-lattice64-v1/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 7.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "bits",
+      "lengths": [
+        64
+      ],
+      "length_support": "current_interface_fixed",
+      "length_rule": "当前登记实现的消息结构与恢复数组固定为64位；本轮复用这一长度，不把实现限制称为论文算法容量上限。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_extensions_20261115_v5/htru2/DCT2010-lattice64-v1/a0.01/S1/result.json": "a19c06ae595fb585c5a4ea78ef3152b4e2f20ab19e6257811fa2db6f6cf6edfe",
+        "reports/rp1_k1_extensions_20261115_v5/htru2/DCT2010-lattice64-v1/a0.01/S1/watermarked/carrier.csv": "de300340c1afae04a4409c730c315fac5858e73626166c8b74ea9132a882830d",
+        "reports/rp1_k1_extensions_20261115_v5/htru2/DCT2010-lattice64-v1/a0.01/S1/extraction_side.json": "86eaefe879359f416bb9ec121d8f62d0ab8258f82e289711d84a4c588df180b7"
+      }
+    },
+    {
+      "method": "Sion-k1-v7",
+      "source_result": "reports/rp1_k1_remaining_20261115_v7/htru2/Sion-k1-v7/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/Sion-k1-v7/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_remaining_20261115_v7/htru2/Sion-k1-v7/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 10.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "原生payload_bytes参数，512个组和16轮搜索固定。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Sion-k1-v7/a0.01/S1/result.json": "e5367970a6c9328ce354d6303b049017a2f2be0c0d5af43df96aceacbae40ebf",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Sion-k1-v7/a0.01/S1/watermarked/carrier.csv": "c1e2e3899fe2d6c2a08074221d7219fe602edd3a2566c90a3c64a36bdcf7236f",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Sion-k1-v7/a0.01/S1/extraction_side.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      }
+    },
+    {
+      "method": "Shehab-k1-v7",
+      "source_result": "reports/rp1_k1_remaining_20261115_v7/htru2/Shehab-k1-v7/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/Shehab-k1-v7/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_remaining_20261115_v7/htru2/Shehab-k1-v7/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 1,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "原生payload_length；128分区与64轮优化不变。长于128仍按原生规则，缺位计误码。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Shehab-k1-v7/a0.01/S1/result.json": "bec1064debacbfb7cd5b6f269421946637287846592f907427d4b4ff93ae70a8",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Shehab-k1-v7/a0.01/S1/watermarked/carrier.csv": "a6a1b6bcc6122d68c49d0553017b4bdad80b94def933089adfc3642ccb6bced6",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Shehab-k1-v7/a0.01/S1/extraction_side.json": "f80892abcc8bc7bcd94e609812c95ff07df19b2a7498ff8ca8289e78664a904c"
+      }
+    },
+    {
+      "method": "WATERMILL-k1-v7",
+      "source_result": "reports/rp1_k1_remaining_20261115_v7/htru2/WATERMILL-k1-v7/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/WATERMILL-k1-v7/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_remaining_20261115_v7/htru2/WATERMILL-k1-v7/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 1.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "原生payload_bytes参数与均衡消息映射，配对上限固定。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_remaining_20261115_v7/htru2/WATERMILL-k1-v7/a0.01/S1/result.json": "c68b7ed25c2c2acc8612287c554dec3ae80eaef276887289a100f98136d45ee3",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/WATERMILL-k1-v7/a0.01/S1/watermarked/carrier.csv": "72beb72db21bda54a5bebcac19df1475f16786ed347ede736f964a6a61d933ef",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/WATERMILL-k1-v7/a0.01/S1/extraction_side.json": "0c3de0e66354b304f44314eca32ad6f7bb63a7031e399a796484e5d3d219d230"
+      }
+    },
+    {
+      "method": "GAHSW-k1-v7",
+      "source_result": "reports/rp1_k1_remaining_20261115_v7/htru2/GAHSW-k1-v7/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/GAHSW-k1-v7/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_remaining_20261115_v7/htru2/GAHSW-k1-v7/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 1.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "bits",
+      "lengths": [
+        64
+      ],
+      "length_support": "current_interface_fixed",
+      "length_rule": "当前登记实现的消息结构与恢复数组固定为64位；本轮复用这一长度，不把实现限制称为论文算法容量上限。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_remaining_20261115_v7/htru2/GAHSW-k1-v7/a0.01/S1/result.json": "315f80f98e68c0d7c3612b5762b3a777d502885f97e19439addf339ef1e9ca1c",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/GAHSW-k1-v7/a0.01/S1/watermarked/carrier.csv": "016dd477fcad74f737ad7046d973a92181271bff54f2b5eb6acfe92d358a152f",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/GAHSW-k1-v7/a0.01/S1/extraction_side.json": "973e5a5aba70ae37276af8bd4044b66942a3eca294ed01e5798982f3f617c718"
+      }
+    },
+    {
+      "method": "HGW-k1-v7",
+      "source_result": "reports/rp1_k1_remaining_20261115_v7/htru2/HGW-k1-v7/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/HGW-k1-v7/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_remaining_20261115_v7/htru2/HGW-k1-v7/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 1.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "原生按payload位数建立组，全部候选单元与profile A固定。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_remaining_20261115_v7/htru2/HGW-k1-v7/a0.01/S1/result.json": "82c5ca1dddedae7fc4207519d60791408e6db11a361635a9a2a6cf9d5739d757",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/HGW-k1-v7/a0.01/S1/watermarked/carrier.csv": "07f377d2cd2afed22e47bef481023cd7cdb9953b70d6d4944258b3e0c056c159",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/HGW-k1-v7/a0.01/S1/extraction_side.json": "72f505c07b89d0e03582991e3763d8655b7a438c6badd5bae1dfd6c58dc92600"
+      }
+    },
+    {
+      "method": "NSHGW-k1-v7",
+      "source_result": "reports/rp1_k1_remaining_20261115_v7/htru2/NSHGW-k1-v7/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/NSHGW-k1-v7/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_remaining_20261115_v7/htru2/NSHGW-k1-v7/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 1.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "原生payload_bytes参数；完整输入上按L均衡分组，不涉及删除定位。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_remaining_20261115_v7/htru2/NSHGW-k1-v7/a0.01/S1/result.json": "b15b3c401394e115b5912e6daf7fb48f026a6d7a496ec732ef8e1db0949c3538",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/NSHGW-k1-v7/a0.01/S1/watermarked/carrier.csv": "075b2cce6c2f9a4d9ed1f65ee3bb75b5c7e3d844ea130655566a14b83050908a",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/NSHGW-k1-v7/a0.01/S1/extraction_side.json": "815dff200688b14aa987e6670b47cb24ad657cf218e6b1a541ac174b038cd8b0"
+      }
+    },
+    {
+      "method": "SDHSW-k1-v7",
+      "source_result": "reports/rp1_k1_remaining_20261115_v7/htru2/SDHSW-k1-v7/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/SDHSW-k1-v7/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_remaining_20261115_v7/htru2/SDHSW-k1-v7/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 2.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "原生变长payload及side消息长度；四组两层固定。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_remaining_20261115_v7/htru2/SDHSW-k1-v7/a0.01/S1/result.json": "e6066c02c1c57983c3a5124805766f44df5fc018413490ffbf176f00887b2fa4",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/SDHSW-k1-v7/a0.01/S1/watermarked/carrier.csv": "58ce83afb24dd19fb7363a5e957d0268423cc15e279c8127eb60c2a7d2c1da49",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/SDHSW-k1-v7/a0.01/S1/extraction_side.json": "469b2613309ef98fbf087a8b1b65bc7f49e83330b19a9ba1d6869b82e830d258"
+      }
+    },
+    {
+      "method": "Medical-CP-k1-v7",
+      "source_result": "reports/rp1_k1_remaining_20261115_v7/htru2/Medical-CP-k1-v7/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/Medical-CP-k1-v7/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_remaining_20261115_v7/htru2/Medical-CP-k1-v7/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 10.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "bits",
+      "lengths": [
+        64
+      ],
+      "length_support": "current_interface_fixed",
+      "length_rule": "当前登记实现的消息结构与恢复数组固定为64位；本轮复用这一长度，不把实现限制称为论文算法容量上限。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Medical-CP-k1-v7/a0.01/S1/result.json": "c1ac08273087cf14480bb745aaea60a69f50838915bb3c4703344d6b2afdf564",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Medical-CP-k1-v7/a0.01/S1/watermarked/carrier.csv": "2562380e10fef3f003fa53cdb8fcdb49e92ad3b7d2e72a9ff9156b64e3b6a69d",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Medical-CP-k1-v7/a0.01/S1/extraction_side.json": "a8350cbf4c9dde710c1a8af5506c155fbee109085c5630df5a9786d29ad6451f"
+      }
+    },
+    {
+      "method": "Hu2009-k1-v7",
+      "source_result": "reports/rp1_k1_remaining_20261115_v7/htru2/Hu2009-k1-v7/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/Hu2009-k1-v7/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_remaining_20261115_v7/htru2/Hu2009-k1-v7/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 4.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "paper_bits",
+      "lengths": [
+        64
+      ],
+      "length_support": "current_interface_fixed",
+      "length_rule": "当前登记实现的消息结构与恢复数组固定为64位；本轮复用这一长度，不把实现限制称为论文算法容量上限。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Hu2009-k1-v7/a0.01/S1/result.json": "dd9151b23ef27a9b32f394ce7e4cf463494875a06f56099150b9aecc68f1ba86",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Hu2009-k1-v7/a0.01/S1/watermarked/carrier.csv": "fe8d5f01f39fef21bc8cc90d539bdb51dea8000b33b2f1e5110cbed65d4b92c2",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Hu2009-k1-v7/a0.01/S1/extraction_side.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      }
+    },
+    {
+      "method": "Zhou2007-k1-v7",
+      "source_result": "reports/rp1_k1_remaining_20261115_v7/htru2/Zhou2007-k1-v7/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/Zhou2007-k1-v7/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_remaining_20261115_v7/htru2/Zhou2007-k1-v7/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 4.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "paper_bits",
+      "lengths": [
+        64
+      ],
+      "length_support": "current_interface_fixed",
+      "length_rule": "当前登记实现的消息结构与恢复数组固定为64位；本轮复用这一长度，不把实现限制称为论文算法容量上限。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Zhou2007-k1-v7/a0.01/S1/result.json": "33e459c1868fffb71313582028d86e5c3bf68f80433ff617193a1968e8ab8367",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Zhou2007-k1-v7/a0.01/S1/watermarked/carrier.csv": "cdfa855fddbc3cce391b8ab185d0418c3ffe804e15f426d42ed6495298c9e85e",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Zhou2007-k1-v7/a0.01/S1/extraction_side.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      }
+    },
+    {
+      "method": "Sardroudi2010-k1-v7",
+      "source_result": "reports/rp1_k1_remaining_20261115_v7/htru2/Sardroudi2010-k1-v7/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/Sardroudi2010-k1-v7/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_remaining_20261115_v7/htru2/Sardroudi2010-k1-v7/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": 4.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "paper_bits",
+      "lengths": [
+        64
+      ],
+      "length_support": "current_interface_fixed",
+      "length_rule": "当前登记实现的消息结构与恢复数组固定为64位；本轮复用这一长度，不把实现限制称为论文算法容量上限。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Sardroudi2010-k1-v7/a0.01/S1/result.json": "3ea24a588ea779ca0b177047dbd6c8ca94aaa0a38743021d20de12e3bd7cd72a",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Sardroudi2010-k1-v7/a0.01/S1/watermarked/carrier.csv": "cbd8edfa806f4f47d4eae35fcbbc5cbda992db0b21f82c3d7d0d5effd8d19031",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/Sardroudi2010-k1-v7/a0.01/S1/extraction_side.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      }
+    },
+    {
+      "method": "SelfID-k1-v7",
+      "source_result": "reports/rp1_k1_remaining_20261115_v7/htru2/SelfID-k1-v7/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/SelfID-k1-v7/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_remaining_20261115_v7/htru2/SelfID-k1-v7/a0.01/S1/extraction_side.json",
+      "original_length": 32,
+      "divisor": 7.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "bits",
+      "lengths": [
+        32
+      ],
+      "length_support": "current_interface_fixed",
+      "length_rule": "当前登记实现的消息结构与恢复数组固定为32位；本轮复用这一长度，不把实现限制称为论文算法容量上限。",
+      "reuse_lengths": [
+        32
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_remaining_20261115_v7/htru2/SelfID-k1-v7/a0.01/S1/result.json": "6f18fd9fc4d4361db78d5ecf973945688bc2cc02d07e3e469d7521fd43a40f08",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/SelfID-k1-v7/a0.01/S1/watermarked/carrier.csv": "db7d51b88f44e311825377ffad279b9013a0b8ce84459ad4ebd37b97aa553ec7",
+        "reports/rp1_k1_remaining_20261115_v7/htru2/SelfID-k1-v7/a0.01/S1/extraction_side.json": "224f1c5de4db162ccc3969cfc7330f4291c81eebcced77dd3e894fd2090f9f10"
+      }
+    },
+    {
+      "method": "SCPW-k1-v8",
+      "source_result": "reports/rp1_k1_scpw_20261115_v8/htru2/SCPW-k1-v8/a0.01/S1/result.json",
+      "source_carrier": "reports/rp1_k1_scpw_20261115_v8/htru2/SCPW-k1-v8/a0.01/S1/watermarked/carrier.csv",
+      "source_side": "reports/rp1_k1_scpw_20261115_v8/htru2/SCPW-k1-v8/a0.01/S1/extraction_side.json",
+      "original_length": 64,
+      "divisor": null,
+      "mutable": [
+        0
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "原生message_length与每组3位；各长度各执行一次GA80×200和嵌入，原生超参数与根密钥固定。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_k1_scpw_20261115_v8/htru2/SCPW-k1-v8/a0.01/S1/result.json": "553a10d41cfbb8ed7e7981fe5d7399e1c67268b8ea6c454edf967e429c49e264",
+        "reports/rp1_k1_scpw_20261115_v8/htru2/SCPW-k1-v8/a0.01/S1/watermarked/carrier.csv": "f553aca3c3b121a9d53f9a5acc496f7e6205c55e2a8d36ef7006b25a2cc87bec",
+        "reports/rp1_k1_scpw_20261115_v8/htru2/SCPW-k1-v8/a0.01/S1/extraction_side.json": "af4fe11ba8a04e6db0feca55459d0638962fcd11eaa34dccdb0a13464e47fe3d"
+      }
+    },
+    {
+      "method": "Farfoura-rowwise64-v2",
+      "source_result": "reports/rp1_farfoura_robustness_20261115_v2/baseline/result.json",
+      "source_carrier": "reports/rp1_farfoura_robustness_20261115_v2/baseline/watermarked.npy",
+      "source_side": "reports/rp1_farfoura_robustness_20261115_v2/baseline/receiver.json",
+      "original_length": 64,
+      "divisor": 10.5,
+      "mutable": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "native_output": "bits",
+      "lengths": [
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "length_support": "variable",
+      "length_rule": "逐记录修正版按H mod L定位，gamma=1、资格筛选与预算不变；只放开64位检查。",
+      "reuse_lengths": [
+        64
+      ],
+      "source_hashes": {
+        "reports/rp1_farfoura_robustness_20261115_v2/baseline/result.json": "16ef4175402dd2be111bfcce7dacc7f4abb0c42878b6a7c797f7137c5b2c708c",
+        "reports/rp1_farfoura_robustness_20261115_v2/baseline/watermarked.npy": "363ed6eb1fc1382a9bf0864da15f6f5fa5a4be33bd8b34973259fd1de8feff89",
+        "reports/rp1_farfoura_robustness_20261115_v2/baseline/receiver.json": "0638179e547ffdc795166136d5295f124fee2152af4d1a47c31a0b57503e05d4"
+      }
+    }
+  ],
+  "conditions": 99,
+  "new_conditions": 77,
+  "reused_conditions": 22
+}

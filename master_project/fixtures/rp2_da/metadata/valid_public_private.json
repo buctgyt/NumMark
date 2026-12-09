@@ -1,0 +1,21 @@
+{
+  "fixture_id": "public_private_boundary_valid",
+  "public_fields": [
+    "payload_id",
+    "public_frame_id",
+    "detector_semantics"
+  ],
+  "private_fields": [
+    "opaque_key_handle",
+    "basis_identity",
+    "teacher_identity"
+  ],
+  "forbidden_fields": [
+    "raw_key_material",
+    "test_values",
+    "sst_values"
+  ],
+  "raw_secret_exposed": false,
+  "test_values_exposed": false,
+  "test_access": "forbidden"
+}

@@ -1,0 +1,125 @@
+{
+  "id": "rp1_remaining3_v22",
+  "created_utc": "2026-10-20T16:54:06.116191+00:00",
+  "authorization": "User requested resolving remaining three and applying them to data; OISST adaptation already permitted.",
+  "scope": "Daily real-OISST runnable pilot; not full task/main-panel promotion.",
+  "methods": {
+    "ga": "GADEW-principle-OISST-prototype",
+    "bio": "Biomedical-SVDD-ICPR2016-OISST-adapted",
+    "mic": "MIC-channel-sensitivity-OISST-prototype",
+    "mic_uniform": "MIC-uniform-allocation-control",
+    "mic_sensitive": "MIC-sensitive-allocation-control"
+  },
+  "primary_methods": [
+    "ga",
+    "bio",
+    "mic"
+  ],
+  "source_status": {
+    "ga": "core-principle prototype; original objective/map/detector unverified",
+    "bio": "2016 companion-based adaptation; indexed primary mechanism, no full PDF verified",
+    "mic": "core-principle prototype; original strength/displacement/detector equations unverified"
+  },
+  "datasets": [
+    "daily_2020",
+    "daily_2024",
+    "daily_2025"
+  ],
+  "periods": "Previously used project data; 2020 development-period application and 2024/2025 retrospective transfer, NOT untouched tests.",
+  "fit": {
+    "dataset": "daily_2007",
+    "method": "mic",
+    "records": 4096,
+    "seed": 22002,
+    "labels": "four frozen unsupervised SST clusters; no scientific event labels"
+  },
+  "calibration": {
+    "dataset": "daily_2009",
+    "method": "mic",
+    "negative_keys": 99,
+    "rule": "max(3.719016,nextafter(max Original-key scores,+inf))",
+    "meaning": "Empirical threshold; year exchangeability and population 1% FPR not established"
+  },
+  "budgets": [
+    {
+      "id": "B1",
+      "rms_C": 0.001,
+      "max_C": 0.01
+    },
+    {
+      "id": "B2",
+      "rms_C": 0.01,
+      "max_C": 0.05
+    },
+    {
+      "id": "B3",
+      "rms_C": 0.05,
+      "max_C": 0.1
+    }
+  ],
+  "repeats": 3,
+  "negative_families_every_product": 20,
+  "settings": {
+    "ga": {
+      "max_ticks": [
+        1,
+        5,
+        10
+      ],
+      "population": 20,
+      "generations": 30,
+      "records": 512,
+      "bits": 16
+    },
+    "bio": {
+      "margin_C": [
+        0.0025,
+        0.0125,
+        0.025
+      ],
+      "frame": 64,
+      "reference_bits": 128,
+      "coded_payload_bits": 512,
+      "information_bits": 16,
+      "wavelet": "four-level orthonormal Haar, odd/even subframes",
+      "update": "literal indexed Eq8 linear energy ratio; not target-energy equality",
+      "features": "all four approximation coefficients, pair centered and frame energy normalized",
+      "classifier": "signed SVDD with negative reference examples; gamma .125 nu .1; SLSQP",
+      "extraction": "retrain only on received key-derived pilot frames; no owner payload or Original"
+    },
+    "mic": {
+      "amplitude_C": [
+        0.001,
+        0.01,
+        0.05
+      ],
+      "channels": 8,
+      "allocation": "inverse RMS classifier margin gradient, unit RMS channel weights",
+      "carrier": "local additive keyed PN, blind centered correlation, presence only",
+      "controls": [
+        "equal weights",
+        "direct sensitivity weights"
+      ],
+      "cost": "shared frozen centers/weights, no Original for detection"
+    }
+  },
+  "selection": "All settings and failures retained; no test/scientific-result tuning.",
+  "negatives": "Original/correct key; marked and Original/wrong key per family; wrong-one-bit declaration for message methods. Decoder errors remain unknown.",
+  "native": "int16 source scale, persist/reload before detection and science; no evaluator clipping",
+  "science": "Existing MHW/DHW climatologies and full contextual years, all 932/422 original scoring positions; unchanged surrounding data",
+  "inference": "Descriptive 3 repeats per configuration/year. Pilot does not establish stable low FPR, robustness or operational use.",
+  "deferred": [
+    "weekly POD/LSTM",
+    "attack robustness",
+    "unseen geography",
+    "original GADEW/MIC complete mechanism verification"
+  ],
+  "source_sha256": {
+    "scripts/rp1/remaining3_v22.py": "39ac52c97f89857309f81c612685e6e8dad7ba4b829abb85770ee0d25f595155",
+    "src/watermark/literature_v22.py": "ea3594149bce49027e21eb86b1b115e2fdf7d357d9bc362a91749879eaa0e87c",
+    "tests/test_literature_v22.py": "1425aa10cd1929d69c5805ad27cd76a7ed12043d579c78b7de9aeaf7e682068d",
+    "results/rp1_remaining3_v22/source_register.json": "463d111bad7311ba021e786f6ea6765927ce697f4e245d1679154fbed8dc3126",
+    "scripts/rp1/grouped_budget_v13.py": "10742493d9c8499bc90a700a84b0149d9f6d78a42daeb31eeaef934681a21eb8",
+    "scripts/rp1/daily_mhw_dhw_v1.py": "242cf5b937edefb1343310077d881e2809caf7886e828206ef4a76596a151eaf"
+  }
+}

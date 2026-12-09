@@ -1,0 +1,360 @@
+{
+  "version": "domain-expansion-v5",
+  "dataset": "D09",
+  "methods": [
+    "HGW",
+    "Medical-CP",
+    "ST-Mark",
+    "DEM-DCT",
+    "Physics-aware",
+    "Energy-frequency-NN"
+  ],
+  "phases": {
+    "development": {
+      "dataset": "D09",
+      "phase": "development",
+      "shape": [
+        4287,
+        7
+      ],
+      "support_samples": 4287,
+      "support_cells": 30009,
+      "phase_eligible_samples": 4004,
+      "clean_task": {
+        "rmse": 0.8113870395457425,
+        "mae": 0.5416855710257819,
+        "r2": 0.33261996196528143
+      },
+      "represented_task": {
+        "rmse": 0.8113833130258166,
+        "mae": 0.5416907240686544,
+        "r2": 0.33262609220689876
+      },
+      "controls_sha256": "b8fce3af865a9c9049e3f55dd96e65fbbd99763959b27944d637db19770a33de",
+      "prepared_sha256": "03392ba0b7c38acaaacb95e62d6e1c5bc9fb80d3d6e55b64cb3580e5cb19d01f",
+      "representation": {
+        "columns": [
+          "Global_active_power",
+          "Global_reactive_power",
+          "Voltage",
+          "Global_intensity",
+          "Sub_metering_1",
+          "Sub_metering_2",
+          "Sub_metering_3"
+        ],
+        "quantum": [
+          0.0011351465574892725,
+          0.00010933396357875266,
+          0.003287079058720583,
+          0.004790301576910873,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "training_std": [
+          1.1351465574892725,
+          0.10933396357875265,
+          3.287079058720583,
+          4.790301576910872,
+          6.4027033663177635,
+          6.401182079451533,
+          8.245487458470427
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "nonnegative_fields": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "physical_budget": [
+          0.011351465574892725,
+          0.0010933396357875266,
+          0.03287079058720583,
+          0.04790301576910872,
+          0.06402703366317763,
+          0.06401182079451533,
+          0.08245487458470427
+        ],
+        "budget_ticks": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only",
+        "boundary_policy": "clamp to feasible integer ticks, before clean control and after embedding",
+        "lower_ticks": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "upper_ticks": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "calibration": {
+      "dataset": "D09",
+      "phase": "calibration",
+      "shape": [
+        4401,
+        7
+      ],
+      "support_samples": 4401,
+      "support_cells": 30807,
+      "phase_eligible_samples": 4185,
+      "clean_task": {
+        "rmse": 0.7993631690744987,
+        "mae": 0.5377739981088716,
+        "r2": 0.37511887451110704
+      },
+      "represented_task": {
+        "rmse": 0.7993553778973579,
+        "mae": 0.5377739966410398,
+        "r2": 0.3751310555472187
+      },
+      "controls_sha256": "1faa911f83e52b7e5d27d00f4e45fdc43a36b587d32b9fd24afad46179e8bd35",
+      "prepared_sha256": "03392ba0b7c38acaaacb95e62d6e1c5bc9fb80d3d6e55b64cb3580e5cb19d01f",
+      "representation": {
+        "columns": [
+          "Global_active_power",
+          "Global_reactive_power",
+          "Voltage",
+          "Global_intensity",
+          "Sub_metering_1",
+          "Sub_metering_2",
+          "Sub_metering_3"
+        ],
+        "quantum": [
+          0.0011351465574892725,
+          0.00010933396357875266,
+          0.003287079058720583,
+          0.004790301576910873,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "training_std": [
+          1.1351465574892725,
+          0.10933396357875265,
+          3.287079058720583,
+          4.790301576910872,
+          6.4027033663177635,
+          6.401182079451533,
+          8.245487458470427
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "nonnegative_fields": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "physical_budget": [
+          0.011351465574892725,
+          0.0010933396357875266,
+          0.03287079058720583,
+          0.04790301576910872,
+          0.06402703366317763,
+          0.06401182079451533,
+          0.08245487458470427
+        ],
+        "budget_ticks": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only",
+        "boundary_policy": "clamp to feasible integer ticks, before clean control and after embedding",
+        "lower_ticks": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "upper_ticks": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "validation": {
+      "dataset": "D09",
+      "phase": "validation",
+      "shape": [
+        7623,
+        7
+      ],
+      "support_samples": 7623,
+      "support_cells": 53361,
+      "phase_eligible_samples": 6968,
+      "clean_task": {
+        "rmse": 0.7557721017445016,
+        "mae": 0.5131468505305639,
+        "r2": 0.333483987971386
+      },
+      "represented_task": {
+        "rmse": 0.7557739867498564,
+        "mae": 0.5131591971563445,
+        "r2": 0.33348066319182423
+      },
+      "controls_sha256": "dac118b7f324ea3227468867ed5c5a5f5dc55e1692d13a9af95222b4a04758b9",
+      "prepared_sha256": "03392ba0b7c38acaaacb95e62d6e1c5bc9fb80d3d6e55b64cb3580e5cb19d01f",
+      "representation": {
+        "columns": [
+          "Global_active_power",
+          "Global_reactive_power",
+          "Voltage",
+          "Global_intensity",
+          "Sub_metering_1",
+          "Sub_metering_2",
+          "Sub_metering_3"
+        ],
+        "quantum": [
+          0.0011351465574892725,
+          0.00010933396357875266,
+          0.003287079058720583,
+          0.004790301576910873,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "training_std": [
+          1.1351465574892725,
+          0.10933396357875265,
+          3.287079058720583,
+          4.790301576910872,
+          6.4027033663177635,
+          6.401182079451533,
+          8.245487458470427
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "nonnegative_fields": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "physical_budget": [
+          0.011351465574892725,
+          0.0010933396357875266,
+          0.03287079058720583,
+          0.04790301576910872,
+          0.06402703366317763,
+          0.06401182079451533,
+          0.08245487458470427
+        ],
+        "budget_ticks": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only",
+        "boundary_policy": "clamp to feasible integer ticks, before clean control and after embedding",
+        "lower_ticks": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "upper_ticks": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    }
+  },
+  "budget_ticks": 10,
+  "physical_budget_fraction": 0.01,
+  "repeats": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "negative_families": {
+    "calibration": 99,
+    "validation": 199
+  },
+  "false_rate_target": 0.05,
+  "seed": "rp1-domain-expansion-v5",
+  "scope": "Per-dataset engineering budget, frozen models and actual task definitions; prior306 rows keep protocol identity; no pooled universal ranking",
+  "files": {
+    "data/derived/legacy_uniform_v4/D09/model.npz": "9567b26e18a2b31253cefd8853e8fa112fbada0037fa22fba3f34ba35e7fa780",
+    "data/derived/legacy_uniform_v4/D09/prepared.npz": "03392ba0b7c38acaaacb95e62d6e1c5bc9fb80d3d6e55b64cb3580e5cb19d01f",
+    "data/derived/legacy_uniform_v4/D09/metadata.json": "a39b7fd4b9a5205b2ce2798e579ed870d63e18f894c9f4f8453e6a479e95189b"
+  }
+}

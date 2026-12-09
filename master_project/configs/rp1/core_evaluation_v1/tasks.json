@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "task_id": "MHW",
+      "product": "daily_OISST_v2.1",
+      "scientific_purpose": "retrospective daily marine heatwave identification",
+      "source": "https://www.marineheatwaves.org/mhw-overview.html",
+      "source_checked": "2026-10-17",
+      "implementation": "scripts/rp1/daily_mhw_dhw_v1.py:mhw_events",
+      "definition": {
+        "baseline": [
+          1982,
+          2011
+        ],
+        "percentile": 90,
+        "window_half_width_days": 5,
+        "smoothing_days": 31,
+        "minimum_consecutive_days": 5,
+        "maximum_merge_gap_days": 2,
+        "comparison": "strictly greater than seasonal threshold",
+        "leap_day": "interpolate Feb29 before cyclic smoothing"
+      },
+      "support": "all 932 fixed valid cells in four research boxes; detect on full 2013-2021 host",
+      "scores": [
+        "membership_changes",
+        "category_changes",
+        "event onset/end/duration/intensity differences",
+        "complete overlap-component events; censored components excluded separately"
+      ],
+      "reference": "fixed Original climatology and event rules",
+      "adaptation": "OISST regional boxes, not official regions; retrospective membership can include subthreshold merged gap days",
+      "acceptance": {
+        "strict_membership": "zero changed membership on named support only",
+        "scientific_tolerance": null
+      },
+      "limitations": [
+        "Original is reference product, not error-free truth",
+        "label change alone is not ecological harm",
+        "host-boundary events censored"
+      ]
+    },
+    {
+      "task_id": "DHW",
+      "product": "daily_OISST_v2.1",
+      "scientific_purpose": "heat stress accumulation and rule-based levels",
+      "source": "https://coralreefwatch.noaa.gov/product/5km/methodology.php",
+      "source_checked": "2026-10-17",
+      "implementation": "scripts/rp1/daily_mhw_dhw_v1.py:dhw_metrics",
+      "definition": {
+        "MMM_fit_years": [
+          1985,
+          2012
+        ],
+        "MMM_recenter_year": 1988.285714285714,
+        "hotspot": "max(SST-MMM,0)",
+        "accumulation": "sum HS where HS>=1 over last 84 days, including current, divided by 7",
+        "level_boundaries_C_weeks": [
+          4,
+          8,
+          12,
+          16,
+          20
+        ],
+        "daily_levels": "0 no stress; 1 watch for 0<HS<1; HS>=1: 2+searchsorted(DHW boundaries,side=right)",
+        "trailing_max_days": 7,
+        "complete_DHW_context": 84,
+        "complete_level7_context": 90
+      },
+      "support": "422 fixed cells in GBR/Caribbean research boxes; no reef-mask or bleaching observations",
+      "scores": [
+        "DHW_MAE_C_weeks",
+        "daily level changes",
+        "7-day maximum level changes",
+        "crossings of 4 and 8 C-weeks"
+      ],
+      "reference": "fixed Original-derived MMM and same complete windows",
+      "adaptation": "OISST implementation of CRW formulas; not CoralTemp or official CRW product",
+      "acceptance": {
+        "strict_levels": "zero daily and 7-day level changes on named support only",
+        "scientific_tolerance": null
+      },
+      "limitations": [
+        "hotspot branch change can occur while both DHW are zero",
+        "indicator changes are not observed bleaching"
+      ]
+    },
+    {
+      "task_id": "fixed_reconstruction",
+      "product": "weekly_OI.v2",
+      "scientific_purpose": "reconstruct SST field from fixed sparse observations or simulated missing cells",
+      "source": "https://arxiv.org/abs/2601.21913",
+      "source_checked": "2026-10-17",
+      "implementation": [
+        "scripts/rp1/evaluate_lstm_cuda_v7.py",
+        "scripts/rp1/build_original_weekly_baselines_v4.py:reconstruct"
+      ],
+      "definition": {
+        "watermark_locus": "evaluation input only",
+        "targets": "unmodified Original SST reference",
+        "LSTM": {
+          "model": "fixed LSTM-SDEIM adaptation",
+          "sensors": 100,
+          "model_seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "fit_indices": [
+            0,
+            1253
+          ],
+          "evaluation_indices": [
+            1253,
+            1617
+          ],
+          "burn_in_weeks": 50,
+          "weighting": "unweighted field RMSE to preserve historical definition",
+          "device": "CUDA mandatory"
+        },
+        "POD": {
+          "model": "regularized_gappy_POD",
+          "fit_indices": [
+            1,
+            1044
+          ],
+          "validation_indices": [
+            1044,
+            1253
+          ],
+          "evaluation_indices": [
+            1253,
+            1617
+          ],
+          "masks": 9,
+          "weighting": "cosine latitude, hidden cells only"
+        }
+      },
+      "support": "364 weeks and 44219 ocean cells; simulated gaps in already interpolated SST",
+      "scores": [
+        "input_RMS_C",
+        "observed_input_RMS_C",
+        "changed_observation_count",
+        "output_RMS_C",
+        "original_RMSE_C",
+        "candidate_RMSE_C",
+        "task_RMSE_change_C"
+      ],
+      "reference": "frozen models, POD, normalization, sensor/mask and common target",
+      "adaptation": "local SDEIM/LSTM and fixed POD, not exact source-paper numerical reproduction or DINEOF",
+      "acceptance": {
+        "scientific_tolerance": null
+      },
+      "limitations": [
+        "model seeds do not equal embedding-key repeats",
+        "model baseline error is not allowable watermark error",
+        "no retraining or future forecast claim"
+      ]
+    }
+  ],
+  "domain_thresholds_are_not_watermark_tolerances": true
+}

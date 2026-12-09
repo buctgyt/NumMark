@@ -1,0 +1,77 @@
+{
+  "status": "COMPLETE",
+  "registry": "configs/rp1/rp1_regions_events_registry_v3.json",
+  "output_root": "results/rp1_regions_events_v3",
+  "new_candidates": 199,
+  "region_count": 7,
+  "evaluation_weeks": 364,
+  "complete_seasons_per_region": 27,
+  "complete_region_events": 48,
+  "complete_region_events_at_least4weeks": 24,
+  "passed_parameter_points": 34,
+  "failed_parameter_points": 18,
+  "not_pilot_detectable": 12,
+  "methods": [
+    {
+      "method": "AK",
+      "parameter_points": 19,
+      "evaluated": 19,
+      "pass_all_seven_regions": 14,
+      "fail_some_region": 5,
+      "insufficient": 0
+    },
+    {
+      "method": "ST-Mark",
+      "parameter_points": 8,
+      "evaluated": 8,
+      "pass_all_seven_regions": 2,
+      "fail_some_region": 6,
+      "insufficient": 0
+    },
+    {
+      "method": "HGW-OISST-adapted",
+      "parameter_points": 6,
+      "evaluated": 6,
+      "pass_all_seven_regions": 6,
+      "fail_some_region": 0,
+      "insufficient": 0
+    },
+    {
+      "method": "SRP-WM",
+      "parameter_points": 8,
+      "evaluated": 3,
+      "pass_all_seven_regions": 2,
+      "fail_some_region": 1,
+      "insufficient": 5
+    },
+    {
+      "method": "SS",
+      "parameter_points": 7,
+      "evaluated": 0,
+      "pass_all_seven_regions": 0,
+      "fail_some_region": 0,
+      "insufficient": 7
+    },
+    {
+      "method": "QIM",
+      "parameter_points": 8,
+      "evaluated": 8,
+      "pass_all_seven_regions": 4,
+      "fail_some_region": 4,
+      "insufficient": 0
+    },
+    {
+      "method": "TemporalDWT-QIM",
+      "parameter_points": 8,
+      "evaluated": 8,
+      "pass_all_seven_regions": 6,
+      "fail_some_region": 2,
+      "insufficient": 0
+    }
+  ],
+  "new_embedding_keys": false,
+  "new_LSTM": false,
+  "RP2": false,
+  "report": "docs/RP1_Regions_and_Events_Results_v3.0.md",
+  "verification": "results/rp1_regions_events_v3/final_verification.json"
+}

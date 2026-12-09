@@ -1,0 +1,468 @@
+{
+  "version": "domain-expansion-v5",
+  "dataset": "D10",
+  "methods": [
+    "HGW",
+    "Medical-CP",
+    "ST-Mark",
+    "DEM-DCT",
+    "Physics-aware",
+    "Energy-frequency-NN"
+  ],
+  "phases": {
+    "development": {
+      "dataset": "D10",
+      "phase": "development",
+      "shape": [
+        17174,
+        11
+      ],
+      "support_samples": 17174,
+      "support_cells": 188914,
+      "phase_eligible_samples": 13197,
+      "clean_task": {
+        "rmse": 11.846258505935026,
+        "mae": 8.001514713291625,
+        "r2": 0.9111738995833902
+      },
+      "represented_task": {
+        "rmse": 11.846386647749423,
+        "mae": 8.001711446552997,
+        "r2": 0.9111719778966012
+      },
+      "controls_sha256": "2bb3a9fbb79f0ef4f1ed1233145b13dbd1a210a191a32c1214f8d1259044b8b9",
+      "prepared_sha256": "c8491f4e4ff75178c3207e0399ccb10e05052d927c2f4cad5d9f57772b12a1e3",
+      "representation": {
+        "columns": [
+          "PM2.5",
+          "PM10",
+          "SO2",
+          "NO2",
+          "CO",
+          "O3",
+          "TEMP",
+          "PRES",
+          "DEWP",
+          "RAIN",
+          "WSPM"
+        ],
+        "quantum": [
+          0.07346391310847294,
+          0.08910374155224601,
+          0.020072905458358888,
+          0.033020460077303165,
+          1.1229645857126198,
+          0.05453993401783914,
+          0.010832395522814795,
+          0.010744006145735221,
+          0.012802211863930017,
+          0.0005895694515592793,
+          0.001325293998395359
+        ],
+        "training_std": [
+          73.46391310847295,
+          89.103741552246,
+          20.07290545835889,
+          33.02046007730316,
+          1122.9645857126197,
+          54.53993401783914,
+          10.832395522814794,
+          10.744006145735222,
+          12.802211863930017,
+          0.5895694515592793,
+          1.3252939983953589
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nonnegative_fields": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "physical_budget": [
+          0.7346391310847296,
+          0.8910374155224601,
+          0.2007290545835889,
+          0.33020460077303165,
+          11.229645857126197,
+          0.5453993401783914,
+          0.10832395522814794,
+          0.10744006145735222,
+          0.1280221186393002,
+          0.005895694515592793,
+          0.013252939983953589
+        ],
+        "budget_ticks": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only",
+        "boundary_policy": "clamp to feasible integer ticks, before clean control and after embedding",
+        "lower_ticks": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0,
+          null,
+          0.0,
+          0.0
+        ],
+        "upper_ticks": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "calibration": {
+      "dataset": "D10",
+      "phase": "calibration",
+      "shape": [
+        16596,
+        11
+      ],
+      "support_samples": 16596,
+      "support_cells": 182556,
+      "phase_eligible_samples": 12121,
+      "clean_task": {
+        "rmse": 14.121734182259917,
+        "mae": 8.544903106943831,
+        "r2": 0.9667417698643309
+      },
+      "represented_task": {
+        "rmse": 14.122071942957687,
+        "mae": 8.545577813535214,
+        "r2": 0.9667401789184584
+      },
+      "controls_sha256": "84ffe21b09d760ad90b4e85e952c9d4bd2628cbc3e0915f6897b7ce6e8c410d4",
+      "prepared_sha256": "c8491f4e4ff75178c3207e0399ccb10e05052d927c2f4cad5d9f57772b12a1e3",
+      "representation": {
+        "columns": [
+          "PM2.5",
+          "PM10",
+          "SO2",
+          "NO2",
+          "CO",
+          "O3",
+          "TEMP",
+          "PRES",
+          "DEWP",
+          "RAIN",
+          "WSPM"
+        ],
+        "quantum": [
+          0.07346391310847294,
+          0.08910374155224601,
+          0.020072905458358888,
+          0.033020460077303165,
+          1.1229645857126198,
+          0.05453993401783914,
+          0.010832395522814795,
+          0.010744006145735221,
+          0.012802211863930017,
+          0.0005895694515592793,
+          0.001325293998395359
+        ],
+        "training_std": [
+          73.46391310847295,
+          89.103741552246,
+          20.07290545835889,
+          33.02046007730316,
+          1122.9645857126197,
+          54.53993401783914,
+          10.832395522814794,
+          10.744006145735222,
+          12.802211863930017,
+          0.5895694515592793,
+          1.3252939983953589
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nonnegative_fields": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "physical_budget": [
+          0.7346391310847296,
+          0.8910374155224601,
+          0.2007290545835889,
+          0.33020460077303165,
+          11.229645857126197,
+          0.5453993401783914,
+          0.10832395522814794,
+          0.10744006145735222,
+          0.1280221186393002,
+          0.005895694515592793,
+          0.013252939983953589
+        ],
+        "budget_ticks": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only",
+        "boundary_policy": "clamp to feasible integer ticks, before clean control and after embedding",
+        "lower_ticks": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0,
+          null,
+          0.0,
+          0.0
+        ],
+        "upper_ticks": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "validation": {
+      "dataset": "D10",
+      "phase": "validation",
+      "shape": [
+        16797,
+        11
+      ],
+      "support_samples": 16797,
+      "support_cells": 184767,
+      "phase_eligible_samples": 12743,
+      "clean_task": {
+        "rmse": 25.691710195471945,
+        "mae": 14.44579740522398,
+        "r2": 0.9552533739621929
+      },
+      "represented_task": {
+        "rmse": 25.691701337307634,
+        "mae": 14.44557817017259,
+        "r2": 0.9552534048182857
+      },
+      "controls_sha256": "0e91c59b0c4e746418a6b895334f2561be2020dd1539d90bc19895f194e5dfd1",
+      "prepared_sha256": "c8491f4e4ff75178c3207e0399ccb10e05052d927c2f4cad5d9f57772b12a1e3",
+      "representation": {
+        "columns": [
+          "PM2.5",
+          "PM10",
+          "SO2",
+          "NO2",
+          "CO",
+          "O3",
+          "TEMP",
+          "PRES",
+          "DEWP",
+          "RAIN",
+          "WSPM"
+        ],
+        "quantum": [
+          0.07346391310847294,
+          0.08910374155224601,
+          0.020072905458358888,
+          0.033020460077303165,
+          1.1229645857126198,
+          0.05453993401783914,
+          0.010832395522814795,
+          0.010744006145735221,
+          0.012802211863930017,
+          0.0005895694515592793,
+          0.001325293998395359
+        ],
+        "training_std": [
+          73.46391310847295,
+          89.103741552246,
+          20.07290545835889,
+          33.02046007730316,
+          1122.9645857126197,
+          54.53993401783914,
+          10.832395522814794,
+          10.744006145735222,
+          12.802211863930017,
+          0.5895694515592793,
+          1.3252939983953589
+        ],
+        "integer_fields": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nonnegative_fields": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true
+        ],
+        "physical_budget": [
+          0.7346391310847296,
+          0.8910374155224601,
+          0.2007290545835889,
+          0.33020460077303165,
+          11.229645857126197,
+          0.5453993401783914,
+          0.10832395522814794,
+          0.10744006145735222,
+          0.1280221186393002,
+          0.005895694515592793,
+          0.013252939983953589
+        ],
+        "budget_ticks": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "precision_role": "engineering fixed-point; training SD/1000, declared integer fields retain unit grid",
+        "fit_source": "training numeric inputs only",
+        "boundary_policy": "clamp to feasible integer ticks, before clean control and after embedding",
+        "lower_ticks": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          null,
+          0.0,
+          null,
+          0.0,
+          0.0
+        ],
+        "upper_ticks": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    }
+  },
+  "budget_ticks": 10,
+  "physical_budget_fraction": 0.01,
+  "repeats": {
+    "development": 1,
+    "calibration": 3,
+    "validation": 3
+  },
+  "negative_families": {
+    "calibration": 99,
+    "validation": 199
+  },
+  "false_rate_target": 0.05,
+  "seed": "rp1-domain-expansion-v5",
+  "scope": "Per-dataset engineering budget, frozen models and actual task definitions; prior306 rows keep protocol identity; no pooled universal ranking",
+  "files": {
+    "data/derived/legacy_uniform_v4/D10/model.npz": "4e83893924afba50f262d120e32ef2d6f195b7fabf2659bb22f50c0479cab746",
+    "data/derived/legacy_uniform_v4/D10/prepared.npz": "c8491f4e4ff75178c3207e0399ccb10e05052d927c2f4cad5d9f57772b12a1e3",
+    "data/derived/legacy_uniform_v4/D10/metadata.json": "22445654107e74a8e866e8afaa51933cfc385fd5211cb6007a1de78ba9468ce4"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "tiles": {
+    "N39W106": [
+      40,
+      -106
+    ],
+    "N40W105": [
+      41,
+      -105
+    ]
+  },
+  "regions": {
+    "validation": [
+      1024,
+      1024,
+      64
+    ],
+    "negative": [
+      2048,
+      2048,
+      64
+    ]
+  },
+  "methods": [
+    "DEM-DCT",
+    "QIM",
+    "NSHGW"
+  ],
+  "rule": "fixed spatial offsets; no outcome-based selection",
+  "created_utc": "2026-10-26T04:11:00Z"
+}
