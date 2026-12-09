@@ -1,0 +1,1 @@
+../../scripts/rp1/run_k2_watermark_s1_v2_gpu.py

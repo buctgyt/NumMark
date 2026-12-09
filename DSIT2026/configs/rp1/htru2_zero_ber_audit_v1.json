@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "operation": "read_only_saved_results_and_position_audit",
+  "dataset": "htru2",
+  "methods": 10,
+  "attacks": 190,
+  "output": "reports/rp1_htru2_zero_ber_audit_20261115_v1",
+  "runner": "scripts/rp1/audit_htru2_zero_ber_v1.py",
+  "builder": "scripts/rp1/build_htru2_zero_ber_audit_v1.py",
+  "report": "reports/rp1_htru2_zero_ber_audit_20261115_v1/HTRU2_全零BER复查.html",
+  "verification": "reports/rp1_htru2_zero_ber_audit_20261115_v1/verification.json",
+  "delivery_verification": "reports/rp1_htru2_zero_ber_audit_20261115_v1/delivery_verification.json",
+  "new_experiments": 0,
+  "new_extractions": 0,
+  "result_mutation": false,
+  "findings": [
+    "Hu2009 deletion90% contains one no-vote native default matching truth",
+    "CuiXu2020 constant-feature case confirmed",
+    "other8 flagged methods have mechanism explanations"
+  ],
+  "frozen_results_preserved": true
+}

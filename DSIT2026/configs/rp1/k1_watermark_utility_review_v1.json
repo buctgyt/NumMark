@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-14",
+  "method": "QIM-raw64",
+  "status": "diagnostic_only_excluded_from_formal_algorithm_comparison",
+  "reason": "首批适配只选64个数值单元，去掉了项目原有QIM的载体分组与组内证据汇聚。去掉额外CRC和重复编码不要求去掉载体分组；该适配不足以作为原分组方案的用途保持证据。",
+  "affected_watermark_conditions": 12,
+  "affected_utility_scores": 36,
+  "original_artifacts": "保留原始配置、载体、预测、评分和运行哈希；结果数值不修改。",
+  "old_implementation": "SciWaterBench/owb/methods.py:ScalarMethod.prepare/embed/detect",
+  "old_aggregation": "按密钥排序分组；组内各单元承载同一编码位，提取时汇聚归一化陪集距离分数。硬判决多数投票不是旧实现的实际汇聚规则。",
+  "correction_direction": "解除240位附加编码帧与载体分组的绑定，消息位直接映射到组。明确支持单元、分组、组内嵌入和提取汇聚规则，再登记修正版。不得把本地适配未经核实标为原论文完整实现。",
+  "new_experiments_executed": false,
+  "other_results": "Li-T结果保持原范围；本次纠正不对Li-T的文献复现程度作新认定。"
+}

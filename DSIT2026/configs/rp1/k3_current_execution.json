@@ -1,0 +1,10 @@
+{
+  "status": "verified",
+  "config": "configs/rp1/k3_reconstruction_v1.json",
+  "runner": "scripts/rp1/run_k3_reconstruction_v1.py",
+  "report": "reports/rp1_k3_reconstruction_20261115_v1/海温场重建_原始基线与水印用途.html",
+  "summary": "reports/rp1_k3_reconstruction_20261115_v1/run_summary.json",
+  "display_summary": "reports/rp1_k3_reconstruction_20261115_v1/display_summary.json",
+  "original_model_fits": 1,
+  "watermark_model_fits": 0
+}

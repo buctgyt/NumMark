@@ -1,0 +1,33 @@
+{
+  "version": "3.0",
+  "operation": "read_only_review",
+  "dataset": "htru2",
+  "report": "reports/rp1_htru2_robustness_review_20261115_v3/HTRU2_鲁棒性审查与汇总.html",
+  "builder": "scripts/rp1/review_htru2_robustness_v3.py",
+  "plots": "scripts/rp1/plot_htru2_robustness_review_v3.py",
+  "new_experiments": false,
+  "result_count": 361,
+  "baseline_references": 19,
+  "interpretation_rules": [
+    {
+      "methods": [
+        "QIM-grouped64-v2",
+        "NSHGW-k1-v7"
+      ],
+      "attack": "delete_random",
+      "scores": 10,
+      "disposition": "preserve_as_implementation_diagnostics",
+      "reason": "surviving carriers reassigned to different message groups"
+    },
+    {
+      "methods": [
+        "CuiXu2020-k1-v7"
+      ],
+      "attack": "all",
+      "disposition": "feature_degeneracy_case",
+      "reason": "original 32-bit feature all zero; mask equals message; BER stability alone does not establish discriminative protection"
+    }
+  ],
+  "do_not_modify_frozen_results": true,
+  "do_not_rerun": true
+}

@@ -1,0 +1,9 @@
+{
+  "status": "stopped_by_user",
+  "config": "configs/rp1/scpw_task_expansion_v1.json",
+  "output": "reports/rp1_scpw_task_expansion_20261117_v1",
+  "report": "reports/rp1_scpw_task_expansion_20261117_v1/SCPW任务扩展进度与结果.html",
+  "entrypoint": "scripts/rp1/run_scpw_task_expansion_v1.py",
+  "execution_authorized": false,
+  "scope_policy": "configs/rp1/scpw_gahsw_task_scope_20261117.json"
+}

@@ -1,0 +1,4130 @@
+[
+  {
+    "method": "QIM-grouped64-v2",
+    "name": "QIM",
+    "information_bits": 64,
+    "nrmse": 0.004977738120191614,
+    "modified_cells": 21480,
+    "total_cells": 28640,
+    "modified_fraction": 0.75,
+    "baseline_ber": 0.0,
+    "utility": [
+      {
+        "method": "QIM-grouped64-v2",
+        "name": "QIM",
+        "stage": "S1",
+        "family": "LR",
+        "original_macro_f1": 0.9119292622582096,
+        "macro_f1": 0.9119292622582096,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9726256983240223,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3227,
+            25
+          ],
+          [
+            73,
+            255
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3300,
+            "TP": 3227,
+            "FP": 73,
+            "FN": 25,
+            "precision": 0.9778787878787879,
+            "recall": 0.9923124231242313,
+            "f1": 0.9850427350427351
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 280,
+            "TP": 255,
+            "FP": 25,
+            "FN": 73,
+            "precision": 0.9107142857142857,
+            "recall": 0.7774390243902439,
+            "f1": 0.8388157894736842
+          }
+        ],
+        "conversion_drop_pp": null,
+        "drop_vs_conversion_pp": null,
+        "source": "reports/rp1_k1_qim_grouped_20261114_v2/htru2/QIM-grouped64-v2/a0.01/S1/result.json"
+      },
+      {
+        "method": "QIM-grouped64-v2",
+        "name": "QIM",
+        "stage": "S1",
+        "family": "HGB",
+        "original_macro_f1": 0.9147315773332243,
+        "macro_f1": 0.9172485563005885,
+        "macro_f1_drop_pp": -0.25169789673642473,
+        "original_accuracy": 0.9729050279329609,
+        "accuracy": 0.9737430167597766,
+        "accuracy_drop_pp": -0.08379888268157387,
+        "prediction_changed_count": 9,
+        "prediction_change_percent": 0.25139664804469275,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3222,
+            30
+          ],
+          [
+            64,
+            264
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3286,
+            "TP": 3222,
+            "FP": 64,
+            "FN": 30,
+            "precision": 0.9805234327449787,
+            "recall": 0.9907749077490775,
+            "f1": 0.9856225145304375
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 294,
+            "TP": 264,
+            "FP": 30,
+            "FN": 64,
+            "precision": 0.8979591836734694,
+            "recall": 0.8048780487804879,
+            "f1": 0.8488745980707395
+          }
+        ],
+        "conversion_drop_pp": null,
+        "drop_vs_conversion_pp": null,
+        "source": "reports/rp1_k1_qim_grouped_20261114_v2/htru2/QIM-grouped64-v2/a0.01/S1/result.json"
+      },
+      {
+        "method": "QIM-grouped64-v2",
+        "name": "QIM",
+        "stage": "S1",
+        "family": "SVM",
+        "original_macro_f1": 0.9157752471530471,
+        "macro_f1": 0.9147524826678839,
+        "macro_f1_drop_pp": 0.10227644851632522,
+        "original_accuracy": 0.9737430167597766,
+        "accuracy": 0.973463687150838,
+        "accuracy_drop_pp": 0.027932960893861658,
+        "prediction_changed_count": 1,
+        "prediction_change_percent": 0.027932960893854747,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3228,
+            24
+          ],
+          [
+            71,
+            257
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3299,
+            "TP": 3228,
+            "FP": 71,
+            "FN": 24,
+            "precision": 0.9784783267656866,
+            "recall": 0.992619926199262,
+            "f1": 0.9854983971912685
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 281,
+            "TP": 257,
+            "FP": 24,
+            "FN": 71,
+            "precision": 0.9145907473309609,
+            "recall": 0.7835365853658537,
+            "f1": 0.8440065681444991
+          }
+        ],
+        "conversion_drop_pp": null,
+        "drop_vs_conversion_pp": null,
+        "source": "reports/rp1_k1_qim_grouped_20261114_v2/htru2/QIM-grouped64-v2/a0.01/S1/result.json"
+      }
+    ],
+    "attacks": {
+      "delete_random": [
+        {
+          "level": 0.1,
+          "ber": 0.0
+        },
+        {
+          "level": 0.3,
+          "ber": 0.0
+        },
+        {
+          "level": 0.5,
+          "ber": 0.0
+        },
+        {
+          "level": 0.7,
+          "ber": 0.0
+        },
+        {
+          "level": 0.9,
+          "ber": 0.0
+        }
+      ],
+      "noise": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.0
+        },
+        {
+          "level": 0.01,
+          "ber": 0.40625
+        },
+        {
+          "level": 0.02,
+          "ber": 0.390625
+        },
+        {
+          "level": 0.05,
+          "ber": 0.5
+        },
+        {
+          "level": 0.1,
+          "ber": 0.578125
+        }
+      ],
+      "quantization": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.0
+        },
+        {
+          "level": 0.01,
+          "ber": 0.0
+        },
+        {
+          "level": 0.02,
+          "ber": 0.515625
+        },
+        {
+          "level": 0.05,
+          "ber": 0.0
+        },
+        {
+          "level": 0.1,
+          "ber": 0.515625
+        }
+      ]
+    },
+    "capacity_conclusion": "至少1024位；已达测试上限",
+    "minimum_tested_retention": 0.1,
+    "source": "reports/rp1_k1_qim_grouped_20261114_v2/htru2/QIM-grouped64-v2/a0.01/S1/result.json",
+    "utility_source": "reports/rp1_k1_qim_grouped_20261114_v2/htru2/QIM-grouped64-v2/a0.01/S1/result.json",
+    "source_carrier": "reports/rp1_k1_qim_grouped_20261114_v2/htru2/QIM-grouped64-v2/a0.01/S1/watermarked/carrier.csv",
+    "carrier_sha256": "51bc6e0bed63f9e3070aed30cbe701abef1d942c05b63af2c3415e1d2a7e8a21"
+  },
+  {
+    "method": "Li-T-lattice64",
+    "name": "Li-T",
+    "information_bits": 64,
+    "nrmse": 0.0023543938779957423,
+    "modified_cells": 21480,
+    "total_cells": 28640,
+    "modified_fraction": 0.75,
+    "baseline_ber": 0.0,
+    "utility": [
+      {
+        "method": "Li-T-lattice64",
+        "name": "Li-T",
+        "stage": "S1",
+        "family": "LR",
+        "original_macro_f1": 0.9119292622582096,
+        "macro_f1": 0.9119292622582096,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9726256983240223,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3227,
+            25
+          ],
+          [
+            73,
+            255
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3300,
+            "TP": 3227,
+            "FP": 73,
+            "FN": 25,
+            "precision": 0.9778787878787879,
+            "recall": 0.9923124231242313,
+            "f1": 0.9850427350427351
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 280,
+            "TP": 255,
+            "FP": 25,
+            "FN": 73,
+            "precision": 0.9107142857142857,
+            "recall": 0.7774390243902439,
+            "f1": 0.8388157894736842
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_watermark_utility_20261114/htru2/Li-T-lattice64/a0.01/S1/result.json"
+      },
+      {
+        "method": "Li-T-lattice64",
+        "name": "Li-T",
+        "stage": "S1",
+        "family": "HGB",
+        "original_macro_f1": 0.9147315773332243,
+        "macro_f1": 0.9137272182708263,
+        "macro_f1_drop_pp": 0.10043590623980414,
+        "original_accuracy": 0.9729050279329609,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.027932960893850556,
+        "prediction_changed_count": 1,
+        "prediction_change_percent": 0.027932960893854747,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3220,
+            32
+          ],
+          [
+            66,
+            262
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3286,
+            "TP": 3220,
+            "FP": 66,
+            "FN": 32,
+            "precision": 0.9799147900182593,
+            "recall": 0.990159901599016,
+            "f1": 0.9850107066381156
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 294,
+            "TP": 262,
+            "FP": 32,
+            "FN": 66,
+            "precision": 0.891156462585034,
+            "recall": 0.7987804878048781,
+            "f1": 0.842443729903537
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.10043590623980414,
+        "source": "reports/rp1_k1_watermark_utility_20261114/htru2/Li-T-lattice64/a0.01/S1/result.json"
+      },
+      {
+        "method": "Li-T-lattice64",
+        "name": "Li-T",
+        "stage": "S1",
+        "family": "SVM",
+        "original_macro_f1": 0.9157752471530471,
+        "macro_f1": 0.9157752471530471,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9737430167597766,
+        "accuracy": 0.9737430167597766,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3228,
+            24
+          ],
+          [
+            70,
+            258
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3298,
+            "TP": 3228,
+            "FP": 70,
+            "FN": 24,
+            "precision": 0.9787750151607034,
+            "recall": 0.992619926199262,
+            "f1": 0.9856488549618321
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 282,
+            "TP": 258,
+            "FP": 24,
+            "FN": 70,
+            "precision": 0.9148936170212766,
+            "recall": 0.7865853658536586,
+            "f1": 0.8459016393442623
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_watermark_utility_20261114/htru2/Li-T-lattice64/a0.01/S1/result.json"
+      }
+    ],
+    "attacks": {
+      "delete_random": [
+        {
+          "level": 0.1,
+          "ber": 0.0
+        },
+        {
+          "level": 0.3,
+          "ber": 0.0
+        },
+        {
+          "level": 0.5,
+          "ber": 0.0
+        },
+        {
+          "level": 0.7,
+          "ber": 0.0
+        },
+        {
+          "level": 0.9,
+          "ber": 0.0
+        }
+      ],
+      "noise": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.390625
+        },
+        {
+          "level": 0.01,
+          "ber": 0.515625
+        },
+        {
+          "level": 0.02,
+          "ber": 0.5625
+        },
+        {
+          "level": 0.05,
+          "ber": 0.53125
+        },
+        {
+          "level": 0.1,
+          "ber": 0.53125
+        }
+      ],
+      "quantization": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.0
+        },
+        {
+          "level": 0.01,
+          "ber": 0.34375
+        },
+        {
+          "level": 0.02,
+          "ber": 0.984375
+        },
+        {
+          "level": 0.05,
+          "ber": 0.34375
+        },
+        {
+          "level": 0.1,
+          "ber": 0.671875
+        }
+      ]
+    },
+    "capacity_conclusion": "已测网格内最大合格长度：512位",
+    "minimum_tested_retention": 0.1,
+    "source": "reports/rp1_k1_watermark_utility_20261114/htru2/Li-T-lattice64/a0.01/S1/result.json",
+    "utility_source": "reports/rp1_k1_watermark_utility_20261114/htru2/Li-T-lattice64/a0.01/S1/result.json",
+    "source_carrier": "reports/rp1_k1_watermark_utility_20261114/htru2/Li-T-lattice64/a0.01/S1/watermarked/carrier.csv",
+    "carrier_sha256": "0b36c72cae2ad1b89f7312cf0bf41d5e2408b159950c236be79c833fe94b9051"
+  },
+  {
+    "method": "ATBaM-lattice64-v1",
+    "name": "ATBaM",
+    "information_bits": 64,
+    "nrmse": 0.0014767198455070594,
+    "modified_cells": 3580,
+    "total_cells": 28640,
+    "modified_fraction": 0.125,
+    "baseline_ber": 0.0,
+    "utility": [
+      {
+        "method": "ATBaM-lattice64-v1",
+        "name": "ATBaM",
+        "stage": "S1",
+        "family": "LR",
+        "original_macro_f1": 0.9119292622582096,
+        "macro_f1": 0.9119292622582096,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9726256983240223,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3227,
+            25
+          ],
+          [
+            73,
+            255
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3300,
+            "TP": 3227,
+            "FP": 73,
+            "FN": 25,
+            "precision": 0.9778787878787879,
+            "recall": 0.9923124231242313,
+            "f1": 0.9850427350427351
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 280,
+            "TP": 255,
+            "FP": 25,
+            "FN": 73,
+            "precision": 0.9107142857142857,
+            "recall": 0.7774390243902439,
+            "f1": 0.8388157894736842
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_extensions_20261115/htru2/ATBaM-lattice64-v1/a0.01/S1/result.json"
+      },
+      {
+        "method": "ATBaM-lattice64-v1",
+        "name": "ATBaM",
+        "stage": "S1",
+        "family": "HGB",
+        "original_macro_f1": 0.9147315773332243,
+        "macro_f1": 0.9154878872857074,
+        "macro_f1_drop_pp": -0.0756309952483103,
+        "original_accuracy": 0.9729050279329609,
+        "accuracy": 0.9731843575418995,
+        "accuracy_drop_pp": -0.027932960893861658,
+        "prediction_changed_count": 1,
+        "prediction_change_percent": 0.027932960893854747,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3221,
+            31
+          ],
+          [
+            65,
+            263
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3286,
+            "TP": 3221,
+            "FP": 65,
+            "FN": 31,
+            "precision": 0.980219111381619,
+            "recall": 0.9904674046740467,
+            "f1": 0.9853166105842766
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 294,
+            "TP": 263,
+            "FP": 31,
+            "FN": 65,
+            "precision": 0.8945578231292517,
+            "recall": 0.801829268292683,
+            "f1": 0.8456591639871383
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": -0.0756309952483103,
+        "source": "reports/rp1_k1_extensions_20261115/htru2/ATBaM-lattice64-v1/a0.01/S1/result.json"
+      },
+      {
+        "method": "ATBaM-lattice64-v1",
+        "name": "ATBaM",
+        "stage": "S1",
+        "family": "SVM",
+        "original_macro_f1": 0.9157752471530471,
+        "macro_f1": 0.9157752471530471,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9737430167597766,
+        "accuracy": 0.9737430167597766,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3228,
+            24
+          ],
+          [
+            70,
+            258
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3298,
+            "TP": 3228,
+            "FP": 70,
+            "FN": 24,
+            "precision": 0.9787750151607034,
+            "recall": 0.992619926199262,
+            "f1": 0.9856488549618321
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 282,
+            "TP": 258,
+            "FP": 24,
+            "FN": 70,
+            "precision": 0.9148936170212766,
+            "recall": 0.7865853658536586,
+            "f1": 0.8459016393442623
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_extensions_20261115/htru2/ATBaM-lattice64-v1/a0.01/S1/result.json"
+      }
+    ],
+    "attacks": {
+      "delete_random": [
+        {
+          "level": 0.1,
+          "ber": 0.0
+        },
+        {
+          "level": 0.3,
+          "ber": 0.0
+        },
+        {
+          "level": 0.5,
+          "ber": 0.0
+        },
+        {
+          "level": 0.7,
+          "ber": 0.0
+        },
+        {
+          "level": 0.9,
+          "ber": 0.0
+        }
+      ],
+      "noise": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.015625
+        },
+        {
+          "level": 0.005,
+          "ber": 0.3125
+        },
+        {
+          "level": 0.01,
+          "ber": 0.578125
+        },
+        {
+          "level": 0.02,
+          "ber": 0.453125
+        },
+        {
+          "level": 0.05,
+          "ber": 0.484375
+        },
+        {
+          "level": 0.1,
+          "ber": 0.375
+        }
+      ],
+      "quantization": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.0
+        },
+        {
+          "level": 0.01,
+          "ber": 0.203125
+        },
+        {
+          "level": 0.02,
+          "ber": 0.40625
+        },
+        {
+          "level": 0.05,
+          "ber": 0.375
+        },
+        {
+          "level": 0.1,
+          "ber": 0.65625
+        }
+      ]
+    },
+    "capacity_conclusion": "已验证64位；当前接口固定长度",
+    "minimum_tested_retention": 0.1,
+    "source": "reports/rp1_k1_extensions_20261115/htru2/ATBaM-lattice64-v1/a0.01/S1/result.json",
+    "utility_source": "reports/rp1_k1_extensions_20261115/htru2/ATBaM-lattice64-v1/a0.01/S1/result.json",
+    "source_carrier": "reports/rp1_k1_extensions_20261115/htru2/ATBaM-lattice64-v1/a0.01/S1/watermarked/carrier.csv",
+    "carrier_sha256": "a1a7a30fcd9543a645bf6ec00a1755e48b3d6cf4770cb4f7526569db060a6894"
+  },
+  {
+    "method": "Li2005-lattice64-v1",
+    "name": "Li2005",
+    "information_bits": 64,
+    "nrmse": 0.002355867309515125,
+    "modified_cells": 21480,
+    "total_cells": 28640,
+    "modified_fraction": 0.75,
+    "baseline_ber": 0.0,
+    "utility": [
+      {
+        "method": "Li2005-lattice64-v1",
+        "name": "Li2005",
+        "stage": "S1",
+        "family": "LR",
+        "original_macro_f1": 0.9119292622582096,
+        "macro_f1": 0.9119292622582096,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9726256983240223,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3227,
+            25
+          ],
+          [
+            73,
+            255
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3300,
+            "TP": 3227,
+            "FP": 73,
+            "FN": 25,
+            "precision": 0.9778787878787879,
+            "recall": 0.9923124231242313,
+            "f1": 0.9850427350427351
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 280,
+            "TP": 255,
+            "FP": 25,
+            "FN": 73,
+            "precision": 0.9107142857142857,
+            "recall": 0.7774390243902439,
+            "f1": 0.8388157894736842
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_extensions_20261115/htru2/Li2005-lattice64-v1/a0.01/S1/result.json"
+      },
+      {
+        "method": "Li2005-lattice64-v1",
+        "name": "Li2005",
+        "stage": "S1",
+        "family": "HGB",
+        "original_macro_f1": 0.9147315773332243,
+        "macro_f1": 0.9137272182708263,
+        "macro_f1_drop_pp": 0.10043590623980414,
+        "original_accuracy": 0.9729050279329609,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.027932960893850556,
+        "prediction_changed_count": 1,
+        "prediction_change_percent": 0.027932960893854747,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3220,
+            32
+          ],
+          [
+            66,
+            262
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3286,
+            "TP": 3220,
+            "FP": 66,
+            "FN": 32,
+            "precision": 0.9799147900182593,
+            "recall": 0.990159901599016,
+            "f1": 0.9850107066381156
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 294,
+            "TP": 262,
+            "FP": 32,
+            "FN": 66,
+            "precision": 0.891156462585034,
+            "recall": 0.7987804878048781,
+            "f1": 0.842443729903537
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.10043590623980414,
+        "source": "reports/rp1_k1_extensions_20261115/htru2/Li2005-lattice64-v1/a0.01/S1/result.json"
+      },
+      {
+        "method": "Li2005-lattice64-v1",
+        "name": "Li2005",
+        "stage": "S1",
+        "family": "SVM",
+        "original_macro_f1": 0.9157752471530471,
+        "macro_f1": 0.9157752471530471,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9737430167597766,
+        "accuracy": 0.9737430167597766,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3228,
+            24
+          ],
+          [
+            70,
+            258
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3298,
+            "TP": 3228,
+            "FP": 70,
+            "FN": 24,
+            "precision": 0.9787750151607034,
+            "recall": 0.992619926199262,
+            "f1": 0.9856488549618321
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 282,
+            "TP": 258,
+            "FP": 24,
+            "FN": 70,
+            "precision": 0.9148936170212766,
+            "recall": 0.7865853658536586,
+            "f1": 0.8459016393442623
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_extensions_20261115/htru2/Li2005-lattice64-v1/a0.01/S1/result.json"
+      }
+    ],
+    "attacks": {
+      "delete_random": [
+        {
+          "level": 0.1,
+          "ber": 0.0
+        },
+        {
+          "level": 0.3,
+          "ber": 0.0
+        },
+        {
+          "level": 0.5,
+          "ber": 0.0
+        },
+        {
+          "level": 0.7,
+          "ber": 0.0
+        },
+        {
+          "level": 0.9,
+          "ber": 0.0
+        }
+      ],
+      "noise": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.234375
+        },
+        {
+          "level": 0.01,
+          "ber": 0.53125
+        },
+        {
+          "level": 0.02,
+          "ber": 0.515625
+        },
+        {
+          "level": 0.05,
+          "ber": 0.515625
+        },
+        {
+          "level": 0.1,
+          "ber": 0.5
+        }
+      ],
+      "quantization": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.0
+        },
+        {
+          "level": 0.01,
+          "ber": 0.0
+        },
+        {
+          "level": 0.02,
+          "ber": 0.984375
+        },
+        {
+          "level": 0.05,
+          "ber": 0.796875
+        },
+        {
+          "level": 0.1,
+          "ber": 0.6875
+        }
+      ]
+    },
+    "capacity_conclusion": "已测网格内最大合格长度：512位",
+    "minimum_tested_retention": 0.1,
+    "source": "reports/rp1_k1_extensions_20261115/htru2/Li2005-lattice64-v1/a0.01/S1/result.json",
+    "utility_source": "reports/rp1_k1_extensions_20261115/htru2/Li2005-lattice64-v1/a0.01/S1/result.json",
+    "source_carrier": "reports/rp1_k1_extensions_20261115/htru2/Li2005-lattice64-v1/a0.01/S1/watermarked/carrier.csv",
+    "carrier_sha256": "d07d69dc6aa48f858b28d618e73f9673081bb6fe065a2b5d73f836d09821040b"
+  },
+  {
+    "method": "Gort2017-lattice64-v1",
+    "name": "Gort2017",
+    "information_bits": 64,
+    "nrmse": 0.002205811143042297,
+    "modified_cells": 21480,
+    "total_cells": 28640,
+    "modified_fraction": 0.75,
+    "baseline_ber": 0.0,
+    "utility": [
+      {
+        "method": "Gort2017-lattice64-v1",
+        "name": "Gort2017",
+        "stage": "S1",
+        "family": "LR",
+        "original_macro_f1": 0.9119292622582096,
+        "macro_f1": 0.9119292622582096,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9726256983240223,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3227,
+            25
+          ],
+          [
+            73,
+            255
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3300,
+            "TP": 3227,
+            "FP": 73,
+            "FN": 25,
+            "precision": 0.9778787878787879,
+            "recall": 0.9923124231242313,
+            "f1": 0.9850427350427351
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 280,
+            "TP": 255,
+            "FP": 25,
+            "FN": 73,
+            "precision": 0.9107142857142857,
+            "recall": 0.7774390243902439,
+            "f1": 0.8388157894736842
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_extensions_20261115_v5/htru2/Gort2017-lattice64-v1/a0.01/S1/result.json"
+      },
+      {
+        "method": "Gort2017-lattice64-v1",
+        "name": "Gort2017",
+        "stage": "S1",
+        "family": "HGB",
+        "original_macro_f1": 0.9147315773332243,
+        "macro_f1": 0.9172485563005885,
+        "macro_f1_drop_pp": -0.25169789673642473,
+        "original_accuracy": 0.9729050279329609,
+        "accuracy": 0.9737430167597766,
+        "accuracy_drop_pp": -0.08379888268157387,
+        "prediction_changed_count": 3,
+        "prediction_change_percent": 0.08379888268156424,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3222,
+            30
+          ],
+          [
+            64,
+            264
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3286,
+            "TP": 3222,
+            "FP": 64,
+            "FN": 30,
+            "precision": 0.9805234327449787,
+            "recall": 0.9907749077490775,
+            "f1": 0.9856225145304375
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 294,
+            "TP": 264,
+            "FP": 30,
+            "FN": 64,
+            "precision": 0.8979591836734694,
+            "recall": 0.8048780487804879,
+            "f1": 0.8488745980707395
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": -0.25169789673642473,
+        "source": "reports/rp1_k1_extensions_20261115_v5/htru2/Gort2017-lattice64-v1/a0.01/S1/result.json"
+      },
+      {
+        "method": "Gort2017-lattice64-v1",
+        "name": "Gort2017",
+        "stage": "S1",
+        "family": "SVM",
+        "original_macro_f1": 0.9157752471530471,
+        "macro_f1": 0.9157752471530471,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9737430167597766,
+        "accuracy": 0.9737430167597766,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3228,
+            24
+          ],
+          [
+            70,
+            258
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3298,
+            "TP": 3228,
+            "FP": 70,
+            "FN": 24,
+            "precision": 0.9787750151607034,
+            "recall": 0.992619926199262,
+            "f1": 0.9856488549618321
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 282,
+            "TP": 258,
+            "FP": 24,
+            "FN": 70,
+            "precision": 0.9148936170212766,
+            "recall": 0.7865853658536586,
+            "f1": 0.8459016393442623
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_extensions_20261115_v5/htru2/Gort2017-lattice64-v1/a0.01/S1/result.json"
+      }
+    ],
+    "attacks": {
+      "delete_random": [
+        {
+          "level": 0.1,
+          "ber": 0.0
+        },
+        {
+          "level": 0.3,
+          "ber": 0.0
+        },
+        {
+          "level": 0.5,
+          "ber": 0.0
+        },
+        {
+          "level": 0.7,
+          "ber": 0.0
+        },
+        {
+          "level": 0.9,
+          "ber": 0.0
+        }
+      ],
+      "noise": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.21875
+        },
+        {
+          "level": 0.01,
+          "ber": 0.53125
+        },
+        {
+          "level": 0.02,
+          "ber": 0.4375
+        },
+        {
+          "level": 0.05,
+          "ber": 0.609375
+        },
+        {
+          "level": 0.1,
+          "ber": 0.5
+        }
+      ],
+      "quantization": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.0
+        },
+        {
+          "level": 0.01,
+          "ber": 0.03125
+        },
+        {
+          "level": 0.02,
+          "ber": 0.359375
+        },
+        {
+          "level": 0.05,
+          "ber": 0.640625
+        },
+        {
+          "level": 0.1,
+          "ber": 0.625
+        }
+      ]
+    },
+    "capacity_conclusion": "已验证64位；当前接口固定长度",
+    "minimum_tested_retention": 0.1,
+    "source": "reports/rp1_k1_extensions_20261115_v5/htru2/Gort2017-lattice64-v1/a0.01/S1/result.json",
+    "utility_source": "reports/rp1_k1_extensions_20261115_v5/htru2/Gort2017-lattice64-v1/a0.01/S1/result.json",
+    "source_carrier": "reports/rp1_k1_extensions_20261115_v5/htru2/Gort2017-lattice64-v1/a0.01/S1/watermarked/carrier.csv",
+    "carrier_sha256": "c013aaaa8fb404c4be91e367c8dea2064f6b5842aede3a291897be499ffbd026"
+  },
+  {
+    "method": "Huang2009-lattice64-v1",
+    "name": "Huang2009",
+    "information_bits": 64,
+    "nrmse": 0.0023678200905430853,
+    "modified_cells": 21480,
+    "total_cells": 28640,
+    "modified_fraction": 0.75,
+    "baseline_ber": 0.0,
+    "utility": [
+      {
+        "method": "Huang2009-lattice64-v1",
+        "name": "Huang2009",
+        "stage": "S1",
+        "family": "LR",
+        "original_macro_f1": 0.9119292622582096,
+        "macro_f1": 0.9119292622582096,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9726256983240223,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3227,
+            25
+          ],
+          [
+            73,
+            255
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3300,
+            "TP": 3227,
+            "FP": 73,
+            "FN": 25,
+            "precision": 0.9778787878787879,
+            "recall": 0.9923124231242313,
+            "f1": 0.9850427350427351
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 280,
+            "TP": 255,
+            "FP": 25,
+            "FN": 73,
+            "precision": 0.9107142857142857,
+            "recall": 0.7774390243902439,
+            "f1": 0.8388157894736842
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_extensions_20261115_v5/htru2/Huang2009-lattice64-v1/a0.01/S1/result.json"
+      },
+      {
+        "method": "Huang2009-lattice64-v1",
+        "name": "Huang2009",
+        "stage": "S1",
+        "family": "HGB",
+        "original_macro_f1": 0.9147315773332243,
+        "macro_f1": 0.9147315773332243,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9729050279329609,
+        "accuracy": 0.9729050279329609,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3220,
+            32
+          ],
+          [
+            65,
+            263
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3285,
+            "TP": 3220,
+            "FP": 65,
+            "FN": 32,
+            "precision": 0.9802130898021308,
+            "recall": 0.990159901599016,
+            "f1": 0.9851613890163684
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 295,
+            "TP": 263,
+            "FP": 32,
+            "FN": 65,
+            "precision": 0.8915254237288136,
+            "recall": 0.801829268292683,
+            "f1": 0.8443017656500803
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_extensions_20261115_v5/htru2/Huang2009-lattice64-v1/a0.01/S1/result.json"
+      },
+      {
+        "method": "Huang2009-lattice64-v1",
+        "name": "Huang2009",
+        "stage": "S1",
+        "family": "SVM",
+        "original_macro_f1": 0.9157752471530471,
+        "macro_f1": 0.9157752471530471,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9737430167597766,
+        "accuracy": 0.9737430167597766,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3228,
+            24
+          ],
+          [
+            70,
+            258
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3298,
+            "TP": 3228,
+            "FP": 70,
+            "FN": 24,
+            "precision": 0.9787750151607034,
+            "recall": 0.992619926199262,
+            "f1": 0.9856488549618321
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 282,
+            "TP": 258,
+            "FP": 24,
+            "FN": 70,
+            "precision": 0.9148936170212766,
+            "recall": 0.7865853658536586,
+            "f1": 0.8459016393442623
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_extensions_20261115_v5/htru2/Huang2009-lattice64-v1/a0.01/S1/result.json"
+      }
+    ],
+    "attacks": {
+      "delete_random": [
+        {
+          "level": 0.1,
+          "ber": 0.34375
+        },
+        {
+          "level": 0.3,
+          "ber": 0.296875
+        },
+        {
+          "level": 0.5,
+          "ber": 0.28125
+        },
+        {
+          "level": 0.7,
+          "ber": 0.140625
+        },
+        {
+          "level": 0.9,
+          "ber": 0.5
+        }
+      ],
+      "noise": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.1875
+        },
+        {
+          "level": 0.01,
+          "ber": 0.40625
+        },
+        {
+          "level": 0.02,
+          "ber": 0.515625
+        },
+        {
+          "level": 0.05,
+          "ber": 0.484375
+        },
+        {
+          "level": 0.1,
+          "ber": 0.5
+        }
+      ],
+      "quantization": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.0
+        },
+        {
+          "level": 0.01,
+          "ber": 0.359375
+        },
+        {
+          "level": 0.02,
+          "ber": 0.984375
+        },
+        {
+          "level": 0.05,
+          "ber": 0.375
+        },
+        {
+          "level": 0.1,
+          "ber": 0.75
+        }
+      ]
+    },
+    "capacity_conclusion": "已验证64位；当前接口固定长度",
+    "minimum_tested_retention": 1.0,
+    "source": "reports/rp1_k1_extensions_20261115_v5/htru2/Huang2009-lattice64-v1/a0.01/S1/result.json",
+    "utility_source": "reports/rp1_k1_extensions_20261115_v5/htru2/Huang2009-lattice64-v1/a0.01/S1/result.json",
+    "source_carrier": "reports/rp1_k1_extensions_20261115_v5/htru2/Huang2009-lattice64-v1/a0.01/S1/watermarked/carrier.csv",
+    "carrier_sha256": "9ffecad3ec29e203633bc253fe5e0504a7ea991d5a3854219f057d307314d582"
+  },
+  {
+    "method": "DCT2010-lattice64-v1",
+    "name": "DCT2010",
+    "information_bits": 64,
+    "nrmse": 0.0007606170613603063,
+    "modified_cells": 21480,
+    "total_cells": 28640,
+    "modified_fraction": 0.75,
+    "baseline_ber": 0.0,
+    "utility": [
+      {
+        "method": "DCT2010-lattice64-v1",
+        "name": "DCT2010",
+        "stage": "S1",
+        "family": "LR",
+        "original_macro_f1": 0.9119292622582096,
+        "macro_f1": 0.9119292622582096,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9726256983240223,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3227,
+            25
+          ],
+          [
+            73,
+            255
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3300,
+            "TP": 3227,
+            "FP": 73,
+            "FN": 25,
+            "precision": 0.9778787878787879,
+            "recall": 0.9923124231242313,
+            "f1": 0.9850427350427351
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 280,
+            "TP": 255,
+            "FP": 25,
+            "FN": 73,
+            "precision": 0.9107142857142857,
+            "recall": 0.7774390243902439,
+            "f1": 0.8388157894736842
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_extensions_20261115_v5/htru2/DCT2010-lattice64-v1/a0.01/S1/result.json"
+      },
+      {
+        "method": "DCT2010-lattice64-v1",
+        "name": "DCT2010",
+        "stage": "S1",
+        "family": "HGB",
+        "original_macro_f1": 0.9147315773332243,
+        "macro_f1": 0.9149784238714613,
+        "macro_f1_drop_pp": -0.02468465382370333,
+        "original_accuracy": 0.9729050279329609,
+        "accuracy": 0.9729050279329609,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 2,
+        "prediction_change_percent": 0.055865921787709494,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3219,
+            33
+          ],
+          [
+            64,
+            264
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3283,
+            "TP": 3219,
+            "FP": 64,
+            "FN": 33,
+            "precision": 0.9805056350898569,
+            "recall": 0.9898523985239852,
+            "f1": 0.9851568477429227
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 297,
+            "TP": 264,
+            "FP": 33,
+            "FN": 64,
+            "precision": 0.8888888888888888,
+            "recall": 0.8048780487804879,
+            "f1": 0.8448
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": -0.02468465382370333,
+        "source": "reports/rp1_k1_extensions_20261115_v5/htru2/DCT2010-lattice64-v1/a0.01/S1/result.json"
+      },
+      {
+        "method": "DCT2010-lattice64-v1",
+        "name": "DCT2010",
+        "stage": "S1",
+        "family": "SVM",
+        "original_macro_f1": 0.9157752471530471,
+        "macro_f1": 0.9157752471530471,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9737430167597766,
+        "accuracy": 0.9737430167597766,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3228,
+            24
+          ],
+          [
+            70,
+            258
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3298,
+            "TP": 3228,
+            "FP": 70,
+            "FN": 24,
+            "precision": 0.9787750151607034,
+            "recall": 0.992619926199262,
+            "f1": 0.9856488549618321
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 282,
+            "TP": 258,
+            "FP": 24,
+            "FN": 70,
+            "precision": 0.9148936170212766,
+            "recall": 0.7865853658536586,
+            "f1": 0.8459016393442623
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_extensions_20261115_v5/htru2/DCT2010-lattice64-v1/a0.01/S1/result.json"
+      }
+    ],
+    "attacks": {
+      "delete_random": [
+        {
+          "level": 0.1,
+          "ber": 0.0625
+        },
+        {
+          "level": 0.3,
+          "ber": 0.15625
+        },
+        {
+          "level": 0.5,
+          "ber": 0.28125
+        },
+        {
+          "level": 0.7,
+          "ber": 0.3125
+        },
+        {
+          "level": 0.9,
+          "ber": 0.40625
+        }
+      ],
+      "noise": [
+        {
+          "level": 0.001,
+          "ber": 0.21875
+        },
+        {
+          "level": 0.002,
+          "ber": 0.40625
+        },
+        {
+          "level": 0.005,
+          "ber": 0.59375
+        },
+        {
+          "level": 0.01,
+          "ber": 0.734375
+        },
+        {
+          "level": 0.02,
+          "ber": 0.75
+        },
+        {
+          "level": 0.05,
+          "ber": 0.609375
+        },
+        {
+          "level": 0.1,
+          "ber": 0.578125
+        }
+      ],
+      "quantization": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.140625
+        },
+        {
+          "level": 0.005,
+          "ber": 0.3125
+        },
+        {
+          "level": 0.01,
+          "ber": 0.609375
+        },
+        {
+          "level": 0.02,
+          "ber": 0.6875
+        },
+        {
+          "level": 0.05,
+          "ber": 0.546875
+        },
+        {
+          "level": 0.1,
+          "ber": 0.53125
+        }
+      ]
+    },
+    "capacity_conclusion": "已验证64位；当前接口固定长度",
+    "minimum_tested_retention": 1.0,
+    "source": "reports/rp1_k1_extensions_20261115_v5/htru2/DCT2010-lattice64-v1/a0.01/S1/result.json",
+    "utility_source": "reports/rp1_k1_extensions_20261115_v5/htru2/DCT2010-lattice64-v1/a0.01/S1/result.json",
+    "source_carrier": "reports/rp1_k1_extensions_20261115_v5/htru2/DCT2010-lattice64-v1/a0.01/S1/watermarked/carrier.csv",
+    "carrier_sha256": "de300340c1afae04a4409c730c315fac5858e73626166c8b74ea9132a882830d"
+  },
+  {
+    "method": "WATERMILL-k1-v7",
+    "name": "WATERMILL",
+    "information_bits": 64,
+    "nrmse": 0.0018553638359633561,
+    "modified_cells": 21480,
+    "total_cells": 28640,
+    "modified_fraction": 0.75,
+    "baseline_ber": 0.0,
+    "utility": [
+      {
+        "method": "WATERMILL-k1-v7",
+        "name": "WATERMILL",
+        "stage": "S1",
+        "family": "LR",
+        "original_macro_f1": 0.9119292622582096,
+        "macro_f1": 0.9119292622582096,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9726256983240223,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3227,
+            25
+          ],
+          [
+            73,
+            255
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3300,
+            "TP": 3227,
+            "FP": 73,
+            "FN": 25,
+            "precision": 0.9778787878787879,
+            "recall": 0.9923124231242313,
+            "f1": 0.9850427350427351
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 280,
+            "TP": 255,
+            "FP": 25,
+            "FN": 73,
+            "precision": 0.9107142857142857,
+            "recall": 0.7774390243902439,
+            "f1": 0.8388157894736842
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/WATERMILL-k1-v7/a0.01/S1/result.json"
+      },
+      {
+        "method": "WATERMILL-k1-v7",
+        "name": "WATERMILL",
+        "stage": "S1",
+        "family": "HGB",
+        "original_macro_f1": 0.9147315773332243,
+        "macro_f1": 0.9147315773332243,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9729050279329609,
+        "accuracy": 0.9729050279329609,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3220,
+            32
+          ],
+          [
+            65,
+            263
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3285,
+            "TP": 3220,
+            "FP": 65,
+            "FN": 32,
+            "precision": 0.9802130898021308,
+            "recall": 0.990159901599016,
+            "f1": 0.9851613890163684
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 295,
+            "TP": 263,
+            "FP": 32,
+            "FN": 65,
+            "precision": 0.8915254237288136,
+            "recall": 0.801829268292683,
+            "f1": 0.8443017656500803
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/WATERMILL-k1-v7/a0.01/S1/result.json"
+      },
+      {
+        "method": "WATERMILL-k1-v7",
+        "name": "WATERMILL",
+        "stage": "S1",
+        "family": "SVM",
+        "original_macro_f1": 0.9157752471530471,
+        "macro_f1": 0.9157752471530471,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9737430167597766,
+        "accuracy": 0.9737430167597766,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3228,
+            24
+          ],
+          [
+            70,
+            258
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3298,
+            "TP": 3228,
+            "FP": 70,
+            "FN": 24,
+            "precision": 0.9787750151607034,
+            "recall": 0.992619926199262,
+            "f1": 0.9856488549618321
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 282,
+            "TP": 258,
+            "FP": 24,
+            "FN": 70,
+            "precision": 0.9148936170212766,
+            "recall": 0.7865853658536586,
+            "f1": 0.8459016393442623
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/WATERMILL-k1-v7/a0.01/S1/result.json"
+      }
+    ],
+    "attacks": {
+      "delete_random": [
+        {
+          "level": 0.1,
+          "ber": 0.0
+        },
+        {
+          "level": 0.3,
+          "ber": 0.0
+        },
+        {
+          "level": 0.5,
+          "ber": 0.15625
+        },
+        {
+          "level": 0.7,
+          "ber": 0.53125
+        },
+        {
+          "level": 0.9,
+          "ber": 0.9375
+        }
+      ],
+      "noise": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.5
+        },
+        {
+          "level": 0.01,
+          "ber": 0.609375
+        },
+        {
+          "level": 0.02,
+          "ber": 0.671875
+        },
+        {
+          "level": 0.05,
+          "ber": 0.65625
+        },
+        {
+          "level": 0.1,
+          "ber": 0.59375
+        }
+      ],
+      "quantization": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.0
+        },
+        {
+          "level": 0.01,
+          "ber": 0.09375
+        },
+        {
+          "level": 0.02,
+          "ber": 0.921875
+        },
+        {
+          "level": 0.05,
+          "ber": 0.640625
+        },
+        {
+          "level": 0.1,
+          "ber": 0.703125
+        }
+      ]
+    },
+    "capacity_conclusion": "已测网格内最大合格长度：256位",
+    "minimum_tested_retention": 0.7,
+    "source": "reports/rp1_k1_remaining_20261115_v7/htru2/WATERMILL-k1-v7/a0.01/S1/result.json",
+    "utility_source": "reports/rp1_k1_remaining_20261115_v7/htru2/WATERMILL-k1-v7/a0.01/S1/result.json",
+    "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/WATERMILL-k1-v7/a0.01/S1/watermarked/carrier.csv",
+    "carrier_sha256": "72beb72db21bda54a5bebcac19df1475f16786ed347ede736f964a6a61d933ef"
+  },
+  {
+    "method": "GAHSW-k1-v7",
+    "name": "GAHSW",
+    "information_bits": 64,
+    "nrmse": 0.003415692631871505,
+    "modified_cells": 21480,
+    "total_cells": 28640,
+    "modified_fraction": 0.75,
+    "baseline_ber": 0.0,
+    "utility": [
+      {
+        "method": "GAHSW-k1-v7",
+        "name": "GAHSW",
+        "stage": "S1",
+        "family": "LR",
+        "original_macro_f1": 0.9119292622582096,
+        "macro_f1": 0.9119292622582096,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9726256983240223,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3227,
+            25
+          ],
+          [
+            73,
+            255
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3300,
+            "TP": 3227,
+            "FP": 73,
+            "FN": 25,
+            "precision": 0.9778787878787879,
+            "recall": 0.9923124231242313,
+            "f1": 0.9850427350427351
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 280,
+            "TP": 255,
+            "FP": 25,
+            "FN": 73,
+            "precision": 0.9107142857142857,
+            "recall": 0.7774390243902439,
+            "f1": 0.8388157894736842
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/GAHSW-k1-v7/a0.01/S1/result.json"
+      },
+      {
+        "method": "GAHSW-k1-v7",
+        "name": "GAHSW",
+        "stage": "S1",
+        "family": "HGB",
+        "original_macro_f1": 0.9147315773332243,
+        "macro_f1": 0.9134753871954227,
+        "macro_f1_drop_pp": 0.12561901378016493,
+        "original_accuracy": 0.9729050279329609,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.027932960893850556,
+        "prediction_changed_count": 3,
+        "prediction_change_percent": 0.08379888268156424,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3221,
+            31
+          ],
+          [
+            67,
+            261
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3288,
+            "TP": 3221,
+            "FP": 67,
+            "FN": 31,
+            "precision": 0.9796228710462287,
+            "recall": 0.9904674046740467,
+            "f1": 0.9850152905198777
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 292,
+            "TP": 261,
+            "FP": 31,
+            "FN": 67,
+            "precision": 0.8938356164383562,
+            "recall": 0.7957317073170732,
+            "f1": 0.8419354838709677
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.12561901378016493,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/GAHSW-k1-v7/a0.01/S1/result.json"
+      },
+      {
+        "method": "GAHSW-k1-v7",
+        "name": "GAHSW",
+        "stage": "S1",
+        "family": "SVM",
+        "original_macro_f1": 0.9157752471530471,
+        "macro_f1": 0.9157752471530471,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9737430167597766,
+        "accuracy": 0.9737430167597766,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3228,
+            24
+          ],
+          [
+            70,
+            258
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3298,
+            "TP": 3228,
+            "FP": 70,
+            "FN": 24,
+            "precision": 0.9787750151607034,
+            "recall": 0.992619926199262,
+            "f1": 0.9856488549618321
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 282,
+            "TP": 258,
+            "FP": 24,
+            "FN": 70,
+            "precision": 0.9148936170212766,
+            "recall": 0.7865853658536586,
+            "f1": 0.8459016393442623
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/GAHSW-k1-v7/a0.01/S1/result.json"
+      }
+    ],
+    "attacks": {
+      "delete_random": [
+        {
+          "level": 0.1,
+          "ber": 0.0
+        },
+        {
+          "level": 0.3,
+          "ber": 0.0
+        },
+        {
+          "level": 0.5,
+          "ber": 0.0
+        },
+        {
+          "level": 0.7,
+          "ber": 0.0625
+        },
+        {
+          "level": 0.9,
+          "ber": 0.484375
+        }
+      ],
+      "noise": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.234375
+        },
+        {
+          "level": 0.01,
+          "ber": 0.59375
+        },
+        {
+          "level": 0.02,
+          "ber": 0.703125
+        },
+        {
+          "level": 0.05,
+          "ber": 0.625
+        },
+        {
+          "level": 0.1,
+          "ber": 0.59375
+        }
+      ],
+      "quantization": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.0
+        },
+        {
+          "level": 0.01,
+          "ber": 0.1875
+        },
+        {
+          "level": 0.02,
+          "ber": 0.46875
+        },
+        {
+          "level": 0.05,
+          "ber": 0.65625
+        },
+        {
+          "level": 0.1,
+          "ber": 0.734375
+        }
+      ]
+    },
+    "capacity_conclusion": "已验证64位；当前接口固定长度",
+    "minimum_tested_retention": 0.5,
+    "source": "reports/rp1_k1_remaining_20261115_v7/htru2/GAHSW-k1-v7/a0.01/S1/result.json",
+    "utility_source": "reports/rp1_k1_remaining_20261115_v7/htru2/GAHSW-k1-v7/a0.01/S1/result.json",
+    "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/GAHSW-k1-v7/a0.01/S1/watermarked/carrier.csv",
+    "carrier_sha256": "016dd477fcad74f737ad7046d973a92181271bff54f2b5eb6acfe92d358a152f"
+  },
+  {
+    "method": "HGW-k1-v7",
+    "name": "HGW",
+    "information_bits": 64,
+    "nrmse": 0.002303860008002846,
+    "modified_cells": 21480,
+    "total_cells": 28640,
+    "modified_fraction": 0.75,
+    "baseline_ber": 0.0,
+    "utility": [
+      {
+        "method": "HGW-k1-v7",
+        "name": "HGW",
+        "stage": "S1",
+        "family": "LR",
+        "original_macro_f1": 0.9119292622582096,
+        "macro_f1": 0.9119292622582096,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9726256983240223,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3227,
+            25
+          ],
+          [
+            73,
+            255
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3300,
+            "TP": 3227,
+            "FP": 73,
+            "FN": 25,
+            "precision": 0.9778787878787879,
+            "recall": 0.9923124231242313,
+            "f1": 0.9850427350427351
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 280,
+            "TP": 255,
+            "FP": 25,
+            "FN": 73,
+            "precision": 0.9107142857142857,
+            "recall": 0.7774390243902439,
+            "f1": 0.8388157894736842
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/HGW-k1-v7/a0.01/S1/result.json"
+      },
+      {
+        "method": "HGW-k1-v7",
+        "name": "HGW",
+        "stage": "S1",
+        "family": "HGB",
+        "original_macro_f1": 0.9147315773332243,
+        "macro_f1": 0.9144831247865217,
+        "macro_f1_drop_pp": 0.02484525467025822,
+        "original_accuracy": 0.9729050279329609,
+        "accuracy": 0.9729050279329609,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 2,
+        "prediction_change_percent": 0.055865921787709494,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3221,
+            31
+          ],
+          [
+            66,
+            262
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3287,
+            "TP": 3221,
+            "FP": 66,
+            "FN": 31,
+            "precision": 0.9799209005171889,
+            "recall": 0.9904674046740467,
+            "f1": 0.985165927511852
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 293,
+            "TP": 262,
+            "FP": 31,
+            "FN": 66,
+            "precision": 0.89419795221843,
+            "recall": 0.7987804878048781,
+            "f1": 0.8438003220611916
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.02484525467025822,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/HGW-k1-v7/a0.01/S1/result.json"
+      },
+      {
+        "method": "HGW-k1-v7",
+        "name": "HGW",
+        "stage": "S1",
+        "family": "SVM",
+        "original_macro_f1": 0.9157752471530471,
+        "macro_f1": 0.9157752471530471,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9737430167597766,
+        "accuracy": 0.9737430167597766,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3228,
+            24
+          ],
+          [
+            70,
+            258
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3298,
+            "TP": 3228,
+            "FP": 70,
+            "FN": 24,
+            "precision": 0.9787750151607034,
+            "recall": 0.992619926199262,
+            "f1": 0.9856488549618321
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 282,
+            "TP": 258,
+            "FP": 24,
+            "FN": 70,
+            "precision": 0.9148936170212766,
+            "recall": 0.7865853658536586,
+            "f1": 0.8459016393442623
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/HGW-k1-v7/a0.01/S1/result.json"
+      }
+    ],
+    "attacks": {
+      "delete_random": [
+        {
+          "level": 0.1,
+          "ber": 0.0
+        },
+        {
+          "level": 0.3,
+          "ber": 0.0
+        },
+        {
+          "level": 0.5,
+          "ber": 0.0
+        },
+        {
+          "level": 0.7,
+          "ber": 0.125
+        },
+        {
+          "level": 0.9,
+          "ber": 0.46875
+        }
+      ],
+      "noise": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.265625
+        },
+        {
+          "level": 0.01,
+          "ber": 0.421875
+        },
+        {
+          "level": 0.02,
+          "ber": 0.578125
+        },
+        {
+          "level": 0.05,
+          "ber": 0.640625
+        },
+        {
+          "level": 0.1,
+          "ber": 0.65625
+        }
+      ],
+      "quantization": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.0
+        },
+        {
+          "level": 0.01,
+          "ber": 0.28125
+        },
+        {
+          "level": 0.02,
+          "ber": 0.578125
+        },
+        {
+          "level": 0.05,
+          "ber": 0.875
+        },
+        {
+          "level": 0.1,
+          "ber": 0.890625
+        }
+      ]
+    },
+    "capacity_conclusion": "至少1024位；已达测试上限",
+    "minimum_tested_retention": 0.5,
+    "source": "reports/rp1_k1_remaining_20261115_v7/htru2/HGW-k1-v7/a0.01/S1/result.json",
+    "utility_source": "reports/rp1_k1_remaining_20261115_v7/htru2/HGW-k1-v7/a0.01/S1/result.json",
+    "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/HGW-k1-v7/a0.01/S1/watermarked/carrier.csv",
+    "carrier_sha256": "07f377d2cd2afed22e47bef481023cd7cdb9953b70d6d4944258b3e0c056c159"
+  },
+  {
+    "method": "NSHGW-k1-v7",
+    "name": "NSHGW",
+    "information_bits": 64,
+    "nrmse": 0.0017134924963371058,
+    "modified_cells": 21480,
+    "total_cells": 28640,
+    "modified_fraction": 0.75,
+    "baseline_ber": 0.0,
+    "utility": [
+      {
+        "method": "NSHGW-k1-v7",
+        "name": "NSHGW",
+        "stage": "S1",
+        "family": "LR",
+        "original_macro_f1": 0.9119292622582096,
+        "macro_f1": 0.9119292622582096,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9726256983240223,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3227,
+            25
+          ],
+          [
+            73,
+            255
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3300,
+            "TP": 3227,
+            "FP": 73,
+            "FN": 25,
+            "precision": 0.9778787878787879,
+            "recall": 0.9923124231242313,
+            "f1": 0.9850427350427351
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 280,
+            "TP": 255,
+            "FP": 25,
+            "FN": 73,
+            "precision": 0.9107142857142857,
+            "recall": 0.7774390243902439,
+            "f1": 0.8388157894736842
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/NSHGW-k1-v7/a0.01/S1/result.json"
+      },
+      {
+        "method": "NSHGW-k1-v7",
+        "name": "NSHGW",
+        "stage": "S1",
+        "family": "HGB",
+        "original_macro_f1": 0.9147315773332243,
+        "macro_f1": 0.9147315773332243,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9729050279329609,
+        "accuracy": 0.9729050279329609,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3220,
+            32
+          ],
+          [
+            65,
+            263
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3285,
+            "TP": 3220,
+            "FP": 65,
+            "FN": 32,
+            "precision": 0.9802130898021308,
+            "recall": 0.990159901599016,
+            "f1": 0.9851613890163684
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 295,
+            "TP": 263,
+            "FP": 32,
+            "FN": 65,
+            "precision": 0.8915254237288136,
+            "recall": 0.801829268292683,
+            "f1": 0.8443017656500803
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/NSHGW-k1-v7/a0.01/S1/result.json"
+      },
+      {
+        "method": "NSHGW-k1-v7",
+        "name": "NSHGW",
+        "stage": "S1",
+        "family": "SVM",
+        "original_macro_f1": 0.9157752471530471,
+        "macro_f1": 0.9157752471530471,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9737430167597766,
+        "accuracy": 0.9737430167597766,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3228,
+            24
+          ],
+          [
+            70,
+            258
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3298,
+            "TP": 3228,
+            "FP": 70,
+            "FN": 24,
+            "precision": 0.9787750151607034,
+            "recall": 0.992619926199262,
+            "f1": 0.9856488549618321
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 282,
+            "TP": 258,
+            "FP": 24,
+            "FN": 70,
+            "precision": 0.9148936170212766,
+            "recall": 0.7865853658536586,
+            "f1": 0.8459016393442623
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/NSHGW-k1-v7/a0.01/S1/result.json"
+      }
+    ],
+    "attacks": {
+      "delete_random": [
+        {
+          "level": 0.1,
+          "ber": 0.0
+        },
+        {
+          "level": 0.3,
+          "ber": 0.0
+        },
+        {
+          "level": 0.5,
+          "ber": 0.078125
+        },
+        {
+          "level": 0.7,
+          "ber": 0.25
+        },
+        {
+          "level": 0.9,
+          "ber": 0.71875
+        }
+      ],
+      "noise": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.421875
+        },
+        {
+          "level": 0.01,
+          "ber": 0.5625
+        },
+        {
+          "level": 0.02,
+          "ber": 0.578125
+        },
+        {
+          "level": 0.05,
+          "ber": 0.796875
+        },
+        {
+          "level": 0.1,
+          "ber": 0.671875
+        }
+      ],
+      "quantization": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.0
+        },
+        {
+          "level": 0.01,
+          "ber": 0.296875
+        },
+        {
+          "level": 0.02,
+          "ber": 0.65625
+        },
+        {
+          "level": 0.05,
+          "ber": 0.828125
+        },
+        {
+          "level": 0.1,
+          "ber": 0.90625
+        }
+      ]
+    },
+    "capacity_conclusion": "至少1024位；已达测试上限",
+    "minimum_tested_retention": 0.7,
+    "source": "reports/rp1_k1_remaining_20261115_v7/htru2/NSHGW-k1-v7/a0.01/S1/result.json",
+    "utility_source": "reports/rp1_k1_remaining_20261115_v7/htru2/NSHGW-k1-v7/a0.01/S1/result.json",
+    "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/NSHGW-k1-v7/a0.01/S1/watermarked/carrier.csv",
+    "carrier_sha256": "075b2cce6c2f9a4d9ed1f65ee3bb75b5c7e3d844ea130655566a14b83050908a"
+  },
+  {
+    "method": "SDHSW-k1-v7",
+    "name": "SDHSW",
+    "information_bits": 64,
+    "nrmse": 0.0010944360638585266,
+    "modified_cells": 21480,
+    "total_cells": 28640,
+    "modified_fraction": 0.75,
+    "baseline_ber": 0.0,
+    "utility": [
+      {
+        "method": "SDHSW-k1-v7",
+        "name": "SDHSW",
+        "stage": "S1",
+        "family": "LR",
+        "original_macro_f1": 0.9119292622582096,
+        "macro_f1": 0.9119292622582096,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9726256983240223,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3227,
+            25
+          ],
+          [
+            73,
+            255
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3300,
+            "TP": 3227,
+            "FP": 73,
+            "FN": 25,
+            "precision": 0.9778787878787879,
+            "recall": 0.9923124231242313,
+            "f1": 0.9850427350427351
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 280,
+            "TP": 255,
+            "FP": 25,
+            "FN": 73,
+            "precision": 0.9107142857142857,
+            "recall": 0.7774390243902439,
+            "f1": 0.8388157894736842
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/SDHSW-k1-v7/a0.01/S1/result.json"
+      },
+      {
+        "method": "SDHSW-k1-v7",
+        "name": "SDHSW",
+        "stage": "S1",
+        "family": "HGB",
+        "original_macro_f1": 0.9147315773332243,
+        "macro_f1": 0.9139774189498792,
+        "macro_f1_drop_pp": 0.07541583833451382,
+        "original_accuracy": 0.9729050279329609,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.027932960893850556,
+        "prediction_changed_count": 3,
+        "prediction_change_percent": 0.08379888268156424,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3219,
+            33
+          ],
+          [
+            65,
+            263
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3284,
+            "TP": 3219,
+            "FP": 65,
+            "FN": 33,
+            "precision": 0.9802070645554202,
+            "recall": 0.9898523985239852,
+            "f1": 0.9850061199510404
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 296,
+            "TP": 263,
+            "FP": 33,
+            "FN": 65,
+            "precision": 0.8885135135135135,
+            "recall": 0.801829268292683,
+            "f1": 0.842948717948718
+          }
+        ],
+        "conversion_drop_pp": 0.07541583833451382,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/SDHSW-k1-v7/a0.01/S1/result.json"
+      },
+      {
+        "method": "SDHSW-k1-v7",
+        "name": "SDHSW",
+        "stage": "S1",
+        "family": "SVM",
+        "original_macro_f1": 0.9157752471530471,
+        "macro_f1": 0.9157752471530471,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9737430167597766,
+        "accuracy": 0.9737430167597766,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3228,
+            24
+          ],
+          [
+            70,
+            258
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3298,
+            "TP": 3228,
+            "FP": 70,
+            "FN": 24,
+            "precision": 0.9787750151607034,
+            "recall": 0.992619926199262,
+            "f1": 0.9856488549618321
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 282,
+            "TP": 258,
+            "FP": 24,
+            "FN": 70,
+            "precision": 0.9148936170212766,
+            "recall": 0.7865853658536586,
+            "f1": 0.8459016393442623
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/SDHSW-k1-v7/a0.01/S1/result.json"
+      }
+    ],
+    "attacks": {
+      "delete_random": [
+        {
+          "level": 0.1,
+          "ber": 0.0
+        },
+        {
+          "level": 0.3,
+          "ber": 0.0
+        },
+        {
+          "level": 0.5,
+          "ber": 0.109375
+        },
+        {
+          "level": 0.7,
+          "ber": 0.515625
+        },
+        {
+          "level": 0.9,
+          "ber": 0.875
+        }
+      ],
+      "noise": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.34375
+        },
+        {
+          "level": 0.005,
+          "ber": 0.5625
+        },
+        {
+          "level": 0.01,
+          "ber": 0.65625
+        },
+        {
+          "level": 0.02,
+          "ber": 0.53125
+        },
+        {
+          "level": 0.05,
+          "ber": 0.640625
+        },
+        {
+          "level": 0.1,
+          "ber": 0.53125
+        }
+      ],
+      "quantization": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.015625
+        },
+        {
+          "level": 0.01,
+          "ber": 0.40625
+        },
+        {
+          "level": 0.02,
+          "ber": 0.5625
+        },
+        {
+          "level": 0.05,
+          "ber": 0.40625
+        },
+        {
+          "level": 0.1,
+          "ber": 0.578125
+        }
+      ]
+    },
+    "capacity_conclusion": "已测网格内最大合格长度：256位",
+    "minimum_tested_retention": 0.7,
+    "source": "reports/rp1_k1_remaining_20261115_v7/htru2/SDHSW-k1-v7/a0.01/S1/result.json",
+    "utility_source": "reports/rp1_k1_remaining_20261115_v7/htru2/SDHSW-k1-v7/a0.01/S1/result.json",
+    "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/SDHSW-k1-v7/a0.01/S1/watermarked/carrier.csv",
+    "carrier_sha256": "58ce83afb24dd19fb7363a5e957d0268423cc15e279c8127eb60c2a7d2c1da49"
+  },
+  {
+    "method": "Hu2009-k1-v7",
+    "name": "Hu2009",
+    "information_bits": 64,
+    "nrmse": 0.001574286795609121,
+    "modified_cells": 21480,
+    "total_cells": 28640,
+    "modified_fraction": 0.75,
+    "baseline_ber": 0.0,
+    "utility": [
+      {
+        "method": "Hu2009-k1-v7",
+        "name": "Hu2009",
+        "stage": "S1",
+        "family": "LR",
+        "original_macro_f1": 0.9119292622582096,
+        "macro_f1": 0.9119292622582096,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9726256983240223,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3227,
+            25
+          ],
+          [
+            73,
+            255
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3300,
+            "TP": 3227,
+            "FP": 73,
+            "FN": 25,
+            "precision": 0.9778787878787879,
+            "recall": 0.9923124231242313,
+            "f1": 0.9850427350427351
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 280,
+            "TP": 255,
+            "FP": 25,
+            "FN": 73,
+            "precision": 0.9107142857142857,
+            "recall": 0.7774390243902439,
+            "f1": 0.8388157894736842
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/Hu2009-k1-v7/a0.01/S1/result.json"
+      },
+      {
+        "method": "Hu2009-k1-v7",
+        "name": "Hu2009",
+        "stage": "S1",
+        "family": "HGB",
+        "original_macro_f1": 0.9147315773332243,
+        "macro_f1": 0.9147315773332243,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9729050279329609,
+        "accuracy": 0.9729050279329609,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3220,
+            32
+          ],
+          [
+            65,
+            263
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3285,
+            "TP": 3220,
+            "FP": 65,
+            "FN": 32,
+            "precision": 0.9802130898021308,
+            "recall": 0.990159901599016,
+            "f1": 0.9851613890163684
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 295,
+            "TP": 263,
+            "FP": 32,
+            "FN": 65,
+            "precision": 0.8915254237288136,
+            "recall": 0.801829268292683,
+            "f1": 0.8443017656500803
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/Hu2009-k1-v7/a0.01/S1/result.json"
+      },
+      {
+        "method": "Hu2009-k1-v7",
+        "name": "Hu2009",
+        "stage": "S1",
+        "family": "SVM",
+        "original_macro_f1": 0.9157752471530471,
+        "macro_f1": 0.9157752471530471,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9737430167597766,
+        "accuracy": 0.9737430167597766,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3228,
+            24
+          ],
+          [
+            70,
+            258
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3298,
+            "TP": 3228,
+            "FP": 70,
+            "FN": 24,
+            "precision": 0.9787750151607034,
+            "recall": 0.992619926199262,
+            "f1": 0.9856488549618321
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 282,
+            "TP": 258,
+            "FP": 24,
+            "FN": 70,
+            "precision": 0.9148936170212766,
+            "recall": 0.7865853658536586,
+            "f1": 0.8459016393442623
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/Hu2009-k1-v7/a0.01/S1/result.json"
+      }
+    ],
+    "attacks": {
+      "delete_random": [
+        {
+          "level": 0.1,
+          "ber": 0.0
+        },
+        {
+          "level": 0.3,
+          "ber": 0.0
+        },
+        {
+          "level": 0.5,
+          "ber": 0.0
+        },
+        {
+          "level": 0.7,
+          "ber": 0.0
+        },
+        {
+          "level": 0.9,
+          "ber": 0.0
+        }
+      ],
+      "noise": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.34375
+        },
+        {
+          "level": 0.01,
+          "ber": 0.515625
+        },
+        {
+          "level": 0.02,
+          "ber": 0.546875
+        },
+        {
+          "level": 0.05,
+          "ber": 0.53125
+        },
+        {
+          "level": 0.1,
+          "ber": 0.53125
+        }
+      ],
+      "quantization": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.0
+        },
+        {
+          "level": 0.005,
+          "ber": 0.0
+        },
+        {
+          "level": 0.01,
+          "ber": 0.171875
+        },
+        {
+          "level": 0.02,
+          "ber": 0.453125
+        },
+        {
+          "level": 0.05,
+          "ber": 0.390625
+        },
+        {
+          "level": 0.1,
+          "ber": 0.421875
+        }
+      ]
+    },
+    "capacity_conclusion": "已验证64位；当前接口固定长度",
+    "minimum_tested_retention": 0.1,
+    "source": "reports/rp1_k1_remaining_20261115_v7/htru2/Hu2009-k1-v7/a0.01/S1/result.json",
+    "utility_source": "reports/rp1_k1_remaining_20261115_v7/htru2/Hu2009-k1-v7/a0.01/S1/result.json",
+    "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/Hu2009-k1-v7/a0.01/S1/watermarked/carrier.csv",
+    "carrier_sha256": "fe8d5f01f39fef21bc8cc90d539bdb51dea8000b33b2f1e5110cbed65d4b92c2"
+  },
+  {
+    "method": "SelfID-k1-v7",
+    "name": "SelfID",
+    "information_bits": 32,
+    "nrmse": 0.0038059268144696318,
+    "modified_cells": 21480,
+    "total_cells": 28640,
+    "modified_fraction": 0.75,
+    "baseline_ber": 0.0,
+    "utility": [
+      {
+        "method": "SelfID-k1-v7",
+        "name": "SelfID",
+        "stage": "S1",
+        "family": "LR",
+        "original_macro_f1": 0.9119292622582096,
+        "macro_f1": 0.9119292622582096,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9726256983240223,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3227,
+            25
+          ],
+          [
+            73,
+            255
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3300,
+            "TP": 3227,
+            "FP": 73,
+            "FN": 25,
+            "precision": 0.9778787878787879,
+            "recall": 0.9923124231242313,
+            "f1": 0.9850427350427351
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 280,
+            "TP": 255,
+            "FP": 25,
+            "FN": 73,
+            "precision": 0.9107142857142857,
+            "recall": 0.7774390243902439,
+            "f1": 0.8388157894736842
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/SelfID-k1-v7/a0.01/S1/result.json"
+      },
+      {
+        "method": "SelfID-k1-v7",
+        "name": "SelfID",
+        "stage": "S1",
+        "family": "HGB",
+        "original_macro_f1": 0.9147315773332243,
+        "macro_f1": 0.9129667703934208,
+        "macro_f1_drop_pp": 0.17648069398035204,
+        "original_accuracy": 0.9729050279329609,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.027932960893850556,
+        "prediction_changed_count": 7,
+        "prediction_change_percent": 0.19553072625698323,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3223,
+            29
+          ],
+          [
+            69,
+            259
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3292,
+            "TP": 3223,
+            "FP": 69,
+            "FN": 29,
+            "precision": 0.9790400972053463,
+            "recall": 0.9910824108241082,
+            "f1": 0.9850244498777506
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 288,
+            "TP": 259,
+            "FP": 29,
+            "FN": 69,
+            "precision": 0.8993055555555556,
+            "recall": 0.7896341463414634,
+            "f1": 0.8409090909090909
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.17648069398035204,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/SelfID-k1-v7/a0.01/S1/result.json"
+      },
+      {
+        "method": "SelfID-k1-v7",
+        "name": "SelfID",
+        "stage": "S1",
+        "family": "SVM",
+        "original_macro_f1": 0.9157752471530471,
+        "macro_f1": 0.9157752471530471,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9737430167597766,
+        "accuracy": 0.9737430167597766,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3228,
+            24
+          ],
+          [
+            70,
+            258
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3298,
+            "TP": 3228,
+            "FP": 70,
+            "FN": 24,
+            "precision": 0.9787750151607034,
+            "recall": 0.992619926199262,
+            "f1": 0.9856488549618321
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 282,
+            "TP": 258,
+            "FP": 24,
+            "FN": 70,
+            "precision": 0.9148936170212766,
+            "recall": 0.7865853658536586,
+            "f1": 0.8459016393442623
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_remaining_20261115_v7/htru2/SelfID-k1-v7/a0.01/S1/result.json"
+      }
+    ],
+    "attacks": {
+      "delete_random": [
+        {
+          "level": 0.1,
+          "ber": 0.0
+        },
+        {
+          "level": 0.3,
+          "ber": 0.0
+        },
+        {
+          "level": 0.5,
+          "ber": 0.0
+        },
+        {
+          "level": 0.7,
+          "ber": 0.0
+        },
+        {
+          "level": 0.9,
+          "ber": 0.0
+        }
+      ],
+      "noise": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.46875
+        },
+        {
+          "level": 0.005,
+          "ber": 0.375
+        },
+        {
+          "level": 0.01,
+          "ber": 0.5625
+        },
+        {
+          "level": 0.02,
+          "ber": 0.40625
+        },
+        {
+          "level": 0.05,
+          "ber": 0.46875
+        },
+        {
+          "level": 0.1,
+          "ber": 0.46875
+        }
+      ],
+      "quantization": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.28125
+        },
+        {
+          "level": 0.005,
+          "ber": 0.5
+        },
+        {
+          "level": 0.01,
+          "ber": 0.5
+        },
+        {
+          "level": 0.02,
+          "ber": 0.4375
+        },
+        {
+          "level": 0.05,
+          "ber": 0.53125
+        },
+        {
+          "level": 0.1,
+          "ber": 0.71875
+        }
+      ]
+    },
+    "capacity_conclusion": "已验证32位；当前接口固定长度",
+    "minimum_tested_retention": 0.1,
+    "source": "reports/rp1_k1_remaining_20261115_v7/htru2/SelfID-k1-v7/a0.01/S1/result.json",
+    "utility_source": "reports/rp1_k1_remaining_20261115_v7/htru2/SelfID-k1-v7/a0.01/S1/result.json",
+    "source_carrier": "reports/rp1_k1_remaining_20261115_v7/htru2/SelfID-k1-v7/a0.01/S1/watermarked/carrier.csv",
+    "carrier_sha256": "db7d51b88f44e311825377ffad279b9013a0b8ce84459ad4ebd37b97aa553ec7"
+  },
+  {
+    "method": "SCPW-k1-v8",
+    "name": "SCPW",
+    "information_bits": 64,
+    "nrmse": 0.0005393057060414784,
+    "modified_cells": 3027,
+    "total_cells": 28640,
+    "modified_fraction": 0.1056913407821229,
+    "baseline_ber": 0.0,
+    "utility": [
+      {
+        "method": "SCPW-k1-v8",
+        "name": "SCPW",
+        "stage": "S1",
+        "family": "LR",
+        "original_macro_f1": 0.9119292622582096,
+        "macro_f1": 0.9119292622582096,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9726256983240223,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3227,
+            25
+          ],
+          [
+            73,
+            255
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3300,
+            "TP": 3227,
+            "FP": 73,
+            "FN": 25,
+            "precision": 0.9778787878787879,
+            "recall": 0.9923124231242313,
+            "f1": 0.9850427350427351
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 280,
+            "TP": 255,
+            "FP": 25,
+            "FN": 73,
+            "precision": 0.9107142857142857,
+            "recall": 0.7774390243902439,
+            "f1": 0.8388157894736842
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_scpw_20261115_v8/htru2/SCPW-k1-v8/a0.01/S1/result.json"
+      },
+      {
+        "method": "SCPW-k1-v8",
+        "name": "SCPW",
+        "stage": "S1",
+        "family": "HGB",
+        "original_macro_f1": 0.9147315773332243,
+        "macro_f1": 0.9154878872857074,
+        "macro_f1_drop_pp": -0.0756309952483103,
+        "original_accuracy": 0.9729050279329609,
+        "accuracy": 0.9731843575418995,
+        "accuracy_drop_pp": -0.027932960893861658,
+        "prediction_changed_count": 1,
+        "prediction_change_percent": 0.027932960893854747,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3221,
+            31
+          ],
+          [
+            65,
+            263
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3286,
+            "TP": 3221,
+            "FP": 65,
+            "FN": 31,
+            "precision": 0.980219111381619,
+            "recall": 0.9904674046740467,
+            "f1": 0.9853166105842766
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 294,
+            "TP": 263,
+            "FP": 31,
+            "FN": 65,
+            "precision": 0.8945578231292517,
+            "recall": 0.801829268292683,
+            "f1": 0.8456591639871383
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": -0.0756309952483103,
+        "source": "reports/rp1_k1_scpw_20261115_v8/htru2/SCPW-k1-v8/a0.01/S1/result.json"
+      },
+      {
+        "method": "SCPW-k1-v8",
+        "name": "SCPW",
+        "stage": "S1",
+        "family": "SVM",
+        "original_macro_f1": 0.9157752471530471,
+        "macro_f1": 0.9157752471530471,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9737430167597766,
+        "accuracy": 0.9737430167597766,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3228,
+            24
+          ],
+          [
+            70,
+            258
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3298,
+            "TP": 3228,
+            "FP": 70,
+            "FN": 24,
+            "precision": 0.9787750151607034,
+            "recall": 0.992619926199262,
+            "f1": 0.9856488549618321
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 282,
+            "TP": 258,
+            "FP": 24,
+            "FN": 70,
+            "precision": 0.9148936170212766,
+            "recall": 0.7865853658536586,
+            "f1": 0.8459016393442623
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_k1_scpw_20261115_v8/htru2/SCPW-k1-v8/a0.01/S1/result.json"
+      }
+    ],
+    "attacks": {
+      "delete_random": [
+        {
+          "level": 0.1,
+          "ber": 0.0
+        },
+        {
+          "level": 0.3,
+          "ber": 0.0
+        },
+        {
+          "level": 0.5,
+          "ber": 0.0
+        },
+        {
+          "level": 0.7,
+          "ber": 0.0
+        },
+        {
+          "level": 0.9,
+          "ber": 0.0
+        }
+      ],
+      "noise": [
+        {
+          "level": 0.001,
+          "ber": 0.453125
+        },
+        {
+          "level": 0.002,
+          "ber": 0.46875
+        },
+        {
+          "level": 0.005,
+          "ber": 0.515625
+        },
+        {
+          "level": 0.01,
+          "ber": 0.515625
+        },
+        {
+          "level": 0.02,
+          "ber": 0.421875
+        },
+        {
+          "level": 0.05,
+          "ber": 0.578125
+        },
+        {
+          "level": 0.1,
+          "ber": 0.53125
+        }
+      ],
+      "quantization": [
+        {
+          "level": 0.001,
+          "ber": 0.375
+        },
+        {
+          "level": 0.002,
+          "ber": 0.546875
+        },
+        {
+          "level": 0.005,
+          "ber": 0.5
+        },
+        {
+          "level": 0.01,
+          "ber": 0.546875
+        },
+        {
+          "level": 0.02,
+          "ber": 0.59375
+        },
+        {
+          "level": 0.05,
+          "ber": 0.53125
+        },
+        {
+          "level": 0.1,
+          "ber": 0.453125
+        }
+      ]
+    },
+    "capacity_conclusion": "至少1024位；已达测试上限",
+    "minimum_tested_retention": 0.1,
+    "source": "reports/rp1_k1_scpw_20261115_v8/htru2/SCPW-k1-v8/a0.01/S1/result.json",
+    "utility_source": "reports/rp1_k1_scpw_20261115_v8/htru2/SCPW-k1-v8/a0.01/S1/result.json",
+    "source_carrier": "reports/rp1_k1_scpw_20261115_v8/htru2/SCPW-k1-v8/a0.01/S1/watermarked/carrier.csv",
+    "carrier_sha256": "f553aca3c3b121a9d53f9a5acc496f7e6205c55e2a8d36ef7006b25a2cc87bec"
+  },
+  {
+    "method": "Farfoura-rowwise64-v2",
+    "name": "Farfoura-rowwise",
+    "information_bits": 64,
+    "nrmse": 0.0008575019702032891,
+    "modified_cells": 21480,
+    "total_cells": 28640,
+    "modified_fraction": 0.75,
+    "baseline_ber": 0.0,
+    "utility": [
+      {
+        "method": "Farfoura-rowwise64-v2",
+        "name": "Farfoura-rowwise",
+        "stage": "S1",
+        "family": "LR",
+        "original_macro_f1": 0.9119292622582096,
+        "macro_f1": 0.9119292622582096,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9726256983240223,
+        "accuracy": 0.9726256983240223,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3227,
+            25
+          ],
+          [
+            73,
+            255
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3300,
+            "TP": 3227,
+            "FP": 73,
+            "FN": 25,
+            "precision": 0.9778787878787879,
+            "recall": 0.9923124231242313,
+            "f1": 0.9850427350427351
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 280,
+            "TP": 255,
+            "FP": 25,
+            "FN": 73,
+            "precision": 0.9107142857142857,
+            "recall": 0.7774390243902439,
+            "f1": 0.8388157894736842
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_farfoura_utility_20261115_v1/summary.json"
+      },
+      {
+        "method": "Farfoura-rowwise64-v2",
+        "name": "Farfoura-rowwise",
+        "stage": "S1",
+        "family": "HGB",
+        "original_macro_f1": 0.9147315773332243,
+        "macro_f1": 0.9147315773332243,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9729050279329609,
+        "accuracy": 0.9729050279329609,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3220,
+            32
+          ],
+          [
+            65,
+            263
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3285,
+            "TP": 3220,
+            "FP": 65,
+            "FN": 32,
+            "precision": 0.9802130898021308,
+            "recall": 0.990159901599016,
+            "f1": 0.9851613890163684
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 295,
+            "TP": 263,
+            "FP": 32,
+            "FN": 65,
+            "precision": 0.8915254237288136,
+            "recall": 0.801829268292683,
+            "f1": 0.8443017656500803
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_farfoura_utility_20261115_v1/summary.json"
+      },
+      {
+        "method": "Farfoura-rowwise64-v2",
+        "name": "Farfoura-rowwise",
+        "stage": "S1",
+        "family": "SVM",
+        "original_macro_f1": 0.9157752471530471,
+        "macro_f1": 0.9157752471530471,
+        "macro_f1_drop_pp": 0.0,
+        "original_accuracy": 0.9737430167597766,
+        "accuracy": 0.9737430167597766,
+        "accuracy_drop_pp": 0.0,
+        "prediction_changed_count": 0,
+        "prediction_change_percent": 0.0,
+        "paired_prediction_source": null,
+        "confusion_matrix": [
+          [
+            3228,
+            24
+          ],
+          [
+            70,
+            258
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "0",
+            "support": 3252,
+            "predicted": 3298,
+            "TP": 3228,
+            "FP": 70,
+            "FN": 24,
+            "precision": 0.9787750151607034,
+            "recall": 0.992619926199262,
+            "f1": 0.9856488549618321
+          },
+          {
+            "label": "1",
+            "support": 328,
+            "predicted": 282,
+            "TP": 258,
+            "FP": 24,
+            "FN": 70,
+            "precision": 0.9148936170212766,
+            "recall": 0.7865853658536586,
+            "f1": 0.8459016393442623
+          }
+        ],
+        "conversion_drop_pp": 0.0,
+        "drop_vs_conversion_pp": 0.0,
+        "source": "reports/rp1_farfoura_utility_20261115_v1/summary.json"
+      }
+    ],
+    "attacks": {
+      "delete_random": [
+        {
+          "level": 0.1,
+          "ber": 0.0
+        },
+        {
+          "level": 0.3,
+          "ber": 0.0
+        },
+        {
+          "level": 0.5,
+          "ber": 0.0
+        },
+        {
+          "level": 0.7,
+          "ber": 0.0625
+        },
+        {
+          "level": 0.9,
+          "ber": 0.40625
+        }
+      ],
+      "noise": [
+        {
+          "level": 0.001,
+          "ber": 0.46875
+        },
+        {
+          "level": 0.002,
+          "ber": 0.578125
+        },
+        {
+          "level": 0.005,
+          "ber": 0.515625
+        },
+        {
+          "level": 0.01,
+          "ber": 0.46875
+        },
+        {
+          "level": 0.02,
+          "ber": 0.546875
+        },
+        {
+          "level": 0.05,
+          "ber": 0.375
+        },
+        {
+          "level": 0.1,
+          "ber": 0.546875
+        }
+      ],
+      "quantization": [
+        {
+          "level": 0.001,
+          "ber": 0.0
+        },
+        {
+          "level": 0.002,
+          "ber": 0.515625
+        },
+        {
+          "level": 0.005,
+          "ber": 0.25
+        },
+        {
+          "level": 0.01,
+          "ber": 0.375
+        },
+        {
+          "level": 0.02,
+          "ber": 0.40625
+        },
+        {
+          "level": 0.05,
+          "ber": 0.390625
+        },
+        {
+          "level": 0.1,
+          "ber": 0.265625
+        }
+      ]
+    },
+    "capacity_conclusion": "已测网格内最大合格长度：64位",
+    "minimum_tested_retention": 0.5,
+    "source": "reports/rp1_farfoura_robustness_20261115_v2/baseline/result.json",
+    "utility_source": "reports/rp1_farfoura_utility_20261115_v1/summary.json",
+    "source_carrier": "reports/rp1_farfoura_robustness_20261115_v2/baseline/watermarked.npy",
+    "carrier_sha256": "363ed6eb1fc1382a9bf0864da15f6f5fa5a4be33bd8b34973259fd1de8feff89"
+  }
+]

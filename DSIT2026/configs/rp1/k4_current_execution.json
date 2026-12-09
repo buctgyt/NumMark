@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "task": "海洋热浪识别／领域计算用途",
+  "config": "configs/rp1/k4_mhw_domain_v1.json",
+  "runner": "scripts/rp1/run_k4_mhw_domain_v1.py",
+  "report": "reports/rp1_k4_mhw_20261115_v1/海洋热浪识别_原始结果与水印用途.html",
+  "summary": "reports/rp1_k4_mhw_20261115_v1/run_summary.json",
+  "display_summary": "reports/rp1_k4_mhw_20261115_v1/display_summary.json",
+  "status": "verified",
+  "model_fits": 0,
+  "attacks_run": false
+}

@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "date": "2026-11-14",
+  "authorized_scope": "raw_classification_baselines_only",
+  "watermark_experiments_authorized": false,
+  "seed": 20261114,
+  "threads": 1,
+  "candidate_timeout_seconds": 600,
+  "runner": "scripts/rp1/run_k1_baselines.py",
+  "output": "reports/rp1_k1_baselines_20261114",
+  "datasets": {
+    "dry_bean": "configs/rp1/k1_dry_bean_task_v1.json",
+    "htru2": "configs/rp1/k1_htru2_task_v1.json",
+    "gas_drift": "configs/rp1/k1_gas_drift_task_v1.json"
+  },
+  "selection": "每族原始dev宏F1最高；1e-12内并列取最小候选ID；不合并dev重训",
+  "retry": "成功或失败的候选都不自动重跑；中断记录保留",
+  "runtime": {
+    "status": "项目独立环境.venv-rp1-k1；固定依赖版本",
+    "python": "3.10.20",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.13.1",
+      "scikit-learn": "1.6.1",
+      "pandas": "2.2.3",
+      "openpyxl": "3.1.5",
+      "joblib": "1.4.2",
+      "threadpoolctl": "3.5.0"
+    },
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "record": "保存Python完整版本、依赖清单、操作系统、CPU与BLAS信息；参数未列项使用scikit-learn 1.6.1默认值，并导出get_params(deep=True)",
+    "revision_reason": "原方案Python3.11尚未建立；使用现有Python3.10.20创建独立环境，保持全部科学计算依赖版本。训练前登记此调整。"
+  }
+}

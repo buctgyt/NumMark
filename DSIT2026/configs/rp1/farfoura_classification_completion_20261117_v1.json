@@ -1,0 +1,31 @@
+{
+  "method": "Farfoura-rowwise64-k1-completion-v1",
+  "core": "scripts/rp1/farfoura_rowwise_v2.py",
+  "authorization": "用户要求修复分类未完/未测条件；未完无法在固定配置下修复的可排除。仅补齐Farfoura三个未执行条件。",
+  "conditions": [
+    {
+      "dataset": "dry_bean",
+      "stage": "S1"
+    },
+    {
+      "dataset": "dry_bean",
+      "stage": "S2"
+    },
+    {
+      "dataset": "htru2",
+      "stage": "S2"
+    }
+  ],
+  "alpha": 0.01,
+  "gamma": 1,
+  "budget_ticks": 10,
+  "quantum": "alpha*original training SD/10.5",
+  "bits": 64,
+  "seed": 20261114,
+  "repeats": 1,
+  "automatic_retry": false,
+  "original_retraining": 0,
+  "conversion": "reuse exact div10.5 saved arrays, models and scores",
+  "no_attacks": true,
+  "output": "reports/rp1_farfoura_classification_completion_20261117_v1"
+}

@@ -1,0 +1,185 @@
+{
+  "version": "1.0",
+  "authorization": "用户明确授权原始海洋热浪程序结果与首批水印领域计算用途实验",
+  "output": "reports/rp1_k4_mhw_20261115_v1",
+  "source_data": "results/rp1_daily_mhw_dhw_v1",
+  "stage": "S3",
+  "purpose": "领域计算用途",
+  "regions": [
+    {
+      "id": "NE_Pacific",
+      "name": "东北太平洋",
+      "bounds": [
+        42,
+        46,
+        211,
+        215
+      ]
+    },
+    {
+      "id": "West_Mediterranean",
+      "name": "西地中海",
+      "bounds": [
+        38,
+        42,
+        3,
+        7
+      ]
+    },
+    {
+      "id": "GBR_nearby",
+      "name": "大堡礁邻近海域",
+      "bounds": [
+        -20,
+        -16,
+        145,
+        149
+      ]
+    },
+    {
+      "id": "Caribbean",
+      "name": "加勒比海",
+      "bounds": [
+        16,
+        20,
+        292,
+        296
+      ]
+    }
+  ],
+  "climatology_years": [
+    1982,
+    2011
+  ],
+  "host_years": [
+    2012,
+    2021
+  ],
+  "score_years": [
+    2013,
+    2020
+  ],
+  "author_commit": "d7292bf08ade0af213fa760b0d7e4adfe5f52894",
+  "author_source": "sources/marineHeatWaves.py",
+  "author_runtime": "sources/marineHeatWaves_compat.py",
+  "detect": {
+    "climatologyPeriod": [
+      1982,
+      2011
+    ],
+    "pctile": 90,
+    "windowHalfWidth": 5,
+    "smoothPercentile": true,
+    "smoothPercentileWidth": 31,
+    "minDuration": 5,
+    "joinAcrossGaps": true,
+    "maxGap": 2,
+    "maxPadLength": false,
+    "coldSpells": false,
+    "Ly": false
+  },
+  "methods": [
+    {
+      "id": "QIM-mhw-domain-v1",
+      "parent": "QIM-grouped64-v2",
+      "label": "QIM",
+      "divisor": 1.0,
+      "native_field": "bits"
+    },
+    {
+      "id": "LiT-mhw-domain-v1",
+      "parent": "Li-T-lattice64",
+      "label": "Li-T",
+      "divisor": 1.5,
+      "native_field": "bits"
+    },
+    {
+      "id": "ATBaM-mhw-domain-v1",
+      "parent": "ATBaM-lattice64-v1",
+      "label": "ATBaM",
+      "divisor": 4.5,
+      "native_field": "paper_bits"
+    },
+    {
+      "id": "Li2005-mhw-domain-v1",
+      "parent": "Li2005-lattice64-v1",
+      "label": "Li2005",
+      "divisor": 1.5,
+      "native_field": "bits"
+    },
+    {
+      "id": "Zhang2011-mhw-domain-v1",
+      "parent": "Zhang2011-lattice64-v1",
+      "label": "Zhang2011",
+      "divisor": 1.5,
+      "native_field": "bits"
+    },
+    {
+      "id": "Gort2017-mhw-domain-v1",
+      "parent": "Gort2017-lattice64-v1",
+      "label": "Gort2017",
+      "divisor": 4.5,
+      "native_field": "bits"
+    },
+    {
+      "id": "Huang2009-mhw-domain-v1",
+      "parent": "Huang2009-lattice64-v1",
+      "label": "Huang2009",
+      "divisor": 1.5,
+      "native_field": "bits"
+    },
+    {
+      "id": "DCT2010-mhw-domain-v1",
+      "parent": "DCT2010-lattice64-v1",
+      "label": "DCT2010",
+      "divisor": 7.5,
+      "native_field": "bits"
+    }
+  ],
+  "alphas": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "conditions": 96,
+  "message": "SHA256(K1-utility-20261114/message) first 8 bytes, 64 raw information bits",
+  "key": "SHA256(K1-utility-20261114/key), public experiment key",
+  "seed": 20261114,
+  "repeats": 1,
+  "automatic_retry": false,
+  "extra_ecc_crc": false,
+  "carrier": {
+    "unit": "one actual daily SST at one original ocean grid cell",
+    "organization": "long relation: stable global grid index and ordinal date, one mutable SST field; daily order and grid unchanged for domain program",
+    "scale": "population SD (ddof=0) of each grid original 1982-2011 SST; no centering",
+    "candidate_rule": "all fixed ocean grid-days in 2012-2021 with nonzero reference SD; all methods and strengths share cells",
+    "receive": "float64 NPY in Celsius, reload then normalize with public reference SD before independent extraction",
+    "auxiliary": "grid/date coordinates and reference SD; no original host temperatures supplied to extractor"
+  },
+  "constraints": {
+    "finite": true,
+    "physical_range": "source NetCDF valid_min=-300, valid_max=4500, multiplied by recorded scale_factor=0.009999999776482582",
+    "per_cell": "abs(delta_C)<=alpha*reference_SD",
+    "nrmse": "sqrt(mean((delta_C/reference_SD)^2)) across all nonconstant host grid-days; B=alpha",
+    "repair": "no clipping, projection, changed candidates, tuning or retry"
+  },
+  "utility": {
+    "reference": "original SST processed once by same pinned author detect",
+    "climate": "ONLY 1982-2011 subset passed as alternateClimatology; never watermarked",
+    "processing": "full author detect per grid with fixed arguments; detect continuous 2012-2021 first",
+    "membership": "inclusive merged event intervals including short joined gaps",
+    "score": "2013-2020 all preselected grid-days; changed membership count / fixed grid-day count",
+    "metric": "U08 event membership change fraction; displayed as percent",
+    "boundary": "retain events touching host boundaries and crossing years; record flags",
+    "missing": "reject any NaN/Inf before detect",
+    "conversion": "after gate only; exact float64 delivered-array SHA256 cache per region; identical conversion shared",
+    "training": false
+  },
+  "gate": "BER=0, complete native output and finite/physical/immutable/budget checks pass before utility or conversion calculation",
+  "resources": {
+    "workers": 8,
+    "threads": 1,
+    "per_job_timeout_seconds": 7200
+  },
+  "scope": "no attacks, capacity, retention-ratio, DHW or model training; historical results preserved"
+}

@@ -1,0 +1,397 @@
+{
+  "task_id": "K1",
+  "title": "K1 豆类品种识别任务配置表",
+  "version": "1.2",
+  "date": "2026-11-14",
+  "status": "baseline_execution_authorized",
+  "experiments_authorized": true,
+  "rule_origin": "16项特征及品种识别用途沿用公开数据；划分、参数搜索和水印输入规则由本项目规定。",
+  "data": {
+    "name": "UCI Dry Bean",
+    "doi": "10.24432/C50S4B",
+    "url": "https://archive.ics.uci.edu/static/public/602/dry+bean+dataset.zip",
+    "member": "DryBeanDataset/Dry_Bean_Dataset.xlsx",
+    "sheet_index": 0,
+    "header_row": 1,
+    "expected_rows": 13611,
+    "row_id": "原工作表行号，首条记录为2；与文件SHA256共同标识记录",
+    "features": [
+      "Area",
+      "Perimeter",
+      "MajorAxisLength",
+      "MinorAxisLength",
+      "AspectRatio",
+      "Eccentricity",
+      "ConvexArea",
+      "EquivDiameter",
+      "Extent",
+      "Solidity",
+      "roundness",
+      "Compactness",
+      "ShapeFactor1",
+      "ShapeFactor2",
+      "ShapeFactor3",
+      "ShapeFactor4"
+    ],
+    "integer_features": [
+      "Area",
+      "ConvexArea"
+    ],
+    "target": "Class",
+    "classes": [
+      "BARBUNYA",
+      "BOMBAY",
+      "CALI",
+      "DERMASON",
+      "HOROZ",
+      "SEKER",
+      "SIRA"
+    ],
+    "class_codes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "column_order": "官方XLSX列名AspectRation显式映射为AspectRatio；其余列名必须与features及Class完全一致，按features顺序读取。数值不变。",
+    "missing_policy": "发现缺失、NaN、Inf、未知标签或字段类型不符，停止数据准备并列出行列；不填补、不删行",
+    "hash_policy": "首次取得文件时计算ZIP及XLSX的SHA256并写入data_manifest.json；后续条件只读取该副本并核对哈希",
+    "source_feature_aliases": {
+      "AspectRation": "AspectRatio"
+    }
+  },
+  "split": {
+    "count": 1,
+    "seed": 20261114,
+    "names": [
+      "train",
+      "dev",
+      "test"
+    ],
+    "fractions": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "group_key": "按16列顺序，把每个数转为float64后用float.hex()表示，以ASCII竖线连接；对UTF-8字节取SHA256",
+    "duplicate_policy": "16个数值全部相同的记录归为一组，保留每条记录及其原行号；一组只进入一个集合",
+    "label_conflict": "同组出现不同Class时停止划分，输出冲突清单；不投票改标签或自动删除",
+    "group_order": "每类内按SHA256(UTF-8字符串：20261114|类别原名|group_key)升序排列；哈希并列按group_key升序",
+    "cut_rule": "令N为该类行数，S_k为前k组累计行数，G为组数。在1≤i<j≤G−1中选择使|5S_i−3N|+|5S_j−4N|最小的(i,j)；并列按(i,j)字典序。前i组为train，随后至j组为dev，其余为test。每类少于3组则停止。",
+    "row_order": "集合内部按原工作表行号升序；保存split_manifest.csv，含row_id、Class、group_key、split",
+    "ratio_note": "60/20/20是各类目标比例；完整重复组不拆开，报告实际行数和比例",
+    "cv": false,
+    "resampling": false
+  },
+  "input": {
+    "model_dtype": "float64，二维C连续数组；整数列仅在模型接口转浮点，保存时仍为整数",
+    "watermark_scale": "原始特征尺度；标准化之前嵌入，模型读取保存并重新加载后的数值",
+    "storage": "规范载体使用UTF-8 CSV：整数列十进制整数，其他特征用17位有效数字（.17g）；读取时恢复float64。未经修改的往返读写须逐元素相等。Class及row_id单独保管。",
+    "mutable_columns": "全部16个特征为候选载体列；每个水印配置登记实际修改列，三类模型共用同一份水印载体",
+    "immutable": [
+      "Class",
+      "row_id",
+      "feature_names",
+      "row_order",
+      "split_membership"
+    ],
+    "hard_constraints": [
+      "所有特征为有限数；除Eccentricity外全部严格大于0",
+      "Area、ConvexArea为整数，ConvexArea≥Area",
+      "MajorAxisLength≥MinorAxisLength>0；AspectRatio≥1",
+      "0≤Eccentricity<1；0<Extent≤1；0<Solidity≤1",
+      "行数、行顺序、列顺序、标签和划分身份保持不变"
+    ],
+    "on_constraint_violation": "保留异常位置和载体，标记该条件的输入约束未通过；不裁剪、取整修复、删行或替换回原值，不为该条件生成合格用途结论",
+    "feature_processing": "保留全部16列；不做PCA、特征筛选、对数变换、离群值截断、过采样或类别重加权",
+    "derived_features": "直接读取保存的16列，不自动重算派生特征。公式残差用于检查关系变化，不以逐位相等作为水印兼容性的门槛。",
+    "formula_diagnostics": [
+      {
+        "field": "AspectRatio",
+        "formula": "MajorAxisLength / MinorAxisLength",
+        "basis": "长短轴比的定义"
+      },
+      {
+        "field": "Eccentricity",
+        "formula": "sqrt(1 - (MinorAxisLength / MajorAxisLength)^2)",
+        "basis": "等效椭圆离心率的几何定义"
+      },
+      {
+        "field": "EquivDiameter",
+        "formula": "sqrt(4 * Area / pi)",
+        "basis": "等面积圆直径的几何定义"
+      },
+      {
+        "field": "Solidity",
+        "formula": "Area / ConvexArea",
+        "basis": "面积与凸包面积之比"
+      },
+      {
+        "field": "roundness",
+        "formula": "4 * pi * Area / Perimeter^2",
+        "basis": "UCI给出的公式"
+      },
+      {
+        "field": "Compactness",
+        "formula": "EquivDiameter / MajorAxisLength",
+        "basis": "UCI给出的公式"
+      }
+    ],
+    "diagnostic_output": "逐行保存原始及水印值减去对应公式计算值的残差；不补算Extent及ShapeFactor1—4，不新增用途评分指标",
+    "scaler": {
+      "class": "sklearn.preprocessing.StandardScaler",
+      "params": {
+        "copy": true,
+        "with_mean": true,
+        "with_std": true
+      },
+      "ddof": 0,
+      "constant_feature_scale": 1,
+      "fit": "仅当前训练分支的train特征；dev/test仅transform"
+    }
+  },
+  "models": [
+    {
+      "id": "LR",
+      "name": "多项逻辑回归",
+      "role": "共同算法：线性分类",
+      "class": "sklearn.linear_model.LogisticRegression",
+      "preprocessing": "StandardScaler",
+      "params": {
+        "penalty": "l2",
+        "dual": false,
+        "solver": "lbfgs",
+        "fit_intercept": true,
+        "max_iter": 5000,
+        "tol": 1e-06,
+        "class_weight": null,
+        "random_state": 20261114,
+        "warm_start": false,
+        "n_jobs": 1
+      },
+      "grid": {
+        "C": [
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ]
+      },
+      "candidate_count": 4,
+      "rationale": "作为线性方法参照；C按十倍间隔覆盖四档正则化强度。lbfgs在七分类中使用多项损失。"
+    },
+    {
+      "id": "HGB",
+      "name": "直方图梯度提升树",
+      "role": "共同算法：树模型非线性分类",
+      "class": "sklearn.ensemble.HistGradientBoostingClassifier",
+      "preprocessing": "直接输入16个原始尺度特征",
+      "params": {
+        "loss": "log_loss",
+        "learning_rate": 0.1,
+        "max_iter": 200,
+        "max_depth": null,
+        "min_samples_leaf": 20,
+        "max_features": 1.0,
+        "max_bins": 255,
+        "categorical_features": null,
+        "monotonic_cst": null,
+        "interaction_cst": null,
+        "warm_start": false,
+        "early_stopping": false,
+        "random_state": 20261114,
+        "class_weight": null
+      },
+      "grid": {
+        "max_leaf_nodes": [
+          15,
+          31
+        ],
+        "l2_regularization": [
+          0.0,
+          1.0
+        ]
+      },
+      "candidate_count": 4,
+      "rationale": "考察特征阈值与交互关系；选择两档叶节点上限和两档L2约束，固定200轮。关闭自动早停，避免内部另划验证集。"
+    },
+    {
+      "id": "SVM",
+      "name": "RBF支持向量机",
+      "role": "同一划分下的文献算法族参照",
+      "class": "sklearn.svm.SVC",
+      "preprocessing": "StandardScaler",
+      "params": {
+        "kernel": "rbf",
+        "shrinking": true,
+        "probability": false,
+        "tol": 0.001,
+        "cache_size": 512,
+        "class_weight": null,
+        "max_iter": -1,
+        "decision_function_shape": "ovr",
+        "break_ties": false,
+        "random_state": 20261114
+      },
+      "grid": {
+        "C": [
+          1.0,
+          10.0,
+          100.0
+        ],
+        "gamma": [
+          0.01,
+          0.0625,
+          0.1
+        ]
+      },
+      "candidate_count": 9,
+      "rationale": "原研究包含SVM；本项目明确选RBF核，以1/16为中间gamma并比较两侧尺度。关闭概率估计及其内部交叉验证。SVC多分类训练采用一对一，ovr仅规定决策函数输出形式。"
+    }
+  ],
+  "selection": {
+    "scope": "三类模型分别选参数并保留各自结果，不只保留最优算法",
+    "score": "dev宏F1，七类固定，average=macro，zero_division=0",
+    "enumeration": "按models内grid键的书写顺序、各数组顺序作笛卡尔积；编号分别为LR-01…04、HGB-01…04、SVM-01…09",
+    "tie": "与该模型族最高dev宏F1之差≤1e-12视为并列，选候选编号最小者",
+    "fit_count": "17个不同参数配置各拟合一次；固定同一划分与种子",
+    "refit": false,
+    "selected_artifact": "复用选参过程中已经拟合的模型与预处理器；不把dev合并进train重训",
+    "failure": "候选发生异常、产生非有限输出或ConvergenceWarning时，保存日志并记为无效候选；本轮不自动增加迭代或重试。该模型族全部无效则记为未完成，保留其他模型结果。",
+    "test_use": "选参结束后才读取test标签评分；不按test分数扩网格、改模型或换划分",
+    "watermark_tuning": false
+  },
+  "stages": [
+    {
+      "id": "S1",
+      "purpose": "使用数据时的分类用途保持",
+      "watermark_input": "test的16列特征，实际修改列按水印配置登记",
+      "train_input": "原始train与原始标签",
+      "preprocessing": "复用原始train拟合的StandardScaler；HGB直接读取水印特征",
+      "model": "复用原始开发集选出的三个模型，参数及模型权重均固定",
+      "reference": "同一test的原始特征预测及原始Class",
+      "metrics": [
+        "U05",
+        "U08"
+      ],
+      "additional_report_fields": [
+        "accuracy_original",
+        "accuracy_watermarked",
+        "accuracy_drop_pp"
+      ]
+    },
+    {
+      "id": "S2",
+      "purpose": "用水印数据训练时的分类用途保持",
+      "watermark_input": "train的16列特征，标签保留原始副本",
+      "train_input": "水印train与原始标签",
+      "preprocessing": "LR/SVM在水印train上各自拟合StandardScaler；HGB直接读取水印train",
+      "model": "沿用原始开发集选定的参数及种子，每个水印条件各训练一次；不再次搜索参数",
+      "reference": "干净test及原始Class；与保存的原始模型结果配对",
+      "metrics": [
+        "U11a"
+      ],
+      "additional_report_fields": [
+        "accuracy_original",
+        "accuracy_watermarked",
+        "accuracy_drop_pp"
+      ]
+    }
+  ],
+  "scoring": {
+    "class_order": "data.classes顺序，编码0至6",
+    "predict": "各模型直接调用predict；保留预测类别，不按test调阈值",
+    "macro_f1": "七类F1的算术平均；F1_k=2TP_k/(2TP_k+FP_k+FN_k)，分母为0时该类F1记0",
+    "U05_U11a": "100×(原始宏F1−水印宏F1)，单位百分点；负值保留",
+    "U08": "100×原始与水印预测类别不同的test记录数/test记录总数，单位%；仅用于S1",
+    "majority_baseline": "始终预测train中行数最多的类别；并列按data.classes先后选取",
+    "quality": "实现检查通过，test宏F1高于多数类参照且七类召回均大于0；另记录与SVM的宏F1差。所有预定模型的结果均保留。",
+    "diagnostics": "记录逐类Precision、Recall、F1、7×7混淆矩阵、每类真实/预测数量及逐行预测；按原始行逐条等权计分",
+    "interpretation": "分别报告原始能力与水印带来的变化。此配置回答分类性能是否变化；分选业务的合格线需由具体业务要求给出。",
+    "accuracy": "正确预测的评价记录数/评价记录总数；原始值、水印值均保留",
+    "accuracy_decrease": "100×(原始准确率−水印准确率)，单位百分点；负值保留；作为文献对照列"
+  },
+  "runtime": {
+    "status": "项目独立环境.venv-rp1-k1；固定依赖版本",
+    "python": "3.10.20",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.13.1",
+      "scikit-learn": "1.6.1",
+      "pandas": "2.2.3",
+      "openpyxl": "3.1.5",
+      "joblib": "1.4.2",
+      "threadpoolctl": "3.5.0"
+    },
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "record": "保存Python完整版本、依赖清单、操作系统、CPU与BLAS信息；参数未列项使用scikit-learn 1.6.1默认值，并导出get_params(deep=True)",
+    "revision_reason": "原方案Python3.11尚未建立；使用现有Python3.10.20创建独立环境，保持全部科学计算依赖版本。训练前登记此调整。"
+  },
+  "outputs": [
+    {
+      "file": "data_manifest.json",
+      "content": "来源、ZIP/XLSX哈希、版本、字段、类别计数和输入检查"
+    },
+    {
+      "file": "split_manifest.csv",
+      "content": "原始行号、类别、重复组、集合；另存各类各集合行数与实际比例"
+    },
+    {
+      "file": "candidate_scores.csv",
+      "content": "17个候选的参数、开发宏F1、状态和日志路径；失败候选也留行"
+    },
+    {
+      "file": "selected_models.json + models/",
+      "content": "三类模型选定参数、已拟合模型和预处理器、运行环境及SHA256"
+    },
+    {
+      "file": "raw_predictions.csv + raw_quality.json",
+      "content": "每条test的真实/预测类别、多数类预测；宏F1、准确率、逐类Precision/Recall/F1、混淆矩阵、与SVM差值及检查状态"
+    },
+    {
+      "file": "watermark_condition.json + input_checks/",
+      "content": "阶段、载体哈希、实际修改列、水印算法配置、固定消息/密钥引用、随机种子、失真预算与输入约束检查"
+    },
+    {
+      "file": "paired_predictions.csv + utility_scores.json",
+      "content": "各水印条件逐行预测、宏F1和准确率的原始/水印值及下降百分点；S1另存U08，保留符号、分子分母"
+    }
+  ],
+  "sources": [
+    {
+      "name": "UCI Dry Bean：数据、字段和几何量说明",
+      "url": "https://archive.ics.uci.edu/dataset/602/dry+bean+dataset"
+    },
+    {
+      "name": "Köklü & Özkan（2020）：品种识别用途及SVM等模型；原研究采用10折验证",
+      "url": "https://ilkeraliozkan.com.tr/publication/koklu-multiclass-2020/"
+    },
+    {
+      "name": "scikit-learn 1.6.1：LogisticRegression参数",
+      "url": "https://scikit-learn.org/1.6/modules/generated/sklearn.linear_model.LogisticRegression.html"
+    },
+    {
+      "name": "scikit-learn 1.6.1：HGB参数与自动早停规则",
+      "url": "https://scikit-learn.org/1.6/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html"
+    },
+    {
+      "name": "scikit-learn 1.6.1：SVC参数及多分类处理",
+      "url": "https://scikit-learn.org/1.6/modules/generated/sklearn.svm.SVC.html"
+    },
+    {
+      "name": "scikit-learn 1.6.1：StandardScaler与训练集统计量",
+      "url": "https://scikit-learn.org/1.6/modules/generated/sklearn.preprocessing.StandardScaler.html"
+    }
+  ],
+  "revision_note": "把原总表中笼统的字段约束拆为基本合法性检查与公式关系诊断：类型、范围及身份约束决定输入是否合格；公式残差记录关系变化，不将全部派生公式的逐位相等追加为兼容性门槛。",
+  "task_family": "K1 已知类别识别",
+  "common_rules": "configs/rp1/classification_evaluation_coverage_v1.json",
+  "authorization_scope": "仅原始分类基线；不运行水印或BER实验"
+}

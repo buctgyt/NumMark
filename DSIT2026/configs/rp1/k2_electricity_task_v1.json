@@ -1,0 +1,90 @@
+{
+  "version": "1.0",
+  "task": "电力负荷预测",
+  "task_type": "时间序列预测",
+  "authorization": "完成可执行配置并开展原始数据预测基线；不运行水印与攻击实验",
+  "data_dir": "data/rp1_k2_electricity_v1",
+  "output_dir": "reports/rp1_k2_baselines_20261115",
+  "dataset": {
+    "name": "Monash Electricity Hourly v3",
+    "url": "https://zenodo.org/records/4656140",
+    "doi": "10.5281/zenodo.4656140",
+    "zip": "source/electricity_hourly_dataset.zip",
+    "zip_md5": "18096614662b02640d265ad2a6a416bd",
+    "member": "electricity_hourly_dataset.tsf",
+    "series_count": 321,
+    "length": 26304,
+    "frequency": "hourly",
+    "missing": "reject",
+    "nonnegative": true,
+    "timestamp_rule": "preserve source start_timestamp, including seconds; use published sequence index; no timezone inference or DST correction"
+  },
+  "protocol": {
+    "lag": 30,
+    "horizon": 168,
+    "split": "last 168 observations per series are test; all earlier observations are training",
+    "horizon_rule": "use TSF horizon if present and require it to equal 168; otherwise external horizon 168",
+    "training_windows": "all within-training consecutive 30-to-1 windows; no subsampling; series-major then time order",
+    "feature_order": "Lag1 (most recent), ..., Lag30 (oldest)",
+    "normalization": "per-series training mean; replace zero mean with 1; no centering",
+    "label_normalization": "training next value divided by same training mean",
+    "forecast": "recursive 168-step forecast; generated values enter later inputs; no test truth access",
+    "main_predictions": "continuous; no rounding, clipping, or NaN/Inf replacement",
+    "runs_per_condition": 1,
+    "seed": 20261114,
+    "development_search": "none",
+    "refit": false
+  },
+  "models": {
+    "pooled_regression": {
+      "fit_intercept": false,
+      "regularization": "none",
+      "solver": "float64 block QR over all windows, solve consolidated least-squares system with SVD",
+      "svd_cutoff": 1e-12,
+      "blas_threads": 8
+    },
+    "catboost": {
+      "version": "1.2.8",
+      "params": {
+        "iterations": 1000,
+        "depth": 6,
+        "loss_function": "RMSE",
+        "random_seed": 20261114,
+        "thread_count": 16,
+        "task_type": "CPU",
+        "use_best_model": false,
+        "allow_writing_files": false,
+        "verbose": 50
+      },
+      "learning_rate": "CatBoost 1.2.8 native automatic default, derived from training sample count and iterations only; save resolved parameters",
+      "other_defaults": "fixed CatBoost 1.2.8 CPU defaults; save all resolved parameters; no evaluation set or early stopping"
+    }
+  },
+  "references": {
+    "persistence": "repeat last training value for 168 steps",
+    "seasonal_24": "repeat last 24 training observations for 168 steps",
+    "seasonal_168": "copy last 168 training observations"
+  },
+  "evaluation": {
+    "primary": "arithmetic mean of 321 per-series RMSEs in published data units",
+    "diagnostic": "pooled RMSE over all 321x168 targets, clearly separated from primary",
+    "minimum_ability": "model primary RMSE strictly below the lowest primary RMSE among all three references; no per-series oracle selection",
+    "save": "all 321 per-series errors, original predictions and targets, comparison counts; no confidence intervals or repeated-seed averages"
+  },
+  "future_watermark_scenarios": {
+    "model_input": "change only 321x30 raw history inputs; keep model, original training scales and clean test targets fixed",
+    "training": "change training input windows; labels are independent original copies; normalize inputs and clean labels by each branch training scale; score on common clean evaluation input and targets"
+  },
+  "resource_limits": {"worker_timeout_seconds": 7200, "concurrent_fit_workers": 1, "no_automatic_retry": true},
+  "source": {
+    "commit": "d187b057af25a203f8b321ad52edf11bc3c8b619",
+    "repository": "https://github.com/rakshitha123/TSForecasting",
+    "files": ["fixed_horizon.R", "fixed_horizon_functions.R", "global_models.R", "global_model_helper.R"],
+    "adaptations": [
+      "Python execution: pooled regression solves the same unregularized Gaussian identity-link no-intercept least-squares objective via QR; does not use Ridge.",
+      "CatBoost R source supplies no parameters or historical package lock; use fixed Python CatBoost 1.2.8 defaults with explicit seed, CPU threads and iteration count.",
+      "Continuous predictions retained instead of source rounding; invalid values raise an error instead of substitution with zero.",
+      "Project scoring uses equal-customer mean RMSE and fixed simple references; not claimed to reproduce published rounded benchmark scores."
+    ]
+  }
+}

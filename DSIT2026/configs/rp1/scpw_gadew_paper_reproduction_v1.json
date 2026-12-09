@@ -1,0 +1,49 @@
+{
+  "version": "paper-core-v1",
+  "purpose": "原文公式和流程复现验证；不是Dry Bean/HTRU2用途实验，也不计入已测算法覆盖率",
+  "output": "reports/rp1_scpw_gadew_reproduction_20261115/native_validation",
+  "single_execution": true,
+  "data_seed": 20261115,
+  "sources": {
+    "SCPW": "baselines_paper/【2024】A Robust Database Watermarking Scheme That Preserves Statistical Characteristics.pdf",
+    "GADEW": "https://www.academia.edu/87673050/Genetic_algorithm_and_difference_expansion_based_reversible_watermarking_for_relational_databases"
+  },
+  "SCPW": {
+    "input": "96行，两个同记录真实属性；X为60至70的4位小数，Y为40至60的4位小数；合成机制验证输入",
+    "message": "SHA256(SCPW-paper-core-v1/message)的前16位",
+    "config": {
+      "bits_per_group": 3,
+      "selection_divisor": 1,
+      "sigma_r": 0.01,
+      "decimal_places": 4,
+      "population": 80,
+      "generations": 200,
+      "seed": 20261115,
+      "sampling_limit": 10000,
+      "binary_mode": "digits_only"
+    },
+    "numeric_completion": "有限IEEE数值按精确二进制展开，只对0/1数字定位；小数点不作为水印位。原文字面模式literal另保留用于复核小数点歧义。本选择未获作者代码确认。",
+    "validation_limits": {"x_min": 0, "x_max": 100, "max_cell_delta": 0.2, "nrmse_trainless_synthetic_sd_max": 0.02},
+    "sampling_limit_policy": "安全终止上限；耗尽则保留原值并记录未完成嵌入，不更换消息、密钥或重跑。其提取结果仅作诊断。"
+  },
+  "GADEW": {
+    "input": "64行、6个整数属性；100至120整数；按原生整数机制验证，不对分类数据加量化包装",
+    "message": "对每个选中PK使用H(Sk||H(Pk||Sk))最低位；Sk=SHA256(GADEW-paper-core-v1/key)",
+    "config": {"population": 10, "generations": 10, "selection_divisor": 1, "seed": 20261115, "capacity_weight": 0.5, "tuple_weight": 0.25, "attribute_weight": 0.25},
+    "attribute_bounds": [0, 300],
+    "validation_limits": {"max_cell_delta": 40, "nrmse_trainless_synthetic_sd_max": 5},
+    "receiver": "仅传最优染色体、PK/列名对应和区间，不传真实水印、原值或成功插入掩码；逆DE后按原值区间检查",
+    "transport": "Huffman压缩后RSA-2048 OAEP/SHA256分块加密；填充与密钥长度为显式工程选择"
+  },
+  "shared_engineering_choices": {
+    "hash": "SHA-256，原文未指定具体散列函数；串接使用原始摘要字节",
+    "primary_key": "独立、稳定的整数PK，不嵌入；PK/(j+1)按最简分数字符串编码",
+    "ga": "固定种群和代数；一次初始化、锦标赛3、1个精英、单点交叉、每基因1/染色体长概率突变；GADEW重复属性基因确定性改为下一候选属性；原文未给出完整算子设置",
+    "scpW_key": "GA搜索256位密钥；优化目标按组等权RGN；空组贡献0；末组使用剩余实际位数",
+    "scpW_tie": "保留原生随机0/1判决；使用登记种子派生的独立提取随机流",
+    "gadew_neighbors": "内部位置按原文取上2下2；边界位置取存在的邻居均值；原文未定义边界",
+    "gadew_equation6": "依原文算例先d=floor(dprime/2)再恢复，不照抄式6中与算例矛盾的dprime符号",
+    "no_extra_encoding": "不增加纠错、CRC或外加重复编码；GADEW原生Huffman仅压缩辅助信息"
+  },
+  "evidence_scope": "一次完整合成流程验证与公式单元测试；不宣称复现原文SOCR-HW、FCT实验曲线，不改变当前K1执行入口"
+}

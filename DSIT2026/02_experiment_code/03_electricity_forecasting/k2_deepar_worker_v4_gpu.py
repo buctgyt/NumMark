@@ -1,0 +1,1 @@
+../../scripts/rp1/k2_deepar_worker_v4_gpu.py

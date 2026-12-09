@@ -1,0 +1,62 @@
+﻿数据集,用途阶段,区域,算法,实现版本,强度α,原始信息位数,无攻击BER,NRMSE,字段与预算检查,保护检查结果,用途评价,保护记录,说明
+Dry Bean,S1,,DCT2010,DCT2010-lattice64-v1,0.01,64,0.03125,0.0005716429757918912,通过,无攻击BER非零,不纳入,reports/rp1_k1_extensions_20261115_v5/dry_bean/DCT2010-lattice64-v1/a0.01/S1/result.json,
+HTRU2,S1,,Zhang2011,Zhang2011-lattice64-v1,0.01,64,0.75,0.0016725527257608166,通过,无攻击BER非零,不纳入,reports/rp1_k1_extensions_20261115_v5/htru2/Zhang2011-lattice64-v1/a0.01/S1/result.json,
+HTRU2,S2,,Zhang2011,Zhang2011-lattice64-v1,0.01,64,0.34375,0.0016725654575339651,通过,无攻击BER非零,不纳入,reports/rp1_k1_extensions_20261115_v5/htru2/Zhang2011-lattice64-v1/a0.01/S2/result.json,
+Dry Bean,S1,,Sion,Sion-k1-v7,0.01,64,0.609375,0.0005784219225019642,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/dry_bean/Sion-k1-v7/a0.01/S1/result.json,
+Dry Bean,S2,,Sion,Sion-k1-v7,0.01,64,0.640625,0.00032983643410614585,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/dry_bean/Sion-k1-v7/a0.01/S2/result.json,
+Dry Bean,S1,,Shehab,Shehab-k1-v7,0.01,64,0.375,0.0024871788187791925,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/dry_bean/Shehab-k1-v7/a0.01/S1/result.json,
+Dry Bean,S2,,Shehab,Shehab-k1-v7,0.01,64,0.375,0.0024957188879114293,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/dry_bean/Shehab-k1-v7/a0.01/S2/result.json,
+Dry Bean,S1,,Medical-CP,Medical-CP-k1-v7,0.01,64,1.0,0.0001947995558580085,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/dry_bean/Medical-CP-k1-v7/a0.01/S1/result.json,
+Dry Bean,S2,,Medical-CP,Medical-CP-k1-v7,0.01,64,1.0,0.00019467678767181673,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/dry_bean/Medical-CP-k1-v7/a0.01/S2/result.json,
+Dry Bean,S1,,Zhou2007,Zhou2007-k1-v7,0.01,64,0.03125,0.0011084609970726785,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/dry_bean/Zhou2007-k1-v7/a0.01/S1/result.json,
+Dry Bean,S2,,Zhou2007,Zhou2007-k1-v7,0.01,64,0.03125,0.0011402127500008765,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/dry_bean/Zhou2007-k1-v7/a0.01/S2/result.json,
+Dry Bean,S1,,Sardroudi2010,Sardroudi2010-k1-v7,0.01,64,0.03125,0.0008793639326349285,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/dry_bean/Sardroudi2010-k1-v7/a0.01/S1/result.json,
+Dry Bean,S2,,Sardroudi2010,Sardroudi2010-k1-v7,0.01,64,0.03125,0.0009035277794565542,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/dry_bean/Sardroudi2010-k1-v7/a0.01/S2/result.json,
+HTRU2,S1,,Sion,Sion-k1-v7,0.01,64,0.609375,0.0003812658570916283,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/htru2/Sion-k1-v7/a0.01/S1/result.json,
+HTRU2,S2,,Sion,Sion-k1-v7,0.01,64,0.609375,0.00033911333532543175,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/htru2/Sion-k1-v7/a0.01/S2/result.json,
+HTRU2,S1,,Shehab,Shehab-k1-v7,0.01,64,0.453125,0.0035250925329363093,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/htru2/Shehab-k1-v7/a0.01/S1/result.json,
+HTRU2,S2,,Shehab,Shehab-k1-v7,0.01,64,0.40625,0.003523435698601716,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/htru2/Shehab-k1-v7/a0.01/S2/result.json,
+HTRU2,S1,,Medical-CP,Medical-CP-k1-v7,0.01,64,0.234375,0.00024381090390601746,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/htru2/Medical-CP-k1-v7/a0.01/S1/result.json,
+HTRU2,S1,,Zhou2007,Zhou2007-k1-v7,0.01,64,0.03125,0.0015465108735058714,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/htru2/Zhou2007-k1-v7/a0.01/S1/result.json,
+HTRU2,S2,,Zhou2007,Zhou2007-k1-v7,0.01,64,0.03125,0.0015716520912656099,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/htru2/Zhou2007-k1-v7/a0.01/S2/result.json,
+HTRU2,S1,,Sardroudi2010,Sardroudi2010-k1-v7,0.01,64,0.03125,0.0010240374788042137,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/htru2/Sardroudi2010-k1-v7/a0.01/S1/result.json,
+HTRU2,S2,,Sardroudi2010,Sardroudi2010-k1-v7,0.01,64,0.03125,0.0010277376529067687,通过,无攻击BER非零,不纳入,reports/rp1_k1_remaining_20261115_v7/htru2/Sardroudi2010-k1-v7/a0.01/S2/result.json,
+Dry Bean,S1,,SCPW,SCPW-k1-v8,0.01,64,0.0,0.0003858306,通过,原生嵌入未完成,不纳入,reports/rp1_k1_scpw_20261115_v8/SCPW_条件结果.csv,未完成嵌入记录：3/2721
+Dry Bean,S2,,SCPW,SCPW-k1-v8,0.01,64,0.0,0.0003881543,通过,原生嵌入未完成,不纳入,reports/rp1_k1_scpw_20261115_v8/SCPW_条件结果.csv,未完成嵌入记录：23/8167
+Electricity,S1,,Sardroudi2010,Sardroudi2010-electricity-S1-four-v1,0.01,64,0.03125,0.0031643302857441934,通过,无攻击BER非零,不纳入,reports/rp1_forecast_four_20261117_v1/S1_summary.json,
+Electricity,S1,,Shehab,Shehab-electricity-S1-five-v1,0.01,64,0.375,0.0018400269594058374,通过,无攻击BER非零,不纳入,reports/rp1_forecast_five_20261116_v1/S1_summary.json,
+Electricity,S1,,Sion,Sion-electricity-S1-five-v1,0.01,64,0.578125,0.0003285508361089108,通过,无攻击BER非零,不纳入,reports/rp1_forecast_five_20261116_v1/S1_summary.json,
+Electricity,S1,,Zhou2007,Zhou2007-electricity-S1-four-v1,0.01,64,0.03125,0.004185874492620605,通过,无攻击BER非零,不纳入,reports/rp1_forecast_four_20261117_v1/S1_summary.json,
+Electricity,S2,,Sardroudi2010,Sardroudi2010-electricity-S2-four-v1,0.01,64,0.03125,0.003148810829208016,通过,无攻击BER非零,不纳入,reports/rp1_forecast_four_20261117_v1/S2_summary.json,
+Electricity,S2,,Shehab,Shehab-electricity-S2-five-v1,0.01,64,0.375,0.0003119403704499979,通过,无攻击BER非零,不纳入,reports/rp1_forecast_five_20261116_v1/S2_summary.json,
+Electricity,S2,,Sion,Sion-electricity-S2-five-v1,0.01,64,0.546875,0.0002746268505841358,通过,无攻击BER非零,不纳入,reports/rp1_forecast_five_20261116_v1/S2_summary.json,
+Electricity,S2,,Zhou2007,Zhou2007-electricity-S2-four-v1,0.01,64,0.03125,0.004181159430922596,通过,无攻击BER非零,不纳入,reports/rp1_forecast_four_20261117_v1/S2_summary.json,
+Tourism,S1,,Shehab,Shehab-tourism-S2-five-v1,0.01,64,0.375,,通过,无攻击BER非零,不纳入,reports/rp1_forecast_five_20261116_v1/tourism_S2/conditions/Shehab-tourism-S2-five-v1/a0.01/protection.json,ETS两种用途共用此保护记录；按保护记录去重计数。
+Tourism,S1,,Sion,Sion-tourism-S2-five-v1,0.01,64,0.546875,,通过,无攻击BER非零,不纳入,reports/rp1_forecast_five_20261116_v1/tourism_S2/conditions/Sion-tourism-S2-five-v1/a0.01/protection.json,ETS两种用途共用此保护记录；按保护记录去重计数。
+Tourism,S1,,Sardroudi2010,Sardroudi2010-tourism-S2-four-v1,0.01,64,0.03125,,通过,无攻击BER非零,不纳入,reports/rp1_forecast_four_20261117_v1/tourism_S2/conditions/Sardroudi2010-tourism-S2-four-v1/a0.01/protection.json,ETS两种用途共用此保护记录；按保护记录去重计数。
+Tourism,S1,,Zhou2007,Zhou2007-tourism-S2-four-v1,0.01,64,0.03125,,通过,无攻击BER非零,不纳入,reports/rp1_forecast_four_20261117_v1/tourism_S2/conditions/Zhou2007-tourism-S2-four-v1/a0.01/protection.json,ETS两种用途共用此保护记录；按保护记录去重计数。
+Tourism,S1,,Zhang2011,Zhang2011-tourism-s2-v1,0.01,64,0.296875,,通过,无攻击BER非零,不纳入,reports/rp1_tourism_training_20261116_v1/conditions/Zhang2011-tourism-s2-v1/a0.01/protection.json,ETS两种用途共用此保护记录；按保护记录去重计数。
+周海温,S1,,Huang2009,Huang2009-sst-reconstruction-s1-v1,0.01,64,0.28125,0.00508250760638107,通过,无攻击BER非零,不纳入,reports/rp1_k3_reconstruction_20261115_v1/conditions/Huang2009-sst-reconstruction-s1-v1/a0.01,字段和预算状态沿用当前汇总及对应冻结记录。
+周海温,S1,,Sardroudi2010,Sardroudi2010-sst-reconstruction-twelve-v1,0.01,64,0.03125,0.003105450192119695,通过,无攻击BER非零,不纳入,reports/rp1_k3_twelve_20261117_v1/conditions/Sardroudi2010,字段和预算状态沿用当前汇总及对应冻结记录。
+周海温,S1,,Shehab,Shehab-sst-reconstruction-twelve-v1,0.01,64,0.375,0.0037697303328487527,通过,无攻击BER非零,不纳入,reports/rp1_k3_twelve_20261117_v1/conditions/Shehab,字段和预算状态沿用当前汇总及对应冻结记录。
+周海温,S1,,Sion,Sion-sst-reconstruction-twelve-v1,0.01,64,0.46875,0.0005288082438185405,通过,无攻击BER非零,不纳入,reports/rp1_k3_twelve_20261117_v1/conditions/Sion,字段和预算状态沿用当前汇总及对应冻结记录。
+周海温,S1,,Zhou2007,Zhou2007-sst-reconstruction-twelve-v1,0.01,64,0.03125,0.004189734280825739,通过,无攻击BER非零,不纳入,reports/rp1_k3_twelve_20261117_v1/conditions/Zhou2007,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,NE_Pacific,SDHSW,SDHSW-mhw-nine-v1,0.01,64,0.25,0.0011545360065978545,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/NE_Pacific/SDHSW,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,West_Mediterranean,SDHSW,SDHSW-mhw-nine-v1,0.01,64,0.1875,0.0011554596065804653,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/West_Mediterranean/SDHSW,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,Caribbean,Sardroudi2010,Sardroudi2010-mhw-nine-v1,0.01,64,0.03125,0.0031780987408982905,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/Caribbean/Sardroudi2010,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,GBR_nearby,Sardroudi2010,Sardroudi2010-mhw-nine-v1,0.01,64,0.03125,0.0031767035727273372,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/GBR_nearby/Sardroudi2010,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,NE_Pacific,Sardroudi2010,Sardroudi2010-mhw-nine-v1,0.01,64,0.03125,0.0031786648012180722,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/NE_Pacific/Sardroudi2010,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,West_Mediterranean,Sardroudi2010,Sardroudi2010-mhw-nine-v1,0.01,64,0.03125,0.0031734045689186495,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/West_Mediterranean/Sardroudi2010,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,Caribbean,Shehab,Shehab-mhw-nine-v1,0.01,64,0.375,0.0009551510500902147,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/Caribbean/Shehab,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,GBR_nearby,Shehab,Shehab-mhw-nine-v1,0.01,64,0.375,0.0011236603049068505,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/GBR_nearby/Shehab,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,NE_Pacific,Shehab,Shehab-mhw-nine-v1,0.01,64,0.375,0.000934118308248093,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/NE_Pacific/Shehab,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,West_Mediterranean,Shehab,Shehab-mhw-nine-v1,0.01,64,0.375,0.0009371927631867165,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/West_Mediterranean/Shehab,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,Caribbean,Sion,Sion-mhw-nine-v1,0.01,64,0.28125,0.0003271012978551291,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/Caribbean/Sion,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,GBR_nearby,Sion,Sion-mhw-nine-v1,0.01,64,0.265625,0.0003446259314087987,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/GBR_nearby/Sion,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,NE_Pacific,Sion,Sion-mhw-nine-v1,0.01,64,0.28125,0.0003566098888284785,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/NE_Pacific/Sion,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,West_Mediterranean,Sion,Sion-mhw-nine-v1,0.01,64,0.171875,0.00035591171904906745,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/West_Mediterranean/Sion,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,NE_Pacific,Zhang2011,Zhang2011-mhw-domain-v1,0.01,64,0.359375,0.0019243668484044978,通过,无攻击BER非零,不纳入,reports/rp1_k4_mhw_20261115_v1/conditions/NE_Pacific/Zhang2011-mhw-domain-v1/a0.01,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,Caribbean,Zhou2007,Zhou2007-mhw-nine-v1,0.01,64,0.03125,0.004210567589885498,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/Caribbean/Zhou2007,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,GBR_nearby,Zhou2007,Zhou2007-mhw-nine-v1,0.01,64,0.03125,0.004204810426984636,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/GBR_nearby/Zhou2007,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,NE_Pacific,Zhou2007,Zhou2007-mhw-nine-v1,0.01,64,0.03125,0.004213284883654736,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/NE_Pacific/Zhou2007,字段和预算状态沿用当前汇总及对应冻结记录。
+日海温,S3,West_Mediterranean,Zhou2007,Zhou2007-mhw-nine-v1,0.01,64,0.03125,0.004212530283382812,通过,无攻击BER非零,不纳入,reports/rp1_mhw_nine_20261117_v1/conditions/West_Mediterranean/Zhou2007,字段和预算状态沿用当前汇总及对应冻结记录。

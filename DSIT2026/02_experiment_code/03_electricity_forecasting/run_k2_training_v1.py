@@ -1,0 +1,1 @@
+../../scripts/rp1/run_k2_training_v1.py

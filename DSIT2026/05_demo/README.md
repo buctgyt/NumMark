@@ -1,0 +1,1 @@
+See the [demo guide](../02_experiment_code/07_watermark_demo/USAGE.md) for the sampling rules and commands. The [coverage matrix](../06_run_outputs/watermarks/coverage_matrix.csv) can be read without downloading data.

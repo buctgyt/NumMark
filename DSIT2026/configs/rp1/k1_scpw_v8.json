@@ -1,0 +1,109 @@
+{
+  "version": "8.0",
+  "date": "2026-11-15",
+  "authorization": "用户明确授权推进SCPW在Dry Bean、HTRU2上的真实数据实验；12个条件单次执行，GADEW暂缓。",
+  "output": "reports/rp1_k1_scpw_20261115_v8",
+  "original_results": "reports/rp1_k1_baselines_20261114",
+  "datasets": {
+    "dry_bean": {
+      "config": "configs/rp1/k1_dry_bean_task_v1.json",
+      "mutable_indices": [
+        1,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "htru2": {
+      "config": "configs/rp1/k1_htru2_task_v1.json",
+      "mutable_indices": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ]
+    }
+  },
+  "field_selection": "仅修改登记X属性，使用同记录Y属性作统计参照；其余字段保持原值。",
+  "methods": [
+    "SCPW-k1-v8"
+  ],
+  "budget_sd_fractions": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "budget": "每个候选修改单元相对原始值的绝对变化≤alpha×原始train该列标准差(ddof=0)；包括表示转换。三个alpha为本项目预定强度，不是领域合格线；全部保留，不按用途成绩选强度。",
+  "message": "SHA256(UTF-8字符串 K1-utility-20261114/message)前8字节，64个原始信息位，按高位到低位读取",
+  "key": "SHA256(UTF-8字符串 K1-utility-20261114/key)全部32字节；公开实验固定密钥",
+  "seed": 20261114,
+  "attack": "无攻击；不开展容量、保留比例或攻击实验",
+  "repeats": 1,
+  "extra_ecc_crc": false,
+  "stages": {
+    "S1": "只修改test特征，原始模型和预处理器固定；比较原始/水印test的宏F1、准确率和预测类别变化比例。",
+    "S2": "只修改train特征，使用原始标签、已选参数和种子训练一次；StandardScaler只在本分支train拟合，统一在干净test评分。"
+  },
+  "metrics": "U05/U11a=100×(原始宏F1−水印宏F1)，百分点；准确率同式；U08=100×预测类别不同数/评价总数，仅S1。Li-T另报表示转换分数及从表示转换到水印的增量。负下降保留。",
+  "constraints": "沿用任务配置所有硬约束；未登记列、标签、行身份及划分不变。保存并重新加载CSV后评分与提取。超预算或违反约束保留产物和错误，不修复、不生成合格用途结论。",
+  "selection": "两数据集、两个用途阶段、三个强度；SCPW全部行参与原生分组，不设置载体子采样上限。",
+  "execution": "嵌入、保存重读、原生提取与BER、预算及字段核验；原生嵌入完成且BER=0、约束通过才进行用途评分。",
+  "comparison": "固定原消息、根密钥、模型和划分；原生GA生成并记录实际密钥；同预算不代表同实际失真。",
+  "workers": 4,
+  "timeout_seconds": 14400,
+  "nrmse_budget_by_alpha": {
+    "0.001": 0.001,
+    "0.01": 0.01,
+    "0.05": 0.05
+  },
+  "registry": "configs/rp1/benchmark_registry_v1.json",
+  "scpw": {
+    "profiles": {
+      "dry_bean": {
+        "x_index": 1,
+        "y_index": 7,
+        "x_name": "Perimeter",
+        "y_name": "EquivDiameter",
+        "decimal_places": 3
+      },
+      "htru2": {
+        "x_index": 0,
+        "y_index": 4,
+        "x_name": "Profile_mean",
+        "y_name": "DM_mean",
+        "decimal_places": 7
+      }
+    },
+    "selection_rule": "选取候选字段中第一项作为X；Y选同记录正值、非恒定、与X非完全线性相关且有明确语义的真实属性。仅依据原始train与任务结构确定，不以BER或用途成绩选字段。",
+    "binary_mode": "digits_only",
+    "bits_per_group": 3,
+    "selection_divisor": 1,
+    "population": 80,
+    "generations": 200,
+    "sampling_limit": 10000,
+    "sigma_r_rule": "alpha * 原始train的X标准差 / 6；按高斯尺度预留六倍标准差，不裁剪、不截断到预算；成品统一检查预算。",
+    "precision": "X分别统一3或7位小数，Y保留原值。所有原始特征及标签均保留；转换单独留存，对照仅在该条件满足用途门槛后计算。",
+    "primary_key": "使用原有唯一行ID的整数值，不对PK嵌入；按PK升序处理；PK/(j+1)采用已登记最简分数字符串",
+    "key_search": "固定实验根密钥放入GA初始种群第1个体；其他个体由20261114种子产生；原生GA产生实际载体密钥并保存。每数据集/作用阶段只优化一次，同一原始载体的三个强度共用，目标不含alpha。",
+    "sampling": "每个PK独立SeedSequence([20261114,PK,1])；每批64个高斯候选，接受第一个命中原生目标位的值，未用尾部不用于其他记录；每条上限10000。",
+    "incomplete": "有任意记录耗尽上限，则标记原生嵌入未完成；仍保存并提取BER作为诊断，但不训练、不计算用途或转换对照。",
+    "fitness_acceleration": "C/OpenSSL实现与原生Python公式等价，仅缓存数值表示及PK编码。独立测试核对哈希位置、亚正规数、GA目标。",
+    "native_output": "bits",
+    "information_bits": 64
+  },
+  "numeric_adaptation": {
+    "SCPW-k1-v8": {
+      "canonical_method": "SCPW",
+      "information_bits": 64,
+      "native_output": "bits",
+      "zero_watermark": false,
+      "continuous": true
+    }
+  }
+}

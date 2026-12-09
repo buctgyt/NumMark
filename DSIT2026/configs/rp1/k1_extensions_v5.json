@@ -1,0 +1,111 @@
+{
+  "version": "5.0",
+  "date": "2026-11-15",
+  "authorization": "用户要求继续成批扩展Dry Bean、HTRU2水印用途实验。",
+  "output": "reports/rp1_k1_extensions_20261115_v5",
+  "original_results": "reports/rp1_k1_baselines_20261114",
+  "datasets": {
+    "dry_bean": {
+      "config": "configs/rp1/k1_dry_bean_task_v1.json",
+      "mutable_indices": [
+        1,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "htru2": {
+      "config": "configs/rp1/k1_htru2_task_v1.json",
+      "mutable_indices": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ]
+    }
+  },
+  "field_selection": "四种新增方法均使用全部既定候选字段；原生算法再按自身规则选择记录和单元。",
+  "methods": [
+    "Zhang2011-lattice64-v1",
+    "Gort2017-lattice64-v1",
+    "Huang2009-lattice64-v1",
+    "DCT2010-lattice64-v1"
+  ],
+  "budget_sd_fractions": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "budget": "逐单元绝对改动≤alpha×原始训练集列标准差，同时 NRMSE≤B；本版明确登记 B=alpha，常量列和未登记列不变。只对标准差大于0的字段计算NRMSE。",
+  "message": "SHA256(UTF-8字符串 K1-utility-20261114/message)前8字节，64个原始信息位，按高位到低位读取",
+  "key": "SHA256(UTF-8字符串 K1-utility-20261114/key)全部32字节；公开实验固定密钥",
+  "seed": 20261114,
+  "attack": "无攻击；不开展容量、保留比例或攻击实验",
+  "repeats": 1,
+  "extra_ecc_crc": false,
+  "stages": {
+    "S1": "只修改test特征，原始模型和预处理器固定；比较原始/水印test的宏F1、准确率和预测类别变化比例。",
+    "S2": "只修改train特征，使用原始标签、已选参数和种子训练一次；StandardScaler只在本分支train拟合，统一在干净test评分。"
+  },
+  "metrics": "宏F1下降为主、准确率为对照；S1另报预测变化。转换对照与水印增量分列；保留负下降。",
+  "constraints": "沿用任务配置所有硬约束；未登记列、标签、行身份及划分不变。保存并重新加载CSV后评分与提取。超预算或违反约束保留产物和错误，不修复、不生成合格用途结论。",
+  "selection": "新增四种具体数值适配；保留原生聚类、资格判断、补偿和变换；不按实测结果调整参数。",
+  "execution": "48个新条件；预计144项水印评分，72次水印训练；新增两类转换对照72项评分、36次训练。无自动重试。",
+  "comparison": "与前批相同的消息、密钥、模型、划分和逐单元上限；同预算不代表同实际失真，记录实际覆盖和NRMSE。",
+  "registry": "configs/rp1/benchmark_registry_v1.json",
+  "nrmse_budget_by_alpha": {
+    "0.001": 0.001,
+    "0.01": 0.01,
+    "0.05": 0.05
+  },
+  "budget_provenance": "本批执行前明确登记B=alpha、逐单元预算与转换格距。",
+  "numeric_adaptation": {
+    "Zhang2011-lattice64-v1": {
+      "columns": "all registered candidates",
+      "quantum_divisor": 1.5,
+      "bound": "格转换最多0.5q，原生嵌入最多1q；总改动不超过alpha×训练SD",
+      "native_output": "bits",
+      "source": "baselines_paper/Relational databases watermarking for textual and numerical data.pdf",
+      "evidence": "PDF第2—3页算法1/2及实验参数：N=2、epsilon=1、有效数字至少4位；数值分支散列分组、全合格字段嵌入、多数提取。",
+      "adaptation": "有效数字解释为有符号整数格绝对值的十进制位数；接收端重新判定资格；平票或缺位记擦除。",
+      "representation_reuse": "Li-T-lattice64"
+    },
+    "Gort2017-lattice64-v1": {
+      "columns": "all registered candidates",
+      "quantum_divisor": 4.5,
+      "bound": "格转换最多0.5q，原生嵌入最多4q；总改动不超过alpha×训练SD",
+      "native_output": "bits",
+      "source": "baselines_paper/A High Capacity and Robust Image-Based Watermarking Technique for Relational Data - thesis.pdf",
+      "evidence": "作者学位论文§4.1.1、§4.2.1：多属性选择、MSB派生身份与掩码、LSB嵌入及更低位补偿；整数格、SHA256序列化和稳定ID为项目数值适配。",
+      "adaptation": "MSB/LSB范围均3，gamma与属性选择因子均1；补偿最多改变4格。按数据重新计算MSB身份，不复用嵌入位置。预算由格距保证，原生可选约束无额外收紧。",
+      "representation_reuse": null
+    },
+    "Huang2009-lattice64-v1": {
+      "columns": "all registered candidates",
+      "quantum_divisor": 1.5,
+      "bound": "格转换最多0.5q，原生嵌入最多1q；总改动不超过alpha×训练SD",
+      "native_output": "bits",
+      "source": "baselines_paper/A Cluster-Based Watermarking Technique for Relational Database.pdf",
+      "evidence": "PDF第1—3页算法1—5：k=4、初始中心作为密钥材料、按簇分配水印、奇偶修改、接收端重新聚类。Regulate、簇内定位的具体实现见适配登记。",
+      "adaptation": "冻结训练标准差归一化；最多100轮确定性Lloyd；簇长按记录数比例用最大余数法分配64位，簇内字段/消息位置按哈希选择，阈值0。这些是论文未详述子程序的工程定义。保存4个初始中心，提取端重新聚类和分配，不保存最终标签。",
+      "representation_reuse": "Li-T-lattice64"
+    },
+    "DCT2010-lattice64-v1": {
+      "columns": "all registered candidates",
+      "quantum_divisor": 7.5,
+      "bound": "格转换最多0.5q，原生嵌入最多7q；总改动不超过alpha×训练SD",
+      "native_output": "bits",
+      "source": "baselines_paper/DCT Transform Based Relational Database Robust Watermarking Algorithm.pdf",
+      "evidence": "PDF第2—3页算法1/2：散列分组并排序，8×8 DCT、低3位、15个中频系数符号嵌入，接收端系数及消息两层多数判决；组数保存。",
+      "adaptation": "平均每组16行；零填充/截断至64格；选按i+j、i、j排序的第10—24项中频系数；低3位除7归一化，逆变换后取整到0—7是原生回写，非外部预算裁剪。零系数容差1e-12，平票擦除。",
+      "representation_reuse": null
+    }
+  },
+  "representation_controls": "Zhang和Huang使用全部候选字段、divisor=1.5，逐数组与哈希核对后复用Li-T转换结果；Gort与DCT分别新增divisor=4.5及7.5转换对照。"
+}

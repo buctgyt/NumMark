@@ -1,0 +1,213 @@
+{
+  "version": "four-methods-v1",
+  "status": "authorized",
+  "execution_authorized": true,
+  "task": "Tourism training-input purpose",
+  "stage": "S2",
+  "question": "完整训练前缀真实月份嵌入水印；水印输入、原始目标分流训练；干净历史预测未来24个月。",
+  "baseline_config": "configs/rp1/tourism_baseline_v1.json",
+  "baseline_estimator": "reports/rp1_tourism_baseline_20261115_v1/observed/resolved_estimator_run.json",
+  "estimator_sha256": "ca135227d3b9824dc7190b0d25523bba7cd3d3bde02c677ca69cb32ba6b1f8c9",
+  "training_parameters": {
+    "__kind__": "instance",
+    "args": [],
+    "class": "gluonts.model.deepar._estimator.DeepAREstimator",
+    "kwargs": {
+      "alpha": 0.0,
+      "batch_size": 32,
+      "beta": 0.0,
+      "cardinality": null,
+      "cell_type": "lstm",
+      "context_length": 15,
+      "default_scale": null,
+      "distr_output": {
+        "__kind__": "instance",
+        "args": [],
+        "class": "gluonts.mx.distribution.student_t.StudentTOutput",
+        "kwargs": {}
+      },
+      "dropout_rate": 0.1,
+      "dropoutcell_type": "ZoneoutCell",
+      "embedding_dimension": null,
+      "freq": "1M",
+      "imputation_method": null,
+      "impute_missing_values": false,
+      "lags_seq": null,
+      "minimum_scale": 1e-10,
+      "num_cells": 40,
+      "num_imputation_samples": 1,
+      "num_layers": 2,
+      "num_parallel_samples": 100,
+      "prediction_length": 24,
+      "scaling": true,
+      "time_features": null,
+      "train_sampler": null,
+      "trainer": {
+        "__kind__": "instance",
+        "args": [],
+        "class": "gluonts.mx.trainer._base.Trainer",
+        "kwargs": {
+          "add_default_callbacks": true,
+          "batch_size": null,
+          "callbacks": null,
+          "clip_gradient": 10.0,
+          "ctx": {
+            "__kind__": "instance",
+            "args": [
+              "gpu",
+              0
+            ],
+            "class": "mxnet.context.Context"
+          },
+          "epochs": 100,
+          "hybridize": true,
+          "init": "xavier",
+          "learning_rate": 0.001,
+          "learning_rate_decay_factor": 0.5,
+          "minimum_learning_rate": 5e-05,
+          "num_batches_per_epoch": 50,
+          "patience": 10,
+          "weight_decay": 1e-08
+        }
+      },
+      "use_feat_dynamic_real": false,
+      "use_feat_static_cat": false,
+      "use_feat_static_real": false,
+      "validation_sampler": null
+    }
+  },
+  "source_config": "configs/rp1/task_supplement_v1.json",
+  "methods": [
+    {
+      "id": "Hu2009-tourism-S2-four-v1",
+      "parent": "Hu2009-k1-v7",
+      "label": "Hu2009",
+      "native_field": "paper_bits",
+      "information_bits": 64
+    },
+    {
+      "id": "Zhou2007-tourism-S2-four-v1",
+      "parent": "Zhou2007-k1-v7",
+      "label": "Zhou2007",
+      "native_field": "paper_bits",
+      "information_bits": 64
+    },
+    {
+      "id": "Sardroudi2010-tourism-S2-four-v1",
+      "parent": "Sardroudi2010-k1-v7",
+      "label": "Sardroudi2010",
+      "native_field": "paper_bits",
+      "information_bits": 64
+    },
+    {
+      "id": "SelfID-tourism-S2-four-v1",
+      "parent": "SelfID-k1-v7",
+      "label": "SelfID",
+      "native_field": "bits",
+      "information_bits": 32
+    }
+  ],
+  "method_identity_rule": "S2-specific IDs; admit and freeze only after execution authorization.",
+  "alphas": [
+    0.01
+  ],
+  "max_watermark_conditions": 4,
+  "max_watermark_fits": 4,
+  "carrier": {
+    "shape": [
+      366,
+      309
+    ],
+    "scope": "all real months of training prefixes, lengths67..309; storage padding excluded from carrier, budget denominator and model",
+    "scale": "original per-series population SD over real training months",
+    "candidate_rule": "SD>0 and original history load>0.05*SD; same candidates for every method and strength. Protect zero/near-zero loads and constant series.",
+    "working_value": "load / original customer training SD; no centering; invert scale when saving delivered load",
+    "protected": "timestamps,series IDs,noncandidate values,storage padding,original supervision and final24 targets",
+    "embedding_unit": "whole training carrier once per condition, not separately per sampled window"
+  },
+  "message": "固定根消息；前三种取8字节，SelfID取前4字节",
+  "key": "SHA256(K1-utility-20261114/key) all 32 bytes; fixed public experiment key",
+  "constraints": {
+    "nonnegative": true,
+    "finite": true,
+    "per_cell": "abs(watermarked-original)<=alpha*training_SD with floating arithmetic tolerance",
+    "nrmse": "sqrt(mean((delta/series_training_SD)^2)) over real training months of nonconstant series, excluding storage padding; B=alpha",
+    "repair": "no clipping, projection, change of candidates or parameter retry after observing results"
+  },
+  "training_data_contract": {
+    "input_series": "saved float64 full prefixes; strip storage padding then convert native float32",
+    "label_series": "original immutable float64 values; convert to native float32 for likelihood",
+    "splitter": "shared monthly window, audit month ordinal and padding; strip storage padding before ListDataset",
+    "network_distribution": "past_target and future teacher-forcing monthly lags read watermarked values; clean targets only enter loss",
+    "loss_target": "concat(clean past context15, clean future24)",
+    "scaling": "native scale from watermarked past observations only",
+    "teacher_forcing": "within training windows, previously observed teacher-forced values are watermarked; do not accidentally restore clean inputs via future_target",
+    "evaluation": "complete clean ragged training prefixes, original final24 targets; no future ground-truth feedback"
+  },
+  "training_policy": {
+    "initialization": "new model from same fixed seed and native initialization; do not fine-tune original trained model",
+    "seed": 20261114,
+    "epochs": 100,
+    "batches_per_epoch": 50,
+    "batch_size": 32,
+    "GPU_workers": 3,
+    "repeats": 1,
+    "automatic_retry": false,
+    "reuse_original_model": true,
+    "reuse_original_model_means": "retain original model as control, not as S2 starting weights",
+    "conversion_controls": "after gate; deduplicate by full model-input float32 hash; identical clean input reuse original. Extra fits recorded separately from24 watermark fits."
+  },
+  "utility_gate": "no-attack BER=0, complete native output, carrier constraints and budgets pass; otherwise no model prediction or conversion control for that condition",
+  "evaluation": {
+    "samples": 100,
+    "point_forecast": "native sample median, no rounding",
+    "randomness": "fixed seed20261114, native100 paths, reuse original S1 clean_control_v2",
+    "primary": "100*(mean_series_RMSE_S2/mean_series_RMSE_clean_control-1)",
+    "secondary": "prediction-output RMSE; per-series changes",
+    "acceptance_threshold": null
+  },
+  "readiness": "用户授权Hu2009、Zhou2007、Sardroudi2010、SelfID；本配置4个S2条件",
+  "cost_note": "Tourism GPU0三个训练槽；Electricity GPU2三个槽；按输入去重。",
+  "no_attacks": true,
+  "adapter": "scripts/rp1/forecast_four_adapter_v1.py",
+  "synthetic_checks": "reports/rp1_tourism_s2_preflight_20261116_v1/pipeline_checks.json",
+  "full_profile_check": "reports/rp1_tourism_s2_preflight_20261116_v1/synthetic_gpu/completed.json",
+  "required_adapter_checks": [
+    "clean==watermarked tensors: native and dual-stream forward loss and gradients agree using fixed tiny synthetic batch",
+    "changing watermark input leaves every clean supervision tensor unchanged",
+    "changing held-out24 values cannot affect training tensors/scales/embedding",
+    "causal lag mapping and shared split padding/masks checked",
+    "save-reload native BER and full-carrier budget gate precede any fit",
+    "copy trained parameters to unchanged native prediction network; do not export training-only labels"
+  ],
+  "check_scope": {
+    "passed": [
+      "42 interface/gate/cache and ragged-budget checks",
+      "one GPU synthetic fit, full native monthly architecture, ragged67/103 months",
+      "shared original dual-stream adapter retained"
+    ],
+    "window_audit": "Monthly origin and padding persisted"
+  },
+  "dataset": "tourism_monthly_v3",
+  "output": "reports/rp1_forecast_four_20261117_v1/tourism_S2",
+  "train_file": "reports/rp1_tourism_training_20261116_v1/train.npy",
+  "targets_file": "reports/rp1_tourism_watermark_20261116_v1/targets.npy",
+  "series_file": "reports/rp1_tourism_training_20261116_v1/series.json",
+  "clean_prediction": "reports/rp1_tourism_watermark_20261116_v1/clean_control_v2/predictions.npy",
+  "environment": ".env-rp1-k2-deepar-gpu",
+  "gpu_uuid": "GPU-0d6ebb7c-6ea4-27f9-92b3-989e74d2f91c",
+  "seed": 20261114,
+  "job_timeout_seconds": 28800,
+  "batch_entrypoint": "scripts/rp1/run_tourism_four_s2_v1.py",
+  "training_worker": "scripts/rp1/train_tourism_four_s2_v1.py",
+  "preflight": "reports/rp1_tourism_s2_preflight_20261116_v1/verification.json",
+  "lengths_file": "reports/rp1_tourism_training_20261116_v1/lengths.npy",
+  "adapter_rules": {
+    "key_context": "tourism_monthly_v3/S2/forecast-four-v1",
+    "alpha": 0.01,
+    "mapping": "all eligible scalar values as one-field records, immutable entity/absolute-time IDs, original per-series SD normalization",
+    "native": "first3 methods use64 information bits and paper_bits; SelfID uses32 information bits and bits",
+    "quantum": "alpha/4.5 for Hu/Zhou/Sardroudi; alpha/7.5 for SelfID",
+    "recovery": "retain native BCH and image restoration, no project ECC/CRC, no result-based adjustment"
+  }
+}

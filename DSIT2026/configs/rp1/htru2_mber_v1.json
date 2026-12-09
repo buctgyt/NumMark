@@ -1,0 +1,68 @@
+{
+  "version": "1.0",
+  "metric_id": "P13",
+  "name": "多攻击平均误码率（mBER）",
+  "authorization": "用户同意计算mBER，并将雷达图改为嵌入耗时、mBER、最小已测保留比例、NRMSE、宏F1下降、负向翻转率六维。",
+  "dataset": "HTRU2",
+  "stage": "S1",
+  "alpha": 0.01,
+  "records": 3580,
+  "formula": "mBER = (mean(BER_delete) + mean(BER_noise) + mean(BER_quantization) + mean(BER_crop)) / 4",
+  "attack_grids": {
+    "delete_random": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95
+    ],
+    "noise": [
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+    ],
+    "quantization": [
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+    ],
+    "crop_records_center": [
+      90,
+      80,
+      70,
+      60,
+      50,
+      40,
+      30,
+      20,
+      10
+    ]
+  },
+  "strength_semantics": "删除为删去记录比例；噪声与量化沿用保存实验的强度定义和参考尺度；连续截取为目标保留百分比，原存盘行序居中截取。",
+  "weights": "四类攻击各占1/4；每类内部固定档位等权。不直接对33项混合平均。",
+  "baseline": "不计无攻击／完整数据基线。",
+  "BER": "提取水印与原始水印在对应位置上不一致的比特数，占原始水印总比特数的比例；擦除位计错。",
+  "missing_rule": "任何攻击档位缺失、重复或评分不一致均中止发布，不跳过或填零。",
+  "comparison": "相同数据、攻击网格和既有固定配置；32位和64位标注区分。比较限定于这些攻击类型、强度与接收器版本，不代表所有攻击。",
+  "interpretation": "越低，固定攻击集合下的平均误码越少；不是单次完整恢复概率，不另设合格线。保留各类均值与逐强度结果。",
+  "zero_watermark": "三种零水印单列；CuiXu2020存在特征退化证据，其低BER不证明鉴别能力，不参与性能排名。",
+  "sources": [
+    "reports/rp1_htru2_deletion_extension_20261117_v1/main_results.json",
+    "reports/rp1_htru2_contiguous_retention_20261117_v1/results.json"
+  ],
+  "new_experiments": 0,
+  "new_extractions": 0
+}

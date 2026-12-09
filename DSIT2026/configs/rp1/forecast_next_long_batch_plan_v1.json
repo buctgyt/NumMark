@@ -1,0 +1,189 @@
+{
+  "status": "proposed",
+  "execution_authorized": false,
+  "purpose": "下一轮集中适配后整批执行，当前不启动",
+  "methods": [
+    "Farfoura-rowwise-v2",
+    "Sion",
+    "Shehab",
+    "HGW",
+    "SDHSW"
+  ],
+  "datasets": [
+    "electricity_hourly_v3",
+    "tourism_monthly_v3"
+  ],
+  "stages": [
+    "S1",
+    "S2"
+  ],
+  "alpha": 0.01,
+  "planned_conditions": 20,
+  "conditions": [
+    {
+      "dataset": "electricity_hourly_v3",
+      "family": "Farfoura-rowwise-v2",
+      "stage": "S1",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "electricity_hourly_v3",
+      "family": "Farfoura-rowwise-v2",
+      "stage": "S2",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "electricity_hourly_v3",
+      "family": "Sion",
+      "stage": "S1",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "electricity_hourly_v3",
+      "family": "Sion",
+      "stage": "S2",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "electricity_hourly_v3",
+      "family": "Shehab",
+      "stage": "S1",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "electricity_hourly_v3",
+      "family": "Shehab",
+      "stage": "S2",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "electricity_hourly_v3",
+      "family": "HGW",
+      "stage": "S1",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "electricity_hourly_v3",
+      "family": "HGW",
+      "stage": "S2",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "electricity_hourly_v3",
+      "family": "SDHSW",
+      "stage": "S1",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "electricity_hourly_v3",
+      "family": "SDHSW",
+      "stage": "S2",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "tourism_monthly_v3",
+      "family": "Farfoura-rowwise-v2",
+      "stage": "S1",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "tourism_monthly_v3",
+      "family": "Farfoura-rowwise-v2",
+      "stage": "S2",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "tourism_monthly_v3",
+      "family": "Sion",
+      "stage": "S1",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "tourism_monthly_v3",
+      "family": "Sion",
+      "stage": "S2",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "tourism_monthly_v3",
+      "family": "Shehab",
+      "stage": "S1",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "tourism_monthly_v3",
+      "family": "Shehab",
+      "stage": "S2",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "tourism_monthly_v3",
+      "family": "HGW",
+      "stage": "S1",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "tourism_monthly_v3",
+      "family": "HGW",
+      "stage": "S2",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "tourism_monthly_v3",
+      "family": "SDHSW",
+      "stage": "S1",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    },
+    {
+      "dataset": "tourism_monthly_v3",
+      "family": "SDHSW",
+      "stage": "S2",
+      "alpha": 0.01,
+      "status": "needs_task_adaptation",
+      "admitted_implementation": null
+    }
+  ],
+  "repeats": 1,
+  "automatic_retry": false,
+  "gate": "BER=0 and carrier constraints and budgets pass",
+  "reuse": "original models, predictions, completed conditions and identical conversion inputs",
+  "readiness": "计划，不是可直接执行的准入名单"
+}

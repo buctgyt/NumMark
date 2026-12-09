@@ -1,0 +1,51 @@
+{
+  "version": "2.0",
+  "authorization": "用户要求开启下一步，尽快收尾：修正Farfoura、固定一套参数，无攻击检查通过后完成19项攻击",
+  "method": "Farfoura-rowwise64-v2",
+  "output": "reports/rp1_farfoura_robustness_20261115_v2",
+  "original_dataset": "reports/rp1_k1_baselines_20261114/htru2/data",
+  "alpha": 0.01,
+  "gamma": 1,
+  "budget_ticks": 10,
+  "information_bits": 64,
+  "mutable_indices": [
+    0,
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "deleted_fractions": [
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    0.9
+  ],
+  "seed": 20261114,
+  "attack_seed": 20261112,
+  "repeats": 1,
+  "automatic_retry": false,
+  "extra_ecc_crc": false,
+  "message": "SHA256(K1-utility-20261114/message)[:8]",
+  "key": "SHA256(K1-utility-20261114/key)",
+  "attack_plans": "reports/rp1_robustness_20261115_v1/datasets/htru2/attacks.json",
+  "attack_metadata": "reports/rp1_robustness_20261115_v1/datasets/htru2/metadata.json",
+  "noise": "reports/rp1_robustness_20261115_v1/datasets/htru2/noise.npy",
+  "attack_mask": "reports/rp1_robustness_20261115_v1/datasets/htru2/attack_mask.npy",
+  "gamma_reason": "固定每记录最多一属性，γ=1；未扫描/试跑配置。原文同一hash同时modγ选行和mod64选消息，若gcd(γ,64)>1则部分位不可达；不默默增加独立哈希以回避。γ=1是允许的全记录设置，非论文实验默认。",
+  "native_selection": "F=SHA256(key||UTF8 publicID); Fmodgamma=0; attribute=Fmod6; bit=Fmod64",
+  "numeric_adaptation": "保留已登记q=alpha*trainSD/10.5、signed整数格末两位、Fmod100预测、两种位均满足10格预算的资格规则；这些为本地数值约定，不称论文全部复现。转换作用于6候选列。",
+  "receiver": "按收到的PK重建位置；仅保存合格ID，不保存原值、原始消息或完整原ID列表。原文有票平票取0；无票为擦除。",
+  "stop_rule": "无攻击BER不为0或约束不通过则停止，19项攻击不运行，不改参数重试。",
+  "implementation": "scripts/rp1/farfoura_rowwise_v2.py",
+  "runner": "scripts/rp1/run_farfoura_robustness_v2.py",
+  "paper": "baselines_paper/Farfoura2012_Time_stamping_PEE.pdf",
+  "paper_pages": [
+    5,
+    6,
+    7,
+    11
+  ]
+}

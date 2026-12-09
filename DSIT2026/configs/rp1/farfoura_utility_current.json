@@ -1,0 +1,20 @@
+{
+  "status": "verified",
+  "method": "Farfoura-rowwise64-v2",
+  "dataset": "htru2",
+  "stage": "S1",
+  "config": "configs/rp1/farfoura_utility_v1.json",
+  "runner": "scripts/rp1/run_farfoura_utility_v1.py",
+  "report": "reports/rp1_farfoura_utility_20261115_v1/Farfoura新版本_保护与用途结果.html",
+  "workbook": "reports/rp1_farfoura_utility_20261115_v1/Farfoura新版本_保护与用途结果.xlsx",
+  "summary": "reports/rp1_farfoura_utility_20261115_v1/summary.json",
+  "display_summary": "reports/rp1_farfoura_utility_20261115_v1/display_summary.json",
+  "verification": "reports/rp1_farfoura_utility_20261115_v1/verification.json",
+  "delivery_verification": "reports/rp1_farfoura_utility_20261115_v1/delivery_verification.json",
+  "new_utility_scores": 3,
+  "new_training": 0,
+  "new_embedding": 0,
+  "new_extraction": 0,
+  "new_attack_conditions": 0,
+  "completed_conditions_must_not_rerun": true
+}

@@ -1,0 +1,105 @@
+{
+  "version": "4.0",
+  "date": "2026-11-15",
+  "authorization": "用户明确要求扩展Dry Bean、HTRU2水印用途实验；接入ATBaM、Li2005，按既定两种用途、三档强度执行一次。",
+  "output": "reports/rp1_k1_extensions_20261115",
+  "original_results": "reports/rp1_k1_baselines_20261114",
+  "datasets": {
+    "dry_bean": {
+      "config": "configs/rp1/k1_dry_bean_task_v1.json",
+      "mutable_indices": [
+        1,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "htru2": {
+      "config": "configs/rp1/k1_htru2_task_v1.json",
+      "mutable_indices": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ]
+    }
+  },
+  "field_selection": "Li2005沿用全部已登记候选字段；ATBaM按原论文单字段版本，固定选择候选列表第一列：Dry Bean Perimeter、HTRU2 Profile_mean。选取不使用分类标签或测试成绩。",
+  "methods": [
+    "ATBaM-lattice64-v1",
+    "Li2005-lattice64-v1"
+  ],
+  "budget_sd_fractions": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "budget": "逐单元绝对改动≤alpha×原始训练集列标准差，同时 NRMSE≤B；本版明确登记 B=alpha，常量列和未登记列不变。只对标准差大于0的字段计算NRMSE。",
+  "message": "SHA256(UTF-8字符串 K1-utility-20261114/message)前8字节，64个原始信息位，按高位到低位读取",
+  "key": "SHA256(UTF-8字符串 K1-utility-20261114/key)全部32字节；公开实验固定密钥",
+  "seed": 20261114,
+  "attack": "无攻击；不开展容量、保留比例或攻击实验",
+  "repeats": 1,
+  "extra_ecc_crc": false,
+  "stages": {
+    "S1": "只修改test特征，原始模型和预处理器固定；比较原始/水印test的宏F1、准确率和预测类别变化比例。",
+    "S2": "只修改train特征，使用原始标签、已选参数和种子训练一次；StandardScaler只在本分支train拟合，统一在干净test评分。"
+  },
+  "metrics": "U05/U11a=100×(原始宏F1−水印宏F1)，百分点；准确率同式；U08=100×预测类别不同数/评价总数，仅S1。Li-T另报表示转换分数及从表示转换到水印的增量。负下降保留。",
+  "constraints": "沿用任务配置所有硬约束；未登记列、标签、行身份及划分不变。保存并重新加载CSV后评分与提取。超预算或违反约束保留产物和错误，不修复、不生成合格用途结论。",
+  "selection": "本批仅新增ATBaM和Li2005；原始模型、划分和先前水印结果复用。",
+  "execution": "24个新水印条件；每条件一次，预计72项水印分类评分、36次水印训练，ATBaM转换对照另18次训练。原始模型不重训；无自动重试。",
+  "QIM-grouped64-v2": {
+    "identity": "标量QIM的64位分组适配v2",
+    "quantum": "q_j=alpha×原始train标准差_j；两陪集周期2q，抖动2q×HMAC均匀数",
+    "mapping": "全部登记候选单元按HMAC排序，array_split均匀分为64组；每组各单元嵌入同一原始消息位。",
+    "decoder": "每单元计算两个陪集的平方距离差并以本列q平方归一化；组内取均值，符号决定消息位；零证据或等距记擦除。",
+    "source": "baselines_paper/Quantization Index Modulation - A Class of Provably Good Methods for Digital Watermarking and Information Embedding.pdf",
+    "reused_formula": "SciWaterBench/owb/methods.py:quantize；独立轻量接口避免导入旧CRC与repeat3包装",
+    "implementation": "scripts/rp1/k1_qim_grouped_v2.py",
+    "aggregation_origin": "保留项目ScalarMethod QIM的距离证据汇聚，移除64+CRC16再repeat3的240位编码帧；原始64位直接对应64组。"
+  },
+  "comparison": "沿用首批消息、密钥、划分、模型、登记列、量化强度和失真预算。修改载体覆盖与组内汇聚构成新实验条件；不覆盖或重跑旧条件。",
+  "registry": "configs/rp1/benchmark_registry_v1.json",
+  "nrmse_budget_by_alpha": {
+    "0.001": 0.001,
+    "0.01": 0.01,
+    "0.05": 0.05
+  },
+  "budget_provenance": "本批执行前明确登记B=alpha、逐单元预算与转换格距。",
+  "numeric_adaptation": {
+    "ATBaM-lattice64-v1": {
+      "columns": "first registered candidate only",
+      "gamma": 1,
+      "epsilon": 3,
+      "arnold_rounds": 5,
+      "message_shape": [
+        8,
+        8
+      ],
+      "quantum_divisor": 4.5,
+      "bound": "rounding ≤q/2, one of 3 LSBs changes by ≤4q; total ≤4.5q=alpha×sd",
+      "native_output": "paper_bits",
+      "source": "baselines_paper/ATBam An Arnold Transform Based Method on Watermarking Relational Data.pdf",
+      "evidence": "PDF第4—5页ATBaM-Em/Ex，固定非主键数值字段，散列分组、低位覆盖、>=平票判1及逆Arnold"
+    },
+    "Li2005-lattice64-v1": {
+      "columns": "all registered candidates",
+      "gamma": 1,
+      "xi": 1,
+      "tau": 0.5,
+      "quantum_divisor": 1.5,
+      "bound": "rounding ≤q/2, LSB change ≤q; total ≤1.5q=alpha×sd",
+      "native_output": "bits",
+      "source": "baselines_paper/Fingerprinting Relational Databases Schemes and Specialties.pdf",
+      "evidence": "PDF第2—3页§2.1允许任意等长二进制指纹；§2.2采用S1—S5选位、掩码、严格多数判决。HMAC序列与公开稳定ID为已声明适配。"
+    }
+  },
+  "representation_controls": "Li2005的精度转换与已有Li-T完全相同，核对数组和哈希后复用其36项分类对照与18个已训练模型，不重训。ATBaM仅转换固定字段，新做12个转换对照、36项评分，其中S2拟合18次。"
+}

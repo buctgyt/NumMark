@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+outputs-*/
+*.npy
+*.npz
+*.nc
+*.tsf
+*.arff
+*.xlsx
+*.zip
+*.pkl
+*.joblib
+*.pth
+*.pt
+*.parquet
+.env

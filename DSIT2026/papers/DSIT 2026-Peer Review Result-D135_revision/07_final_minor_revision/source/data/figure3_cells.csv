@@ -1,0 +1,484 @@
+method,alpha,stage,dataset,model,kind,tick,status,performance,output,method_family,implementation
+QIM,0.01,S1,Dry Bean,LR,classification,LR,admitted,0.009731736471552122,0.29400955531054757,QIM,QIM-grouped64-v2
+QIM,0.01,S1,Dry Bean,HGB,classification,HGB,admitted,0.008047699776658757,0.5512679162072768,QIM,QIM-grouped64-v2
+QIM,0.01,S1,Dry Bean,SVM,classification,SVM,admitted,0.03230848208061188,0.11025358324145534,QIM,QIM-grouped64-v2
+QIM,0.01,S1,HTRU2,LR,classification,LR,admitted,0.0,0.0,QIM,QIM-grouped64-v2
+QIM,0.01,S1,HTRU2,HGB,classification,HGB,admitted,-0.25169789673642473,0.25139664804469275,QIM,QIM-grouped64-v2
+QIM,0.01,S1,HTRU2,SVM,classification,SVM,admitted,0.10227644851632522,0.027932960893854747,QIM,QIM-grouped64-v2
+QIM,0.01,S1,Electricity,DeepAR,continuous,E,admitted,-0.03382841282132398,6.667187690734863,QIM,QIM-electricity-s1-v2
+QIM,0.01,S1,Tourism,ETS,continuous,T,admitted,-1.29175515568265,75.20215066514697,QIM,QIM-tourism-s2-v1
+QIM,0.01,S1,SST,POD,continuous,SST,admitted,0.08254346307565719,0.033384077250463065,QIM,QIM-sst-reconstruction-s1-v1
+QIM,0.01,S2,Dry Bean,LR,classification,LR,admitted,-0.007035326972704148,0.07350238882763689,QIM,QIM-grouped64-v2
+QIM,0.01,S2,Dry Bean,HGB,classification,HGB,admitted,-0.3657556101940074,1.6170525542080119,QIM,QIM-grouped64-v2
+QIM,0.01,S2,Dry Bean,SVM,classification,SVM,admitted,-0.028932995674080253,0.07350238882763689,QIM,QIM-grouped64-v2
+QIM,0.01,S2,HTRU2,LR,classification,LR,admitted,0.0,0.0,QIM,QIM-grouped64-v2
+QIM,0.01,S2,HTRU2,HGB,classification,HGB,admitted,-0.29954069055229127,0.41899441340782123,QIM,QIM-grouped64-v2
+QIM,0.01,S2,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,QIM,QIM-grouped64-v2
+QIM,0.01,S2,Electricity,DeepAR,continuous,E,admitted,0.022676252747233505,17.67674446105957,QIM,QIM-electricity-s2-v1
+QIM,0.01,S2,Tourism,ETS,continuous,T,admitted,-5.576892280623536,370.25356214585725,QIM,QIM-tourism-s2-v1
+QIM,0.01,S3,NE_Pacific,Hobday,event,NEP,admitted,0.472439681724846,0.472439681724846,QIM,QIM-mhw-domain-v1
+QIM,0.01,S3,West_Mediterranean,Hobday,event,WM,admitted,0.8260710224363639,0.8260710224363639,QIM,QIM-mhw-domain-v1
+QIM,0.01,S3,GBR_nearby,Hobday,event,GBR,admitted,0.2788122058647239,0.2788122058647239,QIM,QIM-mhw-domain-v1
+QIM,0.01,S3,Caribbean,Hobday,event,CAR,admitted,0.4671108689882524,0.4671108689882524,QIM,QIM-mhw-domain-v1
+Li-T,0.01,S1,Dry Bean,LR,classification,LR,admitted,0.03093595506573621,0.11025358324145534,Li-T,Li-T-lattice64
+Li-T,0.01,S1,Dry Bean,HGB,classification,HGB,admitted,0.06746805109101306,0.29400955531054757,Li-T,Li-T-lattice64
+Li-T,0.01,S1,Dry Bean,SVM,classification,SVM,admitted,0.0,0.0,Li-T,Li-T-lattice64
+Li-T,0.01,S1,HTRU2,LR,classification,LR,admitted,0.0,0.0,Li-T,Li-T-lattice64
+Li-T,0.01,S1,HTRU2,HGB,classification,HGB,admitted,0.10043590623980414,0.027932960893854747,Li-T,Li-T-lattice64
+Li-T,0.01,S1,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,Li-T,Li-T-lattice64
+Li-T,0.01,S1,Electricity,DeepAR,continuous,E,admitted,0.0019233644919847137,5.14337682723999,Li-T,LiT-electricity-s1-v2
+Li-T,0.01,S1,Tourism,ETS,continuous,T,admitted,-0.4275160513014131,31.79856644918461,Li-T,LiT-tourism-s2-v1
+Li-T,0.01,S1,SST,POD,continuous,SST,admitted,-0.0027726087700408186,0.029051284171761872,Li-T,LiT-sst-reconstruction-s1-v1
+Li-T,0.01,S2,Dry Bean,LR,classification,LR,admitted,-0.023878699904567036,0.07350238882763689,Li-T,Li-T-lattice64
+Li-T,0.01,S2,Dry Bean,HGB,classification,HGB,admitted,-0.24569956537511262,1.6170525542080119,Li-T,Li-T-lattice64
+Li-T,0.01,S2,Dry Bean,SVM,classification,SVM,admitted,0.03475842891901282,0.11025358324145534,Li-T,Li-T-lattice64
+Li-T,0.01,S2,HTRU2,LR,classification,LR,admitted,0.0,0.0,Li-T,Li-T-lattice64
+Li-T,0.01,S2,HTRU2,HGB,classification,HGB,admitted,-0.1001404495228786,0.19553072625698323,Li-T,Li-T-lattice64
+Li-T,0.01,S2,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,Li-T,Li-T-lattice64
+Li-T,0.01,S2,Electricity,DeepAR,continuous,E,admitted,0.06936960794565739,18.372669219970703,Li-T,LiT-electricity-s2-v1
+Li-T,0.01,S2,Tourism,ETS,continuous,T,admitted,0.49642837957351027,284.1519808664066,Li-T,LiT-tourism-s2-v1
+Li-T,0.01,S3,NE_Pacific,Hobday,event,NEP,admitted,0.40198815023956197,0.40198815023956197,Li-T,LiT-mhw-domain-v1
+Li-T,0.01,S3,West_Mediterranean,Hobday,event,WM,admitted,0.6831153292696729,0.6831153292696729,Li-T,LiT-mhw-domain-v1
+Li-T,0.01,S3,GBR_nearby,Hobday,event,GBR,admitted,0.22003348840087086,0.22003348840087086,Li-T,LiT-mhw-domain-v1
+Li-T,0.01,S3,Caribbean,Hobday,event,CAR,admitted,0.3740798167316208,0.3740798167316208,Li-T,LiT-mhw-domain-v1
+ATBaM,0.01,S1,Dry Bean,LR,classification,LR,admitted,-0.024598988921253895,0.11025358324145534,ATBaM,ATBaM-lattice64-v1
+ATBaM,0.01,S1,Dry Bean,HGB,classification,HGB,admitted,-0.05492049335650284,0.07350238882763689,ATBaM,ATBaM-lattice64-v1
+ATBaM,0.01,S1,Dry Bean,SVM,classification,SVM,admitted,0.02472968767476269,0.036751194413818446,ATBaM,ATBaM-lattice64-v1
+ATBaM,0.01,S1,HTRU2,LR,classification,LR,admitted,0.0,0.0,ATBaM,ATBaM-lattice64-v1
+ATBaM,0.01,S1,HTRU2,HGB,classification,HGB,admitted,-0.0756309952483103,0.027932960893854747,ATBaM,ATBaM-lattice64-v1
+ATBaM,0.01,S1,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,ATBaM,ATBaM-lattice64-v1
+ATBaM,0.01,S1,Electricity,DeepAR,continuous,E,admitted,-0.011140411972920816,5.039653778076172,ATBaM,ATBaM-electricity-s1-v2
+ATBaM,0.01,S1,Tourism,ETS,continuous,T,admitted,1.0376814236895848,62.643172689329326,ATBaM,ATBaM-tourism-s2-v1
+ATBaM,0.01,S1,SST,POD,continuous,SST,admitted,0.021556572454706213,0.02404021898597011,ATBaM,ATBaM-sst-reconstruction-s1-v1
+ATBaM,0.01,S2,Dry Bean,LR,classification,LR,admitted,0.024615121243098947,0.036751194413818446,ATBaM,ATBaM-lattice64-v1
+ATBaM,0.01,S2,Dry Bean,HGB,classification,HGB,admitted,0.11634675165959063,1.2127894156560088,ATBaM,ATBaM-lattice64-v1
+ATBaM,0.01,S2,Dry Bean,SVM,classification,SVM,admitted,0.0,0.0,ATBaM,ATBaM-lattice64-v1
+ATBaM,0.01,S2,HTRU2,LR,classification,LR,admitted,0.0,0.0,ATBaM,ATBaM-lattice64-v1
+ATBaM,0.01,S2,HTRU2,HGB,classification,HGB,admitted,0.0,0.16759776536312848,ATBaM,ATBaM-lattice64-v1
+ATBaM,0.01,S2,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,ATBaM,ATBaM-lattice64-v1
+ATBaM,0.01,S2,Electricity,DeepAR,continuous,E,admitted,-0.013276328081635036,18.2733097076416,ATBaM,ATBaM-electricity-s2-v1
+ATBaM,0.01,S2,Tourism,ETS,continuous,T,admitted,-1.0305412837082528,236.7599697493965,ATBaM,ATBaM-tourism-s2-v1
+ATBaM,0.01,S3,NE_Pacific,Hobday,event,NEP,admitted,0.2691061344969199,0.2691061344969199,ATBaM,ATBaM-mhw-domain-v1
+ATBaM,0.01,S3,West_Mediterranean,Hobday,event,WM,admitted,0.47925862449945295,0.47925862449945295,ATBaM,ATBaM-mhw-domain-v1
+ATBaM,0.01,S3,GBR_nearby,Hobday,event,GBR,admitted,0.17092232315146735,0.17092232315146735,ATBaM,ATBaM-mhw-domain-v1
+ATBaM,0.01,S3,Caribbean,Hobday,event,CAR,admitted,0.25478774672086496,0.25478774672086496,ATBaM,ATBaM-mhw-domain-v1
+Li2005,0.01,S1,Dry Bean,LR,classification,LR,admitted,0.02974285111480013,0.11025358324145534,Li2005,Li2005-lattice64-v1
+Li2005,0.01,S1,Dry Bean,HGB,classification,HGB,admitted,-0.009955830408359123,0.25725836089672915,Li2005,Li2005-lattice64-v1
+Li2005,0.01,S1,Dry Bean,SVM,classification,SVM,admitted,0.0,0.0,Li2005,Li2005-lattice64-v1
+Li2005,0.01,S1,HTRU2,LR,classification,LR,admitted,0.0,0.0,Li2005,Li2005-lattice64-v1
+Li2005,0.01,S1,HTRU2,HGB,classification,HGB,admitted,0.10043590623980414,0.027932960893854747,Li2005,Li2005-lattice64-v1
+Li2005,0.01,S1,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,Li2005,Li2005-lattice64-v1
+Li2005,0.01,S1,Electricity,DeepAR,continuous,E,admitted,0.005011687646727658,5.439452171325684,Li2005,Li2005-electricity-s1-v2
+Li2005,0.01,S1,Tourism,ETS,continuous,T,admitted,-0.4942413997917505,36.961550391067355,Li2005,Li2005-tourism-s2-v1
+Li2005,0.01,S1,SST,POD,continuous,SST,admitted,-0.03107782175865159,0.029517173861858318,Li2005,Li2005-sst-reconstruction-s1-v1
+Li2005,0.01,S2,Dry Bean,LR,classification,LR,admitted,0.0,0.0,Li2005,Li2005-lattice64-v1
+Li2005,0.01,S2,Dry Bean,HGB,classification,HGB,admitted,-0.0833500907531537,1.9110621095185594,Li2005,Li2005-lattice64-v1
+Li2005,0.01,S2,Dry Bean,SVM,classification,SVM,admitted,-0.04940486851306991,0.07350238882763689,Li2005,Li2005-lattice64-v1
+Li2005,0.01,S2,HTRU2,LR,classification,LR,admitted,0.0,0.0,Li2005,Li2005-lattice64-v1
+Li2005,0.01,S2,HTRU2,HGB,classification,HGB,admitted,-0.1758111807562468,0.22346368715083798,Li2005,Li2005-lattice64-v1
+Li2005,0.01,S2,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,Li2005,Li2005-lattice64-v1
+Li2005,0.01,S2,Electricity,DeepAR,continuous,E,admitted,-0.14488673546791953,17.564228057861328,Li2005,Li2005-electricity-s2-v1
+Li2005,0.01,S2,Tourism,ETS,continuous,T,admitted,-2.4845917282102947,319.00622302318317,Li2005,Li2005-tourism-s2-v1
+Li2005,0.01,S3,NE_Pacific,Hobday,event,NEP,admitted,0.3912934206023272,0.3912934206023272,Li2005,Li2005-mhw-domain-v1
+Li2005,0.01,S3,West_Mediterranean,Hobday,event,WM,admitted,0.6672163926121144,0.6672163926121144,Li2005,Li2005-mhw-domain-v1
+Li2005,0.01,S3,GBR_nearby,Hobday,event,GBR,admitted,0.23975529491834785,0.23975529491834785,Li2005,Li2005-mhw-domain-v1
+Li2005,0.01,S3,Caribbean,Hobday,event,CAR,admitted,0.3771529145539119,0.3771529145539119,Li2005,Li2005-mhw-domain-v1
+Zhang2011,0.01,S1,Dry Bean,LR,classification,LR,admitted,-0.008388064757447466,0.07350238882763689,Zhang2011,Zhang2011-lattice64-v1
+Zhang2011,0.01,S1,Dry Bean,HGB,classification,HGB,admitted,0.04477769252189123,0.25725836089672915,Zhang2011,Zhang2011-lattice64-v1
+Zhang2011,0.01,S1,Dry Bean,SVM,classification,SVM,admitted,-0.024711479924688362,0.036751194413818446,Zhang2011,Zhang2011-lattice64-v1
+Zhang2011,0.01,S1,HTRU2,LR,classification,LR,excluded,,,Zhang2011,Zhang2011-lattice64-v1
+Zhang2011,0.01,S1,HTRU2,HGB,classification,HGB,excluded,,,Zhang2011,Zhang2011-lattice64-v1
+Zhang2011,0.01,S1,HTRU2,SVM,classification,SVM,excluded,,,Zhang2011,Zhang2011-lattice64-v1
+Zhang2011,0.01,S1,Electricity,DeepAR,continuous,E,admitted,0.024071652057577886,3.120285749435425,Zhang2011,Zhang2011-electricity-s1-v2
+Zhang2011,0.01,S1,Tourism,ETS,continuous,T,excluded,,,Zhang2011,Zhang2011-tourism-s2-v1
+Zhang2011,0.01,S1,SST,POD,continuous,SST,admitted,0.004266933852803412,0.012656371772478511,Zhang2011,Zhang2011-sst-reconstruction-s1-v1
+Zhang2011,0.01,S2,Dry Bean,LR,classification,LR,admitted,-0.023878699904567036,0.07350238882763689,Zhang2011,Zhang2011-lattice64-v1
+Zhang2011,0.01,S2,Dry Bean,HGB,classification,HGB,admitted,0.037549208392295697,1.5803013597941933,Zhang2011,Zhang2011-lattice64-v1
+Zhang2011,0.01,S2,Dry Bean,SVM,classification,SVM,admitted,0.03475842891901282,0.11025358324145534,Zhang2011,Zhang2011-lattice64-v1
+Zhang2011,0.01,S2,HTRU2,LR,classification,LR,excluded,,,Zhang2011,Zhang2011-lattice64-v1
+Zhang2011,0.01,S2,HTRU2,HGB,classification,HGB,excluded,,,Zhang2011,Zhang2011-lattice64-v1
+Zhang2011,0.01,S2,HTRU2,SVM,classification,SVM,excluded,,,Zhang2011,Zhang2011-lattice64-v1
+Zhang2011,0.01,S2,Electricity,DeepAR,continuous,E,admitted,-0.01814620320594873,18.72391700744629,Zhang2011,Zhang2011-electricity-s2-v1
+Zhang2011,0.01,S2,Tourism,ETS,continuous,T,excluded,,,Zhang2011,Zhang2011-tourism-s2-v1
+Zhang2011,0.01,S3,NE_Pacific,Hobday,event,NEP,excluded,,,Zhang2011,Zhang2011-mhw-domain-v1
+Zhang2011,0.01,S3,West_Mediterranean,Hobday,event,WM,admitted,0.2852377025767056,0.2852377025767056,Zhang2011,Zhang2011-mhw-domain-v1
+Zhang2011,0.01,S3,GBR_nearby,Hobday,event,GBR,admitted,0.1541007822983252,0.1541007822983252,Zhang2011,Zhang2011-mhw-domain-v1
+Zhang2011,0.01,S3,Caribbean,Hobday,event,CAR,admitted,0.2642864127170375,0.2642864127170375,Zhang2011,Zhang2011-mhw-domain-v1
+Gort2017,0.01,S1,Dry Bean,LR,classification,LR,admitted,-0.015495621825811767,0.07350238882763689,Gort2017,Gort2017-lattice64-v1
+Gort2017,0.01,S1,Dry Bean,HGB,classification,HGB,admitted,-0.04105359475218284,0.29400955531054757,Gort2017,Gort2017-lattice64-v1
+Gort2017,0.01,S1,Dry Bean,SVM,classification,SVM,admitted,-0.08319172747756065,0.07350238882763689,Gort2017,Gort2017-lattice64-v1
+Gort2017,0.01,S1,HTRU2,LR,classification,LR,admitted,0.0,0.0,Gort2017,Gort2017-lattice64-v1
+Gort2017,0.01,S1,HTRU2,HGB,classification,HGB,admitted,-0.25169789673642473,0.08379888268156424,Gort2017,Gort2017-lattice64-v1
+Gort2017,0.01,S1,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,Gort2017,Gort2017-lattice64-v1
+Gort2017,0.01,S1,Electricity,DeepAR,continuous,E,admitted,0.02534361827191134,3.4862794876098633,Gort2017,Gort2017-electricity-s1-v2
+Gort2017,0.01,S1,Tourism,ETS,continuous,T,admitted,0.05319262053382623,20.38805112691993,Gort2017,Gort2017-tourism-s2-v1
+Gort2017,0.01,S1,SST,POD,continuous,SST,admitted,-0.002256380274778813,0.01703638149209513,Gort2017,Gort2017-sst-reconstruction-s1-v1
+Gort2017,0.01,S2,Dry Bean,LR,classification,LR,admitted,0.0,0.0,Gort2017,Gort2017-lattice64-v1
+Gort2017,0.01,S2,Dry Bean,HGB,classification,HGB,admitted,-0.20475280179433897,1.5803013597941933,Gort2017,Gort2017-lattice64-v1
+Gort2017,0.01,S2,Dry Bean,SVM,classification,SVM,admitted,0.0,0.0,Gort2017,Gort2017-lattice64-v1
+Gort2017,0.01,S2,HTRU2,LR,classification,LR,admitted,0.0,0.0,Gort2017,Gort2017-lattice64-v1
+Gort2017,0.01,S2,HTRU2,HGB,classification,HGB,admitted,0.050557248857296955,0.08379888268156424,Gort2017,Gort2017-lattice64-v1
+Gort2017,0.01,S2,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,Gort2017,Gort2017-lattice64-v1
+Gort2017,0.01,S2,Electricity,DeepAR,continuous,E,admitted,0.9120282358665133,68.8569564819336,Gort2017,Gort2017-electricity-s2-v1
+Gort2017,0.01,S2,Tourism,ETS,continuous,T,admitted,-0.8438438031161399,268.6265291771213,Gort2017,Gort2017-tourism-s2-v1
+Gort2017,0.01,S3,NE_Pacific,Hobday,event,NEP,admitted,0.1961146047227926,0.1961146047227926,Gort2017,Gort2017-mhw-domain-v1
+Gort2017,0.01,S3,West_Mediterranean,Hobday,event,WM,admitted,0.3367071415867678,0.3367071415867678,Gort2017,Gort2017-mhw-domain-v1
+Gort2017,0.01,S3,GBR_nearby,Hobday,event,GBR,admitted,0.12587152983213262,0.12587152983213262,Gort2017,Gort2017-mhw-domain-v1
+Gort2017,0.01,S3,Caribbean,Hobday,event,CAR,admitted,0.19947198591962453,0.19947198591962453,Gort2017,Gort2017-mhw-domain-v1
+Huang2009,0.01,S1,Dry Bean,LR,classification,LR,admitted,0.0012162033011242634,0.07350238882763689,Huang2009,Huang2009-lattice64-v1
+Huang2009,0.01,S1,Dry Bean,HGB,classification,HGB,admitted,0.022079015972964466,0.2205071664829107,Huang2009,Huang2009-lattice64-v1
+Huang2009,0.01,S1,Dry Bean,SVM,classification,SVM,admitted,0.0,0.0,Huang2009,Huang2009-lattice64-v1
+Huang2009,0.01,S1,HTRU2,LR,classification,LR,admitted,0.0,0.0,Huang2009,Huang2009-lattice64-v1
+Huang2009,0.01,S1,HTRU2,HGB,classification,HGB,admitted,0.0,0.0,Huang2009,Huang2009-lattice64-v1
+Huang2009,0.01,S1,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,Huang2009,Huang2009-lattice64-v1
+Huang2009,0.01,S1,Electricity,DeepAR,continuous,E,admitted,0.08808381443596858,8.30923843383789,Huang2009,Huang2009-electricity-s1-v2
+Huang2009,0.01,S1,Tourism,ETS,continuous,T,admitted,0.23300786359539138,35.52081144337974,Huang2009,Huang2009-tourism-s2-v1
+Huang2009,0.01,S1,SST,POD,continuous,SST,excluded,,,Huang2009,Huang2009-sst-reconstruction-s1-v1
+Huang2009,0.01,S2,Dry Bean,LR,classification,LR,admitted,-0.04147583030594815,0.11025358324145534,Huang2009,Huang2009-lattice64-v1
+Huang2009,0.01,S2,Dry Bean,HGB,classification,HGB,admitted,0.03147220502542902,1.5803013597941933,Huang2009,Huang2009-lattice64-v1
+Huang2009,0.01,S2,Dry Bean,SVM,classification,SVM,admitted,-0.04940486851306991,0.07350238882763689,Huang2009,Huang2009-lattice64-v1
+Huang2009,0.01,S2,HTRU2,LR,classification,LR,admitted,0.0,0.0,Huang2009,Huang2009-lattice64-v1
+Huang2009,0.01,S2,HTRU2,HGB,classification,HGB,admitted,0.25097212619189513,0.19553072625698323,Huang2009,Huang2009-lattice64-v1
+Huang2009,0.01,S2,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,Huang2009,Huang2009-lattice64-v1
+Huang2009,0.01,S2,Electricity,DeepAR,continuous,E,admitted,1.074701530763189,72.58970642089844,Huang2009,Huang2009-electricity-s2-v1
+Huang2009,0.01,S2,Tourism,ETS,continuous,T,admitted,-2.7341156210373474,288.8639618970617,Huang2009,Huang2009-tourism-s2-v1
+Huang2009,0.01,S3,NE_Pacific,Hobday,event,NEP,admitted,0.3867481605065024,0.3867481605065024,Huang2009,Huang2009-mhw-domain-v1
+Huang2009,0.01,S3,West_Mediterranean,Hobday,event,WM,admitted,0.6751658609408937,0.6751658609408937,Huang2009,Huang2009-mhw-domain-v1
+Huang2009,0.01,S3,GBR_nearby,Hobday,event,GBR,admitted,0.23801513551974693,0.23801513551974693,Huang2009,Huang2009-mhw-domain-v1
+Huang2009,0.01,S3,Caribbean,Hobday,event,CAR,admitted,0.37631479696601433,0.37631479696601433,Huang2009,Huang2009-mhw-domain-v1
+DCT2010,0.01,S1,Dry Bean,LR,classification,LR,excluded,,,DCT2010,DCT2010-lattice64-v1
+DCT2010,0.01,S1,Dry Bean,HGB,classification,HGB,excluded,,,DCT2010,DCT2010-lattice64-v1
+DCT2010,0.01,S1,Dry Bean,SVM,classification,SVM,excluded,,,DCT2010,DCT2010-lattice64-v1
+DCT2010,0.01,S1,HTRU2,LR,classification,LR,admitted,0.0,0.0,DCT2010,DCT2010-lattice64-v1
+DCT2010,0.01,S1,HTRU2,HGB,classification,HGB,admitted,-0.02468465382370333,0.055865921787709494,DCT2010,DCT2010-lattice64-v1
+DCT2010,0.01,S1,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,DCT2010,DCT2010-lattice64-v1
+DCT2010,0.01,S1,Electricity,DeepAR,continuous,E,admitted,-0.004487272820186128,2.278160572052002,DCT2010,DCT2010-electricity-s1-v2
+DCT2010,0.01,S1,Tourism,ETS,continuous,T,admitted,0.01693909885633893,15.013785731269284,DCT2010,DCT2010-tourism-s2-v1
+DCT2010,0.01,S1,SST,POD,continuous,SST,admitted,-0.014816389325744694,0.011569216143607062,DCT2010,DCT2010-sst-reconstruction-s1-v1
+DCT2010,0.01,S2,Dry Bean,LR,classification,LR,admitted,0.0,0.0,DCT2010,DCT2010-lattice64-v1
+DCT2010,0.01,S2,Dry Bean,HGB,classification,HGB,admitted,-0.021693121054155995,1.3597941933112827,DCT2010,DCT2010-lattice64-v1
+DCT2010,0.01,S2,Dry Bean,SVM,classification,SVM,admitted,0.0,0.0,DCT2010,DCT2010-lattice64-v1
+DCT2010,0.01,S2,HTRU2,LR,classification,LR,admitted,0.0,0.0,DCT2010,DCT2010-lattice64-v1
+DCT2010,0.01,S2,HTRU2,HGB,classification,HGB,admitted,-0.1758111807562468,0.055865921787709494,DCT2010,DCT2010-lattice64-v1
+DCT2010,0.01,S2,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,DCT2010,DCT2010-lattice64-v1
+DCT2010,0.01,S2,Electricity,DeepAR,continuous,E,admitted,0.7491289423367853,64.0518798828125,DCT2010,DCT2010-electricity-s2-v1
+DCT2010,0.01,S2,Tourism,ETS,continuous,T,admitted,0.06649656457604625,215.20516716604104,DCT2010,DCT2010-tourism-s2-v1
+DCT2010,0.01,S3,NE_Pacific,Hobday,event,NEP,admitted,0.1286041238877481,0.1286041238877481,DCT2010,DCT2010-mhw-domain-v1
+DCT2010,0.01,S3,West_Mediterranean,Hobday,event,WM,admitted,0.2568082480449697,0.2568082480449697,DCT2010,DCT2010-mhw-domain-v1
+DCT2010,0.01,S3,GBR_nearby,Hobday,event,GBR,admitted,0.0771470666713071,0.0771470666713071,DCT2010,DCT2010-mhw-domain-v1
+DCT2010,0.01,S3,Caribbean,Hobday,event,CAR,admitted,0.15044210702761598,0.15044210702761598,DCT2010,DCT2010-mhw-domain-v1
+WATERMILL,0.01,S1,Dry Bean,LR,classification,LR,admitted,0.04010160132484897,0.036751194413818446,WATERMILL,WATERMILL-k1-v7
+WATERMILL,0.01,S1,Dry Bean,HGB,classification,HGB,admitted,0.07873156538406034,0.2205071664829107,WATERMILL,WATERMILL-k1-v7
+WATERMILL,0.01,S1,Dry Bean,SVM,classification,SVM,admitted,0.0,0.0,WATERMILL,WATERMILL-k1-v7
+WATERMILL,0.01,S1,HTRU2,LR,classification,LR,admitted,0.0,0.0,WATERMILL,WATERMILL-k1-v7
+WATERMILL,0.01,S1,HTRU2,HGB,classification,HGB,admitted,0.0,0.0,WATERMILL,WATERMILL-k1-v7
+WATERMILL,0.01,S1,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,WATERMILL,WATERMILL-k1-v7
+WATERMILL,0.01,S1,Electricity,DeepAR,continuous,E,admitted,0.0047690771531216924,1.447645902633667,WATERMILL,WATERMILL-electricity-supp-v1
+WATERMILL,0.01,S1,Tourism,ETS,continuous,T,admitted,0.0035853882438763307,11.009317047292406,WATERMILL,WATERMILL-tourism-s2-supp-v1
+WATERMILL,0.01,S1,SST,POD,continuous,SST,admitted,-0.01141781530369368,0.008357963695777083,WATERMILL,WATERMILL-sst-reconstruction-twelve-v1
+WATERMILL,0.01,S2,Dry Bean,LR,classification,LR,admitted,-0.04849382114766598,0.036751194413818446,WATERMILL,WATERMILL-k1-v7
+WATERMILL,0.01,S2,Dry Bean,HGB,classification,HGB,admitted,0.0762048094407386,1.5803013597941933,WATERMILL,WATERMILL-k1-v7
+WATERMILL,0.01,S2,Dry Bean,SVM,classification,SVM,admitted,0.002482374265433407,0.07350238882763689,WATERMILL,WATERMILL-k1-v7
+WATERMILL,0.01,S2,HTRU2,LR,classification,LR,admitted,0.0,0.0,WATERMILL,WATERMILL-k1-v7
+WATERMILL,0.01,S2,HTRU2,HGB,classification,HGB,admitted,-0.12449172084749716,0.13966480446927373,WATERMILL,WATERMILL-k1-v7
+WATERMILL,0.01,S2,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,WATERMILL,WATERMILL-k1-v7
+WATERMILL,0.01,S2,Electricity,DeepAR,continuous,E,admitted,0.1465610952665619,17.348928451538086,WATERMILL,WATERMILL-electricity-s2-supp-v1
+WATERMILL,0.01,S2,Tourism,ETS,continuous,T,admitted,-1.4042842716731618,394.1082575846175,WATERMILL,WATERMILL-tourism-s2-supp-v1
+WATERMILL,0.01,S3,NE_Pacific,Hobday,event,NEP,admitted,0.1126957135523614,0.1126957135523614,WATERMILL,WATERMILL-mhw-supp-v1
+WATERMILL,0.01,S3,West_Mediterranean,Hobday,event,WM,admitted,0.19146092364737774,0.19146092364737774,WATERMILL,WATERMILL-mhw-supp-v1
+WATERMILL,0.01,S3,GBR_nearby,Hobday,event,GBR,admitted,0.053558239268050284,0.053558239268050284,WATERMILL,WATERMILL-mhw-supp-v1
+WATERMILL,0.01,S3,Caribbean,Hobday,event,CAR,admitted,0.10406626716394977,0.10406626716394977,WATERMILL,WATERMILL-mhw-supp-v1
+NSHGW,0.01,S1,Dry Bean,LR,classification,LR,admitted,0.07204565865185364,0.07350238882763689,NSHGW,NSHGW-k1-v7
+NSHGW,0.01,S1,Dry Bean,HGB,classification,HGB,admitted,0.022079015972964466,0.2205071664829107,NSHGW,NSHGW-k1-v7
+NSHGW,0.01,S1,Dry Bean,SVM,classification,SVM,admitted,0.0,0.0,NSHGW,NSHGW-k1-v7
+NSHGW,0.01,S1,HTRU2,LR,classification,LR,admitted,0.0,0.0,NSHGW,NSHGW-k1-v7
+NSHGW,0.01,S1,HTRU2,HGB,classification,HGB,admitted,0.0,0.0,NSHGW,NSHGW-k1-v7
+NSHGW,0.01,S1,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,NSHGW,NSHGW-k1-v7
+NSHGW,0.01,S1,Electricity,DeepAR,continuous,E,admitted,0.0012262166152687826,0.8518201112747192,NSHGW,NSHGW-electricity-supp-v1
+NSHGW,0.01,S1,Tourism,ETS,continuous,T,admitted,-0.02016841723021523,5.232521980124818,NSHGW,NSHGW-tourism-s2-supp-v1
+NSHGW,0.01,S1,SST,POD,continuous,SST,admitted,-0.0003609074128552159,0.004234871943569685,NSHGW,NSHGW-sst-reconstruction-twelve-v1
+NSHGW,0.01,S2,Dry Bean,LR,classification,LR,admitted,-0.04849382114766598,0.036751194413818446,NSHGW,NSHGW-k1-v7
+NSHGW,0.01,S2,Dry Bean,HGB,classification,HGB,admitted,0.040509971045921134,1.5067989709665564,NSHGW,NSHGW-k1-v7
+NSHGW,0.01,S2,Dry Bean,SVM,classification,SVM,admitted,0.002482374265433407,0.07350238882763689,NSHGW,NSHGW-k1-v7
+NSHGW,0.01,S2,HTRU2,LR,classification,LR,admitted,0.0,0.0,NSHGW,NSHGW-k1-v7
+NSHGW,0.01,S2,HTRU2,HGB,classification,HGB,admitted,-0.1001404495228786,0.19553072625698323,NSHGW,NSHGW-k1-v7
+NSHGW,0.01,S2,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,NSHGW,NSHGW-k1-v7
+NSHGW,0.01,S2,Electricity,DeepAR,continuous,E,admitted,0.3279599765340313,48.19187545776367,NSHGW,NSHGW-electricity-s2-supp-v1
+NSHGW,0.01,S2,Tourism,ETS,continuous,T,admitted,-2.0478209236901135,242.08481068479242,NSHGW,NSHGW-tourism-s2-supp-v1
+NSHGW,0.01,S3,NE_Pacific,Hobday,event,NEP,admitted,0.05427575290896646,0.05427575290896646,NSHGW,NSHGW-mhw-supp-v1
+NSHGW,0.01,S3,West_Mediterranean,Hobday,event,WM,admitted,0.09997466949074897,0.09997466949074897,NSHGW,NSHGW-mhw-supp-v1
+NSHGW,0.01,S3,GBR_nearby,Hobday,event,GBR,admitted,0.03770345363635309,0.03770345363635309,NSHGW,NSHGW-mhw-supp-v1
+NSHGW,0.01,S3,Caribbean,Hobday,event,CAR,admitted,0.06257944656301946,0.06257944656301946,NSHGW,NSHGW-mhw-supp-v1
+Dataset-DWT,0.01,S1,Dry Bean,LR,classification,LR,not_evaluated,,,Dataset-DWT,
+Dataset-DWT,0.01,S1,Dry Bean,HGB,classification,HGB,not_evaluated,,,Dataset-DWT,
+Dataset-DWT,0.01,S1,Dry Bean,SVM,classification,SVM,not_evaluated,,,Dataset-DWT,
+Dataset-DWT,0.01,S1,HTRU2,LR,classification,LR,not_evaluated,,,Dataset-DWT,
+Dataset-DWT,0.01,S1,HTRU2,HGB,classification,HGB,not_evaluated,,,Dataset-DWT,
+Dataset-DWT,0.01,S1,HTRU2,SVM,classification,SVM,not_evaluated,,,Dataset-DWT,
+Dataset-DWT,0.01,S1,Electricity,DeepAR,continuous,E,admitted,0.0015566149874635116,0.19696290791034698,Dataset-DWT,Dataset-DWT-electricity-supp-v1
+Dataset-DWT,0.01,S1,Tourism,ETS,continuous,T,admitted,0.007908972999737252,1.031966567276532,Dataset-DWT,Dataset-DWT-tourism-s2-supp-v1
+Dataset-DWT,0.01,S1,SST,POD,continuous,SST,admitted,0.0014519186032790898,0.0006110005227985006,Dataset-DWT,Dataset-DWT-sst-reconstruction-twelve-v1
+Dataset-DWT,0.01,S2,Dry Bean,LR,classification,LR,not_evaluated,,,Dataset-DWT,
+Dataset-DWT,0.01,S2,Dry Bean,HGB,classification,HGB,not_evaluated,,,Dataset-DWT,
+Dataset-DWT,0.01,S2,Dry Bean,SVM,classification,SVM,not_evaluated,,,Dataset-DWT,
+Dataset-DWT,0.01,S2,HTRU2,LR,classification,LR,not_evaluated,,,Dataset-DWT,
+Dataset-DWT,0.01,S2,HTRU2,HGB,classification,HGB,not_evaluated,,,Dataset-DWT,
+Dataset-DWT,0.01,S2,HTRU2,SVM,classification,SVM,not_evaluated,,,Dataset-DWT,
+Dataset-DWT,0.01,S2,Electricity,DeepAR,continuous,E,admitted,0.03519131507516704,12.713194847106934,Dataset-DWT,Dataset-DWT-electricity-s2-supp-v1
+Dataset-DWT,0.01,S2,Tourism,ETS,continuous,T,admitted,0.2636798087881642,93.28279100452815,Dataset-DWT,Dataset-DWT-tourism-s2-supp-v1
+Dataset-DWT,0.01,S3,NE_Pacific,Hobday,event,NEP,admitted,0.04344733915126626,0.04344733915126626,Dataset-DWT,Dataset-DWT-mhw-supp-v1
+Dataset-DWT,0.01,S3,West_Mediterranean,Hobday,event,WM,admitted,0.08030310379580376,0.08030310379580376,Dataset-DWT,Dataset-DWT-mhw-supp-v1
+Dataset-DWT,0.01,S3,GBR_nearby,Hobday,event,GBR,admitted,0.03325637961770631,0.03325637961770631,Dataset-DWT,Dataset-DWT-mhw-supp-v1
+Dataset-DWT,0.01,S3,Caribbean,Hobday,event,CAR,admitted,0.0699828185894481,0.0699828185894481,Dataset-DWT,Dataset-DWT-mhw-supp-v1
+Farfoura,0.01,S1,Dry Bean,LR,classification,LR,not_evaluated,,,Farfoura,
+Farfoura,0.01,S1,Dry Bean,HGB,classification,HGB,not_evaluated,,,Farfoura,
+Farfoura,0.01,S1,Dry Bean,SVM,classification,SVM,not_evaluated,,,Farfoura,
+Farfoura,0.01,S1,HTRU2,LR,classification,LR,admitted,0.0,0.0,Farfoura,Farfoura-rowwise64-v2
+Farfoura,0.01,S1,HTRU2,HGB,classification,HGB,admitted,0.0,0.0,Farfoura,Farfoura-rowwise64-v2
+Farfoura,0.01,S1,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,Farfoura,Farfoura-rowwise64-v2
+Farfoura,0.01,S1,Electricity,DeepAR,continuous,E,admitted,0.013204486678786154,2.6356139183044434,Farfoura,Farfoura-electricity-S1-five-v1
+Farfoura,0.01,S1,Tourism,ETS,continuous,T,admitted,0.21143245119346066,19.217868283143815,Farfoura,Farfoura-tourism-S2-five-v1
+Farfoura,0.01,S1,SST,POD,continuous,SST,admitted,0.006691537987002505,0.013286272271361034,Farfoura,Farfoura-sst-reconstruction-twelve-v1
+Farfoura,0.01,S2,Dry Bean,LR,classification,LR,not_evaluated,,,Farfoura,
+Farfoura,0.01,S2,Dry Bean,HGB,classification,HGB,not_evaluated,,,Farfoura,
+Farfoura,0.01,S2,Dry Bean,SVM,classification,SVM,not_evaluated,,,Farfoura,
+Farfoura,0.01,S2,HTRU2,LR,classification,LR,not_evaluated,,,Farfoura,
+Farfoura,0.01,S2,HTRU2,HGB,classification,HGB,not_evaluated,,,Farfoura,
+Farfoura,0.01,S2,HTRU2,SVM,classification,SVM,not_evaluated,,,Farfoura,
+Farfoura,0.01,S2,Electricity,DeepAR,continuous,E,admitted,0.0407140355070057,17.026874542236328,Farfoura,Farfoura-electricity-S2-five-v1
+Farfoura,0.01,S2,Tourism,ETS,continuous,T,admitted,-1.309290057470558,294.45540939732297,Farfoura,Farfoura-tourism-S2-five-v1
+Farfoura,0.01,S3,NE_Pacific,Hobday,event,NEP,admitted,0.10908624229979466,0.10908624229979466,Farfoura,Farfoura-mhw-nine-v1
+Farfoura,0.01,S3,West_Mediterranean,Hobday,event,WM,admitted,0.1693640964283982,0.1693640964283982,Farfoura,Farfoura-mhw-nine-v1
+Farfoura,0.01,S3,GBR_nearby,Hobday,event,GBR,admitted,0.05684520702096312,0.05684520702096312,Farfoura,Farfoura-mhw-nine-v1
+Farfoura,0.01,S3,Caribbean,Hobday,event,CAR,admitted,0.09358979731523,0.09358979731523,Farfoura,Farfoura-mhw-nine-v1
+Sion,0.01,S1,Dry Bean,LR,classification,LR,excluded,,,Sion,Sion-k1-v7
+Sion,0.01,S1,Dry Bean,HGB,classification,HGB,excluded,,,Sion,Sion-k1-v7
+Sion,0.01,S1,Dry Bean,SVM,classification,SVM,excluded,,,Sion,Sion-k1-v7
+Sion,0.01,S1,HTRU2,LR,classification,LR,excluded,,,Sion,Sion-k1-v7
+Sion,0.01,S1,HTRU2,HGB,classification,HGB,excluded,,,Sion,Sion-k1-v7
+Sion,0.01,S1,HTRU2,SVM,classification,SVM,excluded,,,Sion,Sion-k1-v7
+Sion,0.01,S1,Electricity,DeepAR,continuous,E,excluded,,,Sion,Sion-electricity-S1-five-v1
+Sion,0.01,S1,Tourism,ETS,continuous,T,excluded,,,Sion,Sion-tourism-S2-five-v1
+Sion,0.01,S1,SST,POD,continuous,SST,excluded,,,Sion,Sion-sst-reconstruction-twelve-v1
+Sion,0.01,S2,Dry Bean,LR,classification,LR,excluded,,,Sion,Sion-k1-v7
+Sion,0.01,S2,Dry Bean,HGB,classification,HGB,excluded,,,Sion,Sion-k1-v7
+Sion,0.01,S2,Dry Bean,SVM,classification,SVM,excluded,,,Sion,Sion-k1-v7
+Sion,0.01,S2,HTRU2,LR,classification,LR,excluded,,,Sion,Sion-k1-v7
+Sion,0.01,S2,HTRU2,HGB,classification,HGB,excluded,,,Sion,Sion-k1-v7
+Sion,0.01,S2,HTRU2,SVM,classification,SVM,excluded,,,Sion,Sion-k1-v7
+Sion,0.01,S2,Electricity,DeepAR,continuous,E,excluded,,,Sion,Sion-electricity-S2-five-v1
+Sion,0.01,S2,Tourism,ETS,continuous,T,excluded,,,Sion,Sion-tourism-S2-five-v1
+Sion,0.01,S3,NE_Pacific,Hobday,event,NEP,excluded,,,Sion,Sion-mhw-nine-v1
+Sion,0.01,S3,West_Mediterranean,Hobday,event,WM,excluded,,,Sion,Sion-mhw-nine-v1
+Sion,0.01,S3,GBR_nearby,Hobday,event,GBR,excluded,,,Sion,Sion-mhw-nine-v1
+Sion,0.01,S3,Caribbean,Hobday,event,CAR,excluded,,,Sion,Sion-mhw-nine-v1
+Shehab,0.01,S1,Dry Bean,LR,classification,LR,excluded,,,Shehab,Shehab-k1-v7
+Shehab,0.01,S1,Dry Bean,HGB,classification,HGB,excluded,,,Shehab,Shehab-k1-v7
+Shehab,0.01,S1,Dry Bean,SVM,classification,SVM,excluded,,,Shehab,Shehab-k1-v7
+Shehab,0.01,S1,HTRU2,LR,classification,LR,excluded,,,Shehab,Shehab-k1-v7
+Shehab,0.01,S1,HTRU2,HGB,classification,HGB,excluded,,,Shehab,Shehab-k1-v7
+Shehab,0.01,S1,HTRU2,SVM,classification,SVM,excluded,,,Shehab,Shehab-k1-v7
+Shehab,0.01,S1,Electricity,DeepAR,continuous,E,excluded,,,Shehab,Shehab-electricity-S1-five-v1
+Shehab,0.01,S1,Tourism,ETS,continuous,T,excluded,,,Shehab,Shehab-tourism-S2-five-v1
+Shehab,0.01,S1,SST,POD,continuous,SST,excluded,,,Shehab,Shehab-sst-reconstruction-twelve-v1
+Shehab,0.01,S2,Dry Bean,LR,classification,LR,excluded,,,Shehab,Shehab-k1-v7
+Shehab,0.01,S2,Dry Bean,HGB,classification,HGB,excluded,,,Shehab,Shehab-k1-v7
+Shehab,0.01,S2,Dry Bean,SVM,classification,SVM,excluded,,,Shehab,Shehab-k1-v7
+Shehab,0.01,S2,HTRU2,LR,classification,LR,excluded,,,Shehab,Shehab-k1-v7
+Shehab,0.01,S2,HTRU2,HGB,classification,HGB,excluded,,,Shehab,Shehab-k1-v7
+Shehab,0.01,S2,HTRU2,SVM,classification,SVM,excluded,,,Shehab,Shehab-k1-v7
+Shehab,0.01,S2,Electricity,DeepAR,continuous,E,excluded,,,Shehab,Shehab-electricity-S2-five-v1
+Shehab,0.01,S2,Tourism,ETS,continuous,T,excluded,,,Shehab,Shehab-tourism-S2-five-v1
+Shehab,0.01,S3,NE_Pacific,Hobday,event,NEP,excluded,,,Shehab,Shehab-mhw-nine-v1
+Shehab,0.01,S3,West_Mediterranean,Hobday,event,WM,excluded,,,Shehab,Shehab-mhw-nine-v1
+Shehab,0.01,S3,GBR_nearby,Hobday,event,GBR,excluded,,,Shehab,Shehab-mhw-nine-v1
+Shehab,0.01,S3,Caribbean,Hobday,event,CAR,excluded,,,Shehab,Shehab-mhw-nine-v1
+HGW,0.01,S1,Dry Bean,LR,classification,LR,admitted,0.04010160132484897,0.036751194413818446,HGW,HGW-k1-v7
+HGW,0.01,S1,Dry Bean,HGB,classification,HGB,admitted,0.022079015972964466,0.2205071664829107,HGW,HGW-k1-v7
+HGW,0.01,S1,Dry Bean,SVM,classification,SVM,admitted,0.0,0.0,HGW,HGW-k1-v7
+HGW,0.01,S1,HTRU2,LR,classification,LR,admitted,0.0,0.0,HGW,HGW-k1-v7
+HGW,0.01,S1,HTRU2,HGB,classification,HGB,admitted,0.02484525467025822,0.055865921787709494,HGW,HGW-k1-v7
+HGW,0.01,S1,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,HGW,HGW-k1-v7
+HGW,0.01,S1,Electricity,DeepAR,continuous,E,admitted,0.023378612698299328,4.302088737487793,HGW,HGW-electricity-S1-five-v1
+HGW,0.01,S1,Tourism,ETS,continuous,T,admitted,-0.32163637109073884,24.250935624476654,HGW,HGW-tourism-S2-five-v1
+HGW,0.01,S1,SST,POD,continuous,SST,admitted,-0.007279362600587369,0.011028399192493899,HGW,HGW-sst-reconstruction-twelve-v1
+HGW,0.01,S2,Dry Bean,LR,classification,LR,admitted,-0.04849382114766598,0.036751194413818446,HGW,HGW-k1-v7
+HGW,0.01,S2,Dry Bean,HGB,classification,HGB,admitted,0.07678980285975578,1.6538037486218302,HGW,HGW-k1-v7
+HGW,0.01,S2,Dry Bean,SVM,classification,SVM,admitted,-0.02219846637495637,0.11025358324145534,HGW,HGW-k1-v7
+HGW,0.01,S2,HTRU2,LR,classification,LR,admitted,0.0,0.0,HGW,HGW-k1-v7
+HGW,0.01,S2,HTRU2,HGB,classification,HGB,admitted,0.2765028077279075,0.19553072625698323,HGW,HGW-k1-v7
+HGW,0.01,S2,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,HGW,HGW-k1-v7
+HGW,0.01,S2,Electricity,DeepAR,continuous,E,admitted,0.8105192588814258,69.29583740234375,HGW,HGW-electricity-S2-five-v1
+HGW,0.01,S2,Tourism,ETS,continuous,T,admitted,-2.5078695279491248,295.1484985749955,HGW,HGW-tourism-S2-five-v1
+HGW,0.01,S3,NE_Pacific,Hobday,event,NEP,admitted,0.3720429072553046,0.3720429072553046,HGW,HGW-mhw-nine-v1
+HGW,0.01,S3,West_Mediterranean,Hobday,event,WM,admitted,0.6681595498714611,0.6681595498714611,HGW,HGW-mhw-nine-v1
+HGW,0.01,S3,GBR_nearby,Hobday,event,GBR,admitted,0.29756725716075594,0.29756725716075594,HGW,HGW-mhw-nine-v1
+HGW,0.01,S3,Caribbean,Hobday,event,CAR,admitted,0.4749332998086298,0.4749332998086298,HGW,HGW-mhw-nine-v1
+SDHSW,0.01,S1,Dry Bean,LR,classification,LR,admitted,0.024615121243098947,0.11025358324145534,SDHSW,SDHSW-k1-v7
+SDHSW,0.01,S1,Dry Bean,HGB,classification,HGB,admitted,0.02920446069815119,0.07350238882763689,SDHSW,SDHSW-k1-v7
+SDHSW,0.01,S1,Dry Bean,SVM,classification,SVM,admitted,0.0,0.0,SDHSW,SDHSW-k1-v7
+SDHSW,0.01,S1,HTRU2,LR,classification,LR,admitted,0.0,0.0,SDHSW,SDHSW-k1-v7
+SDHSW,0.01,S1,HTRU2,HGB,classification,HGB,admitted,0.07541583833451382,0.08379888268156424,SDHSW,SDHSW-k1-v7
+SDHSW,0.01,S1,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,SDHSW,SDHSW-k1-v7
+SDHSW,0.01,S1,Electricity,DeepAR,continuous,E,admitted,-0.002188415745474348,0.93795245885849,SDHSW,SDHSW-electricity-S1-five-v1
+SDHSW,0.01,S1,Tourism,ETS,continuous,T,admitted,0.11972509900792794,10.569803910370124,SDHSW,SDHSW-tourism-S2-five-v1
+SDHSW,0.01,S1,SST,POD,continuous,SST,admitted,0.007802665174549972,0.00735459636345364,SDHSW,SDHSW-sst-reconstruction-twelve-v1
+SDHSW,0.01,S2,Dry Bean,LR,classification,LR,admitted,0.0,0.0,SDHSW,SDHSW-k1-v7
+SDHSW,0.01,S2,Dry Bean,HGB,classification,HGB,admitted,0.02585075024478245,1.7640573318632855,SDHSW,SDHSW-k1-v7
+SDHSW,0.01,S2,Dry Bean,SVM,classification,SVM,admitted,0.002482374265433407,0.07350238882763689,SDHSW,SDHSW-k1-v7
+SDHSW,0.01,S2,HTRU2,LR,classification,LR,admitted,0.0,0.0,SDHSW,SDHSW-k1-v7
+SDHSW,0.01,S2,HTRU2,HGB,classification,HGB,admitted,0.07541583833451382,0.13966480446927373,SDHSW,SDHSW-k1-v7
+SDHSW,0.01,S2,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,SDHSW,SDHSW-k1-v7
+SDHSW,0.01,S2,Electricity,DeepAR,continuous,E,admitted,-0.0002873478616050029,18.35577392578125,SDHSW,SDHSW-electricity-S2-five-v1
+SDHSW,0.01,S2,Tourism,ETS,continuous,T,admitted,-1.5015202386729376,282.43018084335205,SDHSW,SDHSW-tourism-S2-five-v1
+SDHSW,0.01,S3,NE_Pacific,Hobday,event,NEP,excluded,,,SDHSW,SDHSW-mhw-nine-v1
+SDHSW,0.01,S3,West_Mediterranean,Hobday,event,WM,excluded,,,SDHSW,SDHSW-mhw-nine-v1
+SDHSW,0.01,S3,GBR_nearby,Hobday,event,GBR,admitted,0.06013217477387595,0.06013217477387595,SDHSW,SDHSW-mhw-nine-v1
+SDHSW,0.01,S3,Caribbean,Hobday,event,CAR,admitted,0.08618642528880135,0.08618642528880135,SDHSW,SDHSW-mhw-nine-v1
+Hu2009,0.01,S1,Dry Bean,LR,classification,LR,admitted,0.0,0.0,Hu2009,Hu2009-k1-v7
+Hu2009,0.01,S1,Dry Bean,HGB,classification,HGB,admitted,-0.06427976826399728,0.14700477765527378,Hu2009,Hu2009-k1-v7
+Hu2009,0.01,S1,Dry Bean,SVM,classification,SVM,admitted,0.0,0.0,Hu2009,Hu2009-k1-v7
+Hu2009,0.01,S1,HTRU2,LR,classification,LR,admitted,0.0,0.0,Hu2009,Hu2009-k1-v7
+Hu2009,0.01,S1,HTRU2,HGB,classification,HGB,admitted,0.0,0.0,Hu2009,Hu2009-k1-v7
+Hu2009,0.01,S1,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,Hu2009,Hu2009-k1-v7
+Hu2009,0.01,S1,Electricity,DeepAR,continuous,E,admitted,-0.020470615004564152,5.055666923522949,Hu2009,Hu2009-electricity-S1-four-v1
+Hu2009,0.01,S1,Tourism,ETS,continuous,T,admitted,-0.35385630363239384,30.823437218215727,Hu2009,Hu2009-tourism-S2-four-v1
+Hu2009,0.01,S1,SST,POD,continuous,SST,admitted,-0.007219682704906472,0.024490790697276766,Hu2009,Hu2009-sst-reconstruction-twelve-v1
+Hu2009,0.01,S2,Dry Bean,LR,classification,LR,admitted,-0.04849382114766598,0.036751194413818446,Hu2009,Hu2009-k1-v7
+Hu2009,0.01,S2,Dry Bean,HGB,classification,HGB,admitted,-0.036890311419168764,1.4332965821389194,Hu2009,Hu2009-k1-v7
+Hu2009,0.01,S2,Dry Bean,SVM,classification,SVM,admitted,0.0,0.0,Hu2009,Hu2009-k1-v7
+Hu2009,0.01,S2,HTRU2,LR,classification,LR,admitted,0.0,0.0,Hu2009,Hu2009-k1-v7
+Hu2009,0.01,S2,HTRU2,HGB,classification,HGB,admitted,0.02484525467025822,0.11173184357541899,Hu2009,Hu2009-k1-v7
+Hu2009,0.01,S2,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,Hu2009,Hu2009-k1-v7
+Hu2009,0.01,S2,Electricity,DeepAR,continuous,E,admitted,0.46503365315202494,55.693695068359375,Hu2009,Hu2009-electricity-S2-four-v1
+Hu2009,0.01,S2,Tourism,ETS,continuous,T,admitted,-2.4019629507972096,326.4979539318137,Hu2009,Hu2009-tourism-S2-four-v1
+Hu2009,0.01,S3,NE_Pacific,Hobday,event,NEP,admitted,0.2446419404517454,0.2446419404517454,Hu2009,Hu2009-mhw-nine-v1
+Hu2009,0.01,S3,West_Mediterranean,Hobday,event,WM,admitted,0.466997580127946,0.466997580127946,Hu2009,Hu2009-mhw-nine-v1
+Hu2009,0.01,S3,GBR_nearby,Hobday,event,GBR,admitted,0.17169572732862332,0.17169572732862332,Hu2009,Hu2009-mhw-nine-v1
+Hu2009,0.01,S3,Caribbean,Hobday,event,CAR,admitted,0.2651245303049351,0.2651245303049351,Hu2009,Hu2009-mhw-nine-v1
+Zhou2007,0.01,S1,Dry Bean,LR,classification,LR,excluded,,,Zhou2007,Zhou2007-k1-v7
+Zhou2007,0.01,S1,Dry Bean,HGB,classification,HGB,excluded,,,Zhou2007,Zhou2007-k1-v7
+Zhou2007,0.01,S1,Dry Bean,SVM,classification,SVM,excluded,,,Zhou2007,Zhou2007-k1-v7
+Zhou2007,0.01,S1,HTRU2,LR,classification,LR,excluded,,,Zhou2007,Zhou2007-k1-v7
+Zhou2007,0.01,S1,HTRU2,HGB,classification,HGB,excluded,,,Zhou2007,Zhou2007-k1-v7
+Zhou2007,0.01,S1,HTRU2,SVM,classification,SVM,excluded,,,Zhou2007,Zhou2007-k1-v7
+Zhou2007,0.01,S1,Electricity,DeepAR,continuous,E,excluded,,,Zhou2007,Zhou2007-electricity-S1-four-v1
+Zhou2007,0.01,S1,Tourism,ETS,continuous,T,excluded,,,Zhou2007,Zhou2007-tourism-S2-four-v1
+Zhou2007,0.01,S1,SST,POD,continuous,SST,excluded,,,Zhou2007,Zhou2007-sst-reconstruction-twelve-v1
+Zhou2007,0.01,S2,Dry Bean,LR,classification,LR,excluded,,,Zhou2007,Zhou2007-k1-v7
+Zhou2007,0.01,S2,Dry Bean,HGB,classification,HGB,excluded,,,Zhou2007,Zhou2007-k1-v7
+Zhou2007,0.01,S2,Dry Bean,SVM,classification,SVM,excluded,,,Zhou2007,Zhou2007-k1-v7
+Zhou2007,0.01,S2,HTRU2,LR,classification,LR,excluded,,,Zhou2007,Zhou2007-k1-v7
+Zhou2007,0.01,S2,HTRU2,HGB,classification,HGB,excluded,,,Zhou2007,Zhou2007-k1-v7
+Zhou2007,0.01,S2,HTRU2,SVM,classification,SVM,excluded,,,Zhou2007,Zhou2007-k1-v7
+Zhou2007,0.01,S2,Electricity,DeepAR,continuous,E,excluded,,,Zhou2007,Zhou2007-electricity-S2-four-v1
+Zhou2007,0.01,S2,Tourism,ETS,continuous,T,excluded,,,Zhou2007,Zhou2007-tourism-S2-four-v1
+Zhou2007,0.01,S3,NE_Pacific,Hobday,event,NEP,excluded,,,Zhou2007,Zhou2007-mhw-nine-v1
+Zhou2007,0.01,S3,West_Mediterranean,Hobday,event,WM,excluded,,,Zhou2007,Zhou2007-mhw-nine-v1
+Zhou2007,0.01,S3,GBR_nearby,Hobday,event,GBR,excluded,,,Zhou2007,Zhou2007-mhw-nine-v1
+Zhou2007,0.01,S3,Caribbean,Hobday,event,CAR,excluded,,,Zhou2007,Zhou2007-mhw-nine-v1
+Sardroudi2010,0.01,S1,Dry Bean,LR,classification,LR,excluded,,,Sardroudi2010,Sardroudi2010-k1-v7
+Sardroudi2010,0.01,S1,Dry Bean,HGB,classification,HGB,excluded,,,Sardroudi2010,Sardroudi2010-k1-v7
+Sardroudi2010,0.01,S1,Dry Bean,SVM,classification,SVM,excluded,,,Sardroudi2010,Sardroudi2010-k1-v7
+Sardroudi2010,0.01,S1,HTRU2,LR,classification,LR,excluded,,,Sardroudi2010,Sardroudi2010-k1-v7
+Sardroudi2010,0.01,S1,HTRU2,HGB,classification,HGB,excluded,,,Sardroudi2010,Sardroudi2010-k1-v7
+Sardroudi2010,0.01,S1,HTRU2,SVM,classification,SVM,excluded,,,Sardroudi2010,Sardroudi2010-k1-v7
+Sardroudi2010,0.01,S1,Electricity,DeepAR,continuous,E,excluded,,,Sardroudi2010,Sardroudi2010-electricity-S1-four-v1
+Sardroudi2010,0.01,S1,Tourism,ETS,continuous,T,excluded,,,Sardroudi2010,Sardroudi2010-tourism-S2-four-v1
+Sardroudi2010,0.01,S1,SST,POD,continuous,SST,excluded,,,Sardroudi2010,Sardroudi2010-sst-reconstruction-twelve-v1
+Sardroudi2010,0.01,S2,Dry Bean,LR,classification,LR,excluded,,,Sardroudi2010,Sardroudi2010-k1-v7
+Sardroudi2010,0.01,S2,Dry Bean,HGB,classification,HGB,excluded,,,Sardroudi2010,Sardroudi2010-k1-v7
+Sardroudi2010,0.01,S2,Dry Bean,SVM,classification,SVM,excluded,,,Sardroudi2010,Sardroudi2010-k1-v7
+Sardroudi2010,0.01,S2,HTRU2,LR,classification,LR,excluded,,,Sardroudi2010,Sardroudi2010-k1-v7
+Sardroudi2010,0.01,S2,HTRU2,HGB,classification,HGB,excluded,,,Sardroudi2010,Sardroudi2010-k1-v7
+Sardroudi2010,0.01,S2,HTRU2,SVM,classification,SVM,excluded,,,Sardroudi2010,Sardroudi2010-k1-v7
+Sardroudi2010,0.01,S2,Electricity,DeepAR,continuous,E,excluded,,,Sardroudi2010,Sardroudi2010-electricity-S2-four-v1
+Sardroudi2010,0.01,S2,Tourism,ETS,continuous,T,excluded,,,Sardroudi2010,Sardroudi2010-tourism-S2-four-v1
+Sardroudi2010,0.01,S3,NE_Pacific,Hobday,event,NEP,excluded,,,Sardroudi2010,Sardroudi2010-mhw-nine-v1
+Sardroudi2010,0.01,S3,West_Mediterranean,Hobday,event,WM,excluded,,,Sardroudi2010,Sardroudi2010-mhw-nine-v1
+Sardroudi2010,0.01,S3,GBR_nearby,Hobday,event,GBR,excluded,,,Sardroudi2010,Sardroudi2010-mhw-nine-v1
+Sardroudi2010,0.01,S3,Caribbean,Hobday,event,CAR,excluded,,,Sardroudi2010,Sardroudi2010-mhw-nine-v1
+SelfID,0.01,S1,Dry Bean,LR,classification,LR,admitted,0.024615121243098947,0.18375597206909225,SelfID,SelfID-k1-v7
+SelfID,0.01,S1,Dry Bean,HGB,classification,HGB,admitted,-0.1637016409755887,0.25725836089672915,SelfID,SelfID-k1-v7
+SelfID,0.01,S1,Dry Bean,SVM,classification,SVM,admitted,0.03475842891901282,0.18375597206909225,SelfID,SelfID-k1-v7
+SelfID,0.01,S1,HTRU2,LR,classification,LR,admitted,0.0,0.0,SelfID,SelfID-k1-v7
+SelfID,0.01,S1,HTRU2,HGB,classification,HGB,admitted,0.17648069398035204,0.19553072625698323,SelfID,SelfID-k1-v7
+SelfID,0.01,S1,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,SelfID,SelfID-k1-v7
+SelfID,0.01,S1,Electricity,DeepAR,continuous,E,admitted,-0.00638202808702637,5.984399318695068,SelfID,SelfID-electricity-S1-four-v1
+SelfID,0.01,S1,Tourism,ETS,continuous,T,admitted,-0.7242400599389631,56.550357933287756,SelfID,SelfID-tourism-S2-four-v1
+SelfID,0.01,S1,SST,POD,continuous,SST,admitted,0.017182662127734893,0.02502752247222333,SelfID,SelfID-sst-reconstruction-twelve-v1
+SelfID,0.01,S2,Dry Bean,LR,classification,LR,admitted,0.009223341009356734,0.11025358324145534,SelfID,SelfID-k1-v7
+SelfID,0.01,S2,Dry Bean,HGB,classification,HGB,admitted,0.13806873687204346,1.9478133039323777,SelfID,SelfID-k1-v7
+SelfID,0.01,S2,Dry Bean,SVM,classification,SVM,admitted,-0.07460394070620824,0.07350238882763689,SelfID,SelfID-k1-v7
+SelfID,0.01,S2,HTRU2,LR,classification,LR,admitted,0.0,0.0,SelfID,SelfID-k1-v7
+SelfID,0.01,S2,HTRU2,HGB,classification,HGB,admitted,-0.29954069055229127,0.13966480446927373,SelfID,SelfID-k1-v7
+SelfID,0.01,S2,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,SelfID,SelfID-k1-v7
+SelfID,0.01,S2,Electricity,DeepAR,continuous,E,admitted,0.25468548970815075,21.808523178100586,SelfID,SelfID-electricity-S2-four-v1
+SelfID,0.01,S2,Tourism,ETS,continuous,T,admitted,-2.3076887381042077,298.0900219844427,SelfID,SelfID-tourism-S2-four-v1
+SelfID,0.01,S3,NE_Pacific,Hobday,event,NEP,admitted,0.34223134839151265,0.34223134839151265,SelfID,SelfID-mhw-nine-v1
+SelfID,0.01,S3,West_Mediterranean,Hobday,event,WM,admitted,0.5737090871854571,0.5737090871854571,SelfID,SelfID-mhw-nine-v1
+SelfID,0.01,S3,GBR_nearby,Hobday,event,GBR,admitted,0.22080689257802683,0.22080689257802683,SelfID,SelfID-mhw-nine-v1
+SelfID,0.01,S3,Caribbean,Hobday,event,CAR,admitted,0.3399963681571191,0.3399963681571191,SelfID,SelfID-mhw-nine-v1
+GAHSW,0.01,S1,Dry Bean,LR,classification,LR,admitted,0.04609922260159216,0.14700477765527378,GAHSW,GAHSW-k1-v7
+GAHSW,0.01,S1,Dry Bean,HGB,classification,HGB,admitted,-0.008107028090442725,0.3675119441381845,GAHSW,GAHSW-k1-v7
+GAHSW,0.01,S1,Dry Bean,SVM,classification,SVM,admitted,-0.01378114986093637,0.11025358324145534,GAHSW,GAHSW-k1-v7
+GAHSW,0.01,S1,HTRU2,LR,classification,LR,admitted,0.0,0.0,GAHSW,GAHSW-k1-v7
+GAHSW,0.01,S1,HTRU2,HGB,classification,HGB,admitted,0.12561901378016493,0.08379888268156424,GAHSW,GAHSW-k1-v7
+GAHSW,0.01,S1,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,GAHSW,GAHSW-k1-v7
+GAHSW,0.01,S1,Electricity,DeepAR,continuous,E,not_evaluated,,,GAHSW,
+GAHSW,0.01,S1,Tourism,ETS,continuous,T,not_evaluated,,,GAHSW,
+GAHSW,0.01,S1,SST,POD,continuous,SST,not_evaluated,,,GAHSW,
+GAHSW,0.01,S2,Dry Bean,LR,classification,LR,admitted,-0.040110743068910715,0.036751194413818446,GAHSW,GAHSW-k1-v7
+GAHSW,0.01,S2,Dry Bean,HGB,classification,HGB,admitted,0.06897325004298072,1.6538037486218302,GAHSW,GAHSW-k1-v7
+GAHSW,0.01,S2,Dry Bean,SVM,classification,SVM,admitted,-0.09929732929458979,0.11025358324145534,GAHSW,GAHSW-k1-v7
+GAHSW,0.01,S2,HTRU2,LR,classification,LR,admitted,0.0,0.0,GAHSW,GAHSW-k1-v7
+GAHSW,0.01,S2,HTRU2,HGB,classification,HGB,admitted,0.050557248857296955,0.13966480446927373,GAHSW,GAHSW-k1-v7
+GAHSW,0.01,S2,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,GAHSW,GAHSW-k1-v7
+GAHSW,0.01,S2,Electricity,DeepAR,continuous,E,not_evaluated,,,GAHSW,
+GAHSW,0.01,S2,Tourism,ETS,continuous,T,not_evaluated,,,GAHSW,
+GAHSW,0.01,S3,NE_Pacific,Hobday,event,NEP,not_evaluated,,,GAHSW,
+GAHSW,0.01,S3,West_Mediterranean,Hobday,event,WM,not_evaluated,,,GAHSW,
+GAHSW,0.01,S3,GBR_nearby,Hobday,event,GBR,not_evaluated,,,GAHSW,
+GAHSW,0.01,S3,Caribbean,Hobday,event,CAR,not_evaluated,,,GAHSW,
+SCPW,0.01,S1,Dry Bean,LR,classification,LR,excluded,,,SCPW,SCPW-k1-v8
+SCPW,0.01,S1,Dry Bean,HGB,classification,HGB,excluded,,,SCPW,SCPW-k1-v8
+SCPW,0.01,S1,Dry Bean,SVM,classification,SVM,excluded,,,SCPW,SCPW-k1-v8
+SCPW,0.01,S1,HTRU2,LR,classification,LR,admitted,0.0,0.0,SCPW,SCPW-k1-v8
+SCPW,0.01,S1,HTRU2,HGB,classification,HGB,admitted,-0.0756309952483103,0.027932960893854747,SCPW,SCPW-k1-v8
+SCPW,0.01,S1,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,SCPW,SCPW-k1-v8
+SCPW,0.01,S1,Electricity,DeepAR,continuous,E,not_evaluated,,,SCPW,
+SCPW,0.01,S1,Tourism,ETS,continuous,T,not_evaluated,,,SCPW,
+SCPW,0.01,S1,SST,POD,continuous,SST,not_evaluated,,,SCPW,
+SCPW,0.01,S2,Dry Bean,LR,classification,LR,excluded,,,SCPW,SCPW-k1-v8
+SCPW,0.01,S2,Dry Bean,HGB,classification,HGB,excluded,,,SCPW,SCPW-k1-v8
+SCPW,0.01,S2,Dry Bean,SVM,classification,SVM,excluded,,,SCPW,SCPW-k1-v8
+SCPW,0.01,S2,HTRU2,LR,classification,LR,admitted,0.0,0.0,SCPW,SCPW-k1-v8
+SCPW,0.01,S2,HTRU2,HGB,classification,HGB,admitted,-0.0756309952483103,0.08379888268156424,SCPW,SCPW-k1-v8
+SCPW,0.01,S2,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,SCPW,SCPW-k1-v8
+SCPW,0.01,S2,Electricity,DeepAR,continuous,E,not_evaluated,,,SCPW,
+SCPW,0.01,S2,Tourism,ETS,continuous,T,not_evaluated,,,SCPW,
+SCPW,0.01,S3,NE_Pacific,Hobday,event,NEP,not_evaluated,,,SCPW,
+SCPW,0.01,S3,West_Mediterranean,Hobday,event,WM,not_evaluated,,,SCPW,
+SCPW,0.01,S3,GBR_nearby,Hobday,event,GBR,not_evaluated,,,SCPW,
+SCPW,0.01,S3,Caribbean,Hobday,event,CAR,not_evaluated,,,SCPW,
+Medical-CP,0.01,S1,Dry Bean,LR,classification,LR,excluded,,,Medical-CP,Medical-CP-k1-v7
+Medical-CP,0.01,S1,Dry Bean,HGB,classification,HGB,excluded,,,Medical-CP,Medical-CP-k1-v7
+Medical-CP,0.01,S1,Dry Bean,SVM,classification,SVM,excluded,,,Medical-CP,Medical-CP-k1-v7
+Medical-CP,0.01,S1,HTRU2,LR,classification,LR,excluded,,,Medical-CP,Medical-CP-k1-v7
+Medical-CP,0.01,S1,HTRU2,HGB,classification,HGB,excluded,,,Medical-CP,Medical-CP-k1-v7
+Medical-CP,0.01,S1,HTRU2,SVM,classification,SVM,excluded,,,Medical-CP,Medical-CP-k1-v7
+Medical-CP,0.01,S1,Electricity,DeepAR,continuous,E,not_evaluated,,,Medical-CP,
+Medical-CP,0.01,S1,Tourism,ETS,continuous,T,not_evaluated,,,Medical-CP,
+Medical-CP,0.01,S1,SST,POD,continuous,SST,not_evaluated,,,Medical-CP,
+Medical-CP,0.01,S2,Dry Bean,LR,classification,LR,excluded,,,Medical-CP,Medical-CP-k1-v7
+Medical-CP,0.01,S2,Dry Bean,HGB,classification,HGB,excluded,,,Medical-CP,Medical-CP-k1-v7
+Medical-CP,0.01,S2,Dry Bean,SVM,classification,SVM,excluded,,,Medical-CP,Medical-CP-k1-v7
+Medical-CP,0.01,S2,HTRU2,LR,classification,LR,admitted,0.0,0.0,Medical-CP,Medical-CP-k1-v7
+Medical-CP,0.01,S2,HTRU2,HGB,classification,HGB,admitted,-0.0756309952483103,0.19553072625698323,Medical-CP,Medical-CP-k1-v7
+Medical-CP,0.01,S2,HTRU2,SVM,classification,SVM,admitted,0.0,0.0,Medical-CP,Medical-CP-k1-v7
+Medical-CP,0.01,S2,Electricity,DeepAR,continuous,E,not_evaluated,,,Medical-CP,
+Medical-CP,0.01,S2,Tourism,ETS,continuous,T,not_evaluated,,,Medical-CP,
+Medical-CP,0.01,S3,NE_Pacific,Hobday,event,NEP,not_evaluated,,,Medical-CP,
+Medical-CP,0.01,S3,West_Mediterranean,Hobday,event,WM,not_evaluated,,,Medical-CP,
+Medical-CP,0.01,S3,GBR_nearby,Hobday,event,GBR,not_evaluated,,,Medical-CP,
+Medical-CP,0.01,S3,Caribbean,Hobday,event,CAR,not_evaluated,,,Medical-CP,

@@ -1,0 +1,76 @@
+{
+  "version": "3.0",
+  "date": "2026-11-14",
+  "authorization": "本轮仅规范同步与合成测试，不启动实验。已有相同条件跨版本复用；禁止通过改输出目录重跑。",
+  "output": "reports/rp1_k1_governed_v3",
+  "original_results": "reports/rp1_k1_baselines_20261114",
+  "datasets": {
+    "dry_bean": {
+      "config": "configs/rp1/k1_dry_bean_task_v1.json",
+      "mutable_indices": [
+        1,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "htru2": {
+      "config": "configs/rp1/k1_htru2_task_v1.json",
+      "mutable_indices": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ]
+    }
+  },
+  "field_selection": "首批修改连续特征：Dry Bean选择不涉及整数、轴长大小及[0,1]硬约束的8列，保留正值约束；HTRU2修改两组均值、偏度和超额峰度，保留两列标准差。由字段约束选列，不按标签、模型重要性或用途成绩选列。派生量不重算，记录公式残差。",
+  "methods": [
+    "QIM-grouped64-v2",
+    "Li-T-lattice64"
+  ],
+  "budget_sd_fractions": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "budget": "逐单元绝对改动≤alpha×原始训练集列标准差，同时 NRMSE≤B；本版明确登记 B=alpha，常量列和未登记列不变。只对标准差大于0的字段计算NRMSE。",
+  "message": "SHA256(UTF-8字符串 K1-utility-20261114/message)前8字节，64个原始信息位，按高位到低位读取",
+  "key": "SHA256(UTF-8字符串 K1-utility-20261114/key)全部32字节；公开实验固定密钥",
+  "seed": 20261114,
+  "attack": "无攻击；不开展容量、保留比例或攻击实验",
+  "repeats": 1,
+  "extra_ecc_crc": false,
+  "stages": {
+    "S1": "只修改test特征，原始模型和预处理器固定；比较原始/水印test的宏F1、准确率和预测类别变化比例。",
+    "S2": "只修改train特征，使用原始标签、已选参数和种子训练一次；StandardScaler只在本分支train拟合，统一在干净test评分。"
+  },
+  "metrics": "U05/U11a=100×(原始宏F1−水印宏F1)，百分点；准确率同式；U08=100×预测类别不同数/评价总数，仅S1。Li-T另报表示转换分数及从表示转换到水印的增量。负下降保留。",
+  "constraints": "沿用任务配置所有硬约束；未登记列、标签、行身份及划分不变。保存并重新加载CSV后评分与提取。超预算或违反约束保留产物和错误，不修复、不生成合格用途结论。",
+  "selection": "仅使用已准入两种具体实现；未知算法、待核验实现、未登记任务在开始嵌入前拒绝。",
+  "execution": "复用原始模型与划分，不重选参数、不重跑原始候选；每个条件一次。保存started标记，异常及中断不自动重试。每个条件子进程上限600秒，线程数1。",
+  "QIM-grouped64-v2": {
+    "identity": "标量QIM的64位分组适配v2",
+    "quantum": "q_j=alpha×原始train标准差_j；两陪集周期2q，抖动2q×HMAC均匀数",
+    "mapping": "全部登记候选单元按HMAC排序，array_split均匀分为64组；每组各单元嵌入同一原始消息位。",
+    "decoder": "每单元计算两个陪集的平方距离差并以本列q平方归一化；组内取均值，符号决定消息位；零证据或等距记擦除。",
+    "source": "baselines_paper/Quantization Index Modulation - A Class of Provably Good Methods for Digital Watermarking and Information Embedding.pdf",
+    "reused_formula": "SciWaterBench/owb/methods.py:quantize；独立轻量接口避免导入旧CRC与repeat3包装",
+    "implementation": "scripts/rp1/k1_qim_grouped_v2.py",
+    "aggregation_origin": "保留项目ScalarMethod QIM的距离证据汇聚，移除64+CRC16再repeat3的240位编码帧；原始64位直接对应64组。"
+  },
+  "comparison": "沿用首批消息、密钥、划分、模型、登记列、量化强度和失真预算。修改载体覆盖与组内汇聚构成新实验条件；不覆盖或重跑旧条件。",
+  "registry": "configs/rp1/benchmark_registry_v1.json",
+  "nrmse_budget_by_alpha": {
+    "0.001": 0.001,
+    "0.01": 0.01,
+    "0.05": 0.05
+  },
+  "budget_provenance": "B=alpha为本版未来执行约束；历史K1批次只事前登记逐单元预算，引用时保留原协议，不追认为当时已登记NRMSE预算。"
+}

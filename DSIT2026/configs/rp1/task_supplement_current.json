@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "config": "configs/rp1/task_supplement_v1.json",
+  "runner": "scripts/rp1/run_task_supplement_v1.py",
+  "output": "reports/rp1_task_supplement_20261116_v1",
+  "service": "rp1-task-supplement-20261116-v1.service",
+  "gpu": 2,
+  "gpu_parallel": 3,
+  "cpu_workers": 12,
+  "task_algorithm_pairs": 9,
+  "conditions": 18,
+  "alpha": 0.01,
+  "new_training": 0,
+  "report": "reports/rp1_task_supplement_20261116_v1/预测与热浪算法补充结果.html",
+  "verification": "reports/rp1_task_supplement_20261116_v1/delivery_verification.json",
+  "protection_completed": 18,
+  "utility_completed": 18
+}

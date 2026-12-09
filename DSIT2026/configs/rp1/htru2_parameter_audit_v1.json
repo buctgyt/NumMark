@@ -1,0 +1,224 @@
+{
+  "version": "1.0",
+  "scope": "HTRU2 S1 alpha0.01，当前19种实现；只读参数与冗余审查",
+  "output": "reports/rp1_htru2_parameter_audit_20261115_v1",
+  "sources": "reports/rp1_htru2_robustness_20261115_v2/sources.json",
+  "current_results": "reports/rp1_qns_deletion_reextraction_20261115_v5/main_results.json",
+  "no_experiments": true,
+  "rows": [
+    {
+      "method": "QIM-grouped64-v2",
+      "parameters": "全部候选单元均分64组；每组承载同一位；α=0.01",
+      "origin": "量化公式来自论文；全单元64组、距离汇聚与原ID登记是项目适配。",
+      "decision": "高冗余配置",
+      "action": "保留为全覆盖QIM基线；不能标为原论文默认配置。下一批先规定消息负载与允许使用的载体范围，保留原生分组。",
+      "paper_comparison": "原文讨论嵌入率—失真—鲁棒性权衡；未给出本项目的HTRU2全单元64组配置。",
+      "paper_id": 1,
+      "pdf_pages": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "method": "Li-T-lattice64",
+      "parameters": "γ=1、ξ=1、τ=0.5；每条记录一个单元",
+      "origin": "T分支机制来自论文；γ=1、64位、整数格与稳定公开ID为本项目配置。",
+      "decision": "保留并说明覆盖",
+      "action": "全部3580条记录参与。每位约56次并不单独证明参数不合理；不能以γ不同直接比较论文曲线。",
+      "paper_comparison": "原文p2给出平均重复量η/(γL)；p8子集实验使用γ=12/25/50/100，数据规模与方案不同。",
+      "paper_id": 2,
+      "pdf_pages": [
+        2,
+        8
+      ]
+    },
+    {
+      "method": "ATBaM-lattice64-v1",
+      "parameters": "γ=1、ε=3、Arnold5次；8×8消息；固定一列",
+      "origin": "原文支持记录抽样与Arnold；当前γ和消息尺寸为项目选择，非论文实验配置。",
+      "decision": "高冗余配置",
+      "action": "保留为高覆盖结果；下一批代表配置须重新论证。当前每位55.94次，原文实验50176/9216≈5.44次，约10.27倍。",
+      "paper_comparison": "原文p6：500000记录、9216位、嵌入率10%、实际50176载体；p7以图像可辨识度解释删除结果，不能换算成BER=0。",
+      "paper_id": 3,
+      "pdf_pages": [
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "method": "Li2005-lattice64-v1",
+      "parameters": "γ=1、ξ=1、τ=0.5；每条记录一个单元",
+      "origin": "基本消息分支来自原文§2；当前参数、固定外部64位与整数格是项目配置。",
+      "decision": "保留并说明覆盖",
+      "action": "每位55.94次；原文§6一组串谋实验设平均重复量50，数量级接近。该对照不代表同任务、同攻击，也不授权加入串谋编码。",
+      "paper_comparison": "原文p7说明子集攻击只有删光某位所有副本才会丢该位；p9的50次来自串谋实验，不能当成通用默认。",
+      "paper_id": 4,
+      "pdf_pages": [
+        7,
+        9
+      ]
+    },
+    {
+      "method": "Gort2017-lattice64-v1",
+      "parameters": "γ=1、属性选择因子=1；MSB/LSB范围均3",
+      "origin": "多属性机制来自作者学位论文；两个选择因子均1处在其研究的高覆盖端；整数格/哈希为本地适配。",
+      "decision": "高冗余配置",
+      "action": "保留为多属性高覆盖结果；不能把比每行一处的方法多用载体带来的收益全归为判决机制优势。",
+      "paper_comparison": "论文p55解释属性选择因子；p83—84比较多档记录/属性选择因子，包括1，并说明更多嵌入有利于鲁棒性。",
+      "paper_id": 5,
+      "pdf_pages": [
+        55,
+        83,
+        84
+      ]
+    },
+    {
+      "method": "Huang2009-lattice64-v1",
+      "parameters": "k=4；最多100轮；按簇大小分64位；阈值0",
+      "origin": "聚类框架有论文依据；Lloyd、分配细节与归一化是冻结工程定义。",
+      "decision": "保留并补解释",
+      "action": "删除后重新聚类和分配消息段；分数含结构变化影响，不用高覆盖单独解释。",
+      "paper_comparison": "本轮依据v5配置与实现审查，未重新逐式复核该论文。",
+      "paper_id": 0,
+      "pdf_pages": []
+    },
+    {
+      "method": "DCT2010-lattice64-v1",
+      "parameters": "224个组；平均16行；8×8矩阵；15个系数；低3位",
+      "origin": "DCT框架有论文依据；组数、填充、系数集合及回写为已登记适配。",
+      "decision": "保留并补解释",
+      "action": "原组内槽位重排会改变变换；3580个登记位置不能当成3580张独立原生票。",
+      "paper_comparison": "本轮依据v5配置与实现审查；不把填充单元计为真实数据载体。",
+      "paper_id": 0,
+      "pdf_pages": []
+    },
+    {
+      "method": "WATERMILL-k1-v7",
+      "parameters": "Pairing分支；每列最多128对；平衡消息分配",
+      "origin": "Pairing机制有来源；128对上限、平衡映射和整数格是本地设置。",
+      "decision": "保留并补解释",
+      "action": "392个有效配对；删除90%只剩4对。此方法需两个成员共同幸存，不能按单单元数量比较。",
+      "paper_comparison": "不代表原文所有分支；配对上限须在未来代表配置中说明依据。",
+      "paper_id": 0,
+      "pdf_pages": []
+    },
+    {
+      "method": "Farfoura-PEE-k1-v7",
+      "parameters": "遍历全部6列整数格单元；两种位均满足10格预算才入选；存资格表",
+      "origin": "误差扩展借鉴原文；当前没有执行原文“选记录后选一个属性”的完整选择流程。",
+      "decision": "优先修正原文对应",
+      "action": "旧BER保留为本地适配结果，不用于声称复现原论文抗删除性能。先补原生记录抽样/属性选择与PK定位，再登记新条件；本轮不重跑。",
+      "paper_comparison": "原文p6算法3按F(PK) mod γ选记录，每条只选一个属性；p11用80000记录、64位和γ=6/12/24/48/96。当前3858个资格单元甚至超过3580条记录。",
+      "paper_id": 6,
+      "pdf_pages": [
+        5,
+        6,
+        11
+      ]
+    },
+    {
+      "method": "GAHSW-k1-v7",
+      "parameters": "同记录三组属性对；GA12×8；64消息组",
+      "origin": "按已有核心作数值适配；GA预算、属性配对、全候选范围为本地登记。",
+      "decision": "保留并补解释",
+      "action": "509个峰值载体，删90%剩47票覆盖33位；保存的选列/skip及原ID登记是接收条件。",
+      "paper_comparison": "本轮依据v7参数、保存诊断与接收器，未新增原文参数认证。",
+      "paper_id": 0,
+      "pdf_pages": []
+    },
+    {
+      "method": "HGW-k1-v7",
+      "parameters": "全部21480候选；64组；profile A；稳定ID+字段作PK",
+      "origin": "已有HGW核心与本地全候选/PK适配；不保留旧载体上限。",
+      "decision": "保留并补解释",
+      "action": "有效峰值票数未保存；21480只是候选数量，不能据此称每位336次有效冗余。",
+      "paper_comparison": "当前数据未提供逐位峰值计数；不为补日志重新提取。",
+      "paper_id": 0,
+      "pdf_pages": []
+    },
+    {
+      "method": "NSHGW-k1-v7",
+      "parameters": "全候选平衡64组；中点预测；相邻空bin；原ID定位",
+      "origin": "原峰值/空槽核心与项目分组适配；删除接收器已修正。",
+      "decision": "保留并补解释",
+      "action": "候选多不等于有效票多。删除90%只有22票覆盖18位，46个无票位按误码计。",
+      "paper_comparison": "原有groups=4为通用参数字典；实际NSHGW groups()使用information_bits=64，不误记为4组。",
+      "paper_id": 0,
+      "pdf_pages": []
+    },
+    {
+      "method": "SDHSW-k1-v7",
+      "parameters": "相邻两行两列；4组两层；峰频≥2；原置乱定位",
+      "origin": "原双层框架的表格适配；相邻是人为表组织，不代表物理邻接。",
+      "decision": "保留并补解释",
+      "action": "460个重复位槽，删90%仅8票。须成对行及完整预测结构，不与独立单元混同。",
+      "paper_comparison": "依据v7参数和20项删除接收器证据。",
+      "paper_id": 0,
+      "pdf_pages": []
+    },
+    {
+      "method": "Hu2009-k1-v7",
+      "parameters": "γ=1、ε=3；8×8消息；原生解密与平票规则",
+      "origin": "原文图像消息分支；本地用64位随机消息、整数格、密钥流XOR分支。",
+      "decision": "保留并说明覆盖",
+      "action": "每条一处、每位约56次；原文实验的检测比率/图像可识别不等于本项目BER。不能据当前全0曲线声称优于论文。",
+      "paper_comparison": "原文p3使用30000条、8属性，表2出现非满分检测；本轮未取得足以对齐其全部参数的证据。",
+      "paper_id": 7,
+      "pdf_pages": [
+        3
+      ]
+    },
+    {
+      "method": "SelfID-k1-v7",
+      "parameters": "32位；3个低位含原生校验与消息；全部候选",
+      "origin": "按原生校验机制的本地数值适配；32位是已登记协议。",
+      "decision": "32位单列",
+      "action": "更短消息和高位重复值都影响覆盖；21480候选不等于21480个独立证据。不得直接与64位方法作总体排名。",
+      "paper_comparison": "登记distinct_high_words=719；原生校验保留，不把它视为项目附加CRC。",
+      "paper_id": 0,
+      "pdf_pages": []
+    },
+    {
+      "method": "SCPW-k1-v8",
+      "parameters": "选择除数1；每组3位、末组1位；GA80×200；7位小数",
+      "origin": "已有原文流程复现；全部记录、X/Y字段、digits_only和数值精度为冻结任务选择。",
+      "decision": "保留并说明覆盖",
+      "action": "一条记录可贡献多位证据，不能把3580/64当成真实平均票数。使用保存原生票矩阵统计；删除后逐位票数未保存。",
+      "paper_comparison": "已有v8原文与合成/真实验证；本轮只读取，不将选择除数1称作作者默认。",
+      "paper_id": 0,
+      "pdf_pages": []
+    },
+    {
+      "method": "CuiXu2020-k1-v7",
+      "parameters": "32位统计特征与消息异或登记",
+      "origin": "已有零水印适配；本数据原始特征全0。",
+      "decision": "特征退化案例",
+      "action": "单列。掩码等于消息、特征多档不变，BER低不能直接证明数据鉴别能力；不加入误接受率新指标。",
+      "paper_comparison": "原审查确认特征退化，不能用修改型载体重复次数解释。",
+      "paper_id": 0,
+      "pdf_pages": []
+    },
+    {
+      "method": "Zhao2024-RSD-k1-v7",
+      "parameters": "32位；字符序列证书；原生长度检查",
+      "origin": "原生RSD流程的数值字符适配；证书含接近原值等价信息。",
+      "decision": "长度限制案例",
+      "action": "保留BER=1；所有攻击改变字符长度导致全擦除。不能解释为一般纠错性能，也不混入低存储零水印排名。",
+      "paper_comparison": "已有字符长度审查；证书大小应明确展示。",
+      "paper_id": 0,
+      "pdf_pages": []
+    },
+    {
+      "method": "PhiMark-k1-v9",
+      "parameters": "32位；固定源码GA；476分区；每区32位登记码",
+      "origin": "固定作者公开源码提交b007f0b；完整论文尚未取得。",
+      "decision": "源码结果单列",
+      "action": "保存476×32位登记码，净1904字节。逐分区绑定与投票不同于修改型嵌入冗余；本数据无空注册分区。",
+      "paper_comparison": "保留源码适配标识；JSON与净登记码分别记，不把它们相加。",
+      "paper_id": 0,
+      "pdf_pages": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "builder": "scripts/rp1/build_forecast_unified_v1.py",
+  "report": "reports/rp1_forecast_unified_20261117_v1/预测实验统一汇总.html",
+  "workbook": "reports/rp1_forecast_unified_20261117_v1/预测实验统一汇总.xlsx",
+  "verification": "reports/rp1_forecast_unified_20261117_v1/核验结果.json",
+  "next_steps": "reports/rp1_forecast_unified_20261117_v1/下一步补充清单.md",
+  "all_conditions": 144,
+  "utility_scores": 119,
+  "same_budget_conditions": 80,
+  "same_budget_utility": 61,
+  "new_experiments": 0,
+  "tourism_evidence_status": "configs/rp1/tourism_evidence_status_20261119.json",
+  "tourism_ets_current": "configs/rp1/tourism_ets_current.json",
+  "tourism_ets_utility_report": "reports/rp1_tourism_ets_utility_20261119_v1/Tourism_ETS两种水印用途实验.html",
+  "tourism_ets_utility_summary": "reports/rp1_tourism_ets_utility_20261119_v1/summary.json",
+  "tourism_ets_utility_note": "Tourism主预测证据采用已验证ETS；旧DeepAR保持补充，冻结旧表不改写。"
+}

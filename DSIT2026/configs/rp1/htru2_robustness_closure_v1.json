@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "operation": "publication_only",
+  "output": "reports/rp1_htru2_robustness_closure_20261115_v1",
+  "builder": "scripts/rp1/build_htru2_robustness_closure_v1.py",
+  "source_results": "reports/rp1_farfoura_robustness_20261115_v2/main_results.json",
+  "methods": 19,
+  "attack_conditions": 361,
+  "baseline_conditions": 19,
+  "user_direction": "只做最终图表与结论统一，然后结束本轮鲁棒性实验；Hu2009删除90%的点不标注。",
+  "hu2009_point_annotation": false,
+  "cuixu_display": "separate_feature_degeneracy_diagnostic",
+  "scores": "preserve all frozen score objects",
+  "new_experiments": false,
+  "reruns": false,
+  "audit_evidence": "retained in existing frozen audit report",
+  "research_tables": "configs/rp1/research_three_tables_v11.json"
+}

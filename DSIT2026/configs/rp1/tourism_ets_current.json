@@ -1,0 +1,14 @@
+{
+  "status": "utility_completed",
+  "config": "configs/rp1/tourism_ets_baseline_v1.json",
+  "report": "reports/rp1_tourism_ets_baseline_20261119_v1/Tourism_ETS原始基线验证.html",
+  "summary": "reports/rp1_tourism_ets_baseline_20261119_v1/summary.json",
+  "verification": "reports/rp1_tourism_ets_baseline_20261119_v1/verification.json",
+  "watermark_experiments": 30,
+  "next": "Use verified ETS utility results in the main forecast evidence; retain DeepAR as supplementary",
+  "utility_config": "configs/rp1/tourism_ets_utility_v1.json",
+  "utility_report": "reports/rp1_tourism_ets_utility_20261119_v1/Tourism_ETS两种水印用途实验.html",
+  "utility_output": "reports/rp1_tourism_ets_utility_20261119_v1",
+  "utility_summary": "reports/rp1_tourism_ets_utility_20261119_v1/summary.json",
+  "utility_verification": "reports/rp1_tourism_ets_utility_20261119_v1/verification.json"
+}

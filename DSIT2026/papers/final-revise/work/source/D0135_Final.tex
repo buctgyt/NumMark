@@ -1,0 +1,355 @@
+\renewcommand{\rmdefault}{cmr}
+\RequirePackage[OT1]{fontenc}
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{revisionink}{HTML}{1041A0}
+\ifdefined\MarkedEdition
+  \DeclareRobustCommand{\rev}[1]{{\color{revisionink}#1}}
+  \newcommand{\utilityfigure}{figures/utility_marked.pdf}
+\else
+  \DeclareRobustCommand{\rev}[1]{{\color{black}#1}}
+  \newcommand{\utilityfigure}{figures/utility_clean.pdf}
+\fi
+\usepackage[hyphens]{url}
+\Urlmuskip=0mu plus 1mu\relax
+\providecommand{\BIBentryALTinterwordstretchfactor}{1.5}
+\usepackage{array,booktabs}
+\usepackage{placeins}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\emergencystretch=1em
+\setlength{\tabcolsep}{3pt}
+\begin{document}
+\setlength{\dbltextfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+
+\title{NumMark: A Benchmark for Numerical Data Watermarking}
+\author{
+\IEEEauthorblockN{Yutao Gao}
+\IEEEauthorblockA{\textit{Computer Network}\\
+\textit{Information Center,}\\
+\textit{Chinese Academy of Sciences}\\
+\textit{University of Chinese}\\
+\textit{Academy of Sciences}\\
+Beijing, China\\
+ytgao@cnic.cn}
+\and
+\IEEEauthorblockN{Xinxiang Lin}
+\IEEEauthorblockA{\textit{Computer Network}\\
+\textit{Information Center,}\\
+\textit{Chinese Academy of Sciences}\\
+\textit{University of Chinese}\\
+\textit{Academy of Sciences}\\
+Beijing, China\\
+xxlin@cnic.cn}
+\and
+\IEEEauthorblockN{Guoliang Zhu}
+\IEEEauthorblockA{\textit{Computer Network}\\
+\textit{Information Center,}\\
+\textit{Chinese Academy of Sciences}\\
+\textit{University of Chinese}\\
+\textit{Academy of Sciences}\\
+Beijing, China\\
+glzhu@cnic.cn}
+\and
+\IEEEauthorblockN{Zhihong Shen\textsuperscript{*}}
+\IEEEauthorblockA{\textit{Computer Network}\\
+\textit{Information Center,}\\
+\textit{Chinese Academy of Sciences}\\
+Beijing, China\\
+bluejoe@cnic.cn\\
+\textsuperscript{*}Corresponding author}
+}
+\maketitle
+
+\begin{abstract}
+\rev{A watermark can survive data loss while changing individual model decisions. NumMark measures these outcomes on the same saved numerical data under three uses: inputs to a fixed model, training data for a refitted model, and observations processed by a fixed scientific program. The task suite covers classification, forecasting, sea-surface temperature reconstruction and marine heatwave identification. Of 253 registered classification conditions, 181 qualified for utility evaluation, yielding 543 classifier scores. Sixty-four had clean bit errors and eight had incomplete embedding. On HTRU2, QIM yielded the lowest four-attack mean bit error rate (0.104) among 16 admitted adapters at one distortion ceiling, yet changed nine of 3,580 gradient-boosting decisions before attack. Hu2009 had a higher mean bit error rate (0.141) and preserved all those decisions. These paired, single-run measurements distinguish the requirements of recovering a message and preserving a particular use.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Numerical data watermarking, benchmark, downstream utility, message recovery, training data, scientific computing.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Numerical datasets support machine learning and scientific analysis. Small numerical perturbations may leave one model's predictions unchanged while altering another model's predictions or the outcomes of threshold-based scientific analyses. Conversely, unchanged task outputs do not guarantee that a watermark remains recoverable after an attack. Watermark evaluation must therefore consider both data protection and downstream utility.
+
+Existing studies examine classification performance, training utility, or the preservation of selected mining results \cite{sarcevic2019,tabularmark,distance}. However, evaluations across numerical datasets require consistent definitions of the watermarking intervention, receiver-side information, and utility baseline. In particular, applying a watermark to the inputs of a fixed model differs from using the same data to train a new model.
+
+We introduce NumMark, a benchmark that evaluates numerical data watermarking under explicit data-use conditions. It combines attack-based message recovery with downstream task evaluation and distinguishes three use scenarios: model input (S1), training input (S2), and fixed-domain computation (S3).
+
+\rev{A user who requires identical decisions needs to know which records changed even when aggregate accuracy improves. An owner anticipating record loss also needs to know which identifiers or decoding parameters the recipient must retain. NumMark makes both questions answerable for a specified carrier: each record of an experiment links the embedding budget, the receiver inputs, the recovered bits and the downstream baseline. The unit of comparison is an implemented configuration at a given data-use stage. Sections II and III position and define this protocol. Section IV specifies the interventions, and Sections V and VI present the paired evidence and its limits.}
+
+\section{Related Work}
+
+\subsection{Watermark Utility and Task Preservation}
+
+Sarcevic and Mayer evaluate fingerprint robustness alongside changes in data statistics and classification performance \cite{sarcevic2019}. TabularMark examines the training utility of watermarked tabular data and employs hypothesis testing for detection \cite{tabularmark}. Zoumpoulis et al. formulate preservation constraints for nearest-neighbor relations and minimum spanning trees \cite{distance}.
+
+\subsection{Evaluation Systems and Benchmarks}
+
+\rev{dbMark compares relational watermarking schemes through configurable attacks and evaluation metrics~\cite{dbmark}. WaterBench calibrates watermark strength and measures detection and generation quality for language models~\cite{waterbench}. The Monash archive supplies forecasting data and reference methods~\cite{monash}. Table~\ref{tab:stages} compares these studies with NumMark. None separates all three uses. For scientific data, the protocol specifies the reference field, coordinates, training exposure and scoring support. The receiver and clean-recovery gate determine eligibility for downstream comparisons.}
+
+\begin{table*}[!t]
+\caption{\rev{Watermark evaluations by data type, data use and metrics}}
+\label{tab:stages}\centering\small
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}P{.115\textwidth}P{.138\textwidth}P{.238\textwidth}P{.177\textwidth}P{\dimexpr .332\textwidth-24pt\relax}@{}}
+\toprule
+\leavevmode\rev{\textbf{Study}} & \leavevmode\rev{\textbf{Data types}} & \leavevmode\rev{\textbf{Use scenario}} & \leavevmode\rev{\textbf{Protection metrics}} & \leavevmode\rev{\textbf{Utility metrics}}\\
+\midrule
+\leavevmode\rev{dbMark~\cite{dbmark}} & \leavevmode\rev{Relational data} & \leavevmode\rev{Database embedding, attack and detection} & \leavevmode\rev{Capacity, detection rate after attack} & \leavevmode\rev{Mean and variance changes, mean squared error (MSE), Levenshtein distance for strings}\\
+\leavevmode\rev{WaterBench~\cite{waterbench}} & \leavevmode\rev{Generated text} & \leavevmode\rev{Watermarked language-model generation on instruction tasks} & \leavevmode\rev{True-positive and true-negative rates} & \leavevmode\rev{Task scores (e.g., F1 and ROUGE-L) and relative generation-quality drop}\\
+\leavevmode\rev{TabularMark~\cite{tabularmark}} & \leavevmode\rev{Tabular datasets} & \leavevmode\rev{Training on original or watermarked tables} & \leavevmode\rev{One-proportion $z$-test for presence} & \leavevmode\rev{Classification accuracy and regression MSE on test data}\\
+\leavevmode\rev{NumMark} & \leavevmode\rev{Numerical tables, time series and grids} & \leavevmode\rev{S1 fixed-model input, S2 training input, S3 fixed-program input} & \leavevmode\rev{BER, mBER and carrier NRMSE} & \leavevmode\rev{Macro-F1 loss, changed decisions, relative task RMSE, output RMSE and changed grid-day memberships}\\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.98\textwidth}\small\rev{Note: The first three rows use each study's own experimental setting.}\end{minipage}
+\end{table*}
+
+\subsection{\rev{Families of Numerical Adapters}}
+\rev{Across tasks the union contains 23 adapters. The 22 classification implementations fall into four overlapping mechanism families, grouped here by their principal embedding or decoding step.
+\emph{Quantization and keyed numerical coding:} QIM, Li-T, Li2005, Zhang2011 and SelfID.
+\emph{Image payloads or transform coefficients:} ATBaM, Gort2017, DCT2010, Hu2009, Zhou2007 and Sardroudi2010.
+\emph{Partition statistics, clustering or constrained optimization:} Huang2009, WATERMILL, Sion, Shehab, SCPW and Medical-CP.
+\emph{Prediction errors and histogram shifts:} GAHSW, HGW, NSHGW, SDHSW and Farfoura-rowwise. Dataset-DWT uses temporal windows in the other task pool.}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.98\textwidth]{figures/benchmark_framework.pdf}
+\caption{Overview of NumMark for evaluating watermark protection and downstream utility.}
+\label{fig:framework}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=.98\textwidth]{figures/benchmark_protection.pdf}
+\caption{HTRU2 robustness for 16 adapters at $\alpha=0.01$: (a) four-attack mBER and (b, c) deletion BER for two groups of eight adapters. \rev{Farfoura-rw denotes Farfoura-rowwise64-v2.}}
+\label{fig:robustness}
+\end{figure*}
+
+\section{NumMark Design}
+
+\subsection{Evaluation Protocol}
+
+Each evaluation condition in Fig.~\ref{fig:framework} is specified by a dataset, data split, use scenario, watermark adapter, payload, carrier constraints, normalization reference, and receiver-side information. Attack conditions additionally specify the attack type and strength.
+
+Extraction receives only the saved carrier and declared receiver-side information; the original message is reserved for scoring. Each adapter uses its native decoding and error-correction procedure. Adapter-specific receiver-side requirements, including stable identifiers, fitted parameters, and reference scales, are documented.
+
+\subsection{Clean Recovery and Distortion Constraints}
+
+For an original message $m$ of $L$ bits and its extracted message $\hat m$, the bit error rate is
+
+\begin{equation}
+\mathrm{BER}=\frac{1}{L}\sum_{i=1}^{L}
+\mathbf{1}[\hat m_i\ne m_i].
+\label{eq:ber}
+\end{equation}
+
+\rev{An erasure differs from either binary value and contributes one error to (1). For registered condition $c$, let $C_c=1$ if the required native embedding procedure completed (also set $C_c=1$ when no extra completion test applies). Let $B_c=1$ if its registered field and distortion constraints hold. After saving and rereading the unattacked carrier, the admission indicator is
+\[
+ G_c=\mathbf{1}[\mathrm{BER}^{\rm clean}_c=0] C_c B_c .
+\]
+For a registered set $\mathcal R$, protection outcomes have denominator $|\mathcal R|$. Utility is observed on $\mathcal A=\{c\in\mathcal R:G_c=1\}$. We report $|\mathcal A|/|\mathcal R|$ alongside utility; a failed gate has no formal task score. For a user-specified output tolerance, the number of admitted conditions meeting it can also be reported over all registrations.}
+
+To summarize robustness across multiple attacks, mBER first averages BER over the tested strength levels within each attack type and then averages the attack-specific means with equal weights:
+\begin{equation*}
+\mathrm{mBER}=\frac{1}{K}\sum_{k=1}^{K}\left(\frac{1}{N_k}\sum_{j=1}^{N_k}\mathrm{BER}_{k,j}\right),
+\end{equation*}
+where $K$ is the number of attack types and $N_k$ is the number of tested strength levels for attack type $k$. The unattacked baseline is excluded.
+
+Let $\Omega$ denote the fixed set of scored carrier cells and $s_j$ the corresponding reference standard deviation. Normalized distortion is
+
+\begin{equation}
+\mathrm{NRMSE}_X=
+\sqrt{\frac{1}{|\Omega|}
+\sum_{(i,j)\in\Omega}
+\left(\frac{X_{ij}^{w}-X_{ij}}{s_j}\right)^2}.
+\label{eq:nrmse}
+\end{equation}
+
+Each adapter specifies the scored cells, unchanged fields, and pointwise distortion bound:
+
+\begin{equation*}
+|X_{ij}^{w}-X_{ij}|\leq \alpha s_j.
+\end{equation*}
+
+This constraint implies $\mathrm{NRMSE}_X\leq\alpha$ over the same support. The normalization scale is derived from original training data or a fixed historical reference. Equal distortion ceilings do not imply equal realized distortion, payload density, or recovery performance.
+
+\subsection{Data-Use Scenarios}
+
+NumMark considers three data-use scenarios (Table~\ref{tab:stages}). S1 feeds watermarked evaluation inputs to a model fitted on the original data. S2 fits a model on watermarked training data and evaluates it using clean inputs. S3 evaluates watermarked observations through fixed domain-specific rules and historical references. Classification labels and forecasting evaluation targets remain unchanged. \rev{For Tourism, S1 and S2 also use different histories for state updates (Section IV-A).}
+
+
+
+
+
+\subsection{Utility Metrics and Controls}
+
+Classification performance is measured by macro-F1 loss:
+
+\begin{equation*}
+\Delta F1=100(F1_0-F1_w),
+\end{equation*}
+
+where negative values indicate improved macro-F1. Forecasting and reconstruction use relative RMSE change:
+
+\begin{equation*}
+\Delta E=100(E_w/E_0-1).
+\end{equation*}
+
+Forecasting RMSE is first computed per series and then averaged; reconstruction errors are pooled over the fixed unobserved grid-time support.
+
+Output preservation is evaluated independently of task performance. For categorical outputs, the changed-decision fraction measures the proportion of records with different predicted labels; Table~\ref{tab:htru} reports the corresponding counts for HTRU2. For marine heatwave identification, output preservation is measured by the fraction of grid-day event memberships that differ from the original-data baseline. For forecasting, output preservation is measured by the mean per-series RMSE between predictions from the original-data baseline and the corresponding watermarked-data scenario. For reconstruction, it is measured by the pooled RMSE between the original-input and watermarked-input reconstructed fields over the fixed unobserved grid-time support. Integer-lattice controls separate representation conversion from embedding effects. NumMark reports task-level changes using explicit metrics without imposing application-specific acceptance thresholds.
+
+\section{Datasets And Experimental Setup}
+
+\subsection{Datasets and Tasks}
+
+The benchmark covers classification, forecasting, reconstruction, and event identification (Table~\ref{tab:tasks}).
+
+\begin{table}[!t]
+\caption{Tasks and data-use scenarios}
+\label{tab:tasks}\centering\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}P{\dimexpr .68\columnwidth-8pt\relax}>{\centering\arraybackslash}p{.32\columnwidth}@{}}
+\toprule
+\textbf{Task} & \textbf{Use scenario}\\
+\midrule
+Classification & S1, S2\\
+\addlinespace[2pt]
+Forecasting & S1, S2\\
+\addlinespace[2pt]
+SST reconstruction & S1\\
+\addlinespace[2pt]
+Marine heatwave & S3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Classification uses Dry Bean \cite{drybean} and HTRU2 \cite{htru}, with logistic regression, histogram gradient boosting, and an RBF support-vector machine. The datasets contain 16 and eight numerical features, respectively.
+
+Forecasting uses Electricity and Tourism from the Monash archive \cite{monash}. Electricity employs DeepAR \cite{deepar} with two 40-unit LSTM layers, batch size 32, and a 168-hour horizon. Point forecasts are obtained by taking the median of 100 sampled paths and rounding the results to integers. S1 modifies recent histories; S2 modifies training inputs with clean supervision targets. Tourism uses the Monash reference exponential-smoothing state-space (ETS) implementation from the R forecast package (v8.12), with automatic model selection, a seasonal period of 12 months, and a 24-month forecasting horizon for 366 series. On the original data, ETS achieves a mean per-series RMSE of 2542.962, compared with 2575.665 for the seasonal reference. Both Tourism scenarios use the same full-history watermarked carrier. In S1, the original ETS structure, parameters, and initial state are held fixed, and the model state is updated using watermarked history. In S2, ETS is refitted on watermarked history; the resulting structure, parameters, and initial state are then fixed, and the model state is updated using clean history. Both scenarios forecast the same unchanged future targets.
+
+
+
+For SST reconstruction, we combine POD with pivoted-QR sensor placement~\cite{manohar} on NOAA PSL's weekly OI SST v2 product~\cite{oisstweekly}. The rank-100 POD basis and 100 sensor locations are derived from 832 original weekly fields and held fixed. Watermarked observations from the subsequent 576 weeks are used to reconstruct the remaining 44,119 ocean cells in S1.
+
+Marine heatwave identification uses daily NOAA OISST v2.1 AVHRR data~\cite{oisst} with Oliver's implementation~\cite{mhwcode} of the Hobday definition~\cite{hobday} across four predefined regions (932 ocean cells), with a 1982--2011 baseline, 2012--2021 watermarked observations, 2013--2020 evaluation, a 90th-percentile threshold, a five-day minimum duration, with gaps of up to two days joined.
+
+The two tasks use separate weekly and daily products. Only decoded SST values ($^\circ$C) are modified; coordinates, masks, and historical references remain unchanged.
+
+\subsection{Watermark Adapters and Attack Settings}
+
+We implement numerical adapters of existing watermarking schemes~\cite{qim,lit,atbam,li2005,zhang2011,gort,huang2009,dct2010,watermill,gahsw,hgw,nshgw,sdhsw,hu2009,selfid,scpw,farfoura,datasetdwt,sion,shehab,zhou2007,sardroudi2010,medical} for evaluation across different tasks.
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=.98\textwidth]{\utilityfigure}
+\caption{\rev{Utility among admitted adapters at $\alpha=0.01$. Points mark medians and segments show ranges.}}
+\label{fig:utility}
+\end{figure*}
+
+\begin{table*}[!t]
+\caption{\rev{HTRU2 S1 at $\alpha=0.01$: paired protection and utility for 16 of 22 registered adapters}}
+\label{tab:htru}\centering\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.00}
+\begin{tabular}{lrrrrrrrrrr}\toprule
+Adapter & $L$ & NRMSE & \rev{mBER} & \rev{Noise} & \rev{Delete} & \rev{Both} & \rev{$\Delta F1_{\rm HGB}$} & $\Delta$LR & $\Delta$HGB & $\Delta$SVM\\\midrule
+QIM~\cite{qim} & 64 & 4.978 & \rev{0.104} & \rev{26} & \rev{0} & \rev{28} & \rev{-0.252} & 0 & 9 & 1\\
+Li-T~\cite{lit} & 64 & 2.354 & \rev{0.176} & \rev{33} & \rev{0} & \rev{31} & \rev{0.100} & 0 & 1 & 0\\
+ATBaM~\cite{atbam} & 64 & 1.477 & \rev{0.138} & \rev{37} & \rev{0} & \rev{35} & \rev{-0.076} & 0 & 1 & 0\\
+Li2005~\cite{li2005} & 64 & 2.356 & \rev{0.173} & \rev{34} & \rev{0} & \rev{29} & \rev{0.100} & 0 & 1 & 0\\
+Gort2017~\cite{gort} & 64 & 2.206 & \rev{0.141} & \rev{34} & \rev{0} & \rev{39} & \rev{-0.252} & 0 & 3 & 0\\
+Huang2009~\cite{huang2009} & 64 & 2.368 & \rev{0.353} & \rev{26} & \rev{18} & \rev{31} & \rev{0.000} & 0 & 0 & 0\\
+DCT2010~\cite{dct2010} & 64 & 0.761 & \rev{0.391} & \rev{47} & \rev{18} & \rev{33} & \rev{-0.025} & 0 & 2 & 0\\
+WATERMILL~\cite{watermill} & 64 & 1.855 & \rev{0.366} & \rev{39} & \rev{10} & \rev{51} & \rev{0.000} & 0 & 0 & 0\\
+GAHSW~\cite{gahsw} & 64 & 3.416 & \rev{0.228} & \rev{38} & \rev{0} & \rev{42} & \rev{0.126} & 0 & 3 & 0\\
+HGW~\cite{hgw} & 64 & 2.304 & \rev{0.241} & \rev{27} & \rev{0} & \rev{26} & \rev{0.025} & 0 & 2 & 0\\
+NSHGW~\cite{nshgw} & 64 & 1.713 & \rev{0.299} & \rev{36} & \rev{5} & \rev{41} & \rev{0.000} & 0 & 0 & 0\\
+SDHSW~\cite{sdhsw} & 64 & 1.094 & \rev{0.354} & \rev{42} & \rev{7} & \rev{44} & \rev{0.075} & 0 & 3 & 0\\
+Hu2009~\cite{hu2009} & 64 & 1.574 & \rev{0.141} & \rev{33} & \rev{0} & \rev{34} & \rev{0.000} & 0 & 0 & 0\\
+SelfID~\cite{selfid} & 32 & 3.806 & \rev{0.204} & \rev{18} & \rev{0} & \rev{17} & \rev{0.176} & 0 & 7 & 0\\
+SCPW~\cite{scpw} & 64 & 0.539 & \rev{0.251} & \rev{33} & \rev{0} & \rev{35} & \rev{-0.076} & 0 & 1 & 0\\
+Farfoura-rowwise~\cite{farfoura} & 64 & 0.858 & \rev{0.249} & \rev{30} & \rev{0} & \rev{28} & \rev{0.000} & 0 & 0 & 0\\
+\bottomrule\end{tabular}
+\par\smallskip\begin{minipage}{.95\textwidth}\small\rev{Note: NRMSE is in $10^{-3}$ units. Attack errors are out of $L$ bits and changed decisions are out of 3,580 test records.}\end{minipage}
+\end{table*}
+
+
+For classification, 22 adapters yield 253 registered conditions, of which 181 pass the clean gate. Twenty-one adapters are evaluated at three $\alpha$ values across two datasets and two use scenarios (252 conditions); one additional corrected Farfoura-rowwise condition brings the total to 253. Of the 72 excluded conditions, 64 have nonzero clean BER and eight SCPW embeddings are incomplete.
+
+\rev{The 181 admitted carriers yield three classifier scores each (543 total). By dataset and stage, the admitted/registered counts are 42/63 and 45/63 for Dry Bean S1 and S2, and 46/64 and 48/63 for HTRU2 S1 and S2. All eight incomplete SCPW conditions had zero clean BER: at least one record exhausted the fixed sampling budget. The 72 exclusions retain their protection outcomes.}
+
+Forecasting, reconstruction, and event identification share a pool of 20 adapters. For Electricity, SST reconstruction, and each marine heatwave region, eight adapters are evaluated at $\alpha\in\{0.001,0.01,0.05\}$ and 12 at $\alpha=0.01$, yielding 36 conditions per scenario or region. Tourism ETS uses only $\alpha=0.01$: 15 of the 20 watermarked carriers pass the clean gate and are reused across S1 and S2, yielding 30 utility evaluations. The classification pool replaces Dataset-DWT with GAHSW, SCPW, and Medical-CP~\cite{medical}. Utility comparisons in Fig.~\ref{fig:utility} use only $\alpha=0.01$.
+
+\rev{Across all registered strengths, Electricity admits 30/36 S1 and 31/36 S2 conditions, weekly SST admits 30/36, and marine heatwaves admit 118/144 adapter--region conditions. Tourism has 20 distinct carriers shared between stages.}
+
+\rev{Integer-grid adapters convert continuous values using a registered field scale before native embedding. QIM pools normalized distance evidence within 64 keyed groups; ATBaM uses its first candidate attribute and native image decoder; WATERMILL uses its pairing branch. SCPW samples one real attribute conditional on another, with fixed decimal precision and a limit of 10,000 proposals per record. Medical-CP uses training labels to fit parameters and carries original-equivalent side information. Stable identifiers, fitted state, side-information size, grid conversion and search limits can all affect the observed trade-off. The Gort method originated in the 2017 paper~\cite{gort}. Our classification adapter follows the multi-attribute embedding and numerical-cover procedures in Sections 4.1.1 and 4.2.1 of the later dissertation~\cite{gortthesis}. Farfoura-rowwise64-v2 is the classification implementation. Electricity uses stage-specific series adapters, Tourism reuses one series carrier across stages, and the weekly reconstruction and daily event tasks use their own grid adapters. For Shehab, classification uses all rows of the first candidate field. Forecasting, reconstruction and event tasks select up to 8,192 eligible cells by keyed sampling without replacement. Both settings use 128 partitions and up to 64 search sweeps. Scores describe these adapters and receiver contracts. Table~\ref{tab:htru} reports original information length $L$; SelfID uses 32 bits.}
+
+
+
+HTRU2 robustness uses $\alpha=0.01$ and four attack types: random deletion at 10\% increments from 10\% to 90\%, plus 95\%; Gaussian noise and quantization at $\beta\in\{0.001,0.002,0.005,0.01,0.02,0.05,0.1\}$; and centered contiguous retention of 10\%--90\% in 10\% increments. Noise standard deviation and quantization step equal $\beta s_j$. Thus, $K=4$ and $N_k=(10,7,7,9)$, totaling 33 attack conditions per adapter. Attacks start from the same saved carrier. In Table~\ref{tab:htru}, Noise denotes Gaussian noise at $\beta=0.01$, Delete denotes 50\% row deletion, and Both applies noise before deletion. Dividing each error count by $L$ gives BER. Four-family mBER excludes the combination.
+
+
+
+\subsection{Execution Protocol}
+
+\rev{We fixed the split, message, key and implementation for each condition. Classification and Electricity DeepAR use seed 20261114; the 100 DeepAR paths form one point forecast. The HTRU2 attack seed is 20261112. The combination first applies the frozen Gaussian field at $\beta=0.01$ to the six designated columns, then takes the same 1,790 of 3,580 rows as the 50\% deletion test, in their original order. A seeded hash ranking selects the rows. The receiver sees surviving public identifiers and its declared side information. Neither operation uses the secret key or class labels. Predictions are scored on unattacked inputs; we measure only message recovery after perturbation. Saved split IDs, parameters, carrier hashes, native bits and scores identify the run. Between-seed, message and key variation is unmeasured. The reported configurations, receiver inputs, seeds and condition counts identify the scope of the comparisons. A full machine-readable release of the execution environment, trained models and original carriers is outside this submission.}
+
+\section{Results And Discussion}
+
+
+
+
+
+\subsection{Protection under Attacks}
+
+Figure~\ref{fig:robustness} compares 16 adapters across 528 evaluated attack conditions. mBER ranges from 0.103795 (QIM) to 0.390693 (DCT2010). SCPW achieves zero BER under deletion and contiguous retention, but its attack-specific mean BERs are 0.497768 under Gaussian noise and 0.506696 under quantization, resulting in an mBER of 0.251116. QIM, ATBaM, Gort2017, SelfID, and SCPW maintain zero BER at all tested deletion levels, including 95\%; WATERMILL reaches 98.44\% BER at that level (Fig.~\ref{fig:robustness}b,c).
+
+\rev{In the 16 paired combination conditions, BER ranged from 26/64 (HGW) to 51/64 (WATERMILL). All 16 had more bit errors after the combination than after deletion alone. Relative to noise alone, nine increased and seven decreased. For WATERMILL, errors rose from 39 with noise and 10 with deletion to 51 with both, including 33 erasures. Removing rows changes the available decoding evidence; the direction observed at one pair of levels need not hold elsewhere. As a cross-dataset check, Li-T at the same S1 noise level and ceiling yielded 30/64 errors on Dry Bean and 33/64 on HTRU2. Only HTRU2 has the full four-family comparison reported here.}
+
+\subsection{Model-Input Utility (S1)}
+
+\rev{Figure~\ref{fig:utility} summarizes admitted adapters at $\alpha=0.01$ on separate axes for each metric. Each summary spans adapters for the indicated dataset, model and stage. Negative macro-F1 loss or relative RMSE change denotes improvement. S1 admits 14 Dry Bean and 16 HTRU2 configurations, each scored with LR, HGB and SVM. Across all tested settings Sion, Shehab, Zhou2007 and Sardroudi2010 have no admitted configuration. Their failures contribute to the registered denominators.}
+
+Table~\ref{tab:htru} reports pre-attack utility. $\Delta F1_{\rm HGB}$ is HGB macro-F1 loss in percentage points, and the last three columns count changed decisions for each classifier. Farfoura-rowwise is the Farfoura-rowwise64-v2 classification adapter labeled Farfoura-rw in Fig.~\ref{fig:robustness}. DCT2010 changes two HGB decisions at NRMSE 0.000761, whereas Farfoura-rowwise preserves all three classifiers' decisions at the higher NRMSE of 0.000858. Both carry 64 bits under the same distortion ceiling, showing that lower distortion does not necessarily imply better decision preservation.
+
+\rev{QIM has the lowest four-family mBER (0.104) but changes nine HGB decisions, despite a 0.252-point macro-F1 gain. Hu2009 has a higher mBER (0.141) and changes none. A user requiring identical HGB decisions would retain five of the 16 admitted adapters, or five of all 22 HTRU2 S1 registrations at this strength. The latter denominator includes six gate failures with unscored decisions. For SDHSW, HGB macro-F1 was 0.914732 on the original input, 0.913977 after grid conversion and 0.913977 after conversion plus embedding. The observed 0.075-point loss occurred at conversion.}
+
+Under S1, 16 Electricity and 15 Tourism configurations pass the clean gate, with relative RMSE changes of $-$0.0338\% to +0.0881\% and $-$1.2918\% to +1.0377\%, respectively. Their output-preservation RMSEs range from 0.197 to 8.309 and 1.032 to 75.202, respectively.
+
+\rev{Across the three classification ceilings $\alpha=0.001,0.01,0.05$, gate counts are 60/84, 61/85 and 60/84. The extra middle condition is Farfoura-rowwise. On the same HTRU2 test rows, QIM changes 2, 9 and 17 HGB decisions, with macro-F1 losses of 0, $-0.252$ and $+0.380$ points, respectively. Fixing the model and adapter exposes a change in individual decisions that an aggregate score can mask.}
+
+SST reconstruction admits 15 adapters at $\alpha=0.01$. Their output RMSEs range from 0.000611 to 0.033384~$^\circ$C; Li2005 yields the largest reduction in relative reconstruction error ($-$0.0311\%).
+
+\subsection{Training-Input Utility (S2)}
+
+At $\alpha=0.01$, S2 admits 15 Dry Bean, 16 HTRU2, 16 Electricity, and 15 Tourism configurations (Fig.~\ref{fig:utility}). The relative RMSE changes range from $-$0.1449\% to +1.0747\% for Electricity and from $-$5.5769\% to +0.4964\% for Tourism. The corresponding output-preservation RMSEs range from 12.713 to 72.590 and from 93.283 to 394.108, respectively.
+
+The sign of the relative RMSE change differs between S1 and S2 in six of 16 paired Electricity settings and seven of 15 paired Tourism settings. For Tourism, the same Li-T-watermarked data yield an RMSE change of $-$0.4275\% in S1 and +0.4964\% in S2. \rev{In Tourism the scenarios differ both in parameter fitting and in the history used to update the state. The paired observations do not isolate either contribution.}
+
+\subsection{Fixed-Domain Computation (S3)}
+
+At $\alpha=0.01$, 61 of 80 adapter--region conditions pass the clean gate. All 61 admitted conditions alter at least one event membership. Figure~\ref{fig:utility} shows all four regions, with changes of 0.0333\%--0.8261\%. \rev{Among the 14 adapters admitted in all four regions, Dataset-DWT has the smallest four-region maximum (0.0803\%). In the same evaluation,} QIM changes 0.4724\% of grid-day event memberships in the northeast Pacific. These results demonstrate the sensitivity of threshold-based event identification to numerical perturbations.
+
+\rev{SDHSW (2/4 regions) and Zhang2011 (3/4) had admitted-region maxima of 0.0862\% and 0.2852\%, respectively. Four adapters passed nowhere. A tolerance covering all four regions requires four admissions. None of the 61 admitted conditions preserved every membership. For Tourism, Li-T meets a zero-increase RMSE tolerance in S1 alone.}
+
+
+
+
+
+\section{Conclusion}
+
+\rev{NumMark links a recovery outcome to the data and reference used for each downstream comparison. The classification gate admitted 181 of 253 conditions; on HTRU2 only five of 22 registrations at the primary S1 ceiling also preserved every HGB decision. In Tourism, RMSE changes had opposite signs in seven of 15 S1/S2 pairs, across scenarios differing in fitting and state-update history. The resulting choices depend on which output the user needs to preserve.\par Resampling, nonlinear transforms and spatiotemporal regridding remain untested. They require alignment rules and transformation-only controls. Future experiments should vary payload, carrier selection and receiver knowledge within compatible native schemes, and measure post-attack task outputs. Deployment decisions also require application tolerances and an adversary model. For compacted tables the registered deletion receivers use surviving IDs and, where required, the original ID ordering. Noise-only records use the full-table receiver.}
+
+\section*{Acknowledgment}
+\rev{The authors used ChatGPT (OpenAI) for English editing and for assistance with revision drafting in the abstract and Sections I--VI, figure preparation and analysis code. The authors are responsible for the submitted content. The authors declare that there is no conflict of interest regarding the publication of this paper.}
+
+\FloatBarrier
+\IEEEtriggeratref{18}
+\bibliographystyle{IEEEtran}
+% The dissertation is the only new bibliography entry relative to the submission.
+\let\basebibitem\bibitem
+\def\bibitem#1{\def\thiskey{#1}\def\newkey{gortthesis}\ifx\thiskey\newkey\ifdefined\MarkedEdition\color{revisionink}\else\color{black}\fi\else\color{black}\fi\basebibitem{#1}}
+\bibliography{references}
+\end{document}

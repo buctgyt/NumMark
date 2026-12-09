@@ -1,0 +1,142 @@
+{
+  "Zhang2011-lattice64-v1": {
+    "id": "Zhang2011-lattice64-v1",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "已核对原文机制和固定数值适配；实验按登记配置执行，BER非零及字段约束不通过均保留。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "PDF第2—3页算法1/2及实验参数：N=2、epsilon=1、有效数字至少4位；数值分支散列分组、全合格字段嵌入、多数提取。"
+    },
+    "source": "scripts/rp1/k1_message_extensions_v2.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_message_extensions_v2.py": "e5003ca12257cafc02aa9c1c37193f5a476e4a99f82c53b495c908b48805360a",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "src/watermark/benchmark/image_payload_v1.py": "3d684ec02d51e41fe5ea99fef35b300b9fe2402564365a1e473c9dfb254b789b",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v3.py": "0b0a0a4506a87e1ed04ae6d8018c7f4d06338cac03dd6dd5e2145a444b00dce2",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/li2005_numeric_v1.py": "07f8389d2b48ea1d2ba5b612d5909b5575a1077d8b5d6be1d62f2580643d8de8",
+      "src/watermark/benchmark/classic_numeric_v1.py": "7c3d158b085b831802c86dda34cbf6d27a091e2854f6f1e916f1398bc322ae7d",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "baselines_paper/Relational databases watermarking for textual and numerical data.pdf": "5b8016cada8b33be04ed2527c7b3daf6479a7718b4d34835497413ec55b06664"
+    },
+    "approval_scope": "本批指定任务和固定配置；通过准入不预告实际BER或用途结果",
+    "runner": "scripts/rp1/run_k1_extensions_v5.py"
+  },
+  "Gort2017-lattice64-v1": {
+    "id": "Gort2017-lattice64-v1",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "已核对原文机制和固定数值适配；实验按登记配置执行，BER非零及字段约束不通过均保留。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "作者学位论文§4.1.1、§4.2.1：多属性选择、MSB派生身份与掩码、LSB嵌入及更低位补偿；整数格、SHA256序列化和稳定ID为项目数值适配。"
+    },
+    "source": "scripts/rp1/k1_message_extensions_v2.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_message_extensions_v2.py": "e5003ca12257cafc02aa9c1c37193f5a476e4a99f82c53b495c908b48805360a",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "src/watermark/benchmark/image_payload_v1.py": "3d684ec02d51e41fe5ea99fef35b300b9fe2402564365a1e473c9dfb254b789b",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v3.py": "0b0a0a4506a87e1ed04ae6d8018c7f4d06338cac03dd6dd5e2145a444b00dce2",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/li2005_numeric_v1.py": "07f8389d2b48ea1d2ba5b612d5909b5575a1077d8b5d6be1d62f2580643d8de8",
+      "src/watermark/benchmark/classic_numeric_v1.py": "7c3d158b085b831802c86dda34cbf6d27a091e2854f6f1e916f1398bc322ae7d",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "baselines_paper/A High Capacity and Robust Image-Based Watermarking Technique for Relational Data - thesis.pdf": "1b1f7e777180003fb7e93f6f5fabe2fb30733caa8831144c8928f4161a65071c"
+    },
+    "approval_scope": "本批指定任务和固定配置；通过准入不预告实际BER或用途结果",
+    "runner": "scripts/rp1/run_k1_extensions_v5.py"
+  },
+  "Huang2009-lattice64-v1": {
+    "id": "Huang2009-lattice64-v1",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "已核对原文机制和固定数值适配；实验按登记配置执行，BER非零及字段约束不通过均保留。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "PDF第1—3页算法1—5：k=4、初始中心作为密钥材料、按簇分配水印、奇偶修改、接收端重新聚类。Regulate、簇内定位的具体实现见适配登记。"
+    },
+    "source": "scripts/rp1/k1_message_extensions_v2.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_message_extensions_v2.py": "e5003ca12257cafc02aa9c1c37193f5a476e4a99f82c53b495c908b48805360a",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "src/watermark/benchmark/image_payload_v1.py": "3d684ec02d51e41fe5ea99fef35b300b9fe2402564365a1e473c9dfb254b789b",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v3.py": "0b0a0a4506a87e1ed04ae6d8018c7f4d06338cac03dd6dd5e2145a444b00dce2",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/li2005_numeric_v1.py": "07f8389d2b48ea1d2ba5b612d5909b5575a1077d8b5d6be1d62f2580643d8de8",
+      "src/watermark/benchmark/classic_numeric_v1.py": "7c3d158b085b831802c86dda34cbf6d27a091e2854f6f1e916f1398bc322ae7d",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "baselines_paper/A Cluster-Based Watermarking Technique for Relational Database.pdf": "33a32e3b5de51e68799f4a45fffb2ca9b05f42ab7ed1786d991be66a70c940f8"
+    },
+    "approval_scope": "本批指定任务和固定配置；通过准入不预告实际BER或用途结果",
+    "runner": "scripts/rp1/run_k1_extensions_v5.py"
+  },
+  "DCT2010-lattice64-v1": {
+    "id": "DCT2010-lattice64-v1",
+    "aliases": [],
+    "status": "admitted",
+    "reason": "已核对原文机制和固定数值适配；实验按登记配置执行，BER非零及字段约束不通过均保留。",
+    "datasets": [
+      "dry_bean",
+      "htru2"
+    ],
+    "stages": [
+      "S1",
+      "S2"
+    ],
+    "information_bits": 64,
+    "native_output": {
+      "field": "bits",
+      "reviewed": true,
+      "meaning": "PDF第2—3页算法1/2：散列分组并排序，8×8 DCT、低3位、15个中频系数符号嵌入，接收端系数及消息两层多数判决；组数保存。"
+    },
+    "source": "scripts/rp1/k1_message_extensions_v2.py",
+    "approved_source_sha256": {
+      "scripts/rp1/k1_message_extensions_v2.py": "e5003ca12257cafc02aa9c1c37193f5a476e4a99f82c53b495c908b48805360a",
+      "scripts/rp1/k1_message_extensions_v1.py": "f4b9e169b77ef1ad27e01652890af1d82a1282c33b214033920a7502ede18ef9",
+      "src/watermark/benchmark/image_payload_v1.py": "3d684ec02d51e41fe5ea99fef35b300b9fe2402564365a1e473c9dfb254b789b",
+      "src/watermark/benchmark/image_payload_v2.py": "2f31f4c0f40a8ba1ff682787ab9e657c66ccaa6a4f21c6b1f8ff7425734ab5c7",
+      "src/watermark/benchmark/image_payload_v3.py": "0b0a0a4506a87e1ed04ae6d8018c7f4d06338cac03dd6dd5e2145a444b00dce2",
+      "src/watermark/benchmark/image_payload_v4.py": "4e3c40176bf92a61555514b69f8723f2ae476aad4a2048119af3d7c91e9721e8",
+      "src/watermark/benchmark/li2005_numeric_v1.py": "07f8389d2b48ea1d2ba5b612d5909b5575a1077d8b5d6be1d62f2580643d8de8",
+      "src/watermark/benchmark/classic_numeric_v1.py": "7c3d158b085b831802c86dda34cbf6d27a091e2854f6f1e916f1398bc322ae7d",
+      "src/watermark/benchmark/zero_numeric_v8.py": "5535152063ac05df98191b8af21db866c51c364964ffdde0a10d402d400c8865",
+      "baselines_paper/DCT Transform Based Relational Database Robust Watermarking Algorithm.pdf": "ff8b9ad878f6c08a52c914051e2faa281497e3337cf4e554b17272a6cf7373fa"
+    },
+    "approval_scope": "本批指定任务和固定配置；通过准入不预告实际BER或用途结果",
+    "runner": "scripts/rp1/run_k1_extensions_v5.py"
+  }
+}

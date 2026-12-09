@@ -1,0 +1,14 @@
+{
+  "version": "2.0-gpu",
+  "task": "电力负荷预测／模型输入用途",
+  "config": "configs/rp1/k2_watermark_s1_v2_gpu.json",
+  "runner": "scripts/rp1/run_k2_watermark_s1_v2_gpu.py",
+  "report": "reports/rp1_k2_watermark_s1_20261115_v2_gpu/DeepAR_首批水印模型输入用途实验.html",
+  "summary": "reports/rp1_k2_watermark_s1_20261115_v2_gpu/run_summary.json",
+  "display_summary": "reports/rp1_k2_watermark_s1_20261115_v2_gpu/display_summary.json",
+  "status": "verified",
+  "planned_conditions": 24,
+  "model_fits": 0,
+  "training_purpose_run": false,
+  "attacks_run": false
+}

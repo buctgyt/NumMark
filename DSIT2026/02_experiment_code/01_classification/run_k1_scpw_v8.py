@@ -1,0 +1,1 @@
+../../scripts/rp1/run_k1_scpw_v8.py
